@@ -1,0 +1,483 @@
+1
+00:00:00,600 --> 00:00:02,992
+Imagina que estás tranquilamente en la calle y,
+
+2
+00:00:02,992 --> 00:00:04,993
+de repente, ves venir hacia ti una ola.
+
+3
+00:00:05,443 --> 00:00:07,259
+Pero no es una ola de agua.
+
+4
+00:00:07,709 --> 00:00:09,759
+Es una ola marrón, espesa y dulce.
+
+5
+00:00:10,209 --> 00:00:12,119
+Parece una broma, pero pasó de verdad.
+
+6
+00:00:12,569 --> 00:00:14,747
+Hola, soy Tinto, y en este archivo guardo
+
+7
+00:00:14,747 --> 00:00:16,835
+las historias más raras de la historia.
+
+8
+00:00:17,285 --> 00:00:18,939
+Hoy abro una carpeta pegajosa.
+
+9
+00:00:19,389 --> 00:00:20,363
+Muy pegajosa.
+
+10
+00:00:20,813 --> 00:00:22,669
+Esta es la historia del día en que
+
+11
+00:00:22,669 --> 00:00:24,525
+una ola de melaza arrasó una ciudad.
+
+12
+00:00:25,825 --> 00:00:28,431
+Boston, quince de enero de mil novecientos diecinueve.
+
+13
+00:00:28,881 --> 00:00:31,570
+La Primera Guerra Mundial ha terminado hace apenas
+
+14
+00:00:31,570 --> 00:00:33,986
+dos meses, y el invierno está siendo durísimo.
+
+15
+00:00:34,436 --> 00:00:36,490
+Pero ese día, por sorpresa, hace bueno.
+
+16
+00:00:36,940 --> 00:00:39,121
+Es un día de invierno inusualmente templado.
+
+17
+00:00:39,571 --> 00:00:42,579
+En el North End, el barrio junto al puerto, la gente
+
+18
+00:00:42,579 --> 00:00:45,636
+se quita el abrigo, sale a comer, los niños juegan en
+
+19
+00:00:45,636 --> 00:00:48,838
+la calle y los caballos tiran de los carros de reparto.
+
+20
+00:00:49,288 --> 00:00:50,607
+Nada fuera de lo normal.
+
+21
+00:00:51,907 --> 00:00:52,823
+Bueno, casi nada.
+
+22
+00:00:53,273 --> 00:00:55,724
+En Commercial Street, a pocos metros de las
+
+23
+00:00:55,724 --> 00:00:57,983
+casas, hay un tanque de acero gigantesco.
+
+24
+00:00:58,433 --> 00:01:01,981
+Mide unos quince metros de alto, como un edificio de cinco plantas.
+
+25
+00:01:02,431 --> 00:01:05,410
+Y dentro guarda unos ocho millones setecientos mil litros de melaza.
+
+26
+00:01:05,860 --> 00:01:07,749
+Para que te hagas una idea, eso es más
+
+27
+00:01:07,749 --> 00:01:09,758
+de lo que cabe en tres piscinas olímpicas.
+
+28
+00:01:11,058 --> 00:01:13,105
+¿Y para qué quiere alguien tanta melaza?
+
+29
+00:01:13,555 --> 00:01:14,758
+No era para hacer galletas.
+
+30
+00:01:15,208 --> 00:01:19,014
+La melaza fermentada se convertía en alcohol industrial, y ese
+
+31
+00:01:19,014 --> 00:01:22,821
+alcohol servía para muchas cosas, entre ellas fabricar munición.
+
+32
+00:01:23,271 --> 00:01:25,386
+Durante la guerra, la demanda se había
+
+33
+00:01:25,386 --> 00:01:27,266
+disparado, y el negocio era enorme.
+
+34
+00:01:28,566 --> 00:01:32,523
+El tanque se había construido en mil novecientos quince, con muchas prisas.
+
+35
+00:01:32,973 --> 00:01:35,850
+Según los testimonios del juicio posterior, nunca se probó
+
+36
+00:01:35,850 --> 00:01:38,340
+como es debido antes de llenarlo por primera vez.
+
+37
+00:01:38,790 --> 00:01:40,232
+Y había otra prisa más.
+
+38
+00:01:40,682 --> 00:01:42,655
+Estados Unidos estaba a punto de aprobar
+
+39
+00:01:42,655 --> 00:01:44,547
+la Ley Seca, la prohibición del alcohol.
+
+40
+00:01:44,997 --> 00:01:48,836
+De hecho, la enmienda se ratificó justo al día siguiente del desastre.
+
+41
+00:01:49,286 --> 00:01:52,372
+Varios historiadores creen que la empresa intentaba producir
+
+42
+00:01:52,372 --> 00:01:54,340
+todo lo posible antes de que llegara.
+
+43
+00:01:55,640 --> 00:01:57,254
+Pero el tanque tenía un problema.
+
+44
+00:01:57,704 --> 00:01:58,363
+Goteaba.
+
+45
+00:01:58,813 --> 00:02:01,185
+La melaza se escapaba por las juntas, y algunos
+
+46
+00:02:01,185 --> 00:02:03,769
+vecinos la recogían en cubos para llevársela a casa.
+
+47
+00:02:04,219 --> 00:02:06,508
+Y cuando la empresa se enteró de las fugas,
+
+48
+00:02:06,508 --> 00:02:09,326
+tomó una decisión brillante: pintar el tanque de marrón.
+
+49
+00:02:09,776 --> 00:02:10,946
+Así no se notaban.
+
+50
+00:02:11,396 --> 00:02:12,447
+Problema resuelto.
+
+51
+00:02:12,897 --> 00:02:13,835
+O eso creían.
+
+52
+00:02:15,135 --> 00:02:17,160
+Sobre las doce y media del mediodía,
+
+53
+00:02:17,160 --> 00:02:19,090
+los testigos oyen un ruido extraño.
+
+54
+00:02:19,540 --> 00:02:22,044
+Algunos lo describen como una ametralladora.
+
+55
+00:02:22,494 --> 00:02:25,745
+Son los remaches del tanque, saltando uno detrás de otro.
+
+56
+00:02:26,195 --> 00:02:27,280
+El suelo tiembla.
+
+57
+00:02:27,730 --> 00:02:29,336
+Y entonces, el tanque se abre.
+
+58
+00:02:30,636 --> 00:02:33,442
+Millones de litros de melaza salen de golpe en forma de ola.
+
+59
+00:02:33,892 --> 00:02:36,946
+Las estimaciones de la época hablan de una pared de
+
+60
+00:02:36,946 --> 00:02:40,147
+entre cuatro y doce metros de altura, avanzando a entre
+
+61
+00:02:40,147 --> 00:02:42,954
+cuarenta y cincuenta y cinco kilómetros por hora.
+
+62
+00:02:43,404 --> 00:02:45,454
+Más rápido de lo que nadie puede correr.
+
+63
+00:02:45,904 --> 00:02:47,571
+Y no hay ningún sitio al que escapar.
+
+64
+00:02:48,871 --> 00:02:52,501
+La ola arranca edificios de sus cimientos, dobla las vigas
+
+65
+00:02:52,501 --> 00:02:55,918
+del tren elevado y arrastra carros, caballos y personas.
+
+66
+00:02:56,368 --> 00:02:59,810
+Las placas de acero del tanque salen disparadas como cuchillas.
+
+67
+00:03:00,260 --> 00:03:02,162
+Todo lo que pilla la ola se queda
+
+68
+00:03:02,162 --> 00:03:04,607
+atrapado en una masa marrón, espesa y pegajosa.
+
+69
+00:03:05,907 --> 00:03:09,392
+Mueren veintiuna personas y unas ciento cincuenta resultan heridas.
+
+70
+00:03:09,842 --> 00:03:12,627
+Entre las víctimas hay trabajadores del puerto, vecinos del
+
+71
+00:03:12,627 --> 00:03:14,634
+barrio y niños que volvían de la escuela.
+
+72
+00:03:15,084 --> 00:03:18,807
+Lo que parecía una historia absurda fue, en realidad, una tragedia.
+
+73
+00:03:20,107 --> 00:03:21,770
+El rescate es una pesadilla.
+
+74
+00:03:22,220 --> 00:03:25,636
+Marineros de un barco cercano, policías y bomberos se meten en
+
+75
+00:03:25,636 --> 00:03:28,864
+la melaza hasta la cintura para sacar a los supervivientes.
+
+76
+00:03:29,314 --> 00:03:31,337
+Pero cuanto más se mueven, más se hunden.
+
+77
+00:03:31,787 --> 00:03:33,693
+Es como intentar nadar en pegamento.
+
+78
+00:03:34,993 --> 00:03:36,557
+¿Por qué era tan difícil escapar?
+
+79
+00:03:37,007 --> 00:03:39,992
+Casi un siglo después, en dos mil dieciséis, un equipo de
+
+80
+00:03:39,992 --> 00:03:43,779
+científicos de Harvard estudió el desastre con experimentos de laboratorio.
+
+81
+00:03:44,229 --> 00:03:46,098
+Su conclusión apunta al frío.
+
+82
+00:03:46,548 --> 00:03:48,582
+Al enfriarse de diez a cero grados, la
+
+83
+00:03:48,582 --> 00:03:50,882
+melaza se vuelve unas tres veces más espesa.
+
+84
+00:03:51,332 --> 00:03:54,173
+Esa tarde, a medida que caía el sol, la temperatura bajó.
+
+85
+00:03:54,623 --> 00:03:57,382
+La melaza, que al principio corría como un río, se
+
+86
+00:03:57,382 --> 00:04:00,608
+fue quedando casi sólida, y atrapó a quienes seguían dentro.
+
+87
+00:04:01,058 --> 00:04:03,539
+Esa es la parte más cruel de la historia:
+
+88
+00:04:03,539 --> 00:04:06,268
+el tiempo jugaba en contra de los rescatadores.
+
+89
+00:04:07,568 --> 00:04:09,220
+Limpiar aquello llevó semanas.
+
+90
+00:04:09,670 --> 00:04:12,322
+Los bomberos usaron agua del mar a presión y
+
+91
+00:04:12,322 --> 00:04:14,876
+arena para despegar la melaza de las calles.
+
+92
+00:04:15,326 --> 00:04:18,191
+El agua del puerto se quedó teñida de marrón durante meses.
+
+93
+00:04:18,641 --> 00:04:20,919
+Y según los vecinos, en los días de calor,
+
+94
+00:04:20,919 --> 00:04:23,835
+el barrio siguió oliendo a melaza durante mucho tiempo.
+
+95
+00:04:25,135 --> 00:04:25,828
+¿Y la empresa?
+
+96
+00:04:26,278 --> 00:04:29,222
+Al principio se defendió con una teoría sorprendente.
+
+97
+00:04:29,672 --> 00:04:31,235
+Culpó a unos anarquistas.
+
+98
+00:04:31,685 --> 00:04:34,244
+Dijo que alguien había puesto una bomba en el tanque.
+
+99
+00:04:34,694 --> 00:04:37,575
+En aquellos años, los atentados anarquistas eran una
+
+100
+00:04:37,575 --> 00:04:40,168
+amenaza real, así que la excusa sonaba creíble.
+
+101
+00:04:41,468 --> 00:04:44,234
+Pero ciento diecinueve vecinos y afectados la denunciaron.
+
+102
+00:04:44,684 --> 00:04:47,983
+Fue uno de los primeros grandes juicios colectivos de Massachusetts.
+
+103
+00:04:48,433 --> 00:04:51,135
+Duró más de cinco años, pasaron por él decenas de
+
+104
+00:04:51,135 --> 00:04:54,204
+expertos, y la conclusión fue clara: no hubo ninguna bomba.
+
+105
+00:04:54,654 --> 00:04:57,029
+El tanque se rompió porque estaba mal construido
+
+106
+00:04:57,029 --> 00:04:58,905
+y no se había probado como es debido.
+
+107
+00:04:59,355 --> 00:05:01,031
+La empresa acabó pagando cerca de un
+
+108
+00:05:01,031 --> 00:05:02,403
+millón de dólares de la época.
+
+109
+00:05:03,703 --> 00:05:05,509
+Y aquí viene lo más interesante.
+
+110
+00:05:05,959 --> 00:05:08,144
+Este desastre ayudó a cambiar las reglas.
+
+111
+00:05:08,594 --> 00:05:12,431
+Después del juicio, Massachusetts empezó a exigir que los cálculos
+
+112
+00:05:12,431 --> 00:05:17,025
+de las grandes construcciones los firmaran arquitectos e ingenieros cualificados.
+
+113
+00:05:17,475 --> 00:05:20,246
+Una ola de melaza acabó haciendo los edificios más seguros.
+
+114
+00:05:21,546 --> 00:05:23,466
+Hoy, en el lugar donde estaba el tanque, hay
+
+115
+00:05:23,466 --> 00:05:25,498
+un parque con campos de juego junto al puerto.
+
+116
+00:05:25,948 --> 00:05:28,485
+Solo una pequeña placa recuerda lo que pasó allí.
+
+117
+00:05:29,785 --> 00:05:32,132
+Así que la próxima vez que alguien te diga que
+
+118
+00:05:32,132 --> 00:05:34,685
+algo va más lento que la melaza, acuérdate de Boston.
+
+119
+00:05:35,135 --> 00:05:37,952
+Yo soy Tinto, esta carpeta vuelve al archivo, y si quieres
+
+120
+00:05:37,952 --> 00:05:40,314
+que abra otra, ya sabes lo que tienes que hacer.
+
+121
+00:05:40,764 --> 00:05:42,480
+Nos vemos en la próxima historia.

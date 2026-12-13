@@ -46,3 +46,6 @@ Thumbs.db
 
 # Notebooks
 .ipynb_checkpoints/
+
+# audio/vídeo generados
+episodios/**/muestras_voz/
