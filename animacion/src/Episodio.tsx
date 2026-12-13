@@ -97,7 +97,8 @@ const EscenaConCamara: React.FC<{id: number; dur: number; m: PropsEscena['m']; d
   const g = desde + f;
   const boca = envolvente[g] ?? 0;
   const modo = def.tinto.modo;
-  const entra = interpolate(f, [0, 14], [0, 1], {extrapolateRight: 'clamp'});
+  const t0 = def.tintoDesde ? def.tintoDesde({f, dur, m}) : 0;
+  const entra = interpolate(f, [t0, t0 + 14], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const Dibujo = def.Dibujo;
   return (
     <AbsoluteFill>
@@ -106,7 +107,7 @@ const EscenaConCamara: React.FC<{id: number; dur: number; m: PropsEscena['m']; d
           <Dibujo f={f} dur={dur} m={m} />
         </g>
       </svg>
-      {modo !== 'oculto' && (
+      {modo !== 'oculto' && entra > 0 && (
         <div
           style={{
             position: 'absolute',

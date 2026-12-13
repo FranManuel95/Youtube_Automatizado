@@ -26,6 +26,7 @@ import {
 export type PropsEscena = {f: number; dur: number; m: (palabra: string, n?: number) => number};
 export type Escena = {
   Dibujo: React.FC<PropsEscena>;
+  tintoDesde?: (p: PropsEscena) => number; // fotograma local en que entra Tinto
   tinto: {modo: 'centro' | 'esquina' | 'izquierda' | 'oculto'; pose: Pose};
   camara?: {zoom: [number, number]; x?: [number, number]; y?: [number, number]; temblor?: (p: PropsEscena) => number};
 };
@@ -82,7 +83,7 @@ const Carpeta: React.FC<{x: number; y: number; abre: number; titulo: string; esc
   <g transform={`translate(${x} ${y}) scale(${escala})`}>
     <rect x={-300} y={-200} width={600} height={400} rx={14} fill={C.mostaza} stroke={C.tinta} strokeWidth={TRAZO} />
     <rect x={-300} y={-232} width={200} height={44} rx={10} fill={C.mostaza} stroke={C.tinta} strokeWidth={TRAZO} />
-    <g transform={`translate(0 -200) scale(1 ${1 - abre * 1.6}) translate(0 200)`}>
+    <g transform={`translate(0 -200) scale(1 ${Math.max(0.001, 1 - abre * 1.6)}) translate(0 200)`}>
       <rect x={-300} y={-200} width={600} height={400} rx={14} fill="#EBC067" stroke={C.tinta} strokeWidth={TRAZO} />
       <text x={0} y={-60} textAnchor="middle" fontFamily={FUENTE_TEXTO} fontSize={34} fill={C.tintaSuave}>
         EXPEDIENTE
@@ -128,6 +129,7 @@ const transeuntes = (f: number, n: number, avance = 1) =>
 export const ESCENAS: Record<number, Escena> = {
   1: {
     tinto: {modo: 'centro', pose: 'saludo'},
+    tintoDesde: ({m}) => m('Hola') - 6,
     camara: {zoom: [1.0, 1.06]},
     Dibujo: ({f, m}) => {
       const ola = entre(f, 0, 110);
@@ -151,7 +153,7 @@ export const ESCENAS: Record<number, Escena> = {
   },
   2: {
     tinto: {modo: 'esquina', pose: 'explica'},
-    camara: {zoom: [1.12, 1.0], x: [-60, 40]},
+    camara: {zoom: [1.05, 1.0], x: [-20, 20]},
     Dibujo: ({f, m}) => (
       <>
         <Calle f={f} />
@@ -304,7 +306,7 @@ export const ESCENAS: Record<number, Escena> = {
             </g>
           )}
           <Periodico x={1300} y={480} f={f} inicio={m('Seca') - 6} cabecera="THE DAILY ARCHIVE" fecha="16 de enero de 1919" titular={['APROBADA', 'LA LEY SECA']} giro={5} />
-          <Tarjeta x={1020} y={820} f={f} inicio={m('siguiente')} grande="Al día siguiente" texto="se ratificó la prohibición" color={C.mar} ancho={640} />
+          <Tarjeta x={560} y={30} f={f} inicio={m('siguiente')} grande="Al día siguiente" texto="se ratificó la prohibición" color={C.mar} ancho={640} />
         </>
       );
     },
@@ -559,7 +561,7 @@ export const ESCENAS: Record<number, Escena> = {
     Dibujo: ({f, m}) => (
       <>
         <rect x={-400} y={-400} width={2720} height={1900} fill={C.papelOscuro} />
-        <Periodico x={880} y={520} f={f} inicio={m('anarquistas') - 14} cabecera="THE DAILY ARCHIVE" fecha="enero de 1919" titular={['¿UNA BOMBA', 'ANARQUISTA?']} />
+        <Periodico x={880} y={520} f={f} inicio={8} cabecera="THE DAILY ARCHIVE" fecha="enero de 1919" titular={['¿UNA BOMBA', 'ANARQUISTA?']} />
         <g transform={`translate(1500 300) scale(${entre(f, m('bomba') - 6, m('bomba') + 10, 0, 1, Easing.out(Easing.back(2)))})`}>
           <circle r={90} fill={C.tinta} />
           <path d="M40 -70 Q80 -130 120 -110" stroke={C.melazaClara} strokeWidth={8} fill="none" />
@@ -684,6 +686,7 @@ export const ESCENAS: Record<number, Escena> = {
         <Estanteria f={f} />
         <Carpeta x={1420} y={560} abre={1 - entre(f, m('archivo') - 10, m('archivo') + 20)} titulo="BOSTON, 1919" escala={0.8} />
         <g opacity={entre(f, dur - 90, dur - 60)}>
+          <rect x={460} y={110} width={1000} height={180} rx={20} fill={C.papel} stroke={C.tinta} strokeWidth={TRAZO} />
           <text x={960} y={200} textAnchor="middle" fontFamily={FUENTE_TITULO} fontWeight={900} fontSize={88} fill={C.tinta}>
             TINTA Y TIEMPO
           </text>
