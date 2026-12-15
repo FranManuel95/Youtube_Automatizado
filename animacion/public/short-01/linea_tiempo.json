@@ -1,83 +1,83 @@
 {
- "duracion": 63.954,
+ "duracion": 59.391,
  "frases": [
   {
    "i": 0,
    "texto": "En mil novecientos diecinueve, una ola mató a veintiuna personas en Boston.",
    "inicio": 0.4,
-   "fin": 4.645
+   "fin": 4.486
   },
   {
    "i": 1,
    "texto": "Y no era de agua.",
-   "inicio": 4.995,
-   "fin": 5.998
+   "inicio": 4.786,
+   "fin": 5.767
   },
   {
    "i": 2,
    "texto": "En el North End había un tanque de quince metros con casi nueve millones de litros de melaza.",
-   "inicio": 6.598,
-   "fin": 12.017
+   "inicio": 6.217,
+   "fin": 11.437
   },
   {
    "i": 3,
    "texto": "Lo construyeron deprisa, en mil novecientos quince, y sin probarlo bien.",
-   "inicio": 12.467,
-   "fin": 17.203
+   "inicio": 11.737,
+   "fin": 16.3
   },
   {
    "i": 4,
    "texto": "Goteaba tanto que lo pintaron de marrón para disimularlo.",
-   "inicio": 17.603,
-   "fin": 20.504
+   "inicio": 16.6,
+   "fin": 20.488
   },
   {
    "i": 5,
    "texto": "Quince de enero. Un mediodía templado, raro en pleno invierno.",
-   "inicio": 21.054,
-   "fin": 25.342
+   "inicio": 20.838,
+   "fin": 24.974
   },
   {
    "i": 6,
    "texto": "Y de repente, los remaches saltaron como disparos.",
-   "inicio": 25.742,
-   "fin": 29.262
+   "inicio": 25.274,
+   "fin": 28.675
   },
   {
    "i": 7,
    "texto": "Una ola marrón de varios metros arrasó calles, casas, y hasta las vías del tren elevado.",
-   "inicio": 29.762,
-   "fin": 34.989
+   "inicio": 29.025,
+   "fin": 33.833
   },
   {
    "i": 8,
    "texto": "Lo peor: al enfriarse, la melaza se espesó aún más y atrapó a víctimas y rescatadores.",
-   "inicio": 35.439,
-   "fin": 41.284
+   "inicio": 34.133,
+   "fin": 39.765
   },
   {
    "i": 9,
    "texto": "La empresa culpó a una bomba anarquista.",
-   "inicio": 41.734,
-   "fin": 45.233
+   "inicio": 40.065,
+   "fin": 43.432
   },
   {
    "i": 10,
-   "texto": "Pero tras más de cinco años de juicio, la conclusión fue clara: estaba mal construido.",
-   "inicio": 45.533,
-   "fin": 52.013
+   "texto": "Pero tras más de cinco años de juicio, la conclusión: estaba mal construido.",
+   "inicio": 43.682,
+   "fin": 48.261
   },
   {
    "i": 11,
    "texto": "Por eso Massachusetts empezó a exigir que ingenieros y arquitectos firmaran los cálculos.",
-   "inicio": 52.413,
-   "fin": 57.832
+   "inicio": 48.561,
+   "fin": 53.786
   },
   {
    "i": 12,
    "texto": "Hoy, ahí hay un parque. Y una placa recuerda la ola que no era de agua.",
-   "inicio": 58.282,
-   "fin": 62.954
+   "inicio": 54.086,
+   "fin": 58.591
   }
  ]
 }

@@ -2,14 +2,16 @@
 // Todo se sincroniza con linea_tiempo.json (inicio/fin de cada frase de la locución).
 import React from 'react';
 import {
-  AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile,
+  AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile,
   useCurrentFrame, useVideoConfig,
 } from 'remotion';
 import {geoAlbersUsa, geoPath} from 'd3-geo';
 import {feature} from 'topojson-client';
 import usAtlas from 'us-atlas/states-10m.json';
 import {C, FUENTE_TEXTO, FUENTE_TITULO} from './estilo';
-import {AMBAR, AMBAR_BRILLO, AMBAR_OSCURO, H, PAPEL, PINTURA, Rotulo, TINTA, W, entre, suave} from './short/comun';
+import {AMBAR, AMBAR_BRILLO, AMBAR_OSCURO, FiltroHervor, GranoPapel, H, PINTURA, Rotulo, TINTA, W, entre, suave} from './short/comun';
+import {GanchoOla, Revelacion} from './short/Gancho';
+import {GuiasZonaSegura, PalabrasShort, SubtitulosPalabra} from './short/Subtitulos';
 import {CorteCalendario, CorteConstruccion, CorteGoteo, CorteInfo, CorteRemaches} from './short/Cortes';
 import {CorteBomba, CorteFirma, CorteFrio, CorteJuicio, OlaFinal, Placa} from './short/CortesFinal';
 
@@ -23,56 +25,12 @@ export type MetaMapa = {
 };
 export type PropsShortMapa = {
   lt: LineaTiempoShort; meta: MetaMapa; voz: string; mapa: string; ilustracion: string;
+  palabras?: PalabrasShort; guias?: boolean;
 };
 
-const COLA = 1.2; // segundos tras la última frase
+const COLA = 0.5; // segundos tras la última frase (ya incluye la pausa final de la locución)
 
 export const duracionShort = (lt: LineaTiempoShort, fps: number) => Math.ceil((lt.duracion + COLA) * fps);
-
-// ---------------------------------------------------------------- textos
-const Subtitulos: React.FC<{lt: LineaTiempoShort}> = ({lt}) => {
-  const f = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const t = f / fps;
-  const fr = lt.frases.find((x) => t >= x.inicio - 0.05 && t <= x.fin + 0.25);
-  if (!fr) return null;
-  const palabras = fr.texto.split(/\s+/);
-  const pesos = palabras.map((p) => p.length + 2);
-  const total = pesos.reduce((a, b) => a + b, 0);
-  // bloques de ≤4 palabras: el bloque activo es el que contiene la palabra actual
-  let acc = 0;
-  const tiempos = pesos.map((p) => {const ini = fr.inicio + (acc / total) * (fr.fin - fr.inicio); acc += p; return ini;});
-  let actual = 0;
-  tiempos.forEach((ti, k) => {if (t >= ti) actual = k;});
-  const bloque = Math.floor(actual / 4);
-  const vis = palabras.slice(bloque * 4, bloque * 4 + 4);
-  return (
-    <div style={{position: 'absolute', left: 60, right: 60, top: 1290, display: 'flex', flexWrap: 'wrap',
-      justifyContent: 'center', gap: '10px 34px'}}>
-      {vis.map((p, k) => {
-        const idx = bloque * 4 + k;
-        const activa = idx === actual;
-        return (
-          <span key={idx} style={{fontFamily: FUENTE_TITULO, fontWeight: 900, fontSize: 84, lineHeight: 1.1,
-            color: activa ? '#F7C873' : '#FFF8E8', WebkitTextStroke: `10px ${TINTA}`, paintOrder: 'stroke fill',
-            transform: `scale(${activa ? 1.08 : 1})`, textTransform: 'uppercase', display: 'inline-block', padding: '0 4px'}}>{p}</span>
-        );
-      })}
-    </div>
-  );
-};
-
-// ---------------------------------------------------------------- escena 1: ilustración
-const Gancho: React.FC<{src: string; dur: number}> = ({src, dur}) => {
-  const f = useCurrentFrame();
-  return (
-    <AbsoluteFill style={{background: C.papel}}>
-      <OffthreadVideo src={staticFile(src)} playbackRate={Math.min(1, 4 / Math.max(dur, 0.1))} muted
-        style={{width: W, height: H, objectFit: 'cover'}} />
-      <Rotulo texto="Boston · 1919" op={entre(f, 6, 18)} y={150} grande />
-    </AbsoluteFill>
-  );
-};
 
 // ---------------------------------------------------------------- escena 2: EE. UU. → Boston
 const estados = feature(usAtlas as any, (usAtlas as any).objects.states) as any;
@@ -86,9 +44,11 @@ const MapaEEUU: React.FC<{dur: number}> = ({dur}) => {
   const cx = interpolate(f, [0, dur * 0.6], [490, BOSTON[0]], {extrapolateRight: 'clamp', easing: suave});
   const cy = interpolate(f, [0, dur * 0.6], [320, BOSTON[1]], {extrapolateRight: 'clamp', easing: suave});
   const pulso = 1 + 0.25 * Math.sin(f / 4);
+  const zSig = interpolate(f + 1, [0, dur], [1, 7], {extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
+  const estela = Math.min(6, (zSig - z) * 10);
   return (
     <AbsoluteFill style={{background: C.papel}}>
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{filter: `blur(${estela.toFixed(1)}px)`}}>
         <g transform={`translate(${W / 2} ${H * 0.45}) scale(${z}) translate(${-cx} ${-cy})`}>
           {estados.features.map((s: any, k: number) => (
             <path key={k} d={camino(s) ?? ''} fill={s.id === '25' ? '#E9D2A6' : C.papelOscuro}
@@ -97,7 +57,7 @@ const MapaEEUU: React.FC<{dur: number}> = ({dur}) => {
           <circle cx={BOSTON[0]} cy={BOSTON[1]} r={(9 * pulso) / Math.sqrt(z)} fill={AMBAR} stroke={TINTA} strokeWidth={2 / z} />
         </g>
       </svg>
-      <Rotulo texto="Boston, Massachusetts" op={entre(f, 4, 14) * entre(f, dur - 8, dur, 1, 0)} y={260} />
+      <Rotulo texto="Boston, Massachusetts" op={entre(f, 2, 8) * entre(f, dur - 8, dur, 1, 0)} y={260} />
     </AbsoluteFill>
   );
 };
@@ -160,8 +120,8 @@ const NorthEnd: React.FC<{lt: LineaTiempoShort; meta: MetaMapa; mapa: string; de
 
   const claves: Cam[] = [
     {t: 0, s: 0.55, x: meta.ancho * 0.5, y: meta.alto * 0.42},
-    {t: 40, s: 0.62, x: tanque.x, y: tanque.y + 250},
-    {t: 95, s: 1.05, x: tanque.x, y: tanque.y + 120},
+    {t: 16, s: 0.62, x: tanque.x, y: tanque.y + 250},
+    {t: 45, s: 1.05, x: tanque.x, y: tanque.y + 120},
     {t: rotura - 1, s: 1.25, x: tanque.x, y: tanque.y + 90}, // oculto bajo los cortes
     {t: rotura + 6, s: 1.2, x: tanque.x, y: tanque.y + 110},
     {t: FIN(7), s: 0.78, x: tanque.x - 40, y: tanque.y + 380},
@@ -182,7 +142,7 @@ const NorthEnd: React.FC<{lt: LineaTiempoShort; meta: MetaMapa; mapa: string; de
   const fase = f / (8 + espesa * 40); // al espesarse se mueve más despacio
 
   // tanque (pintado de marrón): entero hasta la rotura, luego queda el fondo reventado
-  const opTanque = entre(f, 20, 34) * (f < rotura ? 1 : 0.35) * (1 - retira);
+  const opTanque = entre(f, 4, 14) * (f < rotura ? 1 : 0.35) * (1 - retira);
 
   const elevado = meta.calles['Commercial Street'] ?? [];
   const opElevado = entre(f, rotura + 30, rotura + 50) * (1 - retira);
@@ -239,7 +199,7 @@ const NorthEnd: React.FC<{lt: LineaTiempoShort; meta: MetaMapa; mapa: string; de
       </div>
 
       {/* rótulos de pantalla */}
-      <Rotulo texto="North End" sub="junto al puerto" op={entre(f, 20, 30) * entre(f, 70, 80, 1, 0)} y={190} />
+      <Rotulo texto="North End" sub="junto al puerto" op={entre(f, 3, 9) * entre(f, 40, 46, 1, 0)} y={190} />
       <Rotulo texto="Tren elevado" sub="Commercial Street" op={entre(f, rotura + 45, rotura + 55) * entre(f, FIN(7), FIN(7) + 8, 1, 0)} y={190} />
       <Rotulo texto="21 muertos" sub="unos 150 heridos" op={entre(f, mitad8, mitad8 + 10) * entre(f, FIN(8), FIN(8) + 8, 1, 0)} y={190} grande />
       <Rotulo texto="Hoy: Langone Park" sub="North End · Boston" op={entre(f, T(12) + 10, T(12) + 20)} y={190} />
@@ -253,18 +213,27 @@ const NorthEnd: React.FC<{lt: LineaTiempoShort; meta: MetaMapa; mapa: string; de
 };
 
 // ---------------------------------------------------------------- composición
-const Vineta: React.FC = () => (
-  <AbsoluteFill style={{pointerEvents: 'none',
-    background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(40,22,8,0.38) 100%)'}} />
-);
+const Vineta: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none', opacity: 0.85 + 0.15 * Math.sin(f / 38),
+      background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(40,22,8,0.42) 100%)'}} />
+  );
+};
+
+const Hervor: React.FC = () => <FiltroHervor f={useCurrentFrame()} />;
+const Grano: React.FC = () => <GranoPapel f={useCurrentFrame()} />;
 
 // entrada de corte: la hoja de papel entra deslizándose con un ligero giro
-const Hoja: React.FC<{children: React.ReactNode; lado: number}> = ({children, lado}) => {
+const Hoja: React.FC<{children: React.ReactNode; lado: number; dur: number}> = ({children, lado, dur}) => {
   const f = useCurrentFrame();
   const u = entre(f, 0, 9);
+  const deriva = 1 + 0.035 * (f / Math.max(1, dur)); // empuje lento: ninguna hoja queda fija
   return (
     <AbsoluteFill style={{transform: `translateX(${lado * (1 - u) * W}px) rotate(${lado * (1 - u) * 6}deg)`,
-      boxShadow: u < 1 ? '0 0 60px rgba(40,22,8,0.5)' : 'none'}}>{children}</AbsoluteFill>
+      boxShadow: u < 1 ? '0 0 60px rgba(40,22,8,0.5)' : 'none', overflow: 'hidden'}}>
+      <AbsoluteFill style={{transform: `scale(${deriva})`, filter: 'url(#hervor)'}}>{children}</AbsoluteFill>
+    </AbsoluteFill>
   );
 };
 
@@ -274,11 +243,14 @@ const Fundido: React.FC<{children: React.ReactNode; dur: number}> = ({children, 
   return <AbsoluteFill style={{opacity: op}}>{children}</AbsoluteFill>;
 };
 
-export const ShortMapa: React.FC<PropsShortMapa> = ({lt, meta, voz, mapa, ilustracion}) => {
+export const ShortMapa: React.FC<PropsShortMapa> = ({lt, meta, voz, mapa, palabras, guias}) => {
   const {fps, durationInFrames} = useVideoConfig();
   const ini = (i: number) => Math.round(lt.frases[i].inicio * fps);
   const fin = (i: number) => Math.round(lt.frases[i].fin * fps);
-  const a = 0, b = ini(1) - 3, c = ini(2) - 3;
+  // gancho: ola + 21 (frase 0) → AGUA/MELAZA (frase 1) → zoom EE. UU. (1,3 s) → North End
+  const b = ini(1) - 3, c = ini(2) - 3, d = ini(2) + 36;
+  const veintiuna = palabras?.frases[0]?.palabras.find((p) => /veintiuna/i.test(p.w));
+  const t21 = veintiuna ? Math.round(veintiuna.ini * fps) : Math.round(b * 0.6);
   // cortes explicativos: de mitad de la frase 2 hasta que estalla (frase 7)
   const mitad2 = Math.round((ini(2) + fin(2)) / 2) - 6;
   const cortes: {de: number; a: number; C: React.FC<{dur: number}>}[] = [
@@ -296,17 +268,23 @@ export const ShortMapa: React.FC<PropsShortMapa> = ({lt, meta, voz, mapa, ilustr
   const OLA = 24; // fotogramas del barrido final
   return (
     <AbsoluteFill style={{background: C.papel}}>
-      <Sequence from={a} durationInFrames={b - a + 6}><Gancho src={ilustracion} dur={(b - a) / fps} /></Sequence>
-      <Sequence from={b} durationInFrames={c - b + 6}><Fundido dur={c - b + 6}><MapaEEUU dur={c - b} /></Fundido></Sequence>
-      <Sequence from={c}><Fundido dur={durationInFrames - c}><NorthEnd lt={lt} meta={meta} mapa={mapa} desde={c} /></Fundido></Sequence>
+      <Hervor />
+      <Sequence from={0} durationInFrames={b}>
+        <AbsoluteFill style={{filter: 'url(#hervor)'}}><GanchoOla dur={b} t21={t21} /></AbsoluteFill>
+      </Sequence>
+      <Sequence from={b} durationInFrames={c - b}><Revelacion dur={c - b} /></Sequence>
+      <Sequence from={c} durationInFrames={d - c}><MapaEEUU dur={d - c} /></Sequence>
+      <Sequence from={d - 2}><Fundido dur={durationInFrames - d}><NorthEnd lt={lt} meta={meta} mapa={mapa} desde={d - 2} /></Fundido></Sequence>
       {cortes.map(({de, a: hasta, C: Corte}, k) => (
         <Sequence key={k} from={de} durationInFrames={hasta - de}>
-          <Hoja lado={k % 2 ? -1 : 1}><Corte dur={hasta - de} /></Hoja>
+          <Hoja lado={k % 2 ? -1 : 1} dur={hasta - de}><Corte dur={hasta - de} /></Hoja>
         </Sequence>
       ))}
       <Sequence from={durationInFrames - OLA}><OlaFinal dur={OLA} /></Sequence>
       <Vineta />
-      <Subtitulos lt={lt} />
+      <Grano />
+      <SubtitulosPalabra frases={lt.frases} palabras={palabras} />
+      {guias && <GuiasZonaSegura />}
       <Audio src={staticFile(voz)} />
     </AbsoluteFill>
   );

@@ -4,10 +4,12 @@ Derivado del piloto `episodios/piloto-01-melaza/` — todos los datos salen de
 su tabla de verificación (fuentes: boston.gov, sec.state.ma.us, History.com,
 NPR, APS News/Harvard 2016). Nada nuevo sin verificar.
 
-## Locución (v4 · desenlace con consecuencia)
+## Locución (v5 · gancho cinético, ≤ 60 s)
 
 Fuente de la voz: `frases_mapa.json` (13 frases).
 - v3: la causa pasa antes de la rotura (feedback: «eso iría antes»).
+- v5: gancho nuevo (ola + «21» + AGUA→MELAZA), pausas más cortas, voz al 104 %,
+  juicio compactado y nuevas tomas de las frases 4 y 7 (Whisper oía «Coteaba» y «días»).
 - v4: nuevo final (feedback: «el final queda muy cutre, no cuenta nada»). El
   desenlace del piloto ya estaba verificado: la empresa culpó a una bomba, el
   juicio concluyó que el tanque estaba mal construido y Massachusetts cambió
@@ -16,9 +18,9 @@ Fuente de la voz: `frases_mapa.json` (13 frases).
 
 | # | Escena | Frase | Visual |
 |---|---|---|---|
-| 0 | Gancho | En 1919, una ola mató a veintiuna personas en Boston. | ilustración + parallax |
-| 1 | Gancho | Y no era de agua. | mapa de EE. UU. → Boston |
-| 2 | Contexto | En el North End había un tanque de quince metros con casi nueve millones de litros de melaza. | mapa → corte «El tanque» (llenado, contador, escala) |
+| 0 | Gancho | En 1919, una ola mató a veintiuna personas en Boston. | ola sobre los tejados, sello BOSTON·1919, «21 MUERTOS» con la palabra |
+| 1 | Gancho | Y no era de agua. | barrido de melaza: AGUA tachada → MELAZA |
+| 2 | Contexto | En el North End había un tanque de quince metros con casi nueve millones de litros de melaza. | zoom EE. UU. (1,3 s) → North End → corte «El tanque» (llenado, contador, escala) |
 | 3 | Causa | Lo construyeron deprisa, en 1915, y sin probarlo bien. | corte: montaje + sello «SIN PROBAR» |
 | 4 | Causa | Goteaba tanto que lo pintaron de marrón para disimularlo. | corte: fugas + rodillo |
 | 5 | Fecha | Quince de enero. Un mediodía templado, raro en pleno invierno. | corte: calendario, sol, termómetro |
@@ -26,7 +28,7 @@ Fuente de la voz: `frases_mapa.json` (13 frases).
 | 7 | Ola | Una ola marrón de varios metros arrasó calles, casas… y hasta las vías del tren elevado. | mapa: mancha + escombros + elevado |
 | 8 | Giro | Lo peor: al enfriarse, la melaza se espesó aún más y atrapó a víctimas y rescatadores. | corte «Al enfriarse» (gota que se frena, termómetro) → mapa «21 muertos» |
 | 9 | Excusa | La empresa culpó a una bomba anarquista. | corte: bomba con mecha |
-| 10 | Juicio | Pero tras más de cinco años de juicio, la conclusión fue clara: estaba mal construido. | corte: bomba tachada, contador de años, tanque agrietado, mazo + «MAL CONSTRUIDO» |
+| 10 | Juicio | Pero tras más de cinco años de juicio, la conclusión: estaba mal construido. | corte: bomba tachada, contador de años, tanque agrietado, mazo + «MAL CONSTRUIDO» |
 | 11 | Consecuencia | Por eso Massachusetts empezó a exigir que ingenieros y arquitectos firmaran los cálculos. | corte: plano que se dibuja, firma, «CÁLCULOS FIRMADOS» |
 | 12 | Cierre + bucle | Hoy, ahí hay un parque. Y una placa recuerda la ola que no era de agua. | Langone Park + placa → barrido de melaza que enlaza con el gancho |
 

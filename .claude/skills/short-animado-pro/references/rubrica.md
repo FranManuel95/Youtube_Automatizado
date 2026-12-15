@@ -26,3 +26,4 @@ ningún criterio bloqueante (★) a 0.** Anota la puntuación en el
 | short-01-melaza | v2 | 13 | + música/SFX; sigue sin cortes (auditor: 0 cortes) |
 | short-01-melaza | v3 | 17 (de 20; desenlace = 0 → nuevo criterio 11) | causa antes de la rotura, 5 cortes animados; pendiente: 20 s finales sin cambio fuerte, pico de audio corregido después |
 | short-01-melaza | v4 | 19/22 | desenlace excusa → juicio → normas + bucle; 10 cortes; 65 s (> 60 ideal); hueco de 12 s al inicio |
+| short-01-melaza | v5 | 21/22 | gancho cinético, subtítulos por palabra en zona segura, acabado (hervor + grano), 59,9 s, voz 13/13 en Whisper; aviso: hueco de 7,6 s en remaches → ola |

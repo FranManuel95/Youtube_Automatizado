@@ -4,7 +4,8 @@
 
 | Componente | Archivo | Para qué | Parámetros clave |
 |---|---|---|---|
-| `Gancho` | `ShortMapa.tsx` | ilustración con parallax 2.5D + rótulo | vídeo de `parallax.py` |
+| `GanchoOla` | `short/Gancho.tsx` | ola que se alza sobre tejados + sello de lugar/fecha + cifra que golpea con su palabra | `dur, t21` (fotograma de la palabra) |
+| `Revelacion` | `short/Gancho.tsx` | barrido + palabra tachada → palabra real que gotea (giro del gancho) | `dur` |
 | `MapaEEUU` | `ShortMapa.tsx` | zoom de país → ciudad (d3-geo + us-atlas) | coordenadas destino |
 | `NorthEnd` | `ShortMapa.tsx` | mapa grabado OSM con cámara por fotogramas clave, mancha que se expande, escombros, termómetro | `Cam[]`, `T(i)`/`FIN(i)` |
 | `Hoja` | `ShortMapa.tsx` | transición: hoja de papel que entra con giro | `lado` ±1 |
@@ -20,7 +21,9 @@
 | `CorteFirma` | `short/CortesFinal.tsx` | consecuencia normativa: plano que se dibuja, firma, sello | `dur` |
 | `Placa`, `OlaFinal` | `short/CortesFinal.tsx` | cierre: placa ilustrativa + barrido que enlaza con el gancho (bucle) | `op`, `dur` |
 | `Rotulo`, `FondoPapel` | `short/comun.tsx` | tarjeta de texto y fondo grabado | `texto, sub, y, grande` |
-| `Subtitulos` | `ShortMapa.tsx` | karaoke en bloques de 4 palabras | timing proporcional (sin alinear) |
+| `SubtitulosPalabra` | `short/Subtitulos.tsx` | palabra a palabra (tiempos de `palabras.json`), bloques por pausas, rebote, claves en caja ámbar, zona segura | `frases, palabras` |
+| `GuiasZonaSegura` | `short/Subtitulos.tsx` | zonas que tapa la interfaz de Shorts (solo stills) | `--props='{"guias":true}'` |
+| `FiltroHervor`, `GranoPapel` | `short/comun.tsx` | acabado: trazo que vibra a 10 fps + grano de papel | `f` |
 
 Patrones reutilizables para otros temas: *objeto técnico que falla*
 (TanqueLateral → presa, puente, barco), *infografía de escala* (contador +
@@ -41,14 +44,10 @@ Ordenadas por impacto estimado / esfuerzo. Marcar con fecha al implementarla.
    Boston Public Library / Digital Commonwealth, Wikimedia Commons con licencia
    comprobada) con parallax 2.5D y acabado sepia. Aporta autoridad real
    (anti-AI-slop) y sustituye la ilustración IA. Sin coste.
-2. **Subtítulos alineados por palabra** con WhisperX (`alinear_whisperx.py` en
-   `edicion-de-video`): hoy el reparto es proporcional y se desfasa en frases largas.
-3. ~~Cortes también después del clímax~~ (hecho en short-01 v4). Ahora el
-   mayor hueco está en el arranque (0-12 s: ilustración → mapa EE. UU. →
-   North End con fundidos): probar cortes secos.
-4. **Textura y acabado**: grano de papel animado, leve viñeteado que respira,
-   desenfoque de movimiento en los zooms rápidos.
-5. **Tipografía cinética** en la cifra del gancho (la cifra entra con golpe y SFX).
+2. ~~Subtítulos alineados por palabra~~ (hecho en v5: `alinear_palabras.py`, faster-whisper).
+3. ~~Cortes también después del clímax~~ (v4) y ~~gancho cinético~~ (v5).
+4. ~~Textura y acabado~~ (v5: hervor, grano, viñeta que respira, estela en zooms).
+5. ~~Tipografía cinética en la cifra del gancho~~ (v5).
 6. **SFX grabados reales CC0** (Freesound, filtrando por CC0) para los
    impactos; la síntesis procedural se queda para la música de fondo.
 7. **Música**: probar una pista de la YouTube Audio Library frente a la

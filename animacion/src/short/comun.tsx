@@ -42,3 +42,26 @@ export const FondoPapel: React.FC<{suelo?: number}> = ({suelo = 1180}) => (
     <line x1={0} y1={suelo} x2={W} y2={suelo} stroke={TINTA} strokeWidth={5} />
   </svg>
 );
+
+// ---------------------------------------------------------------- acabado de grabado
+// «Line boil»: el trazo vibra levemente a 10 fps, como dibujo hecho a mano. Se define una vez por
+// fotograma y se aplica con style={{filter: 'url(#hervor)'}}.
+export const FiltroHervor: React.FC<{f: number; fuerza?: number}> = ({f, fuerza = 3.2}) => (
+  <svg width={0} height={0} style={{position: 'absolute'}}>
+    <filter id="hervor" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves={1} seed={Math.floor(f / 3) % 12} result="ruido" />
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale={fuerza} xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+);
+
+// grano de papel que cambia cada 2 fotogramas (multiplica sobre todo salvo los subtítulos)
+export const GranoPapel: React.FC<{f: number; opacidad?: number}> = ({f, opacidad = 0.11}) => (
+  <svg width={W} height={H} style={{position: 'absolute', inset: 0, mixBlendMode: 'multiply', opacity: opacidad, pointerEvents: 'none'}}>
+    <filter id="grano">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves={2} seed={Math.floor(f / 2) % 24} stitchTiles="stitch" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.16  0 0 0 0 0.08  0 0 0 1.4 -0.35" />
+    </filter>
+    <rect width={W} height={H} filter="url(#grano)" />
+  </svg>
+);

@@ -8,6 +8,8 @@ import env01 from '../public/piloto-01/envolvente.json';
 import {ShortMapa, duracionShort, LineaTiempoShort, MetaMapa} from './ShortMapa';
 import ltShort01 from '../public/short-01/linea_tiempo.json';
 import metaShort01 from '../public/short-01/mapa_meta.json';
+import palabrasShort01 from '../public/short-01/palabras.json';
+import type {PalabrasShort} from './short/Subtitulos';
 
 const lt = lt01 as unknown as LineaTiempo;
 const ltS1 = ltShort01 as unknown as LineaTiempoShort;
@@ -21,7 +23,7 @@ export const Root: React.FC = () => (
       fps={30}
       width={1080}
       height={1920}
-      defaultProps={{lt: ltS1, meta: metaShort01 as unknown as MetaMapa, voz: 'short-01/voz.wav',
+      defaultProps={{lt: ltS1, meta: metaShort01 as unknown as MetaMapa, palabras: palabrasShort01 as PalabrasShort, guias: false, voz: 'short-01/voz.wav',
         mapa: 'short-01/mapa_base.png', ilustracion: 'short-01/ilustracion_gancho.mp4'}}
     />
     <Composition

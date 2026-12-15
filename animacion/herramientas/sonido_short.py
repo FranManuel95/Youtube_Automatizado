@@ -186,7 +186,7 @@ def main() -> None:
     F = lt["frases"]
     I = [f["inicio"] for f in F]
     FIN = [f["fin"] for f in F]
-    total = lt["duracion"] + 1.2
+    total = lt["duracion"] + 0.5  # igual que COLA en ShortMapa.tsx
     N = seg(total)
     rotura = I[7]  # la ola aparece en el mapa al empezar la frase 7
     # cortes explicativos (mismos instantes que ShortMapa.tsx)
@@ -236,11 +236,26 @@ def main() -> None:
 
     # ------------------------------------------------ efectos
     e = np.zeros(N)
-    poner(e, 0.9 * golpe(), 0.05)                                  # gancho: impacto
-    poner(e, 0.45 * rugido_liquido(I[1] - 0.1), 0.05)              # y la ola de la ilustración
-    poner(e, 0.6 * zumbido(0.7), I[1] - 0.45)                      # transición a EE. UU.
-    poner(e, 0.6 * zumbido(0.7), I[2] - 0.45)                      # transición al North End
-    poner(e, 0.5 * papel(0.6), I[2] - 0.1)
+    # gancho (Gancho.tsx): sello a 0,07 s, «21» con la palabra, barrido de melaza al empezar la frase 1,
+    # MELAZA al 60 % de esa escena, zoom EE. UU. al empezar la frase 2 y North End 1,2 s después
+    t21 = I[0] + 0.6 * (I[1] - I[0])
+    pal = Path(sys.argv[1]).with_name("palabras.json")
+    if pal.exists():
+        p0 = json.loads(pal.read_text(encoding="utf-8"))["frases"][0]["palabras"]
+        t21 = next((p["ini"] for p in p0 if "veintiuna" in p["w"].lower()), t21)
+    poner(e, 0.8 * golpe(), 0.07)                                  # sello BOSTON · 1919
+    poner(e, 0.4 * rugido_liquido(I[1] + 0.3), 0.0)                # la ola que se acerca
+    poner(e, 1.0 * golpe(), t21)                                   # «21»
+    poner(e, 0.5 * remache(), t21)
+    revela = I[1] - 0.1
+    poner(e, 0.9 * rugido_liquido(1.4), revela - 0.25)             # barrido de melaza
+    poner(e, 0.5 * zumbido(0.4), revela - 0.15)
+    poner(e, 0.5 * remache(), revela + 0.6 * (I[2] - I[1]) * 0.6)  # tachón de AGUA
+    poner(e, 0.8 * golpe(), revela + 0.6 * (I[2] - I[1]))          # MELAZA
+    for k in range(3):
+        poner(e, 0.3 * gota(), revela + 0.6 * (I[2] - I[1]) + 0.25 + k * 0.18)
+    poner(e, 0.6 * zumbido(1.1), I[2] - 0.15)                      # zoom EE. UU.
+    poner(e, 0.5 * papel(0.6), I[2] + 1.15)                        # North End
     poner(e, 0.12 * ambiente_puerto(total - I[2]), I[2])           # puerto de fondo
     for t0 in c:                                                   # cada hoja que entra
         poner(e, 0.45 * zumbido(0.5), t0 - 0.1)

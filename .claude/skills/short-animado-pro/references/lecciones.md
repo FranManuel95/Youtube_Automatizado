@@ -32,6 +32,15 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
 
 ## Visual
 
+- **short-01 v5** — el gancho arrancaba con una ilustración estática y fundidos
+  (12 s sin cambio fuerte) → **gancho cinético**: algo grande en pantalla desde el
+  fotograma 0, la cifra golpea exactamente con su palabra (tiempos de
+  `palabras.json`) y el giro ("no era de agua") tiene su propio corte.
+- **short-01 v5** — un desenfoque de movimiento aplicado a toda la escena emborronaba
+  también el rótulo → la estela solo en la capa que se mueve, nunca en los textos.
+- **short-01 v5** — los subtítulos invadían la columna de botones de Shorts → zona
+  segura fija (`ZONA_SUBS`) y guía roja en los stills de revisión.
+
 - **short-01 v1** — en los stills, las palabras de los subtítulos se pegaban
   ("MILNOVECIENTOS") → `display:inline-block`, `gap 10px 34px`, padding.
 - **short-01 v1** — la melaza tapaba el tanque cuando la voz hablaba de él →
@@ -57,6 +66,12 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
 - **short-01 v4** — un contador de años llegaba a "1 año" cuando la voz decía
   "cinco" → los números animados deben alcanzar su valor en la palabra que
   los dice, no al final de la frase.
+- **short-01 v5** — regenerar con otra semilla las frases que Whisper entendía mal
+  ("Coteaba", "días") las dejó correctas (13/13 en `verificar_voz.py`). Regla: si
+  Whisper falla una palabra, probar otra toma antes de molestar al usuario.
+- **short-01 v5** — 65 s → 59,9 s sin quitar contenido: pausas 0,45 → 0,3 s,
+  `--tempo 1.04` y una frase compactada; la cola final se acorta porque la última
+  pausa ya está en la línea de tiempo.
 - Claude no puede escuchar: todo juicio de timbre, ritmo o naturalidad de la
   voz lo da el usuario. Generar solo las frases nuevas (caché de
   `voz_frases.py`) para que el usuario solo tenga que volver a escuchar esas.

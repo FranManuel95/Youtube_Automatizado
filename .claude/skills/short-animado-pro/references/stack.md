@@ -14,8 +14,18 @@ ffmpeg -y -i $S/v<N>/voz.wav -af "highpass=f=70,acompressor=threshold=-20dB:rati
   -ar 48000 animacion/public/<ep>/voz.wav
 cp $S/v<N>/linea_tiempo.json animacion/public/<ep>/linea_tiempo.json
 ```
-`frases_*.json`: lista de `[pausa_después_s, "texto"]`. Solo las frases con texto nuevo
+`frases_*.json`: lista de `[pausa_después_s, "texto"]` o `[pausa, "texto", {"toma": n, "exaggeration": 0.7}]`
+(otra toma = otra semilla; más `exaggeration` = más intención). `--tempo 1.04` acelera sin cambiar el tono. Solo las frases con texto nuevo
 se sintetizan (caché por hash de referencia + texto). ~1-2 min por frase en CPU.
+
+## Subtítulos por palabra
+
+```bash
+HF_HUB_DISABLE_XET=1 /home/user/.venv-voz/bin/python animacion/herramientas/alinear_palabras.py \
+  $S/v<N>/voz.wav $S/v<N>/linea_tiempo.json animacion/public/<ep>/palabras.json
+```
+El texto del guion manda; Whisper solo aporta el reloj. Revisar la zona segura con
+`remotion still ... --props='{"guias":true}'`.
 
 ## Mapa (OSM, ODbL: atribución en pantalla)
 

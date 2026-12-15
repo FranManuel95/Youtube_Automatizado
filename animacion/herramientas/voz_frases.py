@@ -1,7 +1,9 @@
 """Chatterbox por frases, con caché: solo sintetiza las frases nuevas o cambiadas.
 
-Uso: python voz_frases.py FRASES.json REFERENCIA.wav SALIDA_DIR [--cache DIR]
-FRASES.json: [[pausa_despues_s, "texto"], ...]
+Uso: python voz_frases.py FRASES.json REFERENCIA.wav SALIDA_DIR [--cache DIR] [--tempo 1.04]
+FRASES.json: [[pausa_despues_s, "texto"], ...] o [pausa, "texto", {"toma": 2, "exaggeration": 0.7}]
+  toma: otra semilla (otra interpretación de la misma frase); exaggeration: más intención (0.5 = normal).
+--tempo: acelera cada frase con ffmpeg atempo (sin cambiar el tono); los tiempos salen ya ajustados.
 Salida: SALIDA_DIR/voz.wav + SALIDA_DIR/linea_tiempo.json ({duracion, frases:[{i,texto,inicio,fin}]}).
 Caché: un wav por frase, nombrado por hash(texto + referencia). Cada frase se iguala en volumen
 (RMS) para que las reutilizadas y las nuevas suenen igual.
@@ -19,8 +21,17 @@ SR_SALIDA = 24_000
 RMS_OBJETIVO = 0.08
 
 
-def clave(texto: str, ref: str) -> str:
-    return hashlib.sha1(f"{Path(ref).name}|{texto}".encode()).hexdigest()[:16]
+def clave(texto: str, ref: str, opc: dict | None = None) -> str:
+    extra = "" if not opc else "|" + json.dumps(opc, sort_keys=True)  # sin opciones: misma clave que antes
+    return hashlib.sha1(f"{Path(ref).name}|{texto}{extra}".encode()).hexdigest()[:16]
+
+
+def acelerar(w: np.ndarray, tempo: float) -> np.ndarray:
+    import subprocess
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(SR_SALIDA), "-ac", "1", "-i", "-",
+                        "-af", f"atempo={tempo}", "-f", "f32le", "-"], input=w.astype(np.float32).tobytes(),
+                       capture_output=True, check=True)
+    return np.frombuffer(r.stdout, np.float32).copy()
 
 
 def leer(p: Path) -> np.ndarray:
@@ -36,6 +47,7 @@ def main() -> None:
     ap.add_argument("referencia")
     ap.add_argument("salida")
     ap.add_argument("--cache", default=None)
+    ap.add_argument("--tempo", type=float, default=1.0)
     a = ap.parse_args()
     frases = json.loads(Path(a.frases).read_text(encoding="utf-8"))
     out = Path(a.salida)
@@ -45,8 +57,9 @@ def main() -> None:
 
     modelo = None
     trozos = []
-    for i, (_, texto) in enumerate(frases):
-        p = cache / f"{clave(texto, a.referencia)}.wav"
+    frases = [(f[0], f[1], f[2] if len(f) > 2 else {}) for f in frases]
+    for i, (_, texto, opc) in enumerate(frases):
+        p = cache / f"{clave(texto, a.referencia, opc)}.wav"
         if not p.exists():
             if modelo is None:
                 import torch
@@ -56,20 +69,25 @@ def main() -> None:
                 assert modelo.sr == SR_SALIDA
             import librosa
             import soundfile as sf
+            import torch
+            torch.manual_seed(1000 + int(opc.get("toma", 0)))
             w = modelo.generate(texto, language_id="es", audio_prompt_path=a.referencia,
-                                exaggeration=0.5, cfg_weight=0.5).squeeze().numpy().astype(np.float32)
+                                exaggeration=float(opc.get("exaggeration", 0.5)),
+                                cfg_weight=float(opc.get("cfg_weight", 0.5))).squeeze().numpy().astype(np.float32)
             w, _ = librosa.effects.trim(w, top_db=40)
             sf.write(p, w, SR_SALIDA)
             print(f"frase {i + 1}/{len(frases)} NUEVA {len(w) / SR_SALIDA:.1f}s", flush=True)
         else:
             print(f"frase {i + 1}/{len(frases)} caché", flush=True)
         w = leer(p)
+        if a.tempo != 1.0:
+            w = acelerar(w, a.tempo)
         trozos.append(w * (RMS_OBJETIVO / (np.sqrt(np.mean(w ** 2)) + 1e-9)))
 
     t = 0.4
     audio = [np.zeros(int(0.4 * SR_SALIDA), np.float32)]
     tl = []
-    for i, ((pausa, texto), w) in enumerate(zip(frases, trozos)):
+    for i, ((pausa, texto, _), w) in enumerate(zip(frases, trozos)):
         tl.append({"i": i, "texto": texto, "inicio": round(t, 3), "fin": round(t + len(w) / SR_SALIDA, 3)})
         audio += [w, np.zeros(int(pausa * SR_SALIDA), np.float32)]
         t += len(w) / SR_SALIDA + pausa
