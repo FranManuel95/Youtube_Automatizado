@@ -1,59 +1,59 @@
 {
- "duracion": 53.43,
+ "duracion": 48.819,
  "frases": [
   {
    "i": 0,
    "texto": "En mil novecientos diecinueve, una ola mató a veintiuna personas en Boston.",
    "inicio": 0.4,
-   "fin": 5.76
+   "fin": 4.645
   },
   {
    "i": 1,
    "texto": "Y no era de agua.",
-   "inicio": 6.11,
-   "fin": 7.32
+   "inicio": 4.995,
+   "fin": 5.998
   },
   {
    "i": 2,
    "texto": "Quince de enero. Un mediodía templado, raro en pleno invierno.",
-   "inicio": 7.92,
-   "fin": 12.35
+   "inicio": 6.598,
+   "fin": 10.886
   },
   {
    "i": 3,
    "texto": "Aquí, en el North End, junto al puerto, un tanque de quince metros guardaba casi nueve millones de litros de melaza.",
-   "inicio": 12.7,
-   "fin": 20.99
+   "inicio": 11.236,
+   "fin": 18.105
   },
   {
    "i": 4,
    "texto": "Y de repente, los remaches saltaron como disparos.",
-   "inicio": 21.44,
-   "fin": 25.01
+   "inicio": 18.555,
+   "fin": 22.075
   },
   {
    "i": 5,
    "texto": "Una ola marrón de varios metros arrasó calles, casas, y hasta las vías del tren elevado.",
-   "inicio": 25.51,
-   "fin": 31.79
+   "inicio": 22.575,
+   "fin": 27.802
   },
   {
    "i": 6,
    "texto": "Lo peor vino después: al enfriarse, la melaza se volvió aún más espesa. Y atrapó a víctimas y rescatadores.",
-   "inicio": 32.24,
-   "fin": 39.89
+   "inicio": 28.252,
+   "fin": 36.167
   },
   {
    "i": 7,
    "texto": "¿El tanque? Construido deprisa y sin probarlo bien. Goteaba tanto que lo pintaron de marrón para disimularlo.",
-   "inicio": 40.34,
-   "fin": 48.12
+   "inicio": 36.617,
+   "fin": 43.657
   },
   {
    "i": 8,
    "texto": "Hoy, en ese lugar, hay un parque. Y una pequeña placa.",
-   "inicio": 48.57,
-   "fin": 52.43
+   "inicio": 44.107,
+   "fin": 47.819
   }
  ]
 }
