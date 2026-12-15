@@ -10,6 +10,7 @@ import {feature} from 'topojson-client';
 import usAtlas from 'us-atlas/states-10m.json';
 import {C, FUENTE_TEXTO, FUENTE_TITULO} from './estilo';
 import {AMBAR, AMBAR_BRILLO, AMBAR_OSCURO, FiltroHervor, GranoPapel, H, PINTURA, Rotulo, TINTA, W, entre, suave} from './short/comun';
+import {FotoArchivo} from './short/FotoArchivo';
 import {GanchoOla, Revelacion} from './short/Gancho';
 import {GuiasZonaSegura, PalabrasShort, SubtitulosPalabra} from './short/Subtitulos';
 import {CorteCalendario, CorteConstruccion, CorteGoteo, CorteInfo, CorteRemaches} from './short/Cortes';
@@ -201,7 +202,7 @@ const NorthEnd: React.FC<{lt: LineaTiempoShort; meta: MetaMapa; mapa: string; de
       {/* rótulos de pantalla */}
       <Rotulo texto="North End" sub="junto al puerto" op={entre(f, 3, 9) * entre(f, 40, 46, 1, 0)} y={190} />
       <Rotulo texto="Tren elevado" sub="Commercial Street" op={entre(f, rotura + 45, rotura + 55) * entre(f, FIN(7), FIN(7) + 8, 1, 0)} y={190} />
-      <Rotulo texto="21 muertos" sub="unos 150 heridos" op={entre(f, mitad8, mitad8 + 10) * entre(f, FIN(8), FIN(8) + 8, 1, 0)} y={190} grande />
+      {/* «21 muertos» va ahora sobre la foto de archivo (FotoArchivo) */}
       <Rotulo texto="Hoy: Langone Park" sub="North End · Boston" op={entre(f, T(12) + 10, T(12) + 20)} y={190} />
       <Placa op={entre(f, T(12) + 40, T(12) + 52)} />
 
@@ -266,6 +267,23 @@ export const ShortMapa: React.FC<PropsShortMapa> = ({lt, meta, voz, mapa, palabr
     {de: ini(11) - 4, a: ini(12) - 2, C: CorteFirma},
   ];
   const OLA = 24; // fotogramas del barrido final
+  // fotos de archivo (dominio público), colocadas en la palabra exacta de la locución
+  const enPalabra = (i: number, patron: RegExp, defecto: number) => {
+    const p = palabras?.frases.find((x) => x.i === i)?.palabras.find((w) => patron.test(w.w));
+    return p ? Math.round(p.ini * fps) - 2 : defecto;
+  };
+  const tArraso = enPalabra(7, /arras/i, ini(7) + 45);
+  const tVias = enPalabra(7, /^v[ií]as/i, ini(7) + 100);
+  const tAtrapo = enPalabra(8, /atrap/i, Math.round((ini(8) + fin(8)) / 2));
+  const fotos = [
+    {de: tArraso, a: tVias, src: 'short-01/archivo/panorama.jpg', ancho: 1920, alto: 1528,
+      ini: {x: 0.3, y: 0.62, s: 1.0}, fin: {x: 0.62, y: 0.55, s: 1.12}, credito: 'Foto: Boston Public Library · 15-ene-1919'},
+    {de: tVias, a: fin(7) + 8, src: 'short-01/archivo/elevado.jpg', ancho: 2048, alto: 1534,
+      ini: {x: 0.55, y: 0.45, s: 1.15}, fin: {x: 0.5, y: 0.5, s: 1.0}, credito: 'Foto de archivo · 1919 · dominio público'},
+    {de: tAtrapo, a: ini(9) - 4, src: 'short-01/archivo/escombros.jpg', ancho: 1176, alto: 878,
+      ini: {x: 0.62, y: 0.5, s: 1.0}, fin: {x: 0.45, y: 0.52, s: 1.1}, credito: 'Foto de archivo · 1919 · dominio público',
+      rotulo: {texto: '21 muertos', sub: 'unos 150 heridos', grande: true}},
+  ];
   return (
     <AbsoluteFill style={{background: C.papel}}>
       <Hervor />
@@ -278,6 +296,11 @@ export const ShortMapa: React.FC<PropsShortMapa> = ({lt, meta, voz, mapa, palabr
       {cortes.map(({de, a: hasta, C: Corte}, k) => (
         <Sequence key={k} from={de} durationInFrames={hasta - de}>
           <Hoja lado={k % 2 ? -1 : 1} dur={hasta - de}><Corte dur={hasta - de} /></Hoja>
+        </Sequence>
+      ))}
+      {fotos.map((x, k) => (
+        <Sequence key={`foto${k}`} from={x.de} durationInFrames={x.a - x.de}>
+          <FotoArchivo src={x.src} ancho={x.ancho} alto={x.alto} dur={x.a - x.de} de={x.ini} a={x.fin} credito={x.credito} rotulo={x.rotulo} />
         </Sequence>
       ))}
       <Sequence from={durationInFrames - OLA}><OlaFinal dur={OLA} /></Sequence>

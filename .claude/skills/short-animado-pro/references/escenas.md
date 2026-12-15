@@ -21,6 +21,7 @@
 | `CorteFirma` | `short/CortesFinal.tsx` | consecuencia normativa: plano que se dibuja, firma, sello | `dur` |
 | `Placa`, `OlaFinal` | `short/CortesFinal.tsx` | cierre: placa ilustrativa + barrido que enlaza con el gancho (bucle) | `op`, `dur` |
 | `Rotulo`, `FondoPapel` | `short/comun.tsx` | tarjeta de texto y fondo grabado | `texto, sub, y, grande` |
+| `FotoArchivo` | `short/FotoArchivo.tsx` | foto real a pantalla completa: flash de magnesio, barrido lento sin bordes, crédito y rótulo opcional | `src, ancho, alto, de, a, credito` |
 | `SubtitulosPalabra` | `short/Subtitulos.tsx` | palabra a palabra (tiempos de `palabras.json`), bloques por pausas, rebote, claves en caja ámbar, zona segura | `frases, palabras` |
 | `GuiasZonaSegura` | `short/Subtitulos.tsx` | zonas que tapa la interfaz de Shorts (solo stills) | `--props='{"guias":true}'` |
 | `FiltroHervor`, `GranoPapel` | `short/comun.tsx` | acabado: trazo que vibra a 10 fps + grano de papel | `f` |
@@ -40,7 +41,8 @@ grabado) · `profundidad.py` + `parallax.py` (2.5D) · `sonido_short.py`
 
 Ordenadas por impacto estimado / esfuerzo. Marcar con fecha al implementarla.
 
-1. **Fotos de archivo reales de dominio público** (Library of Congress,
+1. ~~Fotos de archivo reales de dominio público~~ (v6: 3 fotos de Commons, `tono_archivo.py` + `FotoArchivo`).
+   Antes: (Library of Congress,
    Boston Public Library / Digital Commonwealth, Wikimedia Commons con licencia
    comprobada) con parallax 2.5D y acabado sepia. Aporta autoridad real
    (anti-AI-slop) y sustituye la ilustración IA. Sin coste.

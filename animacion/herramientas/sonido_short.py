@@ -296,6 +296,16 @@ def main() -> None:
         poner(e, 0.12 * papel(0.25), dsl[3] + 0.2 + k * dur_firma * 0.45 / 8)
     poner(e, 0.25 * papel(dur_firma * 0.22), dsl[3] + dur_firma * 0.5)  # firma
     poner(e, 0.7 * golpe(), dsl[3] + dur_firma * 0.76 + 0.2)         # sello CÁLCULOS FIRMADOS
+    # fotos de archivo: fogonazo de flash de magnesio (mismos instantes que ShortMapa.tsx)
+    if pal.exists():
+        fr = json.loads(pal.read_text(encoding="utf-8"))["frases"]
+        def en(i: int, raiz: str) -> float | None:
+            return next((p["ini"] - 2 / 30 for p in fr[i]["palabras"] if p["w"].lower().startswith(raiz)), None)
+        for t in (en(7, "arras"), en(7, "vías"), en(8, "atrap")):
+            if t is not None:
+                n = seg(0.35)
+                poner(e, 0.5 * filtro(ruido(n), "lowpass", 1800) * env(n, 0.004, 0.12), t)
+                poner(e, 0.25 * remache(), t)
     poner(e, 0.3 * campana(), I[12] + 1.4)                         # la placa
     poner(e, 0.55 * rugido_liquido(1.6), total - 0.8 - 0.4)        # ola final que enlaza con el gancho
 

@@ -53,6 +53,15 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
 - **short-01 v3** — un tanque gris en el mapa contradecía "lo pintaron de
   marrón" → el color de un objeto debe ser coherente con lo narrado.
 
+- **short-01 v6** — las fotos reales de 1919 (dominio público) colocadas en la
+  palabra exacta («arrasó», «vías», «atrapó») con flash de magnesio pasan de 14 a 22
+  cortes fuertes y dan autoridad real → **material de archivo en el clímax y en las
+  consecuencias; el dibujo, para explicar lo que no se fotografió** (el interior del
+  tanque, el juicio). Comprobar la licencia en la página de cada archivo de
+  Commons: la portada del Globe era CC BY, no dominio público.
+- **Entorno** — Commons limita las peticiones (429) a clientes anónimos: reintentar con
+  espera y pedir miniaturas (`/thumb/…/1920px-…`) si falla el original.
+
 ## Audio
 
 - **short-01 v1** — `loudnorm` de una pasada dejó -16,8 LUFS → medir con
