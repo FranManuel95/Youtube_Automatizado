@@ -162,6 +162,29 @@ def papel(dur: float = 0.5) -> np.ndarray:
     return x * env(n, 0.02, dur, 3)
 
 
+def riser(dur: float) -> np.ndarray:
+    """Tensión que sube: ruido con filtro que se abre + tono que asciende (bloque F)."""
+    n = seg(dur)
+    t = np.arange(n) / SR
+    u = t / dur
+    x = np.zeros(n)
+    trozo = seg(0.05)
+    r = ruido(n)
+    for k in range(0, n, trozo):  # filtro paso banda que barre de 300 a 4000 Hz
+        fc = 300 * (4000 / 300) ** u[k]
+        x[k:k + trozo] = filtro(r[max(0, k - trozo):k + trozo], "bandpass", [fc * 0.7, fc * 1.3], 2)[-len(x[k:k + trozo]):]
+    tono = np.sin(2 * np.pi * np.cumsum(110 * 2 ** (2 * u)) / SR)
+    return (0.7 * x + 0.3 * tono) * u ** 2.2
+
+
+def caida_subgrave(dur: float = 1.6) -> np.ndarray:
+    """Golpe de sub-grave que cae de 60 a 30 Hz (rotura)."""
+    n = seg(dur)
+    t = np.arange(n) / SR
+    f = 30 + 30 * np.exp(-3 * t / dur)
+    return np.tanh(1.5 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * env(n, 0.004, dur, 3.5)
+
+
 def campana() -> np.ndarray:
     n = seg(4)
     t = np.arange(n) / SR
@@ -277,7 +300,10 @@ def main() -> None:
     for k in range(10):
         poner(e, (0.85 - 0.03 * k) * remache(), primer_remache + k * 4 / 30)
     poner(e, 0.5 * chirrido_hierro(0.8), c[4] + 70 / 30)
+    silencio = max(FIN[6], rotura - 0.4)                           # silencio total antes de la rotura
+    poner(e, 0.55 * riser(silencio - primer_remache), primer_remache)  # tensión durante los remaches
     poner(e, 1.0 * golpe(), rotura)                                # rotura
+    poner(e, 0.9 * caida_subgrave(1.6), rotura)
     poner(e, 0.75 * rugido_liquido(FIN[7] - rotura + 2.5), rotura)  # ola de melaza
     poner(e, 0.45 * chirrido_hierro(1.9), FIN[7] - 1.9)            # el elevado se dobla
     t = I[8] + 0.3
@@ -315,6 +341,17 @@ def main() -> None:
     poner(e, 0.8 * golpe(), t_probar + 4 / 30)                     # sello SIN PROBAR
     poner(e, 0.4 * remache(), t_probar + 4 / 30)
     poner(e, 0.55 * rugido_liquido(1.6), total - 0.8 - 0.4)        # ola final que enlaza con el gancho
+
+    # reverb por escena: seca en los cortes (hojas de papel), amplia en el mapa (espacio abierto)
+    mapa = np.zeros(N)
+    for a, b in ((I[2], c[0]), (rotura, dsl[0])):
+        mapa[seg(a):seg(b)] = 1.0
+    mapa = np.convolve(mapa, np.ones(seg(0.25)) / seg(0.25), mode="same")  # transiciones suaves
+    e = e * (1 - 0.35 * mapa) + reverb(e, 2.2, 1.0) * 0.35 * mapa
+    # silencio total antes de la rotura (en música y efectos; la voz ya calla ahí)
+    for x in (m, e):
+        x[seg(silencio):seg(rotura)] = 0.0
+        x[seg(silencio) - seg(0.03):seg(silencio)] *= np.linspace(1, 0, seg(0.03))
 
     sal.mkdir(parents=True, exist_ok=True)
     for nombre, x, ancho in (("musica.wav", m, 0.25), ("efectos.wav", e, 0.1)):

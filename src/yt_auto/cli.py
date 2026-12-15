@@ -674,6 +674,34 @@ def publish_prep(
         console.print(f"\n[yellow]Notas:[/yellow]\n{report.notes}")
 
 
+@publish_app.command("review")
+def publish_review(
+    project: str = typer.Argument(..., help="ULID o slug del video (p. ej. short-01-melaza)"),
+    stage: str = typer.Option(
+        ..., "--stage", help="niche | script | audio | visuals | editing | publishing"
+    ),
+    minutes: int = typer.Option(..., "--minutes", min=1, help="Minutos de revisión humana"),
+    notes: str = typer.Option("", "--notes", help="Qué revisaste o cambiaste a mano"),
+    editor: str = typer.Option("self", "--editor"),
+    log_path: Path | None = typer.Option(
+        None, "--log", help="Ruta del log (por defecto output/_compliance)"
+    ),
+) -> None:
+    """Registra una sesión de revisión humana (append-only) y muestra el total del proyecto."""
+    from yt_auto.compliance import HumanReviewEntry, append_review_entry, load_review_log
+
+    entry = HumanReviewEntry(
+        video_project_id=project, stage=stage, minutes_spent=minutes, editor=editor, notes=notes  # type: ignore[arg-type]
+    )
+    path = append_review_entry(entry, log_path=log_path)
+    log = load_review_log(project, log_path=log_path)
+    console.print(f"[green]Revisión registrada[/green] -> {path}")
+    console.print(
+        f"  {project}: {log.total_minutes} min en {len(log.entries)} sesiones · "
+        f"etapas: {', '.join(sorted(log.stages_with_review))}"
+    )
+
+
 @publish_app.command("list")
 def publish_list() -> None:
     """Lista planes de publicación guardados."""

@@ -253,3 +253,32 @@ def test_human_review_entry_requires_minimum_minute():
             stage="script",
             minutes_spent=0,
         )
+
+
+def test_cli_publish_review_appends_entry(tmp_path: Path):
+    from typer.testing import CliRunner
+
+    from yt_auto.cli import app
+
+    log_path = tmp_path / "human_review.jsonl"
+    args = ["publish", "review", "short-01", "--stage", "editing", "--minutes", "15",
+            "--notes", "revisé el final", "--log", str(log_path)]
+    res = CliRunner().invoke(app, args)
+    assert res.exit_code == 0, res.output
+    otra = [*args[:4], "publishing", "--minutes", "5", "--log", str(log_path)]
+    res = CliRunner().invoke(app, otra)
+    assert res.exit_code == 0, res.output
+    log = load_review_log("short-01", log_path=log_path)
+    assert log.total_minutes == 20
+    assert log.stages_with_review == {"editing", "publishing"}
+
+
+def test_cli_publish_review_rejects_unknown_stage(tmp_path: Path):
+    from typer.testing import CliRunner
+
+    from yt_auto.cli import app
+
+    args = ["publish", "review", "x", "--stage", "montaje", "--minutes", "5",
+            "--log", str(tmp_path / "l.jsonl")]
+    res = CliRunner().invoke(app, args)
+    assert res.exit_code != 0

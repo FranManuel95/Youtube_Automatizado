@@ -72,6 +72,15 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
 
 ## Audio
 
+- **2026-12 · short-01 v8 (bloque F)** — el clímax sonaba "plano" aunque el
+  golpe era fuerte → **la tensión se construye con contraste, no con volumen**:
+  riser (ruido con filtro que se abre + tono ascendente) durante los remaches,
+  **0,35-0,4 s de silencio digital total** (música y efectos a cero; la voz ya
+  calla) y en la rotura golpe + caída de sub-grave 60→30 Hz (+16 dB bajo 60 Hz
+  frente al fondo). Reverb por escena con máscara suave: seca en los cortes de
+  papel, amplia en el mapa. Ojo: el sub-grave sube el pico real tras el AAC
+  (-0,5 dBTP con limitador 0.75) → limitador final a 0.66 (-3,3 dBTP, -15 LUFS).
+
 - **short-01 v1** — `loudnorm` de una pasada dejó -16,8 LUFS → medir con
   `ebur128` y aplicar ganancia + limitador (`mezclar_short.sh`).
 - **short-01 v3 (auditor)** — pico real de +0,2 dBTP tras codificar en AAC con

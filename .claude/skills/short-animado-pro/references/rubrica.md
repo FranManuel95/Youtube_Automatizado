@@ -29,3 +29,4 @@ ningún criterio bloqueante (★) a 0.** Anota la puntuación en el
 | short-01-melaza | v5 | 21/22 | gancho cinético, subtítulos por palabra en zona segura, acabado (hervor + grano), 59,9 s, voz 13/13 en Whisper; aviso: hueco de 7,6 s en remaches → ola |
 | short-01-melaza | v6 | 22/22 | + 3 fotos reales de 1919 en el clímax; 22 cortes; el único hueco (5,8 s) es el cierre calmado, que es intencionado |
 | short-01-melaza | v7 | 22/22 | cierre con moraleja («Veintiuna vidas. Por no probar un tanque.») + rima visual del «21»; 58,5 s; 24 cortes; voz 13/13; aviso: 6,0 s en el plano de los cálculos (con animación interna) |
+| short-01-melaza | v8 | 22/22 | bloque F: riser + silencio total + sub-grave en la rotura, reverb por escena; -15,0 LUFS / -3,3 dBTP; publicación preparada (`publicacion.md`) |
