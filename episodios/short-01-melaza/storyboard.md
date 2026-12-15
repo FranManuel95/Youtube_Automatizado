@@ -1,6 +1,6 @@
 # Storyboard · Short 01 (1080×1920, 30 fps)
 
-Estilo: se fija tras el test A/B (gouache editorial vs grabado sepia). Todas
+Estilo: **B · grabado sepia** (ver `biblia_estilo.md`). Todas
 las imágenes llevan la imagen de estilo aprobada como `image_reference`
 para mantener coherencia.
 
