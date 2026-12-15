@@ -192,6 +192,9 @@ def main() -> None:
     # cortes explicativos (mismos instantes que ShortMapa.tsx)
     c = [(I[2] + FIN[2]) / 2 - 0.2] + [I[k] - 4 / 30 for k in (3, 4, 5, 6)]
     dur_corte = [c[1] - c[0], c[2] - c[1], c[3] - c[2], c[4] - c[3], rotura - c[4]]
+    # cortes del desenlace: frío, bomba, juicio, normas (mismos instantes que ShortMapa.tsx)
+    dsl = [I[8] - 4 / 30, I[9] - 4 / 30, I[10] - 4 / 30, I[11] - 4 / 30]
+    dur_juicio, dur_firma = dsl[3] - dsl[2], I[12] - 2 / 30 - dsl[3]
 
     # ------------------------------------------------ música
     m = np.zeros(N)
@@ -217,10 +220,17 @@ def main() -> None:
     # tras la rotura: cuerdas en trémolo, tensas (Dm con 6ª menor)
     poner(m, 0.4 * pad(["D3", "F3", "Bb3"], FIN[7] - rotura + 1, ataque=0.4, brillo=1800, tremolo=7), rotura)
     poner(m, 0.3 * pad(["Bb1", "Bb2"], FIN[7] - rotura + 1, ataque=0.6, brillo=500), rotura)
-    # melaza espesa: más contenido
-    poner(m, 0.3 * pad(["G2", "Bb2", "D3"], FIN[8] - I[8] + 0.8, ataque=1.0, brillo=900), I[8] - 0.3)
-    # cierre: resolución en re mayor
-    poner(m, 0.38 * pad(["D3", "F#3", "A3", "D4"], total - I[9] + 0.2, ataque=1.2, brillo=1600), I[9] - 0.3)
+    # melaza espesa y excusa: más contenido, oscuro
+    poner(m, 0.3 * pad(["G2", "Bb2", "D3"], I[10] - I[8] + 0.8, ataque=1.0, brillo=900), I[8] - 0.3)
+    # juicio: pulso grave regular (tictac del tiempo que pasa)
+    t = I[10]
+    while t < dsl[2] + dur_juicio * 0.72 - 0.2:
+        poner(m, 0.35 * latido(70, 45), t)
+        t += 0.5
+    # nuevas normas y cierre: resolución en re mayor que crece
+    poner(m, 0.3 * pad(["D3", "F#3", "A3"], I[12] - dsl[2] - dur_juicio * 0.72 + 0.6, ataque=0.8, brillo=1300),
+          dsl[2] + dur_juicio * 0.72)
+    poner(m, 0.4 * pad(["D3", "F#3", "A3", "D4"], total - I[12] + 0.3, ataque=0.6, brillo=1800), I[12] - 0.3)
     m = reverb(m, 2.8, 0.35)
     m[-seg(1.0):] *= np.linspace(1, 0, seg(1.0))
 
@@ -259,7 +269,20 @@ def main() -> None:
     while t < FIN[8]:                                              # melaza espesa
         poner(e, 0.25 * burbuja(), t)
         t += 0.55 + rng.random() * 0.6
-    poner(e, 0.3 * campana(), I[9] + 0.8)                          # cierre en el parque
+    for t0 in dsl:                                                   # hojas del desenlace
+        poner(e, 0.45 * zumbido(0.5), t0 - 0.1)
+        poner(e, 0.35 * papel(0.4), t0 + 0.05)
+    n = seg(I[10] - dsl[1])                                          # mecha encendida
+    poner(e, 0.18 * filtro(ruido(n), "bandpass", [2500, 7000]) * (0.6 + 0.4 * rng.random(n)), dsl[1] + 0.2)
+    poner(e, 0.5 * zumbido(0.35), dsl[2] + 0.1)                      # tachón sobre la bomba
+    poner(e, 0.9 * golpe(), dsl[2] + dur_juicio * 0.72)              # mazo + sello
+    poner(e, 0.5 * remache(), dsl[2] + dur_juicio * 0.72)
+    for k in range(8):                                             # lápiz trazando el plano
+        poner(e, 0.12 * papel(0.25), dsl[3] + 0.2 + k * dur_firma * 0.45 / 8)
+    poner(e, 0.25 * papel(dur_firma * 0.22), dsl[3] + dur_firma * 0.5)  # firma
+    poner(e, 0.7 * golpe(), dsl[3] + dur_firma * 0.76 + 0.2)         # sello CÁLCULOS FIRMADOS
+    poner(e, 0.3 * campana(), I[12] + 1.4)                         # la placa
+    poner(e, 0.55 * rugido_liquido(1.6), total - 0.8 - 0.4)        # ola final que enlaza con el gancho
 
     sal.mkdir(parents=True, exist_ok=True)
     for nombre, x, ancho in (("musica.wav", m, 0.25), ("efectos.wav", e, 0.1)):

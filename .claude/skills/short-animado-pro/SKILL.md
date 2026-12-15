@@ -33,11 +33,11 @@ Episodio de referencia: `episodios/short-01-melaza/` (v1 → v3).
 | 0 | Tema + datos | `fact-check-datos` | tabla de verificación completa |
 | 1 | Guion en frases | `frases_*.json` | estructura narrativa (abajo) + frases ≤ 7 s |
 | 2 | Storyboard | `storyboard.md` | cada frase tiene escena **y** movimiento; densidad ok |
-| 3 | Voz | `animacion/herramientas/voz_frases.py` | `linea_tiempo.json` generado; usuario escucha frases nuevas |
+| 3 | Voz | `animacion/herramientas/voz_frases.py` | `scripts/verificar_voz.py` sin avisos (o revisados) + usuario escucha las frases nuevas |
 | 4 | Recursos | `mapa_grabado.py`, `parallax.py`, `profundidad.py` | licencias anotadas |
 | 5 | Animación | Remotion (`src/ShortMapa.tsx`, `src/short/`) | `tsc` limpio + hoja de contactos revisada |
 | 6 | Sonido | `sonido_short.py` + `mezclar_short.sh` | mismos instantes que los cortes |
-| 7 | Auditoría | `scripts/auditar_short.py` + `references/rubrica.md` | sin BLOQUEOS y rúbrica ≥ 16/20 |
+| 7 | Auditoría | `scripts/auditar_short.py` + `references/rubrica.md` | sin BLOQUEOS y rúbrica ≥ 18/22 |
 | 8 | Revisión humana | usuario | feedback → `references/lecciones.md` |
 
 Comandos exactos y trampas del entorno: `references/stack.md`.
@@ -53,7 +53,10 @@ el defecto *antes* de verlo fallar (convierte la explicación en suspense):
 4. **Detonante**: el momento (fecha, condición).
 5. **Clímax**: lo que pasa, con el mayor movimiento del vídeo.
 6. **Giro**: lo que lo hizo peor / lo inesperado.
-7. **Cierre**: hoy, con imagen calmada (contraste con el clímax).
+7. **Desenlace con consecuencia**: responde "¿y qué?" (qué cambió, quién
+   pagó, qué aprendimos). Nunca un cierre que solo describe el presente.
+8. **Cierre en bucle**: la última frase o imagen remite al gancho, para que
+   la repetición automática del Short enlace sin costura (sube la retención).
 
 ### Densidad visual (regla nacida de "más escenas, más dinámico")
 

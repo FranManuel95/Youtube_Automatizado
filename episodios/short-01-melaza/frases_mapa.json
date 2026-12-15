@@ -1,12 +1,54 @@
 [
- [0.35, "En mil novecientos diecinueve, una ola mató a veintiuna personas en Boston."],
- [0.6, "Y no era de agua."],
- [0.45, "En el North End, junto al puerto, había un tanque de quince metros con casi nueve millones de litros de melaza."],
- [0.4, "Lo construyeron deprisa, en mil novecientos quince, y sin probarlo bien."],
- [0.55, "Goteaba tanto que lo pintaron de marrón para disimularlo."],
- [0.4, "Quince de enero. Un mediodía templado, raro en pleno invierno."],
- [0.5, "Y de repente, los remaches saltaron como disparos."],
- [0.45, "Una ola marrón de varios metros arrasó calles, casas, y hasta las vías del tren elevado."],
- [0.45, "Lo peor vino después: al enfriarse, la melaza se volvió aún más espesa. Y atrapó a víctimas y rescatadores."],
- [1.0, "Hoy, en ese lugar, hay un parque. Y una pequeña placa."]
+ [
+  0.35,
+  "En mil novecientos diecinueve, una ola mató a veintiuna personas en Boston."
+ ],
+ [
+  0.6,
+  "Y no era de agua."
+ ],
+ [
+  0.45,
+  "En el North End había un tanque de quince metros con casi nueve millones de litros de melaza."
+ ],
+ [
+  0.4,
+  "Lo construyeron deprisa, en mil novecientos quince, y sin probarlo bien."
+ ],
+ [
+  0.55,
+  "Goteaba tanto que lo pintaron de marrón para disimularlo."
+ ],
+ [
+  0.4,
+  "Quince de enero. Un mediodía templado, raro en pleno invierno."
+ ],
+ [
+  0.5,
+  "Y de repente, los remaches saltaron como disparos."
+ ],
+ [
+  0.45,
+  "Una ola marrón de varios metros arrasó calles, casas, y hasta las vías del tren elevado."
+ ],
+ [
+  0.45,
+  "Lo peor: al enfriarse, la melaza se espesó aún más y atrapó a víctimas y rescatadores."
+ ],
+ [
+  0.3,
+  "La empresa culpó a una bomba anarquista."
+ ],
+ [
+  0.4,
+  "Pero tras más de cinco años de juicio, la conclusión fue clara: estaba mal construido."
+ ],
+ [
+  0.45,
+  "Por eso Massachusetts empezó a exigir que ingenieros y arquitectos firmaran los cálculos."
+ ],
+ [
+  1.0,
+  "Hoy, ahí hay un parque. Y una placa recuerda la ola que no era de agua."
+ ]
 ]

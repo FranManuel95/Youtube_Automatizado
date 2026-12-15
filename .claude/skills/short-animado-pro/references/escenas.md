@@ -14,6 +14,11 @@
 | `CorteGoteo` | `short/Cortes.tsx` | defecto visible que luego se tapa | `dur` |
 | `CorteCalendario` | `short/Cortes.tsx` | fecha con hojas que pasan + sol + termómetro | `dur` |
 | `CorteRemaches` | `short/Cortes.tsx` | primer plano de fallo en cadena con temblor y destello | `dur` |
+| `CorteFrio` | `short/CortesFinal.tsx` | cambio físico: gota viscosa que se frena + termómetro que baja | `dur` |
+| `CorteBomba` | `short/CortesFinal.tsx` | la versión/excusa de alguien (objeto + mecha encendida) | `dur` |
+| `CorteJuicio` | `short/CortesFinal.tsx` | refutación: tachón, contador de años, prueba, sello del veredicto | `dur` |
+| `CorteFirma` | `short/CortesFinal.tsx` | consecuencia normativa: plano que se dibuja, firma, sello | `dur` |
+| `Placa`, `OlaFinal` | `short/CortesFinal.tsx` | cierre: placa ilustrativa + barrido que enlaza con el gancho (bucle) | `op`, `dur` |
 | `Rotulo`, `FondoPapel` | `short/comun.tsx` | tarjeta de texto y fondo grabado | `texto, sub, y, grande` |
 | `Subtitulos` | `ShortMapa.tsx` | karaoke en bloques de 4 palabras | timing proporcional (sin alinear) |
 
@@ -38,8 +43,9 @@ Ordenadas por impacto estimado / esfuerzo. Marcar con fecha al implementarla.
    (anti-AI-slop) y sustituye la ilustración IA. Sin coste.
 2. **Subtítulos alineados por palabra** con WhisperX (`alinear_whisperx.py` en
    `edicion-de-video`): hoy el reparto es proporcional y se desfasa en frases largas.
-3. **Cortes también después del clímax**: el auditor marca 20 s sin cambio
-   fuerte en el short-01 (giro y cierre).
+3. ~~Cortes también después del clímax~~ (hecho en short-01 v4). Ahora el
+   mayor hueco está en el arranque (0-12 s: ilustración → mapa EE. UU. →
+   North End con fundidos): probar cortes secos.
 4. **Textura y acabado**: grano de papel animado, leve viñeteado que respira,
    desenfoque de movimiento en los zooms rápidos.
 5. **Tipografía cinética** en la cifra del gancho (la cifra entra con golpe y SFX).

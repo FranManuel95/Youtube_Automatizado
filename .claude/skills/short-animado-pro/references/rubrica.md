@@ -1,6 +1,6 @@
 # Rúbrica "nivel pro" de un Short animado
 
-Puntúa 0 / 1 / 2 cada criterio. **Entregar al usuario solo con ≥ 16/20 y sin
+Puntúa 0 / 1 / 2 cada criterio. **Entregar al usuario solo con ≥ 18/22 y sin
 ningún criterio bloqueante (★) a 0.** Anota la puntuación en el
 `revision_*.md` del episodio para ver la evolución entre versiones.
 
@@ -16,6 +16,7 @@ ningún criterio bloqueante (★) a 0.** Anota la puntuación en el
 | 8 | Legibilidad | texto tapado o solapado | legible con esfuerzo | subtítulos y rótulos limpios a tamaño móvil | stills a 0.33 |
 | 9 | Sonido | sin música/SFX | música o SFX | música con ducking + SFX en cada acción; -14 ±1,5 LUFS; pico ≤ -1 dBTP | auditor + oído del usuario |
 | 10 | Identidad visual | estilos mezclados | coherente | coherente y reconocible (paleta, textura, tipografía de la biblia de estilo) | `biblia_estilo.md` |
+| 11 ★ | Desenlace | describe sin concluir ("hoy hay un parque") | consecuencia sin bucle | consecuencia ("¿y qué?") + vuelta al gancho | guion |
 
 ## Historial
 
@@ -23,4 +24,5 @@ ningún criterio bloqueante (★) a 0.** Anota la puntuación en el
 |---|---|---|---|
 | short-01-melaza | v1 | 11 | sin música, 1 plano largo de mapa, causa al final |
 | short-01-melaza | v2 | 13 | + música/SFX; sigue sin cortes (auditor: 0 cortes) |
-| short-01-melaza | v3 | 17 | causa antes de la rotura, 5 cortes animados; pendiente: 20 s finales sin cambio fuerte, pico de audio corregido después |
+| short-01-melaza | v3 | 17 (de 20; desenlace = 0 → nuevo criterio 11) | causa antes de la rotura, 5 cortes animados; pendiente: 20 s finales sin cambio fuerte, pico de audio corregido después |
+| short-01-melaza | v4 | 19/22 | desenlace excusa → juicio → normas + bucle; 10 cortes; 65 s (> 60 ideal); hueco de 12 s al inicio |

@@ -11,6 +11,7 @@ import usAtlas from 'us-atlas/states-10m.json';
 import {C, FUENTE_TEXTO, FUENTE_TITULO} from './estilo';
 import {AMBAR, AMBAR_BRILLO, AMBAR_OSCURO, H, PAPEL, PINTURA, Rotulo, TINTA, W, entre, suave} from './short/comun';
 import {CorteCalendario, CorteConstruccion, CorteGoteo, CorteInfo, CorteRemaches} from './short/Cortes';
+import {CorteBomba, CorteFirma, CorteFrio, CorteJuicio, OlaFinal, Placa} from './short/CortesFinal';
 
 export type Frase = {i: number; texto: string; inicio: number; fin: number};
 export type LineaTiempoShort = {duracion: number; frases: Frase[]};
@@ -147,15 +148,6 @@ const Escombros: React.FC<{f: number; t0: number; cx: number; cy: number; r: num
   );
 };
 
-const Termometro: React.FC<{nivel: number; op: number}> = ({nivel, op}) => (
-  <svg width={120} height={420} style={{position: 'absolute', left: 50, top: 420, opacity: op}}>
-    <rect x={38} y={10} width={44} height={330} rx={22} fill={PAPEL} stroke={TINTA} strokeWidth={5} />
-    <circle cx={60} cy={370} r={40} fill={AMBAR} stroke={TINTA} strokeWidth={5} />
-    <rect x={49} y={330 - nivel * 300} width={22} height={nivel * 300 + 30} fill={AMBAR} />
-    {Array.from({length: 7}, (_, k) => <line key={k} x1={82} y1={40 + k * 44} x2={100} y2={40 + k * 44} stroke={TINTA} strokeWidth={3} />)}
-  </svg>
-);
-
 const NorthEnd: React.FC<{lt: LineaTiempoShort; meta: MetaMapa; mapa: string; desde: number}> = ({lt, meta, mapa, desde}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -174,8 +166,9 @@ const NorthEnd: React.FC<{lt: LineaTiempoShort; meta: MetaMapa; mapa: string; de
     {t: rotura + 6, s: 1.2, x: tanque.x, y: tanque.y + 110},
     {t: FIN(7), s: 0.78, x: tanque.x - 40, y: tanque.y + 380},
     {t: FIN(8), s: 0.85, x: tanque.x - 60, y: tanque.y + 340},
-    {t: T(9) + 25, s: 0.95, x: tanque.x, y: tanque.y + 160},
-    {t: T(9) + 200, s: 0.9, x: tanque.x, y: tanque.y + 170},
+    {t: T(12) - 1, s: 1.2, x: tanque.x, y: tanque.y + 120}, // oculto bajo los cortes del desenlace
+    {t: T(12) + 45, s: 0.8, x: tanque.x, y: tanque.y + 200},
+    {t: T(12) + 200, s: 0.7, x: tanque.x, y: tanque.y + 220},
   ];
   const cam = camara(f, claves);
   const temblor = f >= rotura && f < rotura + 36 ? Math.sin(f * 2.7) * 22 * (1 - (f - rotura) / 36) : 0;
@@ -184,7 +177,7 @@ const NorthEnd: React.FC<{lt: LineaTiempoShort; meta: MetaMapa; mapa: string; de
   const expansion = entre(f, rotura, FIN(7), 0, 1);
   const radio = R * 0.6 + expansion * 120 * ppm * 0.95;
   const espesa = entre(f, T(8), FIN(8));
-  const retira = entre(f, T(9), T(9) + 30, 0, 1);
+  const retira = entre(f, T(12) - 2, T(12), 0, 1);
   const opMelaza = (f >= rotura ? 0.88 : 0) * (1 - retira);
   const fase = f / (8 + espesa * 40); // al espesarse se mueve más despacio
 
@@ -193,8 +186,9 @@ const NorthEnd: React.FC<{lt: LineaTiempoShort; meta: MetaMapa; mapa: string; de
 
   const elevado = meta.calles['Commercial Street'] ?? [];
   const opElevado = entre(f, rotura + 30, rotura + 50) * (1 - retira);
+  const mitad8 = Math.round((T(8) + FIN(8)) / 2);
   const parque = tanque.poligono.map((p) => p.join(',')).join(' ');
-  const opParque = entre(f, T(9) + 10, T(9) + 30);
+  const opParque = entre(f, T(12), T(12) + 20);
 
   return (
     <AbsoluteFill style={{background: C.papel, overflow: 'hidden'}}>
@@ -247,9 +241,9 @@ const NorthEnd: React.FC<{lt: LineaTiempoShort; meta: MetaMapa; mapa: string; de
       {/* rótulos de pantalla */}
       <Rotulo texto="North End" sub="junto al puerto" op={entre(f, 20, 30) * entre(f, 70, 80, 1, 0)} y={190} />
       <Rotulo texto="Tren elevado" sub="Commercial Street" op={entre(f, rotura + 45, rotura + 55) * entre(f, FIN(7), FIN(7) + 8, 1, 0)} y={190} />
-      <Rotulo texto="21 muertos" sub="unos 150 heridos" op={entre(f, T(8) + 20, T(8) + 30) * entre(f, FIN(8), FIN(8) + 8, 1, 0)} y={190} grande />
-      <Termometro nivel={entre(f, T(8), T(8) + 90, 0.62, 0.2)} op={entre(f, T(8), T(8) + 10) * entre(f, FIN(8), FIN(8) + 8, 1, 0)} />
-      <Rotulo texto="Hoy: Langone Park" sub="con una pequeña placa" op={entre(f, T(9) + 15, T(9) + 25)} y={190} />
+      <Rotulo texto="21 muertos" sub="unos 150 heridos" op={entre(f, mitad8, mitad8 + 10) * entre(f, FIN(8), FIN(8) + 8, 1, 0)} y={190} grande />
+      <Rotulo texto="Hoy: Langone Park" sub="North End · Boston" op={entre(f, T(12) + 10, T(12) + 20)} y={190} />
+      <Placa op={entre(f, T(12) + 40, T(12) + 52)} />
 
       <div style={{position: 'absolute', bottom: 34, right: 34, fontFamily: FUENTE_TEXTO, fontSize: 22, color: TINTA, opacity: 0.75}}>
         Mapa: {meta.atribucion}
@@ -293,7 +287,13 @@ export const ShortMapa: React.FC<PropsShortMapa> = ({lt, meta, voz, mapa, ilustr
     {de: ini(4) - 4, a: ini(5) - 4, C: CorteGoteo},
     {de: ini(5) - 4, a: ini(6) - 4, C: CorteCalendario},
     {de: ini(6) - 4, a: ini(7), C: CorteRemaches},
+    // desenlace: el frío (1.ª mitad de la frase 8), la excusa, el juicio y las nuevas normas
+    {de: ini(8) - 4, a: Math.round((ini(8) + fin(8)) / 2) - 8, C: CorteFrio},
+    {de: ini(9) - 4, a: ini(10) - 4, C: CorteBomba},
+    {de: ini(10) - 4, a: ini(11) - 4, C: CorteJuicio},
+    {de: ini(11) - 4, a: ini(12) - 2, C: CorteFirma},
   ];
+  const OLA = 24; // fotogramas del barrido final
   return (
     <AbsoluteFill style={{background: C.papel}}>
       <Sequence from={a} durationInFrames={b - a + 6}><Gancho src={ilustracion} dur={(b - a) / fps} /></Sequence>
@@ -304,6 +304,7 @@ export const ShortMapa: React.FC<PropsShortMapa> = ({lt, meta, voz, mapa, ilustr
           <Hoja lado={k % 2 ? -1 : 1}><Corte dur={hasta - de} /></Hoja>
         </Sequence>
       ))}
+      <Sequence from={durationInFrames - OLA}><OlaFinal dur={OLA} /></Sequence>
       <Vineta />
       <Subtitulos lt={lt} />
       <Audio src={staticFile(voz)} />

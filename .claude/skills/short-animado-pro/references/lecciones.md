@@ -11,6 +11,14 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
   como epílogo y el espectador no la conectaba con la tragedia → **orden
   causal: el defecto antes del fallo** → SKILL.md "Estructura narrativa".
 
+- **2026-12 · short-01 v3** — *"el final queda muy cutre, no cuenta nada"* →
+  el cierre solo describía el presente ("hay un parque") sin consecuencia ni
+  sentido; el desenlace más fuerte (excusa → juicio → cambio de normas) estaba
+  verificado en el piloto y se había quedado fuera por recortar → **el cierre
+  responde "¿y qué?": consecuencia o lección + vuelta al gancho para el
+  bucle**. Antes de recortar un guion largo, comprobar que no se pierde el
+  remate → SKILL.md "Estructura narrativa", rúbrica #11.
+
 ## Dinamismo
 
 - **2026-12 · short-01 v2** — *"me gustaría que hubiera más escenas o cosas
@@ -42,6 +50,13 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
   `ebur128` y aplicar ganancia + limitador (`mezclar_short.sh`).
 - **short-01 v3 (auditor)** — pico real de +0,2 dBTP tras codificar en AAC con
   el limitador a 0,89 → limitador a 0,75 → -14,4 LUFS / -2,2 dBTP.
+- **short-01 v4** — Chatterbox avisó de "forcing EOS" (posible final
+  cortado) y no había forma de comprobarlo → `verificar_voz.py` transcribe cada
+  frase con faster-whisper y la compara con el guion. Señaló "Coteaba" y "días"
+  (por "Goteaba" y "vías") en frases ya aprobadas: pendiente de oído humano.
+- **short-01 v4** — un contador de años llegaba a "1 año" cuando la voz decía
+  "cinco" → los números animados deben alcanzar su valor en la palabra que
+  los dice, no al final de la frase.
 - Claude no puede escuchar: todo juicio de timbre, ritmo o naturalidad de la
   voz lo da el usuario. Generar solo las frases nuevas (caché de
   `voz_frases.py`) para que el usuario solo tenga que volver a escuchar esas.

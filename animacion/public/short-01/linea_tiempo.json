@@ -1,5 +1,5 @@
 {
- "duracion": 49.327,
+ "duracion": 63.954,
  "frases": [
   {
    "i": 0,
@@ -15,51 +15,69 @@
   },
   {
    "i": 2,
-   "texto": "En el North End, junto al puerto, había un tanque de quince metros con casi nueve millones de litros de melaza.",
+   "texto": "En el North End había un tanque de quince metros con casi nueve millones de litros de melaza.",
    "inicio": 6.598,
-   "fin": 12.827
+   "fin": 12.017
   },
   {
    "i": 3,
    "texto": "Lo construyeron deprisa, en mil novecientos quince, y sin probarlo bien.",
-   "inicio": 13.277,
-   "fin": 18.013
+   "inicio": 12.467,
+   "fin": 17.203
   },
   {
    "i": 4,
    "texto": "Goteaba tanto que lo pintaron de marrón para disimularlo.",
-   "inicio": 18.413,
-   "fin": 21.315
+   "inicio": 17.603,
+   "fin": 20.504
   },
   {
    "i": 5,
    "texto": "Quince de enero. Un mediodía templado, raro en pleno invierno.",
-   "inicio": 21.865,
-   "fin": 26.153
+   "inicio": 21.054,
+   "fin": 25.342
   },
   {
    "i": 6,
    "texto": "Y de repente, los remaches saltaron como disparos.",
-   "inicio": 26.553,
-   "fin": 30.073
+   "inicio": 25.742,
+   "fin": 29.262
   },
   {
    "i": 7,
    "texto": "Una ola marrón de varios metros arrasó calles, casas, y hasta las vías del tren elevado.",
-   "inicio": 30.573,
-   "fin": 35.8
+   "inicio": 29.762,
+   "fin": 34.989
   },
   {
    "i": 8,
-   "texto": "Lo peor vino después: al enfriarse, la melaza se volvió aún más espesa. Y atrapó a víctimas y rescatadores.",
-   "inicio": 36.25,
-   "fin": 44.165
+   "texto": "Lo peor: al enfriarse, la melaza se espesó aún más y atrapó a víctimas y rescatadores.",
+   "inicio": 35.439,
+   "fin": 41.284
   },
   {
    "i": 9,
-   "texto": "Hoy, en ese lugar, hay un parque. Y una pequeña placa.",
-   "inicio": 44.615,
-   "fin": 48.327
+   "texto": "La empresa culpó a una bomba anarquista.",
+   "inicio": 41.734,
+   "fin": 45.233
+  },
+  {
+   "i": 10,
+   "texto": "Pero tras más de cinco años de juicio, la conclusión fue clara: estaba mal construido.",
+   "inicio": 45.533,
+   "fin": 52.013
+  },
+  {
+   "i": 11,
+   "texto": "Por eso Massachusetts empezó a exigir que ingenieros y arquitectos firmaran los cálculos.",
+   "inicio": 52.413,
+   "fin": 57.832
+  },
+  {
+   "i": 12,
+   "texto": "Hoy, ahí hay un parque. Y una placa recuerda la ola que no era de agua.",
+   "inicio": 58.282,
+   "fin": 62.954
   }
  ]
 }

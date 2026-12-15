@@ -50,6 +50,8 @@ Los instantes de los SFX se calculan con la misma fórmula que los cortes de
 ## Auditoría
 
 ```bash
+# ¿la voz dice lo que pone el guion? (finales cortados, palabras cambiadas) — faster-whisper local
+HF_HUB_DISABLE_XET=1 /home/user/.venv-voz/bin/python .claude/skills/short-animado-pro/scripts/verificar_voz.py $S/v<N>/voz.wav $S/v<N>/linea_tiempo.json
 python .claude/skills/short-animado-pro/scripts/auditar_short.py $S/<ep>_v<N>.mp4 --lt animacion/public/<ep>/linea_tiempo.json
 ```
 

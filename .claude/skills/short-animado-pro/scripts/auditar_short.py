@@ -22,7 +22,8 @@ import sys
 from pathlib import Path
 
 # Umbrales "nivel pro" (ajustar en references/rubrica.md si cambian, y documentar por qué)
-MAX_DURACION = 60.0
+MAX_DURACION = 180.0     # límite de Shorts (desde oct-2024)
+DURACION_IDEAL = 60.0    # por encima, aviso: cada segundo extra debe ganarse su sitio
 LUFS_OBJ, LUFS_TOL = -14.0, 1.5
 PICO_MAX = -1.0
 MAX_ESTATICO = 2.5        # s sin movimiento apreciable
@@ -58,7 +59,8 @@ def main() -> int:
 
     res: list[tuple[str, bool, str, bool]] = []  # (criterio, ok, detalle, bloqueante)
     res.append(("Formato 1080x1920", (v["width"], v["height"]) == (1080, 1920), f"{v['width']}x{v['height']} @ {fps:.0f} fps", True))
-    res.append(("Duración ≤ 60 s", dur <= MAX_DURACION, f"{dur:.1f} s", True))
+    res.append(("Duración ≤ 180 s (límite Shorts)", dur <= MAX_DURACION, f"{dur:.1f} s", True))
+    res.append((f"Duración ≤ {DURACION_IDEAL:.0f} s (ideal)", dur <= DURACION_IDEAL, f"{dur:.1f} s", False))
 
     if tiene_audio:
         e = ff(["-i", str(a.video), "-af", "ebur128=peak=true", "-f", "null", "-"])
