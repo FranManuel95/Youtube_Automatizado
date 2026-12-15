@@ -1,0 +1,55 @@
+# Lecciones aprendidas
+
+Formato: **fecha · episodio/versión** — lo que dijo el usuario (literal, si lo
+hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promueven
+(ver SKILL.md, "Bucle de mejora").
+
+## Narrativa
+
+- **2026-12 · short-01 v2** — *"lo de los tornillos, que lo pintaron de marrón
+  porque goteaba, eso iría antes que cuando estalla, ¿no?"* → la causa iba
+  como epílogo y el espectador no la conectaba con la tragedia → **orden
+  causal: el defecto antes del fallo** → SKILL.md "Estructura narrativa".
+
+## Dinamismo
+
+- **2026-12 · short-01 v2** — *"me gustaría que hubiera más escenas o cosas
+  más dinámicas"* → 45 s de un único mapa con cámara lenta; el auditor da 0
+  cortes fuertes → **cambio fuerte cada ≤ 5 s y animar cada verbo de acción**
+  → SKILL.md "Densidad visual", rúbrica #4, `auditar_short.py`.
+  Resultado v3: *"Mucho mejor, la verdad."*
+- **2026-12 · short-01 v3 (auditor)** — tras el estallido quedan 19,9 s sin
+  cambio fuerte (solo mapa) → pendiente: un corte en el "giro" (víctimas
+  atrapadas / rescate) y otro en el cierre (placa) → próximo episodio.
+
+## Visual
+
+- **short-01 v1** — en los stills, las palabras de los subtítulos se pegaban
+  ("MILNOVECIENTOS") → `display:inline-block`, `gap 10px 34px`, padding.
+- **short-01 v1** — la melaza tapaba el tanque cuando la voz hablaba de él →
+  el elemento del que habla la voz debe verse siempre (bajar opacidad de lo
+  que lo tape).
+- **short-01 v1** — el parallax 2.5D enseñaba el borde reflejado al final →
+  zoom base ≥ 1,10 en `parallax.py`.
+- **short-01** — la ilustración de prueba tenía dos tanques (había uno) →
+  revisar las imágenes IA contra los hechos, no solo la estética.
+- **short-01 v3** — un tanque gris en el mapa contradecía "lo pintaron de
+  marrón" → el color de un objeto debe ser coherente con lo narrado.
+
+## Audio
+
+- **short-01 v1** — `loudnorm` de una pasada dejó -16,8 LUFS → medir con
+  `ebur128` y aplicar ganancia + limitador (`mezclar_short.sh`).
+- **short-01 v3 (auditor)** — pico real de +0,2 dBTP tras codificar en AAC con
+  el limitador a 0,89 → limitador a 0,75 → -14,4 LUFS / -2,2 dBTP.
+- Claude no puede escuchar: todo juicio de timbre, ritmo o naturalidad de la
+  voz lo da el usuario. Generar solo las frases nuevas (caché de
+  `voz_frases.py`) para que el usuario solo tenga que volver a escuchar esas.
+
+## Entorno
+
+- HF Xet bloqueado → `HF_HUB_DISABLE_XET=1` para descargar modelos.
+- Overpass API se cae a través del proxy → usar la API oficial de OSM
+  (`api.openstreetmap.org/api/0.6/map?bbox=…`).
+- Créditos de Higgsfield agotados y el usuario rechazó Kaggle y ElevenLabs:
+  no volver a pedirlos; las imágenes siguen siendo el eslabón débil.

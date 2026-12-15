@@ -1,0 +1,26 @@
+# Rúbrica "nivel pro" de un Short animado
+
+Puntúa 0 / 1 / 2 cada criterio. **Entregar al usuario solo con ≥ 16/20 y sin
+ningún criterio bloqueante (★) a 0.** Anota la puntuación en el
+`revision_*.md` del episodio para ver la evolución entre versiones.
+
+| # | Criterio | 0 | 1 | 2 | Cómo se mide |
+|---|---|---|---|---|---|
+| 1 ★ | Gancho | arranca con contexto | cifra o giro, no ambos | cifra concreta + giro en ≤ 6 s; voz en ≤ 0,6 s | `auditar_short.py --lt` + lectura |
+| 2 | Orden narrativo | saltos temporales sin motivo | causa después del efecto | gancho → contexto → causa → detonante → clímax → giro → cierre | guion |
+| 3 ★ | Movimiento continuo | tramos estáticos > 2,5 s | — | ninguno | auditor (freezedetect) |
+| 4 | Densidad de escenas | un solo plano | cambios fuertes cada ≤ 10 s | cada ≤ 5 s | auditor (detección de escena) |
+| 5 | Cifras demostradas | solo dichas | rótulo | visual que las muestra (contador, escala, comparación) | hoja de contactos |
+| 6 | Sincronía voz-imagen | desfasada | por frase | por acción/palabra clave | revisión del vídeo |
+| 7 ★ | Exactitud | dato sin verificar | ilustrativo sin marcar | todo verificado o marcado | tabla del guion + `revision_*.md` |
+| 8 | Legibilidad | texto tapado o solapado | legible con esfuerzo | subtítulos y rótulos limpios a tamaño móvil | stills a 0.33 |
+| 9 | Sonido | sin música/SFX | música o SFX | música con ducking + SFX en cada acción; -14 ±1,5 LUFS; pico ≤ -1 dBTP | auditor + oído del usuario |
+| 10 | Identidad visual | estilos mezclados | coherente | coherente y reconocible (paleta, textura, tipografía de la biblia de estilo) | `biblia_estilo.md` |
+
+## Historial
+
+| Episodio | Versión | Puntos | Notas |
+|---|---|---|---|
+| short-01-melaza | v1 | 11 | sin música, 1 plano largo de mapa, causa al final |
+| short-01-melaza | v2 | 13 | + música/SFX; sigue sin cortes (auditor: 0 cortes) |
+| short-01-melaza | v3 | 17 | causa antes de la rotura, 5 cortes animados; pendiente: 20 s finales sin cambio fuerte, pico de audio corregido después |

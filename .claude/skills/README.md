@@ -18,6 +18,7 @@ Skills de Claude Code específicas para este pipeline. Se cargan automáticament
 | Skill | Función | Estado |
 |---|---|---|
 | `title-ab-generator` | Genera 6-10 variantes de título cubriendo los 4 estilos del informe. | ✅ activa |
+| `short-animado-pro` | Flujo de Shorts animados (voz Chatterbox + Remotion + mapas OSM + cortes SVG + sonido), rúbrica pro, auditor `auditar_short.py` y registro de lecciones que crece con cada revisión. | ✅ activa |
 | `audio-elevenlabs` | Wrapper de buenas prácticas ElevenLabs (settings, voces, divisor de chars). | pendiente |
 | `nano-banana-workflow` | Auditoría automática de prompts JSON tras ingest de etapa 4. | pendiente |
 | `retention-leak-detector` | Detecta retention leaks a partir de CSV exportado de Ask Studio. | pendiente |
