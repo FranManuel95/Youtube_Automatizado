@@ -127,3 +127,8 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
   el hueco pasó de 18,4 s a 13,0 s. Pendiente: el tramo 7-20 s (mapa → altura → recrecido → roca), todo papel.
 - **Foto vertical**: buscar fotos en álbumes escaneados (Rijksmuseum CC0): una copia vertical recortada llena el 9:16
   sin perder nada.
+- **Plano 3D del valle (`Valle3D`, @remotion/three)**: relieve real (Terrain Tiles/USGS, `herramientas/relieve_valle.py`)
+  en estilo grabado por shader (papel + sombreado + curvas de nivel). Claves: suavizar el MDT 1 pasada (más = dunas);
+  el agua solo donde el terreno queda bajo «lecho + calado» (si no, es una mancha que ignora el valle); cámara baja en
+  el cañón que sube hacia el mar. Sin GPU va bien con `--gl=swangle` (render completo 4 min 40 s, igual que sin 3D).
+  `relieve.bin` e `inundacion.png` no van a git: se regeneran con el script.

@@ -15,7 +15,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hoja-'));
 const frames = lista.split(',').map(Number);
 for (const [k, frame] of frames.entries()) {
   await renderStill({composition: comp, serveUrl, frame, inputProps, output: path.join(tmp, `${String(k).padStart(3, '0')}.png`),
-    browserExecutable: B, scale: Number(escala)});
+    browserExecutable: B, scale: Number(escala), chromiumOptions: {gl: process.env.GL ?? null}});
 }
 execFileSync('python3', ['-c', `
 import sys,glob

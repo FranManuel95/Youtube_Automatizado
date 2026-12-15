@@ -8,6 +8,7 @@ import {MapaEEUU} from './MapaEEUU';
 import {CorteAltura, CorteFuga, CorteRecrecido, CorteRoca, GanchoPresa} from './presa/Presa';
 import {CorteBalanza, CorteCita, CortePortapapeles, CorteRotura, MoralejaPresa} from './presa/Desenlace';
 import {MapaValle} from './presa/MapaValle';
+import {Valle3D} from './presa/Valle3D';
 
 export const REGISTRO: Record<string, React.FC<any>> = {
   // genéricas
@@ -15,6 +16,6 @@ export const REGISTRO: Record<string, React.FC<any>> = {
   // Short 01 (melaza)
   CorteInfo, CorteConstruccion, CorteGoteo, CorteRemaches, CorteFrio, CorteBomba, CorteJuicio,
   // Short 02 (St. Francis)
-  GanchoPresa, MapaValle, CorteAltura, CorteRecrecido, CorteRoca, CorteFuga, CortePortapapeles, CorteRotura,
+  GanchoPresa, MapaValle, Valle3D, CorteAltura, CorteRecrecido, CorteRoca, CorteFuga, CortePortapapeles, CorteRotura,
   CorteCita, CorteBalanza, MoralejaPresa,
 };
