@@ -3,3 +3,6 @@ out/
 *.mp4
 *.wav
 *.mp3
+
+# Short 01: binarios regenerables
+public/short-01/*.png

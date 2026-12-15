@@ -5,10 +5,25 @@ import {Tinto} from './Tinto';
 import lt01 from '../public/piloto-01/linea_tiempo.json';
 import env01 from '../public/piloto-01/envolvente.json';
 
+import {ShortMapa, duracionShort, LineaTiempoShort, MetaMapa} from './ShortMapa';
+import ltShort01 from '../public/short-01/linea_tiempo.json';
+import metaShort01 from '../public/short-01/mapa_meta.json';
+
 const lt = lt01 as unknown as LineaTiempo;
+const ltS1 = ltShort01 as unknown as LineaTiempoShort;
 
 export const Root: React.FC = () => (
   <>
+    <Composition
+      id="Short01Mapa"
+      component={ShortMapa}
+      durationInFrames={duracionShort(ltS1, 30)}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{lt: ltS1, meta: metaShort01 as unknown as MetaMapa, voz: 'short-01/voz.wav',
+        mapa: 'short-01/mapa_base.png', ilustracion: 'short-01/ilustracion_gancho.mp4'}}
+    />
     <Composition
       id="Piloto01"
       component={Episodio}
