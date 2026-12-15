@@ -26,8 +26,14 @@ def normal(t: str) -> list[str]:
     las diferencias de ortografía de Whisper no cuenten como errores de la voz."""
     t = t.lower()
     t = "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn")
-    for k, v in sorted(NUM.items(), key=lambda kv: -len(kv[0])):
-        t = re.sub(rf"\b{k}\b", v, t)
+    try:  # cualquier cifra que escriba Whisper («400», «1928») → letras, como en el guion
+        from num2words import num2words
+        t = re.sub(r"\d+", lambda m: num2words(int(m.group()), lang="es"), t)
+        t = re.sub(r"ientas\b", "ientos", t)  # género: «cuatrocientas» = «cuatrocientos»
+        t = re.sub(r"\bveintiuna\b", "veintiuno", t)
+    except ImportError:  # sin num2words: tabla fija del episodio 01
+        for k, v in sorted(NUM.items(), key=lambda kv: -len(kv[0])):
+            t = re.sub(rf"\b{k}\b", v, t)
     t = re.sub(r"z", "s", t)
     t = re.sub(r"c([ei])", r"s\1", t)
     t = re.sub(r"\bde prisa\b", "deprisa", t)

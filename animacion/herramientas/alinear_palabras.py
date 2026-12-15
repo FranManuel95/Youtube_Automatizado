@@ -29,14 +29,29 @@ def norm(w: str) -> str:
     w = "".join(c for c in unicodedata.normalize("NFD", w.lower()) if unicodedata.category(c) != "Mn")
     w = re.sub(r"[^a-z0-9]", "", w)
     w = w.replace("z", "s")
+    w = re.sub(r"ientas$", "ientos", w)  # género de las cifras: «cuatrocientas» = «cuatrocientos»
+    w = "veintiuno" if w == "veintiuna" else w
     return re.sub(r"c([ei])", r"s\1", w)
+
+
+def letras(w: str) -> str:
+    """«1928» → «mil novecientos veintiocho» (num2words; si no está, tabla CIFRAS)."""
+    if w in CIFRAS:
+        return CIFRAS[w]
+    if w.isdigit():
+        try:
+            from num2words import num2words
+            return num2words(int(w), lang="es")
+        except ImportError:
+            pass
+    return ""
 
 
 def expandir(palabras: list[tuple[str, float, float]]) -> list[tuple[str, float, float]]:
     """«1919» (una palabra de Whisper) → «mil novecientos diecinueve», repartiendo su tiempo."""
     out = []
     for w, a, b in palabras:
-        trozos = CIFRAS.get(norm(w), "").split() or [w]
+        trozos = letras(norm(w)).split() or [w]
         n = len(trozos)
         for k, t in enumerate(trozos):
             out.append((t, a + (b - a) * k / n, a + (b - a) * (k + 1) / n))

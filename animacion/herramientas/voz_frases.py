@@ -1,6 +1,6 @@
 """Chatterbox por frases, con caché: solo sintetiza las frases nuevas o cambiadas.
 
-Uso: python voz_frases.py FRASES.json REFERENCIA.wav SALIDA_DIR [--cache DIR] [--tempo 1.04]
+Uso: python voz_frases.py FRASES.json REFERENCIA.wav SALIDA_DIR [--cache DIR] [--tempo 1.04] [--compactar 0.6]
 FRASES.json: [[pausa_despues_s, "texto"], ...] o [pausa, "texto", {"toma": 2, "exaggeration": 0.7}]
   toma: otra semilla (otra interpretación de la misma frase); exaggeration: más intención (0.5 = normal).
 --tempo: acelera cada frase con ffmpeg atempo (sin cambiar el tono); los tiempos salen ya ajustados.
@@ -41,6 +41,37 @@ def leer(p: Path) -> np.ndarray:
     return x
 
 
+def compactar(w: np.ndarray, max_hueco: float = 0.7, umbral_db: float = -32.0) -> np.ndarray:
+    """Quita la cola/arranque mudos (respiración, ruido) y acorta los huecos internos a max_hueco s.
+
+    Ventanas de 20 ms; «mudo» = RMS por debajo de umbral_db respecto a la ventana más fuerte.
+    Las pausas dramáticas se escriben en FRASES.json, no las decide el modelo.
+    """
+    v = int(0.02 * SR_SALIDA)
+    n = len(w) // v
+    if n < 3:
+        return w
+    rms = np.sqrt(np.mean(w[: n * v].reshape(n, v) ** 2, axis=1)) + 1e-9
+    voz = 20 * np.log10(rms / rms.max()) > umbral_db
+    idx = np.where(voz)[0]
+    if len(idx) == 0:
+        return w
+    ini, fin = max(0, idx[0] - 2), min(n, idx[-1] + 5)  # 40 ms antes, 100 ms después
+    partes, k, tope = [], ini, int(max_hueco / 0.02)
+    while k < fin:
+        j = k
+        while j < fin and voz[j] == voz[k]:
+            j += 1
+        largo = j - k
+        if not voz[k] and largo > tope:  # hueco largo: conserva los bordes y quita el centro
+            partes.append(w[k * v:(k + tope // 2) * v])
+            partes.append(w[(j - tope // 2) * v:j * v])
+        else:
+            partes.append(w[k * v:j * v])
+        k = j
+    return np.concatenate(partes)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("frases")
@@ -48,6 +79,8 @@ def main() -> None:
     ap.add_argument("salida")
     ap.add_argument("--cache", default=None)
     ap.add_argument("--tempo", type=float, default=1.0)
+    ap.add_argument("--compactar", type=float, default=0.0,
+                    help="acorta huecos internos a N s y quita colas mudas (0 = no tocar)")
     a = ap.parse_args()
     frases = json.loads(Path(a.frases).read_text(encoding="utf-8"))
     out = Path(a.salida)
@@ -80,6 +113,8 @@ def main() -> None:
         else:
             print(f"frase {i + 1}/{len(frases)} caché", flush=True)
         w = leer(p)
+        if a.compactar > 0:
+            w = compactar(w, a.compactar)
         if a.tempo != 1.0:
             w = acelerar(w, a.tempo)
         trozos.append(w * (RMS_OBJETIVO / (np.sqrt(np.mean(w ** 2)) + 1e-9)))

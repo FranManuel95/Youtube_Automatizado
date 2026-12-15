@@ -4,7 +4,7 @@
   "Por la mañana, el ingeniero dijo que la presa era segura."
  ],
  [
-  0.45,
+  0.35,
   "Esa noche, mató a más de cuatrocientas personas."
  ],
  [
@@ -25,7 +25,7 @@
  ],
  [
   0.35,
-  "El ingeniero jefe, Mulholland, la inspecciona… y la declara segura."
+  "El ingeniero jefe, Mulholland, la inspecciona, y la declara segura."
  ],
  [
   0.3,
@@ -33,7 +33,10 @@
  ],
  [
   0.3,
-  "Una ola de veinte metros arrasa el valle hasta el mar."
+  "Una ola de veinte metros arrasa el valle hasta el mar.",
+  {
+   "toma": 1
+  }
  ],
  [
   0.3,
