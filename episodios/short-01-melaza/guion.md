@@ -30,7 +30,7 @@ Fuente de la voz: `frases_mapa.json` (13 frases).
 | 9 | Excusa | La empresa culpó a una bomba anarquista. | corte: bomba con mecha |
 | 10 | Juicio | Pero tras más de cinco años de juicio, la conclusión: estaba mal construido. | corte: bomba tachada, contador de años, tanque agrietado, mazo + «MAL CONSTRUIDO» |
 | 11 | Consecuencia | Por eso Massachusetts empezó a exigir que ingenieros y arquitectos firmaran los cálculos. | corte: plano que se dibuja, firma, «CÁLCULOS FIRMADOS» |
-| 12 | Cierre + bucle | Hoy, ahí hay un parque. Y una placa recuerda la ola que no era de agua. | Langone Park + placa → barrido de melaza que enlaza con el gancho |
+| 12 | Moraleja + bucle | Veintiuna vidas. Por no probar un tanque. | vuelve el «21» del gancho → tanque agrietado con sello SIN PROBAR → barrido de melaza que enlaza con el gancho |
 
 ## Comprobación de datos
 
@@ -43,12 +43,9 @@ Fuente de la voz: `frases_mapa.json` (13 frases).
 | Golpeó la estructura del tren elevado | ✔ piloto |
 | Frío ↑ viscosidad, dificultó rescate (Harvard 2016) | ✔ piloto |
 | Construido en 1915 sin pruebas adecuadas; pintado de marrón por fugas | ✔ piloto |
-| Hoy parque (Langone Park) con placa | ✔ piloto |
 | La empresa culpó a anarquistas (bomba) | ✔ piloto (sec.state.ma.us; History.com) |
 | Juicio > 5 años, 119 demandantes, ≈ 1 M$ (rótulo) | ✔ piloto (sec.state.ma.us; Wikipedia) |
-| Conclusión: mal construido y sin pruebas | ✔ piloto |
+| Conclusión: mal construido y sin pruebas | ✔ piloto · la moraleja «por no probar un tanque» simplifica (el juicio dice mal construido **y** sin probar), pero ambos hechos están verificados y la frase 3 y el sello del juicio ya dan el matiz |
 | Nuevas normas en MA: cálculos firmados por arquitectos/ingenieros | ✔ piloto, confianza media-alta: no se detalla la norma concreta |
-
-La placa en pantalla es ilustrativa: no reproduce el texto real.
 
 Se omite a propósito "12:30" (no está en la tabla del piloto).

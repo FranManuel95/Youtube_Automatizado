@@ -14,7 +14,7 @@ import {FotoArchivo} from './short/FotoArchivo';
 import {GanchoOla, Revelacion} from './short/Gancho';
 import {GuiasZonaSegura, PalabrasShort, SubtitulosPalabra} from './short/Subtitulos';
 import {CorteCalendario, CorteConstruccion, CorteGoteo, CorteInfo, CorteRemaches} from './short/Cortes';
-import {CorteBomba, CorteFirma, CorteFrio, CorteJuicio, OlaFinal, Placa} from './short/CortesFinal';
+import {CorteBomba, CorteFirma, CorteFrio, CorteJuicio, CorteMoraleja, OlaFinal} from './short/CortesFinal';
 
 export type Frase = {i: number; texto: string; inicio: number; fin: number};
 export type LineaTiempoShort = {duracion: number; frases: Frase[]};
@@ -29,7 +29,7 @@ export type PropsShortMapa = {
   palabras?: PalabrasShort; guias?: boolean;
 };
 
-const COLA = 0.5; // segundos tras la última frase (ya incluye la pausa final de la locución)
+const COLA = 1.2; // segundos tras la última frase (ya incluye la pausa final de la locución)
 
 export const duracionShort = (lt: LineaTiempoShort, fps: number) => Math.ceil((lt.duracion + COLA) * fps);
 
@@ -203,8 +203,7 @@ const NorthEnd: React.FC<{lt: LineaTiempoShort; meta: MetaMapa; mapa: string; de
       <Rotulo texto="North End" sub="junto al puerto" op={entre(f, 3, 9) * entre(f, 40, 46, 1, 0)} y={190} />
       <Rotulo texto="Tren elevado" sub="Commercial Street" op={entre(f, rotura + 45, rotura + 55) * entre(f, FIN(7), FIN(7) + 8, 1, 0)} y={190} />
       {/* «21 muertos» va ahora sobre la foto de archivo (FotoArchivo) */}
-      <Rotulo texto="Hoy: Langone Park" sub="North End · Boston" op={entre(f, T(12) + 10, T(12) + 20)} y={190} />
-      <Placa op={entre(f, T(12) + 40, T(12) + 52)} />
+      {/* cierre: ya no hay parque ni placa en pantalla; la frase 12 es la moraleja (CorteMoraleja) */}
 
       <div style={{position: 'absolute', bottom: 34, right: 34, fontFamily: FUENTE_TEXTO, fontSize: 22, color: TINTA, opacity: 0.75}}>
         Mapa: {meta.atribucion}
@@ -275,6 +274,8 @@ export const ShortMapa: React.FC<PropsShortMapa> = ({lt, meta, voz, mapa, palabr
   const tArraso = enPalabra(7, /arras/i, ini(7) + 45);
   const tVias = enPalabra(7, /^v[ií]as/i, ini(7) + 100);
   const tAtrapo = enPalabra(8, /atrap/i, Math.round((ini(8) + fin(8)) / 2));
+  const tProbar = enPalabra(12, /probar/i, ini(12) + 45) - ini(12);
+  const Moraleja: React.FC<{dur: number}> = ({dur}) => <CorteMoraleja dur={dur} tProbar={tProbar} />;
   const fotos = [
     {de: tArraso, a: tVias, src: 'short-01/archivo/panorama.jpg', ancho: 1920, alto: 1528,
       ini: {x: 0.3, y: 0.62, s: 1.0}, fin: {x: 0.62, y: 0.55, s: 1.12}, credito: 'Foto: Boston Public Library · 15-ene-1919'},
@@ -298,6 +299,9 @@ export const ShortMapa: React.FC<PropsShortMapa> = ({lt, meta, voz, mapa, palabr
           <Hoja lado={k % 2 ? -1 : 1} dur={hasta - de}><Corte dur={hasta - de} /></Hoja>
         </Sequence>
       ))}
+      <Sequence from={ini(12) - 2} durationInFrames={durationInFrames - OLA + 6 - (ini(12) - 2)}>
+        <Hoja lado={1} dur={durationInFrames - OLA + 6 - (ini(12) - 2)}><Moraleja dur={durationInFrames - OLA + 6 - (ini(12) - 2)} /></Hoja>
+      </Sequence>
       {fotos.map((x, k) => (
         <Sequence key={`foto${k}`} from={x.de} durationInFrames={x.a - x.de}>
           <FotoArchivo src={x.src} ancho={x.ancho} alto={x.alto} dur={x.a - x.de} de={x.ini} a={x.fin} credito={x.credito} rotulo={x.rotulo} />

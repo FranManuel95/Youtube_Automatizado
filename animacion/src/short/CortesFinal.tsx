@@ -208,3 +208,30 @@ export const OlaFinal: React.FC<{dur: number}> = ({dur}) => {
     </AbsoluteFill>
   );
 };
+
+// ---------------------------------------------------------------- moraleja: «Veintiuna vidas. Por no probar un tanque.»
+// El «21» del gancho vuelve (rima visual) y, con «probar», el tanque agrietado recibe el sello SIN PROBAR.
+export const CorteMoraleja: React.FC<{dur: number; tProbar: number}> = ({dur, tProbar}) => {
+  const f = useCurrentFrame();
+  const u21 = Math.min(1, f / 5);
+  const sube = entre(f, tProbar - 6, tProbar + 6);
+  const opTanque = entre(f, tProbar - 8, tProbar);
+  return (
+    <AbsoluteFill style={{transform: `translateX(${temblorSello(f, tProbar + 4) + (f < 8 ? Math.sin(f * 3) * (8 - f) : 0)}px)`}}>
+      <FondoPapel suelo={1180} />
+      <Lienzo>
+        <g opacity={opTanque}>
+          <TanqueLateral f={f} pintura={1} grieta={1} />
+        </g>
+      </Lienzo>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 520 - 400 * sube, display: 'flex', flexDirection: 'column', alignItems: 'center',
+        transform: `scale(${(3.2 - 1.9 * u21 * u21) * (1 - 0.42 * sube)})`, opacity: Math.min(1, u21 * 2.5)}}>
+        <div style={{fontFamily: FUENTE_TITULO, fontWeight: 900, fontSize: 330, lineHeight: 0.9, color: AMBAR_BRILLO,
+          WebkitTextStroke: `14px ${TINTA}`, paintOrder: 'stroke fill', textShadow: `14px 14px 0 ${AMBAR_OSCURO}`}}>21</div>
+        <div style={{fontFamily: FUENTE_TEXTO, fontWeight: 700, fontSize: 64, color: TINTA, background: PAPEL,
+          padding: '2px 22px', border: `4px solid ${TINTA}`, marginTop: 10, letterSpacing: 4}}>VIDAS</div>
+      </div>
+      <Sello texto="SIN PROBAR" t0={tProbar + 4} f={f} top={860} />
+    </AbsoluteFill>
+  );
+};

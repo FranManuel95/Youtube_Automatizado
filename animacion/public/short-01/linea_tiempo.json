@@ -1,5 +1,5 @@
 {
- "duracion": 59.391,
+ "duracion": 57.26,
  "frases": [
   {
    "i": 0,
@@ -75,9 +75,9 @@
   },
   {
    "i": 12,
-   "texto": "Hoy, ahí hay un parque. Y una placa recuerda la ola que no era de agua.",
-   "inicio": 54.086,
-   "fin": 58.591
+   "texto": "Veintiuna vidas. Por no probar un tanque.",
+   "inicio": 54.486,
+   "fin": 56.96
   }
  ]
 }

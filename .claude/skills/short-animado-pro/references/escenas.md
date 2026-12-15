@@ -19,7 +19,8 @@
 | `CorteBomba` | `short/CortesFinal.tsx` | la versión/excusa de alguien (objeto + mecha encendida) | `dur` |
 | `CorteJuicio` | `short/CortesFinal.tsx` | refutación: tachón, contador de años, prueba, sello del veredicto | `dur` |
 | `CorteFirma` | `short/CortesFinal.tsx` | consecuencia normativa: plano que se dibuja, firma, sello | `dur` |
-| `Placa`, `OlaFinal` | `short/CortesFinal.tsx` | cierre: placa ilustrativa + barrido que enlaza con el gancho (bucle) | `op`, `dur` |
+| `CorteMoraleja` | `short/CortesFinal.tsx` | moraleja: la cifra del gancho vuelve (mismo estilo, relleno ámbar sobre papel) y sube; en la palabra clave entra el tanque y cae el sello SIN PROBAR | `dur`, `tProbar` |
+| `Placa`, `OlaFinal` | `short/CortesFinal.tsx` | placa ilustrativa (ya sin uso en short-01) · barrido final que enlaza con el gancho (bucle) | `op`, `dur` |
 | `Rotulo`, `FondoPapel` | `short/comun.tsx` | tarjeta de texto y fondo grabado | `texto, sub, y, grande` |
 | `FotoArchivo` | `short/FotoArchivo.tsx` | foto real a pantalla completa: flash de magnesio, barrido lento sin bordes, crédito y rótulo opcional | `src, ancho, alto, de, a, credito` |
 | `SubtitulosPalabra` | `short/Subtitulos.tsx` | palabra a palabra (tiempos de `palabras.json`), bloques por pausas, rebote, claves en caja ámbar, zona segura | `frases, palabras` |

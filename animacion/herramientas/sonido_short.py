@@ -186,7 +186,7 @@ def main() -> None:
     F = lt["frases"]
     I = [f["inicio"] for f in F]
     FIN = [f["fin"] for f in F]
-    total = lt["duracion"] + 0.5  # igual que COLA en ShortMapa.tsx
+    total = lt["duracion"] + 1.2  # igual que COLA en ShortMapa.tsx
     N = seg(total)
     rotura = I[7]  # la ola aparece en el mapa al empezar la frase 7
     # cortes explicativos (mismos instantes que ShortMapa.tsx)
@@ -230,7 +230,7 @@ def main() -> None:
     # nuevas normas y cierre: resolución en re mayor que crece
     poner(m, 0.3 * pad(["D3", "F#3", "A3"], I[12] - dsl[2] - dur_juicio * 0.72 + 0.6, ataque=0.8, brillo=1300),
           dsl[2] + dur_juicio * 0.72)
-    poner(m, 0.4 * pad(["D3", "F#3", "A3", "D4"], total - I[12] + 0.3, ataque=0.6, brillo=1800), I[12] - 0.3)
+    poner(m, 0.4 * pad(["D3", "F3", "A3", "D4"], total - I[12] + 0.3, ataque=0.6, brillo=1400), I[12] - 0.3)  # re menor: cierre sombrío
     m = reverb(m, 2.8, 0.35)
     m[-seg(1.0):] *= np.linspace(1, 0, seg(1.0))
 
@@ -306,7 +306,14 @@ def main() -> None:
                 n = seg(0.35)
                 poner(e, 0.5 * filtro(ruido(n), "lowpass", 1800) * env(n, 0.004, 0.12), t)
                 poner(e, 0.25 * remache(), t)
-    poner(e, 0.3 * campana(), I[12] + 1.4)                         # la placa
+    # moraleja: vuelve el «21» del gancho (mismo golpe) y el sello SIN PROBAR en «probar»
+    t_probar = I[12] + 0.55 * (FIN[12] - I[12])
+    if pal.exists():
+        t_probar = next((p["ini"] for p in fr[12]["palabras"] if p["w"].lower().startswith("probar")), t_probar)
+    poner(e, 0.9 * golpe(), I[12] - 2 / 30)                        # «21 VIDAS»
+    poner(e, 0.4 * remache(), I[12] - 2 / 30)
+    poner(e, 0.8 * golpe(), t_probar + 4 / 30)                     # sello SIN PROBAR
+    poner(e, 0.4 * remache(), t_probar + 4 / 30)
     poner(e, 0.55 * rugido_liquido(1.6), total - 0.8 - 0.4)        # ola final que enlaza con el gancho
 
     sal.mkdir(parents=True, exist_ok=True)

@@ -19,6 +19,14 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
   bucle**. Antes de recortar un guion largo, comprobar que no se pierde el
   remate → SKILL.md "Estructura narrativa", rúbrica #11.
 
+- **2026-12 · short-01 v7** — *"no me acaba de gustar el final, lo de la placa
+  de la ola que no era de agua"* → repetir literalmente la frase del gancho
+  para forzar el bucle suena a truco y diluye el remate tras la consecuencia →
+  **última frase = moraleja rotunda y corta (cifra + causa); el bucle se hace
+  con la imagen** (vuelve el «21» del gancho con el mismo estilo y la ola
+  barre a la pantalla inicial). Dejar 0,7 s de silencio antes de la moraleja y
+  ≥ 1 s de cola tras ella para que el último sello se lea.
+
 ## Dinamismo
 
 - **2026-12 · short-01 v2** — *"me gustaría que hubiera más escenas o cosas
