@@ -188,7 +188,10 @@ def main() -> None:
     FIN = [f["fin"] for f in F]
     total = lt["duracion"] + 1.2
     N = seg(total)
-    rotura = I[4] + 0.4  # coincide con la mancha de melaza en la animación
+    rotura = I[7]  # la ola aparece en el mapa al empezar la frase 7
+    # cortes explicativos (mismos instantes que ShortMapa.tsx)
+    c = [(I[2] + FIN[2]) / 2 - 0.2] + [I[k] - 4 / 30 for k in (3, 4, 5, 6)]
+    dur_corte = [c[1] - c[0], c[2] - c[1], c[3] - c[2], c[4] - c[3], rotura - c[4]]
 
     # ------------------------------------------------ música
     m = np.zeros(N)
@@ -204,19 +207,20 @@ def main() -> None:
         poner(m, 0.35 * pad(acordes[k % 4], d + 0.6, ataque=1.0), t)
         t += 4.0
         k += 1
-    # latido que se acelera desde la fecha hasta la rotura
-    t = I[2]
-    while t < rotura - 0.4:
-        frac = (t - I[2]) / max(1, rotura - I[2])
-        poner(m, 0.55 * latido(), t)
-        t += 60 / (68 + 52 * frac)
+    # latido que se acelera desde la fecha y se corta justo antes de los remaches
+    primer_remache = c[4] + 26 / 30
+    t = I[5]
+    while t < primer_remache - 0.35:
+        frac = (t - I[5]) / max(1, primer_remache - I[5])
+        poner(m, 0.6 * latido(), t)
+        t += 60 / (70 + 70 * frac)
     # tras la rotura: cuerdas en trémolo, tensas (Dm con 6ª menor)
-    poner(m, 0.4 * pad(["D3", "F3", "Bb3"], FIN[6] - rotura + 1, ataque=0.4, brillo=1800, tremolo=7), rotura)
-    poner(m, 0.3 * pad(["Bb1", "Bb2"], FIN[6] - rotura + 1, ataque=0.6, brillo=500), rotura)
-    # causa: más contenido
-    poner(m, 0.3 * pad(["G2", "Bb2", "D3"], FIN[7] - I[7] + 0.8, ataque=1.0, brillo=900), I[7] - 0.3)
+    poner(m, 0.4 * pad(["D3", "F3", "Bb3"], FIN[7] - rotura + 1, ataque=0.4, brillo=1800, tremolo=7), rotura)
+    poner(m, 0.3 * pad(["Bb1", "Bb2"], FIN[7] - rotura + 1, ataque=0.6, brillo=500), rotura)
+    # melaza espesa: más contenido
+    poner(m, 0.3 * pad(["G2", "Bb2", "D3"], FIN[8] - I[8] + 0.8, ataque=1.0, brillo=900), I[8] - 0.3)
     # cierre: resolución en re mayor
-    poner(m, 0.38 * pad(["D3", "F#3", "A3", "D4"], total - I[8] + 0.2, ataque=1.2, brillo=1600), I[8] - 0.3)
+    poner(m, 0.38 * pad(["D3", "F#3", "A3", "D4"], total - I[9] + 0.2, ataque=1.2, brillo=1600), I[9] - 0.3)
     m = reverb(m, 2.8, 0.35)
     m[-seg(1.0):] *= np.linspace(1, 0, seg(1.0))
 
@@ -228,20 +232,34 @@ def main() -> None:
     poner(e, 0.6 * zumbido(0.7), I[2] - 0.45)                      # transición al North End
     poner(e, 0.5 * papel(0.6), I[2] - 0.1)
     poner(e, 0.12 * ambiente_puerto(total - I[2]), I[2])           # puerto de fondo
-    for k, dt in enumerate((0.0, 0.07, 0.15, 0.21, 0.3, 0.36)):    # remaches
-        poner(e, (0.8 - 0.05 * k) * remache(), I[4] + dt)
+    for t0 in c:                                                   # cada hoja que entra
+        poner(e, 0.45 * zumbido(0.5), t0 - 0.1)
+        poner(e, 0.35 * papel(0.4), t0 + 0.05)
+    # construcción: un remache por fila de chapa + golpe del sello «SIN PROBAR»
+    for k in range(5):
+        poner(e, 0.4 * remache(), c[1] + 2 / 30 + (k + 0.8) * dur_corte[1] * 0.55 / 5)
+    poner(e, 0.7 * golpe(), c[1] + dur_corte[1] * 0.66 + 0.2)
+    # fugas: gotas y pasada del rodillo
+    t = c[2] + 0.3
+    while t < c[2] + dur_corte[2] * 0.5:
+        poner(e, 0.4 * gota(), t)
+        t += 0.32 + rng.random() * 0.2
+    poner(e, 0.35 * zumbido(dur_corte[2] * 0.38), c[2] + dur_corte[2] * 0.5)
+    # calendario: hojas que pasan
+    for k in range(14):
+        poner(e, 0.18 * papel(0.12), c[3] + k * 1.7 / 30)
+    # remaches que saltan como disparos + grieta
+    for k in range(10):
+        poner(e, (0.85 - 0.03 * k) * remache(), primer_remache + k * 4 / 30)
+    poner(e, 0.5 * chirrido_hierro(0.8), c[4] + 70 / 30)
     poner(e, 1.0 * golpe(), rotura)                                # rotura
-    poner(e, 0.75 * rugido_liquido(FIN[5] - rotura + 2.5), rotura)  # ola de melaza
-    poner(e, 0.45 * chirrido_hierro(1.9), FIN[5] - 1.9)            # el elevado se dobla
-    t = I[6] + 0.3
-    while t < FIN[6]:                                              # melaza espesa
+    poner(e, 0.75 * rugido_liquido(FIN[7] - rotura + 2.5), rotura)  # ola de melaza
+    poner(e, 0.45 * chirrido_hierro(1.9), FIN[7] - 1.9)            # el elevado se dobla
+    t = I[8] + 0.3
+    while t < FIN[8]:                                              # melaza espesa
         poner(e, 0.25 * burbuja(), t)
         t += 0.55 + rng.random() * 0.6
-    t = I[7] + 0.45
-    while t < FIN[7]:                                              # goteo del tanque
-        poner(e, 0.35 * gota(), t)
-        t += 1.3
-    poner(e, 0.3 * campana(), I[8] + 0.8)                          # cierre en el parque
+    poner(e, 0.3 * campana(), I[9] + 0.8)                          # cierre en el parque
 
     sal.mkdir(parents=True, exist_ok=True)
     for nombre, x, ancho in (("musica.wav", m, 0.25), ("efectos.wav", e, 0.1)):

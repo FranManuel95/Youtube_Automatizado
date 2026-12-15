@@ -1,5 +1,5 @@
 {
- "duracion": 48.819,
+ "duracion": 49.327,
  "frases": [
   {
    "i": 0,
@@ -15,45 +15,51 @@
   },
   {
    "i": 2,
-   "texto": "Quince de enero. Un mediodía templado, raro en pleno invierno.",
+   "texto": "En el North End, junto al puerto, había un tanque de quince metros con casi nueve millones de litros de melaza.",
    "inicio": 6.598,
-   "fin": 10.886
+   "fin": 12.827
   },
   {
    "i": 3,
-   "texto": "Aquí, en el North End, junto al puerto, un tanque de quince metros guardaba casi nueve millones de litros de melaza.",
-   "inicio": 11.236,
-   "fin": 18.105
+   "texto": "Lo construyeron deprisa, en mil novecientos quince, y sin probarlo bien.",
+   "inicio": 13.277,
+   "fin": 18.013
   },
   {
    "i": 4,
-   "texto": "Y de repente, los remaches saltaron como disparos.",
-   "inicio": 18.555,
-   "fin": 22.075
+   "texto": "Goteaba tanto que lo pintaron de marrón para disimularlo.",
+   "inicio": 18.413,
+   "fin": 21.315
   },
   {
    "i": 5,
-   "texto": "Una ola marrón de varios metros arrasó calles, casas, y hasta las vías del tren elevado.",
-   "inicio": 22.575,
-   "fin": 27.802
+   "texto": "Quince de enero. Un mediodía templado, raro en pleno invierno.",
+   "inicio": 21.865,
+   "fin": 26.153
   },
   {
    "i": 6,
-   "texto": "Lo peor vino después: al enfriarse, la melaza se volvió aún más espesa. Y atrapó a víctimas y rescatadores.",
-   "inicio": 28.252,
-   "fin": 36.167
+   "texto": "Y de repente, los remaches saltaron como disparos.",
+   "inicio": 26.553,
+   "fin": 30.073
   },
   {
    "i": 7,
-   "texto": "¿El tanque? Construido deprisa y sin probarlo bien. Goteaba tanto que lo pintaron de marrón para disimularlo.",
-   "inicio": 36.617,
-   "fin": 43.657
+   "texto": "Una ola marrón de varios metros arrasó calles, casas, y hasta las vías del tren elevado.",
+   "inicio": 30.573,
+   "fin": 35.8
   },
   {
    "i": 8,
+   "texto": "Lo peor vino después: al enfriarse, la melaza se volvió aún más espesa. Y atrapó a víctimas y rescatadores.",
+   "inicio": 36.25,
+   "fin": 44.165
+  },
+  {
+   "i": 9,
    "texto": "Hoy, en ese lugar, hay un parque. Y una pequeña placa.",
-   "inicio": 44.107,
-   "fin": 47.819
+   "inicio": 44.615,
+   "fin": 48.327
   }
  ]
 }
