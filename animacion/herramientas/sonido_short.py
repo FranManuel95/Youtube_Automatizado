@@ -1,0 +1,257 @@
+"""Música y efectos sintetizados (100 % propios, sin licencias) sincronizados con linea_tiempo.json.
+
+Uso: python sonido_short.py linea_tiempo.json SALIDA_DIR
+Genera musica.wav y efectos.wav (48 kHz, estéreo). La mezcla con la voz se hace con ffmpeg.
+Pensado para el Short 01 (melaza): frase 0 gancho, 1 «no era de agua», 2 fecha, 3 tanque,
+4 remaches/rotura, 5 ola, 6 espesa, 7 causa (goteo), 8 cierre (parque).
+"""
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+from scipy import signal
+
+SR = 48_000
+rng = np.random.default_rng(1919)
+
+
+def seg(n: float) -> int:
+    return int(n * SR)
+
+
+def env(n: int, a: float, d: float, curva: float = 4.0) -> np.ndarray:
+    """Ataque lineal + caída exponencial."""
+    t = np.arange(n) / SR
+    e = np.minimum(1, t / max(a, 1e-4)) * np.exp(-curva * np.maximum(0, t - a) / max(d, 1e-4))
+    return e
+
+
+def filtro(x: np.ndarray, tipo: str, f, orden: int = 4) -> np.ndarray:
+    sos = signal.butter(orden, f, btype=tipo, fs=SR, output="sos")
+    return signal.sosfilt(sos, x)
+
+
+def ruido(n: int, color: str = "blanco") -> np.ndarray:
+    x = rng.standard_normal(n)
+    if color == "marron":
+        x = np.cumsum(x)
+        x = filtro(x - np.convolve(x, np.ones(4800) / 4800, mode="same"), "highpass", 20, 2)
+    return x / (np.max(np.abs(x)) + 1e-9)
+
+
+def sierra(f: float, n: int, armonicos: int = 18) -> np.ndarray:
+    t = np.arange(n) / SR
+    return sum(np.sin(2 * np.pi * f * k * t) / k for k in range(1, armonicos + 1) if f * k < 9000)
+
+
+def reverb(x: np.ndarray, cola: float = 2.4, mezcla: float = 0.3) -> np.ndarray:
+    n = seg(cola)
+    ir = ruido(n) * np.exp(-6 * np.arange(n) / n)
+    ir = filtro(ir, "lowpass", 5000, 2)
+    w = signal.fftconvolve(x, ir)[: len(x)]
+    w /= np.max(np.abs(w)) + 1e-9
+    return x * (1 - mezcla) + w * mezcla * np.max(np.abs(x))
+
+
+def poner(pista: np.ndarray, sonido: np.ndarray, t: float, g: float = 1.0) -> None:
+    i = seg(t)
+    if i >= len(pista):
+        return
+    j = min(len(pista), i + len(sonido))
+    pista[i:j] += sonido[: j - i] * g
+
+
+NOTA = {"D1": 36.71, "D2": 73.42, "A1": 55.0, "F2": 87.31, "A2": 110.0, "Bb1": 58.27, "Bb2": 116.54,
+        "G1": 49.0, "G2": 98.0, "C3": 130.81, "D3": 146.83, "E3": 164.81, "F3": 174.61, "F#3": 185.0,
+        "G3": 196.0, "A3": 220.0, "Bb3": 233.08, "C#3": 138.59, "D4": 293.66, "F4": 349.23, "A4": 440.0}
+
+
+def pad(notas: list[str], dur: float, ataque: float = 1.2, brillo: float = 1400, tremolo: float = 0) -> np.ndarray:
+    n = seg(dur)
+    x = np.zeros(n)
+    for nota in notas:
+        for det in (-0.12, 0.0, 0.13):  # tres osciladores desafinados = cuerda sintética
+            x += sierra(NOTA[nota] * 2 ** (det / 12), n)
+    x = filtro(x, "lowpass", brillo, 2)
+    t = np.arange(n) / SR
+    e = np.minimum(1, t / ataque) * np.minimum(1, (dur - t) / 0.8).clip(0, 1)
+    if tremolo:
+        e *= 0.75 + 0.25 * np.sin(2 * np.pi * tremolo * t)
+    return x / (np.max(np.abs(x)) + 1e-9) * e
+
+
+def latido(f0: float = 85, f1: float = 42) -> np.ndarray:
+    n = seg(0.45)
+    t = np.arange(n) / SR
+    fr = f1 + (f0 - f1) * np.exp(-t * 30)
+    return np.sin(2 * np.pi * np.cumsum(fr) / SR) * env(n, 0.003, 0.25)
+
+
+def golpe() -> np.ndarray:  # explosión grave
+    n = seg(2.2)
+    t = np.arange(n) / SR
+    fr = 28 + 70 * np.exp(-t * 9)
+    cuerpo = np.sin(2 * np.pi * np.cumsum(fr) / SR) * env(n, 0.004, 1.2, 3)
+    grano = filtro(ruido(n), "lowpass", 900) * env(n, 0.002, 0.5, 6)
+    return cuerpo + 0.6 * grano
+
+
+def remache() -> np.ndarray:  # chasquido metálico tipo disparo
+    n = seg(0.35)
+    click = filtro(ruido(n), "highpass", 1800) * env(n, 0.0005, 0.03, 8)
+    t = np.arange(n) / SR
+    anillo = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((1180, 1), (2730, 0.6), (4310, 0.4), (6020, 0.25)))
+    return click + 0.35 * anillo * env(n, 0.0005, 0.12, 7)
+
+
+def rugido_liquido(dur: float) -> np.ndarray:
+    n = seg(dur)
+    t = np.arange(n) / SR
+    x = filtro(ruido(n, "marron"), "lowpass", 420) + 0.3 * filtro(ruido(n), "bandpass", [180, 900], 2)
+    oleaje = 0.7 + 0.3 * np.sin(2 * np.pi * 0.6 * t) * np.sin(2 * np.pi * 0.17 * t + 1)
+    e = np.minimum(1, t / 0.35) * np.minimum(1, (dur - t) / 2.5).clip(0, 1)
+    return x / (np.max(np.abs(x)) + 1e-9) * oleaje * e
+
+
+def chirrido_hierro(dur: float = 1.8) -> np.ndarray:
+    n = seg(dur)
+    t = np.arange(n) / SR
+    f = 95 + 25 * np.sin(2 * np.pi * 0.9 * t) + 12 * np.cumsum(rng.standard_normal(n)) / np.sqrt(SR) * 4
+    x = np.zeros(n)
+    fase = 2 * np.pi * np.cumsum(f) / SR
+    for k in range(1, 30):
+        x += np.sin(k * fase) / k
+    x = filtro(x, "bandpass", [250, 2200], 2)
+    return x / (np.max(np.abs(x)) + 1e-9) * env(n, 0.25, dur, 1.5)
+
+
+def burbuja() -> np.ndarray:
+    n = seg(0.12)
+    t = np.arange(n) / SR
+    f = 140 + 260 * (t / 0.12) ** 1.5
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.005, 0.06, 5)
+
+
+def gota() -> np.ndarray:
+    n = seg(0.25)
+    t = np.arange(n) / SR
+    f = 700 + 1300 * np.minimum(1, t / 0.03)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.002, 0.09, 6)
+
+
+def zumbido(dur: float = 0.7) -> np.ndarray:  # whoosh de transición
+    n = seg(dur)
+    x = ruido(n)
+    out = np.zeros(n)
+    bloques = 24
+    for b in range(bloques):
+        i0, i1 = b * n // bloques, (b + 1) * n // bloques
+        fc = 300 * (12 ** (b / (bloques - 1)))
+        out[i0:i1] = filtro(x, "bandpass", [fc * 0.7, min(fc * 1.4, 20000)], 2)[i0:i1]
+    t = np.linspace(0, 1, n)
+    return out * np.sin(np.pi * t) ** 2
+
+
+def papel(dur: float = 0.5) -> np.ndarray:
+    n = seg(dur)
+    x = filtro(ruido(n), "bandpass", [1500, 7000], 2)
+    x *= (rng.random(n) > 0.985) * 3 + 0.25
+    return x * env(n, 0.02, dur, 3)
+
+
+def campana() -> np.ndarray:
+    n = seg(4)
+    t = np.arange(n) / SR
+    f0 = 587.33
+    x = sum(np.sin(2 * np.pi * f0 * r * t) * a * np.exp(-t * (1.2 + r)) for r, a in
+            ((1, 1), (2.0, 0.5), (2.76, 0.35), (5.4, 0.15)))
+    return x * np.minimum(1, t / 0.003)
+
+
+def ambiente_puerto(dur: float) -> np.ndarray:
+    n = seg(dur)
+    t = np.arange(n) / SR
+    viento = filtro(ruido(n), "lowpass", 600) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.11 * t))
+    agua = filtro(ruido(n), "bandpass", [200, 1200], 2) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.45 * t) ** 8)
+    x = viento + 0.5 * agua
+    return x / (np.max(np.abs(x)) + 1e-9) * np.minimum(1, t / 1.5)
+
+
+def main() -> None:
+    lt = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    sal = Path(sys.argv[2])
+    F = lt["frases"]
+    I = [f["inicio"] for f in F]
+    FIN = [f["fin"] for f in F]
+    total = lt["duracion"] + 1.2
+    N = seg(total)
+    rotura = I[4] + 0.4  # coincide con la mancha de melaza en la animación
+
+    # ------------------------------------------------ música
+    m = np.zeros(N)
+    # dron grave de re durante todo el vídeo salvo el silencio previo a la rotura
+    dron = pad(["D1", "D2"], total, ataque=2.5, brillo=300)
+    dron[seg(rotura - 0.35): seg(rotura)] *= np.linspace(1, 0, seg(rotura) - seg(rotura - 0.35))
+    m += 0.5 * dron
+    # progresión menor hasta la rotura (Dm · Bb · Gm · A)
+    acordes = [["D3", "F3", "A3"], ["Bb2", "D3", "F3"], ["G2", "Bb2", "D3"], ["A2", "C#3", "E3"]]
+    t, k = 0.0, 0
+    while t < rotura - 0.4:
+        d = min(4.0, rotura - 0.4 - t)
+        poner(m, 0.35 * pad(acordes[k % 4], d + 0.6, ataque=1.0), t)
+        t += 4.0
+        k += 1
+    # latido que se acelera desde la fecha hasta la rotura
+    t = I[2]
+    while t < rotura - 0.4:
+        frac = (t - I[2]) / max(1, rotura - I[2])
+        poner(m, 0.55 * latido(), t)
+        t += 60 / (68 + 52 * frac)
+    # tras la rotura: cuerdas en trémolo, tensas (Dm con 6ª menor)
+    poner(m, 0.4 * pad(["D3", "F3", "Bb3"], FIN[6] - rotura + 1, ataque=0.4, brillo=1800, tremolo=7), rotura)
+    poner(m, 0.3 * pad(["Bb1", "Bb2"], FIN[6] - rotura + 1, ataque=0.6, brillo=500), rotura)
+    # causa: más contenido
+    poner(m, 0.3 * pad(["G2", "Bb2", "D3"], FIN[7] - I[7] + 0.8, ataque=1.0, brillo=900), I[7] - 0.3)
+    # cierre: resolución en re mayor
+    poner(m, 0.38 * pad(["D3", "F#3", "A3", "D4"], total - I[8] + 0.2, ataque=1.2, brillo=1600), I[8] - 0.3)
+    m = reverb(m, 2.8, 0.35)
+    m[-seg(1.0):] *= np.linspace(1, 0, seg(1.0))
+
+    # ------------------------------------------------ efectos
+    e = np.zeros(N)
+    poner(e, 0.9 * golpe(), 0.05)                                  # gancho: impacto
+    poner(e, 0.45 * rugido_liquido(I[1] - 0.1), 0.05)              # y la ola de la ilustración
+    poner(e, 0.6 * zumbido(0.7), I[1] - 0.45)                      # transición a EE. UU.
+    poner(e, 0.6 * zumbido(0.7), I[2] - 0.45)                      # transición al North End
+    poner(e, 0.5 * papel(0.6), I[2] - 0.1)
+    poner(e, 0.12 * ambiente_puerto(total - I[2]), I[2])           # puerto de fondo
+    for k, dt in enumerate((0.0, 0.07, 0.15, 0.21, 0.3, 0.36)):    # remaches
+        poner(e, (0.8 - 0.05 * k) * remache(), I[4] + dt)
+    poner(e, 1.0 * golpe(), rotura)                                # rotura
+    poner(e, 0.75 * rugido_liquido(FIN[5] - rotura + 2.5), rotura)  # ola de melaza
+    poner(e, 0.45 * chirrido_hierro(1.9), FIN[5] - 1.9)            # el elevado se dobla
+    t = I[6] + 0.3
+    while t < FIN[6]:                                              # melaza espesa
+        poner(e, 0.25 * burbuja(), t)
+        t += 0.55 + rng.random() * 0.6
+    t = I[7] + 0.45
+    while t < FIN[7]:                                              # goteo del tanque
+        poner(e, 0.35 * gota(), t)
+        t += 1.3
+    poner(e, 0.3 * campana(), I[8] + 0.8)                          # cierre en el parque
+
+    sal.mkdir(parents=True, exist_ok=True)
+    for nombre, x, ancho in (("musica.wav", m, 0.25), ("efectos.wav", e, 0.1)):
+        x = x / (np.max(np.abs(x)) + 1e-9) * 0.89
+        # estéreo: pequeño desfase entre canales para dar amplitud
+        d = int(0.012 * SR * ancho * 4)
+        izq, der = x, np.concatenate([np.zeros(d), x[:-d]]) if d else x
+        sf.write(sal / nombre, np.stack([izq, der], 1).astype(np.float32), SR)
+    print("ok", round(total, 1), "s")
+
+
+if __name__ == "__main__":
+    main()

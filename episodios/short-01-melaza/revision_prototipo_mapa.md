@@ -20,6 +20,6 @@ Render: composición `Short01Mapa` (Remotion), 1080×1920, 50 s, coste 0 €.
 - [ ] La ilustración de gancho muestra dos tanques: regenerar con uno solo.
 
 ## Pendiente de producción
-- Música (YouTube Audio Library) y efectos (remaches, rugido líquido).
+- [x] Música original y efectos sintetizados (`sonido_short.py` + `mezclar_short.sh`). Opcional: sustituir la música por una pista de YouTube Audio Library.
 - Alinear subtítulos con WhisperX (ahora el reparto por palabra es estimado).
 - Revisión humana documentada (HumanReviewLog) antes de publicar.
