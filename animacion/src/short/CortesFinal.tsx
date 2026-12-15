@@ -8,11 +8,11 @@ import {
   AMBAR, AMBAR_BRILLO, AMBAR_OSCURO, FondoPapel, H, PAPEL, Rotulo, TINTA, TINTA_SUAVE, W, entre,
 } from './comun';
 
-const Lienzo: React.FC<{children: React.ReactNode}> = ({children}) => (
+export const Lienzo: React.FC<{children: React.ReactNode}> = ({children}) => (
   <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0}}>{children}</svg>
 );
 
-const Sello: React.FC<{texto: string; t0: number; f: number; top: number; giro?: number; tam?: number}> = ({texto, t0, f, top, giro = -11, tam = 96}) => {
+export const Sello: React.FC<{texto: string; t0: number; f: number; top: number; giro?: number; tam?: number}> = ({texto, t0, f, top, giro = -11, tam = 96}) => {
   if (f < t0) return null;
   const s = Math.min(1, ((f - t0) / 6) ** 2);
   return (
@@ -23,7 +23,7 @@ const Sello: React.FC<{texto: string; t0: number; f: number; top: number; giro?:
     </div>
   );
 };
-const temblorSello = (f: number, t0: number) => (f >= t0 + 6 && f < t0 + 14 ? Math.sin(f * 3) * 8 : 0);
+export const temblorSello = (f: number, t0: number) => (f >= t0 + 6 && f < t0 + 14 ? Math.sin(f * 3) * 8 : 0);
 
 // ---------------------------------------------------------------- el frío: la melaza se espesa
 export const CorteFrio: React.FC<{dur: number}> = ({dur}) => {
@@ -132,7 +132,10 @@ export const CorteJuicio: React.FC<{dur: number}> = ({dur}) => {
 };
 
 // ---------------------------------------------------------------- las nuevas normas: cálculos firmados
-export const CorteFirma: React.FC<{dur: number}> = ({dur}) => {
+export const CorteFirma: React.FC<{
+  dur: number; rotulo?: string; sub?: string; sello?: string; plano?: 'tanque' | 'presa'; firmante?: string; fondo?: string;
+}> = ({dur, fondo, rotulo = 'Nuevas normas', sub = 'Massachusetts', sello = 'CÁLCULOS FIRMADOS', plano = 'tanque',
+  firmante = 'ingeniero / arquitecto'}) => {
   const f = useCurrentFrame();
   const traza = entre(f, 0, dur * 0.45);
   const firma = entre(f, dur * 0.5, dur * 0.72);
@@ -140,7 +143,7 @@ export const CorteFirma: React.FC<{dur: number}> = ({dur}) => {
   const AZUL = '#E9DFC6';
   return (
     <AbsoluteFill style={{transform: `translateX(${temblorSello(f, tSello)}px)`}}>
-      <FondoPapel suelo={H} />
+      {fondo ? <AbsoluteFill style={{background: fondo}} /> : <FondoPapel suelo={H} />}
       <div style={{position: 'absolute', left: 90, top: 350, width: 900, height: 1100, background: AZUL, border: `6px solid ${TINTA}`,
         boxShadow: `14px 14px 0 ${TINTA}`, transformOrigin: '50% 0', transform: `scale(0.8) rotate(${-2 + 2 * entre(f, 0, 12)}deg)`}}>
         <svg width={900} height={1100}>
@@ -149,10 +152,22 @@ export const CorteFirma: React.FC<{dur: number}> = ({dur}) => {
           {Array.from({length: 18}, (_, k) => <line key={k} x1={k * 50} y1={0} x2={k * 50} y2={1100} stroke={TINTA_SUAVE} strokeWidth={1} opacity={0.25} />)}
           {/* plano del tanque: alzado + planta, dibujados poco a poco */}
           <g fill="none" stroke={TINTA} strokeWidth={5} strokeDasharray={`${traza * 2600} 2600`}>
-            <path d="M120,520 L120,260 L450,260 L450,520 Z M120,260 L285,200 L450,260" />
-            <path d="M120,312 L450,312 M120,364 L450,364 M120,416 L450,416 M120,468 L450,468" />
-            <circle cx={680} cy={390} r={130} />
-            <circle cx={680} cy={390} r={95} strokeDasharray="10 10" />
+            {plano === 'tanque' ? (
+              <>
+                <path d="M120,520 L120,260 L450,260 L450,520 Z M120,260 L285,200 L450,260" />
+                <path d="M120,312 L450,312 M120,364 L450,364 M120,416 L450,416 M120,468 L450,468" />
+                <circle cx={680} cy={390} r={130} />
+                <circle cx={680} cy={390} r={95} strokeDasharray="10 10" />
+              </>
+            ) : (
+              <>
+                {/* alzado de la presa curva entre laderas + sección transversal escalonada */}
+                <path d="M90,520 L170,250 L450,250 L520,520 Z" />
+                <path d="M170,250 Q305,300 450,250 M140,330 Q305,385 480,330 M115,410 Q305,470 500,410" />
+                <path d="M600,520 L600,230 L640,230 L650,290 L690,350 L730,410 L780,470 L830,520 Z" />
+                <path d="M600,300 L660,300 M600,380 L705,380 M600,460 L760,460" strokeDasharray="8 8" />
+              </>
+            )}
           </g>
           <g stroke={AMBAR} strokeWidth={4} opacity={traza}>
             <line x1={490} y1={260} x2={490} y2={520} /><line x1={480} y1={260} x2={500} y2={260} /><line x1={480} y1={520} x2={500} y2={520} />
@@ -167,11 +182,11 @@ export const CorteFirma: React.FC<{dur: number}> = ({dur}) => {
           <line x1={480} y1={1010} x2={830} y2={1010} stroke={TINTA} strokeWidth={3} />
           <path d="M500,990 c20,-60 40,-60 30,0 c-8,40 30,-70 50,-30 c14,26 20,-36 44,-20 c22,16 6,40 34,10 c20,-22 30,-10 50,-14 c30,-6 50,-30 80,-20"
             fill="none" stroke={TINTA} strokeWidth={6} strokeLinecap="round" strokeDasharray={`${firma * 700} 700`} />
-          <text x={480} y={1050} fontFamily={FUENTE_TEXTO} fontSize={28} fill={TINTA_SUAVE} fontStyle="italic">ingeniero / arquitecto</text>
+          <text x={480} y={1050} fontFamily={FUENTE_TEXTO} fontSize={28} fill={TINTA_SUAVE} fontStyle="italic">{firmante}</text>
         </svg>
       </div>
-      <Rotulo texto="Nuevas normas" sub="Massachusetts" op={entre(f, 0, 8)} y={170} />
-      <Sello texto="CÁLCULOS FIRMADOS" t0={tSello} f={f} top={1000} giro={-8} tam={76} />
+      <Rotulo texto={rotulo} sub={sub} op={entre(f, 0, 8)} y={170} />
+      <Sello texto={sello} t0={tSello} f={f} top={1000} giro={-8} tam={76} />
     </AbsoluteFill>
   );
 };
@@ -191,7 +206,9 @@ export const Placa: React.FC<{op: number}> = ({op}) => (
 );
 
 // barrido de melaza al final: el último fotograma se parece al primero (la ola del gancho) → el bucle enlaza
-export const OlaFinal: React.FC<{dur: number}> = ({dur}) => {
+export const OlaFinal: React.FC<{dur: number; color?: string; borde?: string; brillo?: string}> = ({
+  dur, color = AMBAR, borde = AMBAR_OSCURO, brillo = AMBAR_BRILLO,
+}) => {
   const f = useCurrentFrame();
   const u = entre(f, 0, dur);
   const x = -300 + u * (W + 600);
@@ -202,8 +219,8 @@ export const OlaFinal: React.FC<{dur: number}> = ({dur}) => {
   return (
     <AbsoluteFill>
       <svg width={W} height={H}>
-        <path d={`M-10,0 ${cresta} L-10,${H} Z`} fill={AMBAR} stroke={AMBAR_OSCURO} strokeWidth={14} />
-        <path d={`M-10,0 ${cresta} L-10,${H} Z`} fill="none" stroke={AMBAR_BRILLO} strokeWidth={6} transform="translate(-60 0)" opacity={0.6} />
+        <path d={`M-10,0 ${cresta} L-10,${H} Z`} fill={color} stroke={borde} strokeWidth={14} />
+        <path d={`M-10,0 ${cresta} L-10,${H} Z`} fill="none" stroke={brillo} strokeWidth={6} transform="translate(-60 0)" opacity={0.6} />
       </svg>
     </AbsoluteFill>
   );
@@ -211,7 +228,11 @@ export const OlaFinal: React.FC<{dur: number}> = ({dur}) => {
 
 // ---------------------------------------------------------------- moraleja: «Veintiuna vidas. Por no probar un tanque.»
 // El «21» del gancho vuelve (rima visual) y, con «probar», el tanque agrietado recibe el sello SIN PROBAR.
-export const CorteMoraleja: React.FC<{dur: number; tProbar: number}> = ({dur, tProbar}) => {
+export const CorteMoraleja: React.FC<{
+  dur: number; tProbar: number; cifra?: string; etiqueta?: string; sello?: string; tamSello?: number;
+  objeto?: (f: number) => React.ReactNode;
+}> = ({dur, tProbar, cifra = '21', etiqueta = 'VIDAS', sello = 'SIN PROBAR', tamSello = 96,
+  objeto = (f) => <TanqueLateral f={f} pintura={1} grieta={1} />}) => {
   const f = useCurrentFrame();
   const u21 = Math.min(1, f / 5);
   const sube = entre(f, tProbar - 6, tProbar + 6);
@@ -220,18 +241,16 @@ export const CorteMoraleja: React.FC<{dur: number; tProbar: number}> = ({dur, tP
     <AbsoluteFill style={{transform: `translateX(${temblorSello(f, tProbar + 4) + (f < 8 ? Math.sin(f * 3) * (8 - f) : 0)}px)`}}>
       <FondoPapel suelo={1180} />
       <Lienzo>
-        <g opacity={opTanque}>
-          <TanqueLateral f={f} pintura={1} grieta={1} />
-        </g>
+        <g opacity={opTanque}>{objeto(f)}</g>
       </Lienzo>
       <div style={{position: 'absolute', left: 0, right: 0, top: 520 - 400 * sube, display: 'flex', flexDirection: 'column', alignItems: 'center',
         transform: `scale(${(3.2 - 1.9 * u21 * u21) * (1 - 0.42 * sube)})`, opacity: Math.min(1, u21 * 2.5)}}>
         <div style={{fontFamily: FUENTE_TITULO, fontWeight: 900, fontSize: 330, lineHeight: 0.9, color: AMBAR_BRILLO,
-          WebkitTextStroke: `14px ${TINTA}`, paintOrder: 'stroke fill', textShadow: `14px 14px 0 ${AMBAR_OSCURO}`}}>21</div>
+          WebkitTextStroke: `14px ${TINTA}`, paintOrder: 'stroke fill', textShadow: `14px 14px 0 ${AMBAR_OSCURO}`}}>{cifra}</div>
         <div style={{fontFamily: FUENTE_TEXTO, fontWeight: 700, fontSize: 64, color: TINTA, background: PAPEL,
-          padding: '2px 22px', border: `4px solid ${TINTA}`, marginTop: 10, letterSpacing: 4}}>VIDAS</div>
+          padding: '2px 22px', border: `4px solid ${TINTA}`, marginTop: 10, letterSpacing: 4}}>{etiqueta}</div>
       </div>
-      <Sello texto="SIN PROBAR" t0={tProbar + 4} f={f} top={860} />
+      <Sello texto={sello} t0={tProbar + 4} f={f} top={860} tam={tamSello} />
     </AbsoluteFill>
   );
 };

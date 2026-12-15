@@ -200,9 +200,11 @@ export const CorteGoteo: React.FC<{dur: number}> = ({dur}) => {
 };
 
 // ---------------------------------------------------------------- 4 · calendario: 15 de enero de 1919
-export const CorteCalendario: React.FC<{dur: number}> = ({dur}) => {
+export const CorteCalendario: React.FC<{
+  dur: number; mes?: string; dia?: number; anio?: number; rotulo?: string; sub?: string; termometro?: boolean;
+}> = ({dur, mes = 'ENERO', dia = 15, anio = 1919, rotulo = '15 · enero · 1919', sub = 'mediodía templado', termometro = true}) => {
   const f = useCurrentFrame();
-  const pasos = 15, tFlip = 1.7;
+  const pasos = dia, tFlip = 1.7;
   const n = Math.min(pasos, 1 + Math.floor(f / tFlip));
   const fase = n < pasos ? (f % tFlip) / tFlip : 1;
   const sol = entre(f, 0, dur * 0.8);
@@ -219,7 +221,7 @@ export const CorteCalendario: React.FC<{dur: number}> = ({dur}) => {
           <circle r={62} fill={AMBAR_BRILLO} stroke={TINTA} strokeWidth={5} />
         </g>
         {/* termómetro */}
-        <g transform="translate(150 640)">
+        <g transform="translate(150 640)" opacity={termometro ? 1 : 0}>
           <rect x={-22} y={0} width={44} height={460} rx={22} fill={PAPEL} stroke={TINTA} strokeWidth={5} />
           <circle cx={0} cy={490} r={42} fill={AMBAR} stroke={TINTA} strokeWidth={5} />
           <rect x={-11} y={460 - mercurio * 440} width={22} height={mercurio * 440 + 30} fill={AMBAR} />
@@ -230,11 +232,11 @@ export const CorteCalendario: React.FC<{dur: number}> = ({dur}) => {
       <div style={{position: 'absolute', left: 300, top: 650, width: 480, height: 560, background: PAPEL,
         border: `6px solid ${TINTA}`, boxShadow: `14px 14px 0 ${TINTA}`, perspective: 1200}}>
         <div style={{height: 120, background: TINTA, color: PAPEL, fontFamily: FUENTE_TEXTO, fontWeight: 700, fontSize: 66,
-          letterSpacing: 8, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>ENERO</div>
+          letterSpacing: 8, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{mes}</div>
         <div style={{position: 'absolute', top: 120, left: 0, right: 0, bottom: 0, display: 'flex', flexDirection: 'column',
           alignItems: 'center', justifyContent: 'center'}}>
           <div style={{fontFamily: FUENTE_TEXTO, fontWeight: 700, fontSize: 250, color: n === pasos ? AMBAR : TINTA, lineHeight: 1}}>{n}</div>
-          <div style={{fontFamily: FUENTE_TEXTO, fontSize: 64, color: TINTA, letterSpacing: 6}}>1919</div>
+          <div style={{fontFamily: FUENTE_TEXTO, fontSize: 64, color: TINTA, letterSpacing: 6}}>{anio}</div>
         </div>
         {n < pasos && (
           <div style={{position: 'absolute', top: 120, left: 0, right: 0, bottom: 0, background: PAPEL, transformOrigin: 'top',
@@ -244,7 +246,7 @@ export const CorteCalendario: React.FC<{dur: number}> = ({dur}) => {
           </div>
         )}
       </div>
-      <Rotulo texto="15 · enero · 1919" sub="mediodía templado" op={entre(f, dur * 0.25, dur * 0.35)} y={190} />
+      <Rotulo texto={rotulo} sub={sub} op={entre(f, dur * 0.25, dur * 0.35)} y={190} />
     </AbsoluteFill>
   );
 };

@@ -30,3 +30,4 @@ ningún criterio bloqueante (★) a 0.** Anota la puntuación en el
 | short-01-melaza | v6 | 22/22 | + 3 fotos reales de 1919 en el clímax; 22 cortes; el único hueco (5,8 s) es el cierre calmado, que es intencionado |
 | short-01-melaza | v7 | 22/22 | cierre con moraleja («Veintiuna vidas. Por no probar un tanque.») + rima visual del «21»; 58,5 s; 24 cortes; voz 13/13; aviso: 6,0 s en el plano de los cálculos (con animación interna) |
 | short-01-melaza | v8 | 22/22 | bloque F: riser + silencio total + sub-grave en la rotura, reverb por escena; -15,0 LUFS / -3,3 dBTP; publicación preparada (`publicacion.md`) |
+| Short 02 v1 (St. Francis) | 2026-12 | 21/22 (prov.) | Auditor apto; aviso de hueco 13 s (tramo de cortes en papel 7-20 s). Falta revisión humana |

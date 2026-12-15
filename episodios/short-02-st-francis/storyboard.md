@@ -59,3 +59,11 @@ Antes de publicar, revisar la página de cada archivo (lección del 01).
 - **Mapa**: `mapa_grabado.py` con el cañón y el río Santa Clara hasta el mar (Overpass/OSM, ODbL).
 - **Escenas SVG nuevas**: `GanchoPresa`, `CorteRecrecido`, `CorteRoca`, `CorteFuga`, `CortePortapapeles`, `CorteRotura`, `CorteCita`, `CorteBalanza`. Van al catálogo de `escenas.md`.
 - **Mejora del episodio, para medir**: efectos de sonido reales con licencia CC0 en los impactos (punto 6 de "Siguiente nivel").
+
+## Estado v1 (producción)
+
+- Render 58,5 s · −14,9 LUFS · −3,3 dBTP · auditor «apto para revisión humana» (aviso: hueco de 13 s sin corte fuerte detectado, 7-20 s).
+- Fotos usadas: USGS «St. Francis Dam after the 1928 failure» (PD) y Rijksmuseum RP-F-2007-140-7 (CC0, recorte vertical).
+  La de 1927 (presa llena) no se pudo descargar (Wikimedia 429); CorteAltura la sustituye.
+- Mapa: datos OSM (ODbL) vía API oficial (Overpass caído). Citar «© OpenStreetMap contributors» en la descripción.
+- Sonido: sintetizado (`sonido_escenas.py`), sin librerías externas.

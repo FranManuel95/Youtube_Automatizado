@@ -109,3 +109,21 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
   (`api.openstreetmap.org/api/0.6/map?bbox=…`).
 - Créditos de Higgsfield agotados y el usuario rechazó Kaggle y ElevenLabs:
   no volver a pedirlos; las imágenes siguen siendo el eslabón débil.
+
+## Short 02 · St. Francis v1 (plantilla escenas.json)
+
+- **Plantilla**: un episodio nuevo = `public/short-NN/escenas.json` + escenas nuevas en `src/short/registro.tsx`.
+  Las anclas (`{"f": frase, "p": "regex", "fin", "s", "k"}`) se resuelven igual en TS (`short/anclas.ts`) y en
+  Python (`herramientas/anclas.py`); `sonido_escenas.py` lee el mismo JSON → imagen y sonido no se desincronizan.
+  Whoosh + papel en cada «hoja» y flash en cada foto se añaden solos.
+- **Voz**: Chatterbox deja 1-2 s de «basura» a −20/−30 dB al final de algunas frases → `recortar_colas.py`
+  (Whisper + corte a 0,15 s de la última palabra). `--compactar 0.6` quita silencios internos largos.
+  El verificador normaliza cifras con num2words (400/1928/60 ya no dan falsos avisos).
+- **Mapas sin Overpass**: si overpass-api.de corta la conexión, la API oficial de OSM basta:
+  `node/{id}/ways` permite seguir un cauce aguas abajo y una costa way a way; bbox diminutos para pueblos.
+  Mapa vectorial en SVG (`presa/MapaValle.tsx`) en vez de PNG: nítido a cualquier zoom, etiquetas en pantalla.
+- **Auditor y hojas de papel**: una hoja crema que entra sobre fondo crema NO cuenta como «cambio fuerte»
+  (scene < 0,22) aunque el ojo sí lo vea. Alternar fondos (noche, azul) en tramos largos de cortes lo resuelve:
+  el hueco pasó de 18,4 s a 13,0 s. Pendiente: el tramo 7-20 s (mapa → altura → recrecido → roca), todo papel.
+- **Foto vertical**: buscar fotos en álbumes escaneados (Rijksmuseum CC0): una copia vertical recortada llena el 9:16
+  sin perder nada.

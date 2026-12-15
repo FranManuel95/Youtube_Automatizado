@@ -50,7 +50,8 @@ const bloques = (ps: Palabra[]): Palabra[][] => {
   return out;
 };
 
-export const SubtitulosPalabra: React.FC<{frases: FraseLT[]; palabras?: PalabrasShort}> = ({frases, palabras}) => {
+export const SubtitulosPalabra: React.FC<{frases: FraseLT[]; palabras?: PalabrasShort; claves?: string[]}> = ({frases, palabras, claves}) => {
+  const CLAVES = claves ? new Set(claves) : CLAVE;
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = f / fps;
@@ -69,7 +70,7 @@ export const SubtitulosPalabra: React.FC<{frases: FraseLT[]; palabras?: Palabras
         const idx = base + k;
         const activa = idx === actual;
         const dicha = t >= p.ini - 0.03;
-        const clave = CLAVE.has(normal(p.w));
+        const clave = CLAVES.has(normal(p.w));
         const rebote = activa ? 1 + 0.16 * Math.max(0, 1 - (t - p.ini) / 0.14) : 1;
         return (
           <span key={idx} style={{position: 'relative', display: 'inline-block', padding: '0 10px',

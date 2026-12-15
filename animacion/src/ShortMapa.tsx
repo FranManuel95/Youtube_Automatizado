@@ -1,15 +1,11 @@
 // Short vertical «mapa animado»: ilustración de gancho → EE. UU. → North End con la ola de melaza.
 // Todo se sincroniza con linea_tiempo.json (inicio/fin de cada frase de la locución).
 import React from 'react';
-import {
-  AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile,
-  useCurrentFrame, useVideoConfig,
-} from 'remotion';
-import {geoAlbersUsa, geoPath} from 'd3-geo';
-import {feature} from 'topojson-client';
-import usAtlas from 'us-atlas/states-10m.json';
-import {C, FUENTE_TEXTO, FUENTE_TITULO} from './estilo';
-import {AMBAR, AMBAR_BRILLO, AMBAR_OSCURO, FiltroHervor, GranoPapel, H, PINTURA, Rotulo, TINTA, W, entre, suave} from './short/comun';
+import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {C, FUENTE_TEXTO} from './estilo';
+import {AMBAR, AMBAR_BRILLO, AMBAR_OSCURO, H, PINTURA, Rotulo, TINTA, W, entre} from './short/comun';
+import {Cam, Fundido, Grano, Hervor, Hoja, Vineta, camara} from './short/acabado';
+import {MapaEEUU} from './short/MapaEEUU';
 import {FotoArchivo} from './short/FotoArchivo';
 import {GanchoOla, Revelacion} from './short/Gancho';
 import {GuiasZonaSegura, PalabrasShort, SubtitulosPalabra} from './short/Subtitulos';
@@ -33,50 +29,7 @@ const COLA = 1.2; // segundos tras la última frase (ya incluye la pausa final d
 
 export const duracionShort = (lt: LineaTiempoShort, fps: number) => Math.ceil((lt.duracion + COLA) * fps);
 
-// ---------------------------------------------------------------- escena 2: EE. UU. → Boston
-const estados = feature(usAtlas as any, (usAtlas as any).objects.states) as any;
-const proy = geoAlbersUsa().fitSize([980, 640], estados);
-const camino = geoPath(proy);
-const BOSTON = proy([-71.0589, 42.3601]) as [number, number];
-
-const MapaEEUU: React.FC<{dur: number}> = ({dur}) => {
-  const f = useCurrentFrame();
-  const z = interpolate(f, [0, dur], [1, 7], {extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
-  const cx = interpolate(f, [0, dur * 0.6], [490, BOSTON[0]], {extrapolateRight: 'clamp', easing: suave});
-  const cy = interpolate(f, [0, dur * 0.6], [320, BOSTON[1]], {extrapolateRight: 'clamp', easing: suave});
-  const pulso = 1 + 0.25 * Math.sin(f / 4);
-  const zSig = interpolate(f + 1, [0, dur], [1, 7], {extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
-  const estela = Math.min(6, (zSig - z) * 10);
-  return (
-    <AbsoluteFill style={{background: C.papel}}>
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{filter: `blur(${estela.toFixed(1)}px)`}}>
-        <g transform={`translate(${W / 2} ${H * 0.45}) scale(${z}) translate(${-cx} ${-cy})`}>
-          {estados.features.map((s: any, k: number) => (
-            <path key={k} d={camino(s) ?? ''} fill={s.id === '25' ? '#E9D2A6' : C.papelOscuro}
-              stroke={TINTA} strokeWidth={1.4 / z} />
-          ))}
-          <circle cx={BOSTON[0]} cy={BOSTON[1]} r={(9 * pulso) / Math.sqrt(z)} fill={AMBAR} stroke={TINTA} strokeWidth={2 / z} />
-        </g>
-      </svg>
-      <Rotulo texto="Boston, Massachusetts" op={entre(f, 2, 8) * entre(f, dur - 8, dur, 1, 0)} y={260} />
-    </AbsoluteFill>
-  );
-};
-
 // ---------------------------------------------------------------- escena 3: North End
-type Cam = {t: number; s: number; x: number; y: number};
-const camara = (f: number, claves: Cam[]) => {
-  if (f <= claves[0].t) return claves[0];
-  for (let k = 1; k < claves.length; k++) {
-    const a = claves[k - 1], b = claves[k];
-    if (f <= b.t) {
-      const u = suave((f - a.t) / Math.max(1, b.t - a.t));
-      return {t: f, s: a.s + (b.s - a.s) * u, x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u};
-    }
-  }
-  return claves[claves.length - 1];
-};
-
 // mancha de melaza: círculo deformado con ruido, desplazado hacia tierra (sur)
 const mancha = (cx: number, cy: number, r: number, fase: number, n = 64) => {
   const pts: string[] = [];
@@ -213,36 +166,6 @@ const NorthEnd: React.FC<{lt: LineaTiempoShort; meta: MetaMapa; mapa: string; de
 };
 
 // ---------------------------------------------------------------- composición
-const Vineta: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <AbsoluteFill style={{pointerEvents: 'none', opacity: 0.85 + 0.15 * Math.sin(f / 38),
-      background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(40,22,8,0.42) 100%)'}} />
-  );
-};
-
-const Hervor: React.FC = () => <FiltroHervor f={useCurrentFrame()} />;
-const Grano: React.FC = () => <GranoPapel f={useCurrentFrame()} />;
-
-// entrada de corte: la hoja de papel entra deslizándose con un ligero giro
-const Hoja: React.FC<{children: React.ReactNode; lado: number; dur: number}> = ({children, lado, dur}) => {
-  const f = useCurrentFrame();
-  const u = entre(f, 0, 9);
-  const deriva = 1 + 0.035 * (f / Math.max(1, dur)); // empuje lento: ninguna hoja queda fija
-  return (
-    <AbsoluteFill style={{transform: `translateX(${lado * (1 - u) * W}px) rotate(${lado * (1 - u) * 6}deg)`,
-      boxShadow: u < 1 ? '0 0 60px rgba(40,22,8,0.5)' : 'none', overflow: 'hidden'}}>
-      <AbsoluteFill style={{transform: `scale(${deriva})`, filter: 'url(#hervor)'}}>{children}</AbsoluteFill>
-    </AbsoluteFill>
-  );
-};
-
-const Fundido: React.FC<{children: React.ReactNode; dur: number}> = ({children, dur}) => {
-  const f = useCurrentFrame();
-  const op = interpolate(f, [0, 6, dur - 1, dur], [0, 1, 1, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  return <AbsoluteFill style={{opacity: op}}>{children}</AbsoluteFill>;
-};
-
 export const ShortMapa: React.FC<PropsShortMapa> = ({lt, meta, voz, mapa, palabras, guias}) => {
   const {fps, durationInFrames} = useVideoConfig();
   const ini = (i: number) => Math.round(lt.frases[i].inicio * fps);

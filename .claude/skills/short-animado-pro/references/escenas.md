@@ -58,3 +58,22 @@ Ordenadas por impacto estimado / esfuerzo. Marcar con fecha al implementarla.
 8. **Variantes A/B del gancho** (2-3 primeros segundos) para probar en Shorts.
 9. **Plantilla por episodio**: extraer `ShortMapa` a una composición
    parametrizada por un JSON de escenas para no tocar código en cada episodio.
+
+## Catálogo Short 02 (St. Francis) · `src/short/presa/`
+
+| Escena | Qué hace | Props (anclas → fotograma local) |
+|---|---|---|
+| `GanchoPresa` | presa de día, sello SEGURA, noche en 0,3 s, grieta, 400+ con golpe | tSegura, tNoche, t400 |
+| `MapaValle` | mapa OSM vectorial; `ubicacion` (zoom a la presa) u `ola` (frente por el cauce hasta el mar, 20 m, pueblos) | datos, modo, tOla, tMar, t20 |
+| `CorteAltura` | sección de 60 m junto a un edificio de 20 plantas; el embalse se llena | tSesenta, tAgua, tLA |
+| `CorteRecrecido` | capas que suben, extra en ámbar, «LA BASE, IGUAL» | tAlta, tObra, tBase |
+| `CorteRoca` | filtraciones, granos que se van, hueco bajo la base | tRoca, tDeshacia |
+| `CorteFuga` | teléfono que suena + chorro que pasa de agua a barro | tAvisa, tFugas, tBarro |
+| `CortePortapapeles` | nombre tecleado, casillas ✔, sello SEGURA | tNombre, tInspecciona, tSegura |
+| `CorteRotura` | reloj 23:57 → la presa estalla (queda en pie la columna central) | tRevienta |
+| `CorteCita` | ficha mecanografiada con la cita y el original en inglés | tCita, tFin |
+| `CorteBalanza` | balanza presa vs. un hombre, sello VEREDICTO | tConcluyo, tSolo |
+| `MoralejaPresa` | `CorteMoraleja` con 400+ y la presa agrietada | tSello |
+
+Parametrizadas: `MapaEEUU` (lon, lat, estado, rotulo), `CorteCalendario` (mes, dia, anio…), `CorteFirma`
+(plano tanque/presa, sello, fondo), `CorteMoraleja` (cifra, etiqueta, sello, objeto), `OlaFinal` (colores).

@@ -65,3 +65,18 @@ export const GranoPapel: React.FC<{f: number; opacidad?: number}> = ({f, opacida
     <rect width={W} height={H} filter="url(#grano)" />
   </svg>
 );
+
+// ---------------------------------------------------------------- acento del Short 02 (agua y noche)
+export const AGUA = '#4F7F8C';
+export const AGUA_OSCURA = '#2E4A55';
+export const AGUA_BRILLO = '#A9CBD0';
+export const NOCHE = '#1C2630';
+export const HORMIGON = '#D9CBAE';
+export const BARRO = '#6B4A2B';
+
+// mezcla lineal de dos colores #RRGGBB (u = 0 → a, u = 1 → b)
+export const mezcla = (a: string, b: string, u: number) => {
+  const h = (c: string, i: number) => parseInt(c.slice(1 + 2 * i, 3 + 2 * i), 16);
+  const v = [0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * Math.min(1, Math.max(0, u))));
+  return `#${v.map((x) => x.toString(16).padStart(2, '0')).join('')}`;
+};
