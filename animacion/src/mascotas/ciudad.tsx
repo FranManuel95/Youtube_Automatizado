@@ -34,7 +34,7 @@ export type ElementoCiudad =
   | {tipo: 'ventanas'; filas?: number; cols?: number; y?: number; dur?: number; etiqueta?: string};
 
 export const TIPOS_CIUDAD = new Set(['semaforo', 'coche', 'radio', 'esquiador', 'bola', 'avalancha', 'oscuridad', 'centrales', 'ventanas']);
-export const MUNDO_CIUDAD = new Set(['semaforo', 'coche', 'esquiador']);
+export const MUNDO_CIUDAD = new Set(['semaforo', 'coche']);
 export const DELANTE_CIUDAD = new Set(['avalancha', 'oscuridad']);
 
 export type CtxCiudad = {R: (m: string) => number; suelo: number};
@@ -133,7 +133,10 @@ const Coche: React.FC<{color: string; enterrado: boolean}> = ({color, enterrado}
     <path d="M -160 -40 L -150 -100 Q -110 -170 -40 -170 L 60 -170 Q 110 -170 140 -110 L 170 -100 L 170 -40 Z" fill={color} stroke={TINTA} strokeWidth={5} />
     <path d="M -110 -110 Q -90 -150 -40 -150 L 0 -150 L 0 -110 Z M 20 -150 L 60 -150 Q 95 -150 115 -110 L 20 -110 Z" fill="#BFE8FF" stroke={TINTA} strokeWidth={4} />
     {[-95, 105].map((x) => <g key={x}><circle cx={x} cy={-36} r={34} fill="#2A2A2A" stroke={TINTA} strokeWidth={5} /><circle cx={x} cy={-36} r={13} fill="#C9C2B0" /></g>)}
-    {enterrado && <path d="M -200 0 Q -190 -150 -100 -190 Q 0 -230 100 -195 Q 200 -160 210 0 Z" fill="#FFFFFF" stroke={TINTA} strokeWidth={5} />}
+    {enterrado && <>
+      <path d="M -150 -168 Q -60 -230 40 -200 Q 120 -215 150 -160 L 60 -170 L -40 -170 Z" fill="#FFFFFF" stroke={TINTA} strokeWidth={5} />
+      <path d="M -210 0 Q -200 -100 -120 -112 Q 0 -128 120 -108 Q 205 -95 215 0 Z" fill="#FFFFFF" stroke={TINTA} strokeWidth={5} />
+    </>}
   </g>
 );
 
