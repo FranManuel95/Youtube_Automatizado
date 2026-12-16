@@ -3,7 +3,7 @@
 > Borrador preparado por el agente. **Nada se publica sin tu revisión**: se sube en PRIVADO; tú revisas, eliges
 > título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
-Archivo: `short08_hipopotamos.mp4` (carpeta raíz del repo, fuera de git; ≈ 54 s). Canal: «Bip, Ya Pasó».
+Archivo: `short08_final.mp4` (carpeta raíz del repo, fuera de git; 53,5 s; auditoría OK: −14,3 LUFS, pico −3,5 dBTP). Canal: «Bip, Ya Pasó». Subido en PRIVADO: `OKF-PNU3J38`.
 Apertura en frío: el fotograma 0 muestra a Chispa pescando y dos ojitos de hipopótamo junto al corcho; el final
 vuelve al mismo plano (bucle).
 

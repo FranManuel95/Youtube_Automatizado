@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión, máx. ~40 líneas)
 
-Última actualización: 2026-12-16 (tarde)
+Última actualización: 2026-12-16 (noche)
 
 ## Qué es esto en una frase
 Canal de YouTube faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»** con tres mascotas (Chispa, Topo, Bit),
@@ -22,8 +22,11 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
   espectador** (su casa, su cuerpo, su día a día), en **series/plantillas** de 35-55 s y con mucho volumen
   (referentes: MapaVerso, Por Dentro De Todo).
 
-- **Short 08 (hipopótamos de Colombia): guion verificado** (14 frases, 159 palabras, fuentes MinAmbiente) en
-  `episodios/short-08-hipopotamos/` (guion, storyboard). Falta: tu OK al guion y a las voces (≈ 455 créditos).
+- **Short 08 (hipopótamos de Colombia) producido y subido en PRIVADO** (`OKF-PNU3J38`, 53,5 s, auditoría OK).
+  Paquete: `episodios/short-08-hipopotamos/publicacion.md`. Piezas nuevas: mundo `rio`, `hipopotamo`, `manada`,
+  `verja`, `sedal`, `bicho`; sonido de portal sintetizado (ya no depende de `short-04/sonido/portal.mp3`).
+- **Shorts 09 (lotería de Sodeto) y 10 (pueblo dormido de Kalachi): guiones verificados**, pendientes de tu OK y
+  de las voces (≈ 460 y ≈ 476 créditos). El 09 necesita que confirmes a mano 58268 / 400.000 € en loteriasyapuestas.es.
 - Cuenta nueva configurada: entorno «Youtube_Automatizado» (red), plugin ElevenLabs (voces OK), OAuth YouTube.
 
 ## Pendiente del usuario
@@ -34,8 +37,9 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 - Guardar la clave de YouTube Data API como secreto de red (host `www.googleapis.com`, cabecera `X-Goog-Api-Key`).
 
 ## Siguiente paso propuesto
-**Aprobar el guion del Short 08** y las voces (≈ 455 créditos) → animación (decorado `rio` + `hipopotamo`),
-auditoría y subida en privado. En paralelo, la revisión del usuario de los Shorts 04-07.
+Revisar el Short 08 (escuchar «hacienda Nápoles», «crías», «zoológico») y hacerlo público. Aprobar guiones y voces
+de los Shorts 09 y 10 → animación (decorado `pueblo`). Los Shorts 04/07 usan `portal.mp3`, que no está en esta cuenta:
+si se vuelven a renderizar, quitar esa entrada de `sonido.archivos`.
 
 ## Otra cuenta / listón de calidad
 Ver `CONTINUAR_EN_OTRA_CUENTA.md` (qué reponer: entorno, ElevenLabs, OAuth) y su «Listón de calidad».
