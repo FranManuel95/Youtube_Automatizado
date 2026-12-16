@@ -1,0 +1,18 @@
+{
+ "nombre": "Profesor (topo) · poses dibujadas",
+ "origen": {
+  "poses": "herramientas/poses_personaje.py · SDXL base 1.0 + SDXL-Lightning 4 pasos + ControlNet OpenPose xinsir (CN 1.0) + IP-Adapter Plus h94 (0.55, ref personajes/topo/original.png) · semilla 7",
+  "bocas": "herramientas/bocas_personaje.py · inpainting SDXL + Lightning sobre la boca · cerrada semilla 2, abierta semilla 1",
+  "poses_fuente": {"reposo": "reposo2", "exclama": "senala", "levanta": "levanta", "presenta": "presenta", "piensa": "piensa"},
+  "licencias": "SDXL CreativeML Open RAIL++-M · Lightning OpenRAIL++ · ControlNet xinsir Apache-2.0 · IP-Adapter Apache-2.0"
+ },
+ "fuente": "/tmp/claude-0/s/604363128363/scratchpad/gen/elenco",
+ "suelo_y": 905,
+ "poses": {
+  "reposo": {"media": "reposo.png", "cerrada": "reposo__cerrada_2.png", "abierta": "reposo__abierta_1.png"},
+  "exclama": {"media": "exclama.png", "cerrada": "exclama__cerrada_2.png", "abierta": "exclama__abierta_1.png"},
+  "levanta": {"media": "levanta.png", "cerrada": "levanta__cerrada_2.png", "abierta": "levanta__abierta_1.png"},
+  "presenta": {"media": "presenta.png", "cerrada": "presenta__cerrada_2.png", "abierta": "presenta__abierta_1.png"},
+  "piensa": {"media": "piensa.png"}
+ }
+}

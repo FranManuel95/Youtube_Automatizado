@@ -20,6 +20,8 @@ import {Presentador} from './short/Presentador';
 import type {Rig} from './short/Marioneta';
 import rigTopo from '../public/personajes/topo/rig.json';
 import envPrueba from '../public/prueba-topo/envolvente.json';
+import {PresentadorPoses, RigPoses} from './short/PresentadorPoses';
+import rigProfesor from '../public/personajes/profesor/rig_poses.json';
 
 // Prueba de la marioneta: el topo «dice» los primeros 7 s de la voz del Short 02 sobre un fondo generado
 const PruebaTopo: React.FC = () => (
@@ -27,6 +29,16 @@ const PruebaTopo: React.FC = () => (
     <Presentador dur={210} envolvente={envPrueba as number[]} rig={rigTopo as unknown as Rig} dir="personajes/topo"
       fondo={{src: 'prueba-topo/gen/madriguera.png', ancho: 768, alto: 1344}} lado="centro"
       gestos={[{f: 20, gesto: 'saluda'}, {f: 55, gesto: 'explica'}, {f: 110, gesto: 'senala'}, {f: 150, gesto: 'levanta'}, {f: 185, gesto: 'reposo'}]} />
+    <Audio src={staticFile('short-02/voz.wav')} />
+  </>
+);
+
+// Prueba de las poses dibujadas (ControlNet, semilla 7): mismo audio, cambio de pose por cortes y bocas por envolvente
+const PruebaPoses: React.FC = () => (
+  <>
+    <PresentadorPoses dur={210} envolvente={envPrueba as number[]} rig={rigProfesor as unknown as RigPoses} dir="personajes/profesor"
+      fondo={{src: 'prueba-topo/gen/madriguera.png', ancho: 768, alto: 1344, zoom: [1.26, 1.32], x: [110, 85]}} lado="centro"
+      poses={[{f: 0, pose: 'reposo'}, {f: 38, pose: 'exclama'}, {f: 80, pose: 'presenta'}, {f: 122, pose: 'levanta'}, {f: 168, pose: 'reposo'}]} />
     <Audio src={staticFile('short-02/voz.wav')} />
   </>
 );
@@ -81,5 +93,6 @@ export const Root: React.FC = () => (
       )}
     />
     <Composition id="PruebaTopo" component={PruebaTopo} durationInFrames={210} fps={30} width={1080} height={1920} />
+    <Composition id="PruebaPoses" component={PruebaPoses} durationInFrames={210} fps={30} width={1080} height={1920} />
   </>
 );

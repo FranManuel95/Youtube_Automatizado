@@ -137,3 +137,11 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
   elegir semilla y limpiar al recortar. No sirve para mapas ni datos (inventa continentes).
 - **Marioneta desde una imagen**: borrar la boca original con un degradado de piel (el inpaint de OpenCV arrastra
   líneas de tinta) y dibujar la boca en SVG; la cabeza separa bien rotando ±3° si el cuerpo conserva una franja de solape.
+- **Personaje en poses (no marioneta)**: recortar el diseño y girar brazos queda «a negasto» (rechazado). Funciona
+  generar cada pose entera con ControlNet OpenPose (xinsir, CN 1.0) + IP-Adapter Plus (0.55) y **la misma semilla y
+  prompt base** para todas: con semilla 7 la ropa no cambia; con otra semilla (3) la chaqueta cambiaba de color.
+  SDXL no dibuja un índice señalando (pone un objeto en la mano): evitar «señalar», usar «presenta» (palma abierta).
+  «Reposo» con el brazo colgando sacaba dos bastones: mano sobre la barriga lo arregla. Memoria: codificadores en un
+  proceso y UNet+ControlNet en otro (juntos no caben en 14 GB). Bocas: inpaint solo de la boca a 2x sobre recorte de la
+  cara y pegado con máscara suave → fuera de la boca píxeles idénticos (sin parpadeo). Boca por picos de la voz, no por
+  umbral fijo: con umbral se quedaba abierta medio segundo seguido.

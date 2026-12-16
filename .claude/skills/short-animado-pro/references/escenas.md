@@ -87,3 +87,10 @@ Parametrizadas: `MapaEEUU` (lon, lat, estado, rotulo), `CorteCalendario` (mes, d
 - **Marioneta** (`short/Marioneta.tsx`): capas cuerpo/cabeza de `herramientas/marioneta.py` + boca y párpados en SVG.
 - Flujo: `generar_imagen.py` (diseño y fondos, registro de prompts) → `marioneta.py DIR` (capas) →
   `envolvente.py voz.wav env.json` (boca) → escena `Presentador`. Prueba: composición `PruebaTopo`.
+- **PresentadorPoses** (`short/PresentadorPoses.tsx`) — **preferido** (la marioneta de brazos girados se rechazó):
+  un dibujo entero por pose y 3 bocas por pose (cerrada/media/abierta) elegidas por los picos de la envolvente a 15 fps.
+  Props: `rig` (`public/personajes/profesor/rig_poses.json`), `dir` `personajes/profesor`, `envolvente`, `fondo`, `lado`,
+  `altura` (px hasta los pies, 1150), `poses [{f, pose}]` (cambio con «pop»), `pose` inicial, `entra`, `espejo`, `rotulo`.
+  Poses del profesor: reposo, exclama, levanta, presenta, piensa (esta sin bocas: tapa la boca con la mano → usar en silencios).
+  Flujo: `poses_personaje.py` (ControlNet OpenPose + IP-Adapter, semilla fija) → `bocas_personaje.py` (inpaint de la
+  boca) → `elenco.py DIR` (sin fondo, mismo recorte, webp) . Prueba: composición `PruebaPoses`.
