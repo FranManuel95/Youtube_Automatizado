@@ -1,7 +1,9 @@
 # AGENTS.md — Guía para cualquier agente de IA (Claude Code, ChatGPT/Codex, Cursor, Gemini CLI…)
 
-Este archivo es la **fuente única** de cómo trabajar en este repo. Si eres un agente y el usuario te pide algo,
-léelo entero antes de actuar. `CLAUDE.md` contiene las reglas del proyecto y remite aquí.
+Este archivo es la **fuente única** de cómo trabajar en este repo. **Para empezar sin gastar tokens**: lee
+`ESTADO.md` (qué está hecho, qué falta y el siguiente paso), las reglas de §2 y solo la sección de tu tarea
+(§4.1 episodio nuevo · §4.2 otras tareas · §5 skills · §7 mapa). `CLAUDE.md` contiene las reglas del proyecto.
+Al terminar, actualiza `ESTADO.md` en pocas líneas para el siguiente agente.
 
 > Requisito: el agente tiene que poder **ejecutar comandos y editar archivos** en una copia del repo
 > (Claude Code, Codex CLI/app, Cursor, Gemini CLI, Aider…). Un chat sin terminal solo puede redactar guiones.
@@ -32,6 +34,9 @@ Línea de producción activa: **Shorts «¿Qué pasaría si…? Ya pasó»** con
 9. Solo recursos con licencia clara (MIT/Apache/CC0/CC BY/ODbL/dominio público), con atribución si la piden.
 
 ## 3. Instalación (una vez por máquina)
+
+**Claude Code en la nube: no hace falta nada**; el hook `.claude/hooks/session-start.sh` instala el núcleo al abrir
+la sesión (solo la primera vez o si cambian las dependencias) y define `PY_VOZ`. En local u otros agentes:
 
 Necesita Python ≥ 3.11, Node ≥ 20 y ffmpeg. En Windows, usar **WSL2** (Ubuntu).
 
@@ -154,7 +159,8 @@ No son necesarias: todo tiene alternativa por script.
 ## 7. Mapa de archivos clave
 
 ```
-AGENTS.md                         ← esta guía        CLAUDE.md  ← reglas del proyecto
+AGENTS.md                         ← esta guía        CLAUDE.md  ← reglas del proyecto   ESTADO.md ← dónde vamos
+src/yt_auto/                      ← CLI: competitive/ (radar, canal, scan), scripts/, audio/, publishing/, compliance/, analytics/
 scripts/setup.sh                  ← instalación       .env.example ← claves
 episodios/<ep>/                   ← guion.md, frases.json, storyboard.md
 animacion/src/mascotas/           ← plantilla de episodios con mascotas (tipos.ts documenta el JSON)
