@@ -873,6 +873,17 @@
    "zoom": 1.8,
    "quien": "chispa",
    "corte": true
+  },
+  {
+   "t": "10+92",
+   "zoom": 2.1,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "10+127",
+   "zoom": 1,
+   "corte": true
   }
  ]
 }
