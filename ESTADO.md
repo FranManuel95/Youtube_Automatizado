@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión, máx. ~40 líneas)
 
-Última actualización: 2026-12-16
+Última actualización: 2026-12-16 (tarde)
 
 ## Qué es esto en una frase
 Canal de YouTube faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»** con tres mascotas (Chispa, Topo, Bit),
@@ -22,6 +22,10 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
   espectador** (su casa, su cuerpo, su día a día), en **series/plantillas** de 35-55 s y con mucho volumen
   (referentes: MapaVerso, Por Dentro De Todo).
 
+- **Short 08 (hipopótamos de Colombia): guion verificado** (14 frases, 159 palabras, fuentes MinAmbiente) en
+  `episodios/short-08-hipopotamos/` (guion, storyboard). Falta: tu OK al guion y a las voces (≈ 455 créditos).
+- Cuenta nueva configurada: entorno «Youtube_Automatizado» (red), plugin ElevenLabs (voces OK), OAuth YouTube.
+
 ## Pendiente del usuario
 - Short 07: revisar (escuchar «veintitrés», «Bah», «Récord Guinness»), registrar revisión y hacerlo público.
 - Short 04: público; falta registrar su revisión humana (`yt-auto publish review short-04-guerra-emus ...`).
@@ -30,8 +34,8 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 - Guardar la clave de YouTube Data API como secreto de red (host `www.googleapis.com`, cabecera `X-Goog-Api-Key`).
 
 ## Siguiente paso propuesto
-**Revisión del usuario de los Shorts 04-07** (ver Pendiente) y elegir el tema del Short 08 en
-`episodios/serie-que-pasaria-si.md`. Desde el 07: **apertura en frío** (el suceso en el fotograma 0, estudio en la frase 2).
+**Aprobar el guion del Short 08** y las voces (≈ 455 créditos) → animación (decorado `rio` + `hipopotamo`),
+auditoría y subida en privado. En paralelo, la revisión del usuario de los Shorts 04-07.
 
 ## Otra cuenta / listón de calidad
 Ver `CONTINUAR_EN_OTRA_CUENTA.md` (qué reponer: entorno, ElevenLabs, OAuth) y su «Listón de calidad».
