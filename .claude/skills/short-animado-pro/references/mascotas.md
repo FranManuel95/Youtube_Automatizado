@@ -138,6 +138,24 @@ Reglas del modo cine:
 - Al cambiar de mundo, mueve a las mascotas con `movimientos brusco` y tapa el desplazamiento con `latigo`, una caída (`entra`) o un plano cerrado a otra cosa.
 - Revisa siempre la hoja de contactos: los emús de una bandada lenta pueden no entrar nunca en plano (ajusta `de_x`/`dur`).
 
+## Música: sintetizada y gratis por defecto (decisión dic-2026)
+
+La música de ElevenLabs costaba ~450 créditos por episodio (casi la mitad del total). Ahora se usa
+`herramientas/musica_sintetica.py` (gratis, sin licencias), con 4 estilos: `comedia`, `aventura`, `tension`, `misterio`.
+En `episodio.json`:
+
+```json
+"sonido": {"musica_vol": 0.6, "musica": {"estilo": "aventura", "secciones": [
+  {"t": "1-10", "estilo": "comedia", "nivel": 0.5}, {"t": "6", "estilo": "tension", "nivel": 0.5},
+  {"t": "6+38", "estilo": "aventura", "nivel": 1.0}]}}
+```
+
+`nivel` (0-1) suma capas: en aventura, ≥ 0.3 ostinato grave, ≥ 0.5 timbales y caja, ≥ 0.7 metales. Pon los cambios de
+sección en los cortes. Sin `secciones` se calcula sola (bandas = clímax, cámara lenta = tensión). `musica_archivo`
+sigue funcionando si algún día se quiere una pista externa. Para cambiar solo el sonido de un vídeo ya renderizado
+(~1 min, sin volver a renderizar): `bash herramientas/remezclar_mascotas.sh short-04 short04_guerra_emus.mp4`.
+Ahorro también en efectos: reutiliza los de `public/short-0X/sonido/` antes de generar nuevos.
+
 ## Versión en otro idioma (Short 03 → `short-03-en`)
 
 1. `episodios/<ep>-en-*/frases.json` traducido (mismas etiquetas de actuación; el contenido verificado es el mismo).

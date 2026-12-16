@@ -206,3 +206,6 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
   cartela demasiado ancha, emú jefe con la cabeza agachada picoteando (el jefe no picotea), bandada que llegaba tarde al plano,
   emú del gancho demasiado rápido (movimiento con muelle → bandada lineal de 1).
 - Coste ElevenLabs del episodio ≈ 975 créditos (voces 483, efectos 41, música 450).
+- Coste: la música ElevenLabs (450) era casi la mitad del episodio → el usuario eligió **música sintetizada gratis**
+  (`musica_sintetica.py`, secciones por estilo y nivel). El Short 04 final ya usa esta música. Objetivo: ~500 créditos por
+  episodio (solo voces + efectos nuevos).

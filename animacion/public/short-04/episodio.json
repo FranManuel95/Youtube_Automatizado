@@ -215,8 +215,7 @@
   "bips": [
    "2"
   ],
-  "musica_archivo": "short-04/sonido/musica.mp3",
-  "musica_vol": 0.28,
+  "musica_vol": 0.6,
   "archivos": [
    {
     "t": "1+85",
@@ -273,7 +272,92 @@
     "src": "short-04/sonido/emu.mp3",
     "vol": 0.6
    }
-  ]
+  ],
+  "musica": {
+   "estilo": "aventura",
+   "secciones": [
+    {
+     "t": "1-10",
+     "estilo": "comedia",
+     "nivel": 0.5
+    },
+    {
+     "t": "2+60",
+     "estilo": "tension",
+     "nivel": 0.4
+    },
+    {
+     "t": "3-10",
+     "estilo": "aventura",
+     "nivel": 0.75
+    },
+    {
+     "t": "4",
+     "estilo": "aventura",
+     "nivel": 0.5
+    },
+    {
+     "t": "5",
+     "estilo": "aventura",
+     "nivel": 0.6
+    },
+    {
+     "t": "6",
+     "estilo": "tension",
+     "nivel": 0.5
+    },
+    {
+     "t": "6+38",
+     "estilo": "aventura",
+     "nivel": 1.0
+    },
+    {
+     "t": "7+86",
+     "estilo": "comedia",
+     "nivel": 0.4
+    },
+    {
+     "t": "8+24",
+     "estilo": "aventura",
+     "nivel": 1.0
+    },
+    {
+     "t": "11",
+     "estilo": "misterio",
+     "nivel": 0.5
+    },
+    {
+     "t": "12",
+     "estilo": "aventura",
+     "nivel": 0.3
+    },
+    {
+     "t": "13",
+     "estilo": "aventura",
+     "nivel": 0.8
+    },
+    {
+     "t": "14",
+     "estilo": "aventura",
+     "nivel": 0.5
+    },
+    {
+     "t": "15+68",
+     "estilo": "comedia",
+     "nivel": 0.8
+    },
+    {
+     "t": "16",
+     "estilo": "misterio",
+     "nivel": 0.4
+    },
+    {
+     "t": "17+2",
+     "estilo": "comedia",
+     "nivel": 0.5
+    }
+   ]
+  }
  },
  "acciones": {
   "chispa": [

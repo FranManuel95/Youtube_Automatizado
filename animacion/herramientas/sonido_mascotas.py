@@ -7,10 +7,12 @@ Lee animacion/public/<EPISODIO>/{episodio.json, linea_tiempo.json} y coloca los 
   tic en cada tachón del mes · reloj que hace tic-tac · sub-grave en golpes de cámara ≥ 1.3 · «bip» opcional
   gags: empujón (zas + golpe sordo), golpeado (¡bonk!), estrellas (tintineo), gota (plic), cuadro (pop + papel),
   corte de cámara (latigazo corto), desplazamiento brusco (derrape)
-Música: bucle cómico (pizzicato + bajo) que se calla 0,5 s antes del golpe más fuerte y baja en la noche.
-Campo opcional en episodio.json: "sonido": {"bips": ["2", "12"], "sin_musica": false, "tempo": 132,
+Música: sintetizada por código y gratis (musica_sintetica.py: comedia, aventura, tension, misterio); se calla 0,5 s antes
+del golpe más fuerte y baja en la noche. Sin «musica.secciones», la saca sola: estilo base, bandas = clímax, lento = tensión.
+Campo opcional en episodio.json: "sonido": {"bips": ["2", "12"], "sin_musica": false,
+  "musica": {"estilo": "aventura", "tempo": 116, "secciones": [{"t": "6", "estilo": "tension", "nivel": 0.5}]},
   "archivos": [{"t": "11+50", "src": "short-03/sonido/multitud.mp3", "vol": 0.5}],   # efectos externos (p. ej. ElevenLabs SFX)
-  "musica_archivo": "short-03/sonido/musica.mp3", "musica_vol": 0.6}                 # sustituye a la música sintetizada
+  "musica_archivo": "short-03/sonido/musica.mp3", "musica_vol": 0.6}                 # pista externa en vez de la sintetizada
 La música externa recibe las mismas automatizaciones (silencio antes del golpe más fuerte, baja en la noche, fundido final).
 """
 
@@ -26,6 +28,7 @@ import soundfile as sf
 
 sys.path.insert(0, str(Path(__file__).parent))
 import sonido_short as S  # noqa: E402
+import musica_sintetica as MS  # noqa: E402
 
 SR, seg, env, filtro, ruido, poner = S.SR, S.seg, S.env, S.filtro, S.ruido, S.poner
 RAIZ = Path(__file__).resolve().parents[1]
@@ -110,32 +113,6 @@ def automatizar(m: np.ndarray, dur: float, silencio: float | None, noches: list[
     for a, b in noches:
         g = np.where((tt > a) & (tt < b), g * 0.35, g)
     return m * g
-
-
-def musica(dur: float, bpm: float, silencio: float | None, noches: list[tuple[float, float]]) -> np.ndarray:
-    n = seg(dur)
-    out = np.zeros(n)
-    paso = 60 / bpm / 2
-    acordes = [[261.6, 329.6, 392.0], [293.7, 349.2, 440.0], [246.9, 293.7, 392.0], [261.6, 329.6, 392.0]]
-    bajos = [130.8, 146.8, 98.0, 130.8]
-    patron = [0, 2, 1, 2, 0, 2, 1, 2]
-    k, t = 0, 0.0
-    while t < dur:
-        c = int(t / (paso * 8)) % 4
-        poner(out, 0.16 * tono(acordes[c][patron[k % 8]] * 2, 0.25, d=0.12), t)
-        if k % 2 == 0:
-            poner(out, 0.28 * tono(bajos[c] * (1.5 if k % 8 == 4 else 1), 0.3, a=0.002, d=0.18, arm=((1, 1), (2, 0.5))), t)
-        if k % 4 == 2:
-            poner(out, 0.05 * filtro(ruido(seg(0.05)), "highpass", 6000) * env(seg(0.05), 0.0005, 0.02, 6), t)
-        t += paso
-        k += 1
-    tt = np.arange(n) / SR
-    g = np.minimum(1, tt / 0.3)
-    if silencio is not None:
-        g = g * np.clip(np.abs(tt - (silencio - 0.25)) / 0.25, 0, 1) ** 0.5
-    for a, b in noches:
-        g = np.where((tt > a) & (tt < b), g * 0.35, g)
-    return out * g
 
 
 def main() -> None:
@@ -230,8 +207,19 @@ def main() -> None:
         mus = np.zeros(seg(dur))
     elif son.get("musica_archivo"):
         mus = son.get("musica_vol", 0.6) * automatizar(leer_audio(RAIZ / "public" / son["musica_archivo"]), dur, silencio, noches)
-    else:
-        mus = musica(dur, son.get("tempo", 132), silencio, noches)
+    else:  # música sintetizada (gratis): secciones explícitas o automáticas (bandas = clímax, cámara lenta = tensión)
+        cfg = son.get("musica", {})
+        base = cfg.get("estilo", "comedia")
+        if cfg.get("secciones"):
+            secs = [(max(0.0, T(x["t"])), x.get("estilo", base), x.get("nivel", 0.6)) for x in cfg["secciones"]]
+        else:
+            marcas = [(0.0, base, 0.6)]
+            for a, b in datos.get("bandas", []):
+                marcas += [(T(a), base, 1.0), (T(b), base, 0.6)]
+            for a, b, *_ in datos.get("lento", []):
+                marcas += [(T(a), "tension", 0.5), (T(b), base, 1.0)]
+            secs = sorted(marcas)
+        mus = son.get("musica_vol", 0.6) * automatizar(MS.componer(dur, secs, cfg.get("tempo")), dur, silencio, noches)
     salida.mkdir(parents=True, exist_ok=True)
     sf.write(salida / "musica.wav", np.stack([mus, mus], 1).astype(np.float32), SR)
     sf.write(salida / "efectos.wav", np.stack([efx, efx], 1).astype(np.float32), SR)

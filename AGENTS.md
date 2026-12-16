@@ -73,6 +73,7 @@ $PY_VOZ animacion/herramientas/voces_elevenlabs.py short-04 --si     # tras el O
 $PY_VOZ animacion/herramientas/armar_dialogo.py short-04 --tempo 1.07
 # 5) escena: rellenar animacion/public/short-04/episodio.json (elementos, acciones, golpes, planos de cámara;
 #    «modo cine» para viajes: mundos/portal/emús/camión/bandas/cámara lenta/trajes → mascotas.md § Modo cine;
+#    música: sintetizada gratis por secciones (sonido.musica) → mascotas.md § Música; solo sonido: remezclar_mascotas.sh;
 #    gags: empuja/golpeado/rie/bosteza/orgulloso/enfada/triste + efectos; cuadros de archivo de Wikimedia con licencia
 #    comprobada; escenarios de fondo; opcional: efectos y música de ElevenLabs en sonido.archivos/musica_archivo)
 cd animacion && npx tsc --noEmit

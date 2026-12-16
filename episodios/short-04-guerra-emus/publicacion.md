@@ -45,7 +45,7 @@ miles de emús que se dispersaban en grupos con su propio vigía. ¿Quién ganó
 - The Argus, 3-nov-1932 y 19-nov-1932; Sunday Herald (Sídney), 5-jul-1953 (Trove, Biblioteca Nacional de Australia).
 Las cifras de la segunda operación (986 emús, 9.860 balas) son las del informe del propio mayor y están discutidas.
 
-🎙️ Voces sintéticas (ElevenLabs) · animación por código (Remotion) · efectos y música generados con ElevenLabs.
+🎙️ Voces sintéticas (ElevenLabs) · animación por código (Remotion) · efectos con ElevenLabs y música sintetizada por código.
 Sin violencia gráfica: ningún emú resulta herido en este dibujo.
 ```
 
