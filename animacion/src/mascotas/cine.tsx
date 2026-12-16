@@ -135,7 +135,9 @@ export const Emu: React.FC<{x: number; y: number; esc?: number; tm: number; corr
   const pierna = (k: number) => {
     const q = p + k * Math.PI;
     const pie: [number, number] = corre ? [60 * Math.sin(q), -Math.max(0, Math.cos(q)) * 70] : [k ? 26 : -22, 0];
-    const cad: [number, number] = [k ? 8 : -12, -165];
+    // la cadera va con el cuerpo (bote + inclinación); el pie se queda en el suelo (y = 0) mientras apoya
+    const hx = k ? 8 : -12, a = (incl * Math.PI) / 180;
+    const cad: [number, number] = [hx * Math.cos(a) - 35 * Math.sin(a), -200 + hx * Math.sin(a) + 35 * Math.cos(a) + bob];
     const rod: [number, number] = [(cad[0] + pie[0]) / 2 - 34, (cad[1] + pie[1]) / 2 + 6];
     const d = `M ${cad[0]} ${cad[1]} L ${rod[0]} ${rod[1]} L ${pie[0]} ${pie[1]}`;
     return (
@@ -161,8 +163,8 @@ export const Emu: React.FC<{x: number; y: number; esc?: number; tm: number; corr
   return (
     <g transform={`translate(${x} ${y}) scale(${(espejo ? -1 : 1) * esc * (jefe ? 1.2 : 1)} ${esc * (jefe ? 1.2 : 1)})`}>
       {!soloCabeza && <ellipse cx={0} cy={4} rx={110} ry={16} fill="#000" opacity={0.15} />}
+      {!soloCabeza && [1, 0].map(pierna)}
       <g transform={`translate(0 ${bob}) rotate(${incl} 0 -200)`}>
-        {!soloCabeza && [1, 0].map(pierna)}
         {!soloCabeza && <path d={plumas} fill={cuerpoC} stroke={TINTA} strokeWidth={8} strokeLinejoin="round" />}
         {!soloCabeza && <path d="M -90 -250 Q -20 -290 60 -255" stroke={cuerpoS} strokeWidth={14} fill="none" strokeLinecap="round" />}
         {/* cuello */}

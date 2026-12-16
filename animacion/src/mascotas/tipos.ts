@@ -79,6 +79,7 @@ export type DatosEpisodio = {
   cola?: number;                        // fotogramas tras la última frase
   // --- cine ---
   mundos?: {t: Marca; tipo: TipoMundo; luz?: Luz; viaje?: number}[]; // decorado desde t (viaje = travelling en px/s)
+  nombres?: boolean;                    // false = sin la etiqueta con el nombre de quien habla encima del subtítulo
   bandas?: [Marca, Marca][];            // bandas negras de cine
   lento?: [Marca, Marca, number?][];    // cámara lenta del mundo (factor, por defecto 0.3): emús, partículas, ruedas
 };

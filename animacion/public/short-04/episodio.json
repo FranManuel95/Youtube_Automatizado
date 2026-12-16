@@ -1063,11 +1063,11 @@
    "y": 400,
    "filas": [
     {
-     "t": "4+97",
+     "t": "4+85",
      "texto": "2 SOLDADOS"
     },
     {
-     "t": "4+119",
+     "t": "4+107",
      "texto": "2 AMETRALLADORAS"
     }
    ]
@@ -1180,9 +1180,9 @@
    "n": 12,
    "de_x": -700,
    "a_x": 1900,
-   "y": 1620,
+   "y": 1725,
    "prof": [
-    0.3,
+    0.7,
     1.0
    ],
    "semilla": 5,
@@ -1359,5 +1359,6 @@
    "mira": "camara",
    "soloCabeza": true
   }
- ]
+ ],
+ "nombres": false
 }

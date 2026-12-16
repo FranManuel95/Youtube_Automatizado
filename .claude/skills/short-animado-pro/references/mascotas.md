@@ -132,6 +132,8 @@ Para episodios donde las mascotas **viajan dentro** de la historia. Todo es opci
 | `ametralladora {x, esc, espejo, dispara, atasca}` | de dibujo, sin realismo; delante de las mascotas (Topo «la maneja»); al atascarse humea y se cae el cañón |
 | `onomatopeya {texto, x, y, size, color, rot}` · `particulas {clase: polvo/plumas/confeti}` · `cartela {texto, sub, y}` | grafismo de cómic, partículas y título de película con máquina de escribir |
 
+`"nombres": false` en `episodio.json` quita la etiqueta con el nombre de quien habla (recomendado: el usuario la ve innecesaria).
+
 Reglas del modo cine:
 - Sin sangre ni bajas dibujadas: el «daño» va en contadores, plumas y onomatopeyas.
 - En los decorados no cambia el color de fondo con quien habla: compensa con más cortes (cada 2-4 s).

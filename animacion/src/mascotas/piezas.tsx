@@ -264,9 +264,9 @@ export const Subtitulo: React.FC<{f: number; texto: string; quien: string; color
   return (
     <div style={{position: 'absolute', top: y, left: 50, right: 50, textAlign: 'center', ...fuente, fontWeight: 900,
       letterSpacing: '0.03em', wordSpacing: '0.08em', fontSize: 58, lineHeight: 1.25, color: '#fff', textShadow: CONTORNO}}>
-      <span style={{display: 'inline-block', background: color, color: '#fff', textShadow: 'none', fontSize: 38,
+      {quien && <><span style={{display: 'inline-block', background: color, color: '#fff', textShadow: 'none', fontSize: 38,
         padding: '2px 18px', borderRadius: 12, border: `5px solid ${TINTA}`, marginBottom: 8}}>{quien.toUpperCase()}</span>
-      <br />
+      <br /></>}
       {ws.map((p, k) => {
         let on: boolean, activa: boolean, a = 99;
         if (exacto) {

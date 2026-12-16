@@ -122,6 +122,8 @@ def main() -> None:
     ap.add_argument("--max", type=float, default=60.0)
     ap.add_argument("--sin-palabras", action="store_true")
     ap.add_argument("--idioma", default="es", help="idioma de las voces para Whisper (es, en…)")
+    ap.add_argument("--pausa-max", type=float, default=0.45,
+                    help="acorta a 0,3 s los silencios internos de una frase más largos que esto (0 = no tocar)")
     a = ap.parse_args()
 
     dirs = sorted((RAIZ / "episodios").glob(f"{a.episodio}*"))
@@ -139,6 +141,8 @@ def main() -> None:
             sys.exit(f"Falta {src}")
         out = tmp / f"{i:02d}.wav"
         filtro = f"{SILENCIO},areverse,{SILENCIO},areverse"
+        if a.pausa_max > 0:  # p. ej. Bit se quedaba 1,2 s callado a mitad de la frase 4 del Short 04
+            filtro += f",silenceremove=stop_periods=-1:stop_duration={a.pausa_max}:stop_threshold=-40dB:stop_silence=0.3"
         if a.tempo != 1.0:
             filtro += f",atempo={a.tempo}"
         ffmpeg("-i", str(src), "-af", filtro, "-ar", "48000", "-ac", "1", str(out))

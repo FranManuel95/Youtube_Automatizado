@@ -212,3 +212,9 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
 - Para imitar una pista de referencia sin pagar: analizarla con librosa (tempo, tonalidad, acordes cada 2 s, % de energía
   por bandas) y ajustar el estilo sintetizado hasta parecerse. Primer intento de `epica`: 64 % de energía < 120 Hz
   (taikos y bajo) frente al 25 % de la referencia, que tiene su peso en 500-1000 Hz (cuerdas y metales).
+- Revisión del usuario (Short 04): (1) sobran las etiquetas con el nombre encima del subtítulo → `"nombres": false`;
+  (2) una voz puede traer pausas largas grabadas dentro de la frase (Bit se quedaba 1,2 s callado entre «Con» y «dos
+  soldados») → `armar_dialogo.py` acorta ahora a 0,3 s todo silencio interno > 0,45 s (`--pausa-max`) y hay que
+  revisar las marcas «N+x» que dependan de palabras de esa frase; (3) los emús parecían flotar: el bote del cuerpo
+  arrastraba las patas → la cadera sigue al cuerpo y el pie se queda en el suelo; en el camino, la bandada va en
+  `y ≈ suelo + 170` (sobre la carretera).
