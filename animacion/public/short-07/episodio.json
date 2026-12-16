@@ -66,14 +66,6 @@
    ],
    "trajes": [
     {
-     "t": "1-30",
-     "traje": "guardabosques"
-    },
-    {
-     "t": "2",
-     "traje": "ninguno"
-    },
-    {
      "t": "3-10",
      "traje": "guardabosques"
     },
@@ -218,11 +210,6 @@
  "mundos": [
   {
    "t": "1-30",
-   "tipo": "bosque",
-   "luz": "noche"
-  },
-  {
-   "t": "2",
    "tipo": "estudio"
   },
   {
