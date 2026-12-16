@@ -22,7 +22,9 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
   espectador** (su casa, su cuerpo, su día a día), en **series/plantillas** de 35-55 s y con mucho volumen
   (referentes: MapaVerso, Por Dentro De Todo).
 
-- **Short 08 (hipopótamos de Colombia) producido y subido en PRIVADO** (`OKF-PNU3J38`, 53,5 s, auditoría OK).
+- **Short 08 (hipopótamos de Colombia) rehecho con la estructura de los primeros** (estudio con el hipopótamo
+  mordiendo a Topo en el fotograma 0 → portal → río → portal → estudio). La versión anterior (`OKF-PNU3J38`, privada)
+  arrancaba en el río: bórrala o sustitúyela cuando apruebes la nueva. **No se sube nada sin tu permiso.**
   Paquete: `episodios/short-08-hipopotamos/publicacion.md`. Piezas nuevas: mundo `rio`, `hipopotamo`, `manada`,
   `verja`, `sedal`, `bicho`; sonido de portal sintetizado (ya no depende de `short-04/sonido/portal.mp3`).
 - **Shorts 09 (lotería de Sodeto) y 10 (pueblo dormido de Kalachi): guiones verificados**, pendientes de tu OK y

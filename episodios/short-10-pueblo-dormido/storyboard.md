@@ -1,6 +1,6 @@
 # Short 10 · storyboard (borrador)
 
-Modo cine (como el 04 y el 08) con **apertura en frío**. Pieza nueva única: decorado `pueblo` (calle de estepa
+Modo cine (como el 04 y el 08) con la **estructura de los primeros** (gancho en el estudio → portal → decorado → portal → estudio; ver regla 10 de CLAUDE.md). Pieza nueva única: decorado `pueblo` (calle de estepa
 con casitas bajas de tejado a dos aguas, valla de madera, farola, y al fondo la boca de una mina cerrada con
 tablones). Los vecinos son **siluetas** sencillas (como `jinete` del 05), nunca caricaturizadas ni con cara de
 enfermo. Todo lo demás se reutiliza: portal, cartela, contador, `zzz`, `particulas`, `onomatopeya`, `bocadillo`,
@@ -8,7 +8,7 @@ enfermo. Todo lo demás se reutiliza: portal, cartela, contador, `zzz`, `particu
 
 | # | Frase | Imagen | Sonido |
 |---|---|---|---|
-| 0 | (fotograma 0) | **Frío:** calle del pueblo a pleno sol; una silueta sentada en un banco, otra apoyada en la valla, una bici tirada… y sobre todas, `zzz` flotando. Un gallo canta y nadie se mueve. Se entiende sin sonido | gallo, viento de estepa |
+| 0 | (fotograma 0) | **Gancho en el estudio (fondo de color):** Topo se queda dormido de golpe a mitad de gesto y cae redondo; Bit se apaga con un «zzz» en su pantalla; Chispa los zarandea. Se entiende sin sonido. En la frase 2 Bit (despierto de un respingo) abre el portal y viajan a la calle de Kalachi | ronquido + golpe |
 | 1 | Chispa: «¿Y si sales a la calle…?» | Chispa sale por una puerta, se para en seco y mira a izquierda y derecha: `zzz` por todas partes | puerta, ¡frenazo! cómico |
 | 2 | Bit: «Biip. Ya pasó…» | Bit entra en plano; portal; cartela «Kalachi, Kazajistán · 2013» | portal |
 | 3 | Topo: «[yawns] Se acostarían tarde…» | Topo con pijama de gorro y una tele portátil bajo el brazo, bostezando enorme | bostezo |
@@ -22,7 +22,7 @@ enfermo. Todo lo demás se reutiliza: portal, cartela, contador, `zzz`, `particu
 | 11 | Topo: «[yawns] …una siestecita…» | La niebla llega a Topo: párpados que caen, se tumba en un banco, `zzz` y burbuja de moco | ronquido |
 | 12 | Chispa: «¡Topo, despierta!…» | Chispa abre una ventana de golpe (rayo de aire fresco limpia la niebla) y saca a Topo a rastras por los pies | ventana, «¡fiuuu!», arrastre |
 | 13 | Bit: «El Gobierno ayudó a mudarse…» | Camioncito de mudanza con cajas saliendo del pueblo hacia casas nuevas; el último `zzz` del pueblo se apaga | motor, «clic» |
-| 14 | Chispa: «…¡abre la ventana y corre!» | Portal al estudio; Chispa, Topo y Bit bostezan a la vez… Chispa abre la ventana y echa a correr; el plano final vuelve a la calle del fotograma 0 (bucle) | ¡CORRE! + gallo |
+| 14 | Chispa: «…¡abre la ventana y corre!» | Portal de vuelta al estudio; Topo y Bit bostezan a la vez y se tambalean (bucle con el fotograma 0); Chispa abre una ventana y echa a correr | ¡CORRE! |
 
 Piezas nuevas: decorado `pueblo` (con boca de mina) y, si no existe, accesorio `pijama` de Topo. Opcional:
 indicador «O₂» (puede ser una variante del `contador`).
