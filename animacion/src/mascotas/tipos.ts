@@ -5,6 +5,7 @@ import type {Luz, TipoMundo} from './cine';
 import type {ElementoVolcan2} from './volcan2';
 import type {ElementoRayo} from './rayo';
 import type {ElementoHipo} from './hipo';
+import type {ElementoPueblo} from './pueblo';
 
 // Marca de tiempo relativa a las frases (1 = primera frase):
 //   "3"     inicio de la frase 3        "3+20"  20 fotogramas después     "3-6"  6 antes
@@ -80,6 +81,7 @@ export type Elemento = Base & (
   | ElementoVolcan2                                                          // cifra, lava, tapon, cae (volcan2.tsx)
   | ElementoRayo                                                             // rayo, rascacielos, torre_vigia, silueta, vineta, chamusca (rayo.tsx)
   | ElementoHipo                                                             // hipopotamo, manada, verja, sedal, bicho (hipo.tsx)
+  | ElementoPueblo                                                           // casa, decimo, vecino, casitas, niebla, ventana, nevada (pueblo.tsx)
 ) & {capa?: 'mundo' | 'pantalla'}; // mundo = se acerca con la cámara; pantalla = fijo (por defecto según el tipo)
 
 export type DatosEpisodio = {
