@@ -20,7 +20,11 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 - Guardar la clave de YouTube Data API como secreto de red (host `www.googleapis.com`, cabecera `X-Goog-Api-Key`).
 
 ## Siguiente paso propuesto
-Episodio 05 más corto (35-45 s) y en formato serie, con tema cercano al espectador. Flujo: `AGENTS.md` §4.1.
+**Short 05 «¿Y si te sale un volcán en el huerto? Ya pasó» (Paricutín, México 1943)** = capítulo 1 de la serie
+«Ya pasó en tu país» (`episodios/serie-ya-paso-en-tu-pais.md`). Guion verificado y storyboard listos en
+`episodios/short-05-paricutin/` (12 frases, ~42 s, ~660 créditos de ElevenLabs).
+**Esperando la aprobación del guion del usuario.** Después: voces (avisar del coste) → construir mundo `milpa`,
+elemento `volcan`, torre/lava, siluetas (~4 h, ver storyboard) → `AGENTS.md` §4.1 pasos 4-7.
 
 ## Cómo trabajar sin gastar tokens
 - El entorno se instala solo al abrir la sesión (`.claude/hooks/session-start.sh`); `PY_VOZ` ya está definido.
