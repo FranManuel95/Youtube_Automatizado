@@ -33,6 +33,9 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 **Revisión del usuario de los Shorts 04-07** (ver Pendiente) y elegir el tema del Short 08 en
 `episodios/serie-que-pasaria-si.md`. Desde el 07: **apertura en frío** (el suceso en el fotograma 0, estudio en la frase 2).
 
+## Otra cuenta / listón de calidad
+Ver `CONTINUAR_EN_OTRA_CUENTA.md` (qué reponer: entorno, ElevenLabs, OAuth) y su «Listón de calidad».
+
 ## Cómo trabajar sin gastar tokens
 - El entorno se instala solo al abrir la sesión (`.claude/hooks/session-start.sh`); `PY_VOZ` ya está definido.
 - Lee **solo** la sección de `AGENTS.md` que toque a la tarea y, si hay skill, su `SKILL.md`.
