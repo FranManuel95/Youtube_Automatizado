@@ -473,6 +473,19 @@ def main() -> None:
             poner(efx, 0.15 * plic(), t0 + 0.4)
         elif tipo == "sedal" and e.get("picada"):
             poner(efx, 0.4 * plic(), T(e["picada"]))
+        elif tipo in ("oficina", "bell", "pasarela"):  # Short 17: estructura que se desliza (crujido + chirrido de rodillos)
+            for p in e.get("pasos", []):
+                poner(efx, 0.35 * retumbo(0.8), T(p["t"]))
+                poner(efx, 0.25 * chirrido(0.9), T(p["t"]) + 0.05)
+            if e.get("cambia"):
+                poner(efx, 0.3 * latigazo(), T(e["cambia"]))
+        elif tipo in ("plano_calle", "rodillos"):
+            poner(efx, 0.3 * chirrido(1.5), t0 + 0.2)
+        elif tipo == "centralita":
+            for k in range(4):
+                poner(efx, 0.2 * plic(), t0 + 0.3 + k * 0.55)
+        elif tipo == "onomatopeya" and e["texto"].upper().startswith("¡RII"):
+            poner(efx, 0.45 * timbre(), t0)
         elif tipo == "silueta" and e.get("pose") == "corre":
             poner(efx, 0.3 * galope(e.get("dur", 60) / 30), t0)
         if tipo == "mes" and e.get("tachar"):
