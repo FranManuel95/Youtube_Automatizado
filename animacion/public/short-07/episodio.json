@@ -66,14 +66,6 @@
    ],
    "trajes": [
     {
-     "t": "1-30",
-     "traje": "guardabosques"
-    },
-    {
-     "t": "2",
-     "traje": "ninguno"
-    },
-    {
      "t": "3-10",
      "traje": "guardabosques"
     },
@@ -218,11 +210,6 @@
  "mundos": [
   {
    "t": "1-30",
-   "tipo": "bosque",
-   "luz": "noche"
-  },
-  {
-   "t": "2",
    "tipo": "estudio"
   },
   {
@@ -1017,6 +1004,21 @@
   ]
  },
  "elementos": [
+  {
+   "tipo": "nube",
+   "desde": "1-30",
+   "hasta": "2+20",
+   "x": 560,
+   "y": 820,
+   "esc": 0.85,
+   "capa": "mundo",
+   "destellos": [
+    "1-7",
+    "1+22",
+    "1+47",
+    "1+72"
+   ]
+  },
   {
    "tipo": "rayo",
    "desde": "1-30",

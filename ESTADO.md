@@ -10,8 +10,10 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 - **Canal creado** (dic-2026): «Bip, Ya Pasó» · https://www.youtube.com/channel/UCL5598Kg1yVfNBPoufQJrPQ
   (identificador recomendado `@BipYaPaso`, sin tilde). Branding en `output/canal/` (no en git; regenerar con
   `node animacion/herramientas/marca_canal.mjs`). No creado para niños; subidas en Privado por defecto.
-- **Short 07 (Roy Sullivan, 7 rayos) producido y subido en PRIVADO** (`qSNkVb_S1lo`); estrena la «apertura en frío» (el suceso en el fotograma 0). Pendiente de tu revisión: `episodios/short-07-rayo/publicacion.md`.
-- Shorts 01-06 producidos. **04, 05 v2 y 06 PÚBLICOS** (04 `yCTIZS-sh9Q`, 05 v2 `KMjz4Pb4HjM`, 06 `zNkkTwdpuIs`); 07 `qSNkVb_S1lo` en privado;
+- **Short 07 v2 (Roy Sullivan, 7 rayos) renderizado y NO subido** (`short07_rayo_v2.mp4`, 41,5 s, auditoría apta;
+  portada `output/portadas/portada_07_rayo.png`, segundo 0,25). Estructura fija estudio → portal → historia → portal;
+  la tormenta irrumpe en el estudio desde el fotograma 0. La v1 privada `qSNkVb_S1lo` queda obsoleta.
+- Shorts 01-06 producidos. **04, 05 v2 y 06 PÚBLICOS** (04 `yCTIZS-sh9Q`, 05 v2 `KMjz4Pb4HjM`, 06 `zNkkTwdpuIs`); 07 v1 `qSNkVb_S1lo` privado (a borrar);
   paquetes en `episodios/short-0X-*/publicacion.md`); pendientes de tu revisión antes de hacerlos públicos. Referencias: **Short 03** (diálogo de mascotas) y **Short 04** (modo cine: viajes,
   decorados, persecuciones) → `episodios/short-0X-*/` y `animacion/public/short-0X/episodio.json`.
 - Subida: `yt-auto publish upload VIDEO --episodio short-0X-…` (siempre privado, contenido sintético marcado). En la nube:
@@ -23,15 +25,16 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
   (referentes: MapaVerso, Por Dentro De Todo).
 
 ## Pendiente del usuario
-- Short 07: revisar (escuchar «veintitrés», «Bah», «Récord Guinness»), registrar revisión y hacerlo público.
+- Short 07: **borrar en Studio la v1 privada `qSNkVb_S1lo`**; revisar la v2 (escuchar «veintitrés», «Bah», «Récord
+  Guinness»). Subir la v2 solo cuando des permiso explícito (nada se sube sin tu OK por vídeo).
 - Short 04: público; falta registrar su revisión humana (`yt-auto publish review short-04-guerra-emus ...`).
-- Shorts 05 v2 y 06 revisados y públicos. Primer dato: 50 % se quedó viendo → desde el 07, gancho en frío (suceso en el fotograma 0).
+- Shorts 05 v2 y 06 revisados y públicos. Primer dato: 50 % se quedó viendo → desde el 07, el suceso irrumpe en el estudio en el fotograma 0.
 - Si la subida por API queda «Bloqueado (privado)», subir el mp4 a mano (la app de Google no está auditada).
 - Guardar la clave de YouTube Data API como secreto de red (host `www.googleapis.com`, cabecera `X-Goog-Api-Key`).
 
 ## Siguiente paso propuesto
 **Revisión del usuario de los Shorts 04-07** (ver Pendiente) y elegir el tema del Short 08 en
-`episodios/serie-que-pasaria-si.md`. Desde el 07: **apertura en frío** (el suceso en el fotograma 0, estudio en la frase 2).
+`episodios/serie-que-pasaria-si.md`. Estructura fija: **estudio → portal → historia → portal**; el gancho irrumpe EN el estudio en el fotograma 0.
 
 ## Otra cuenta / listón de calidad
 Ver `CONTINUAR_EN_OTRA_CUENTA.md` (qué reponer: entorno, ElevenLabs, OAuth) y su «Listón de calidad».

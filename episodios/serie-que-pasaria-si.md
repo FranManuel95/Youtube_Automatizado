@@ -7,7 +7,11 @@ lo que mostró el análisis de canales de diciembre de 2026 (`yt-auto competitiv
 
 ## Plantilla fija (35-45 s, ~100-120 palabras, 10-12 frases)
 
-1. **Chispa**: «¿Y si [algo imposible]… en tu [huerto/casa/calle/cuerpo]?»
+**Estructura fija: estudio → portal → historia → portal → estudio.** El gancho irrumpe EN el estudio de color desde
+el fotograma 0 (la tormenta y el rayo sobre Topo, el hipopótamo que intenta comérselos…); nunca abrir en el lugar de
+la historia.
+
+1. **Chispa** (en el estudio, con el suceso irrumpiendo): «¿Y si [algo imposible]… en tu [huerto/casa/calle/cuerpo]?»
 2. **Bit**: «Bip. Ya pasó. [Lugar], [año]. Abriendo portal.» → portal y cartela con lugar y fecha.
 3. **Topo** mete la pata → **Bit** corrige con el dato (2 veces como mínimo).
 4. Clímax visual (lo que hace imposible el hecho) y consecuencia con una cifra verificada.
