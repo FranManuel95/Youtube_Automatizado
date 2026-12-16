@@ -105,6 +105,7 @@ Voces: `animacion/public/personajes/voces_mascotas.json` (voice_id de la cuenta 
 | Miniatura | skill `thumbnail-checklist` |
 | ¿Este nicho/tema tiene hueco? | skill `niche-validator` + `yt-auto competitive scan --query "…"` → skill `interpretar-scan` |
 | Buscar nichos/ideas automáticamente (virales de canales pequeños, canales nuevos que crecen) | `yt-auto competitive radar "búsqueda 1" "búsqueda 2" --formato short` (o `largo`; `--max-subs 250000 --ratio 3 --dias 90 --max-edad 365 --min-vistas-mes 500000 --rpm 0.05`) → panel `output/radar/*.html` + CSV; el agente solo lee el resumen impreso (~200 unidades de cuota por búsqueda, sin IA) |
+| Radiografía de un canal de referencia (formato, fórmulas de título, ritmo, tendencia, top/peores) | `yt-auto competitive canal <url, UC… o @handle> [otro…] --rpm 0.05` → panel `output/canales/*.html` + CSV (~13 unidades por canal de 300 vídeos) |
 | Short documental con mapa/escenas (formato Shorts 01-02) | skill `short-animado-pro` (SKILL.md + `references/stack.md`) |
 | Me han desmonetizado | skill `monetization-appeal` (nunca enviar automáticamente) |
 | Vídeo largo / pipeline general | `yt-auto pipeline run "<tema>"`, `yt-auto info`, docs `docs/01…07` |

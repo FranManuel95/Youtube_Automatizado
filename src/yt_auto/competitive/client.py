@@ -212,6 +212,38 @@ class YouTubeDataClient:
                 ids.append(vid)
         return ids
 
+    def channel_by_handle(self, handle: str) -> Channel | None:
+        """Canal por @handle (1 unidad)."""
+        h = handle if handle.startswith("@") else f"@{handle}"
+        params = {"part": "snippet,statistics,contentDetails", "forHandle": h}
+        data = self._get("/channels", params)
+        self.quota.add(1)
+        items = data.get("items", [])
+        return _parse_channel(items[0]) if items else None
+
+    def playlist_all(self, playlist_id: str, *, max_videos: int = 300) -> list[str]:
+        """Todos los video_ids de un playlist, paginando (1 unidad por cada 50)."""
+        ids: list[str] = []
+        token: str | None = None
+        while len(ids) < max_videos:
+            params: dict[str, Any] = {
+                "part": "contentDetails",
+                "playlistId": playlist_id,
+                "maxResults": 50,
+            }
+            if token:
+                params["pageToken"] = token
+            data = self._get("/playlistItems", params)
+            self.quota.add(1)
+            for item in data.get("items", []):
+                vid = item.get("contentDetails", {}).get("videoId")
+                if vid:
+                    ids.append(vid)
+            token = data.get("nextPageToken")
+            if not token:
+                break
+        return ids[:max_videos]
+
     def videos(self, video_ids: list[str]) -> list[Video]:
         """Detalle de videos (batch hasta 50)."""
         if not video_ids:

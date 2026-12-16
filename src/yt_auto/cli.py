@@ -1140,6 +1140,59 @@ def competitive_radar(
     )
 
 
+@competitive_app.command("canal")
+def competitive_canal(
+    canales: list[str] = typer.Argument(
+        ..., help="Uno o varios canales: URL, id UC… o @handle (se comparan en el mismo panel)"
+    ),
+    max_videos: int = typer.Option(300, "--max-videos", help="Vídeos a analizar por canal"),
+    rpm: float | None = typer.Option(
+        None, "--rpm", help="€ por 1.000 vistas para estimar ingresos (supuesto)"
+    ),
+) -> None:
+    """Radiografía de canales: formato, fórmulas de título, ritmo, tendencia → panel HTML y CSV.
+
+    Gratis (~1 unidad por cada 25 vídeos) y sin IA: el agente solo lee el resumen.
+    """
+    import re as _re
+    from datetime import datetime as _dt
+
+    from yt_auto.competitive import YouTubeAPIError, YouTubeDataClient
+    from yt_auto.competitive.canal import analizar_canal, csv_videos, html_canales, resumen
+    from yt_auto.competitive.client import PROXY_KEY
+
+    s = get_settings()
+    informes = []
+    try:
+        with YouTubeDataClient(s.youtube_api_key or PROXY_KEY) as client:
+            for ref in canales:
+                informes.append(analizar_canal(client, ref, max_videos=max_videos, rpm=rpm))
+    except YouTubeAPIError as exc:
+        console.print(f"[red]{exc}[/red]")
+        if exc.status_code in (400, 403):
+            console.print(
+                "[dim]¿Falta la clave? Ponla en .env (YOUTUBE_API_KEY) o como secreto de red del "
+                "host www.googleapis.com (cabecera X-Goog-Api-Key).[/dim]"
+            )
+        raise typer.Exit(code=1) from exc
+    except ValueError as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(code=1) from exc
+
+    carpeta = ROOT_DIR / "output" / "canales"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    nombres = "-".join(i.canal.title for i in informes).lower()
+    base = _re.sub(r"[^a-z0-9]+", "-", nombres).strip("-")[:50] or "canal"
+    base = f"{_dt.now():%Y%m%d-%H%M}_{base}"
+    (carpeta / f"{base}.html").write_text(html_canales(informes), encoding="utf-8")
+    for i in informes:
+        slug = _re.sub(r"[^a-z0-9]+", "-", i.canal.title.lower()).strip("-")[:40] or "canal"
+        (carpeta / f"{base}_{slug}.csv").write_text(csv_videos(i), encoding="utf-8")
+        console.print(resumen(i), soft_wrap=True)
+        console.print()
+    console.print(f"[green]Panel:[/green] {(carpeta / f'{base}.html').relative_to(ROOT_DIR)}")
+
+
 @competitive_app.command("quota")
 def competitive_quota() -> None:
     """Recordatorio de cuota YouTube Data API v3."""
@@ -1157,6 +1210,7 @@ def competitive_quota() -> None:
     console.print("  competitive outliers: ~2 unidades por canal")
     console.print("  competitive radar:    ~203 unidades por búsqueda (cabe ~49/día)")
     console.print("  competitive channel:  ~2 unidades")
+    console.print("  competitive canal:    ~13 unidades por canal de 300 vídeos")
     console.print()
     console.print(
         "[dim]La cuota se resetea a medianoche Pacífico (PT). "
