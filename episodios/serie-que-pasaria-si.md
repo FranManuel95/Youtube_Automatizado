@@ -32,7 +32,7 @@ chiste; el humor recae en Topo, nunca en las víctimas. Título: «¿Y si [X]? Y
 | 3 | Animales | ¿…un ejército pierde una guerra contra pájaros? | Guerra de los Emús (Australia, 1932) | ✅ hecho (Short 04) |
 | 4 | Tu casa | ¿…se va la luz en todo el país a la vez? | Apagón de la península ibérica, 28-abr-2025 | por verificar |
 | 5 | El clima | ¿…nieva medio metro donde nunca nieva? | Borrasca Filomena, Madrid, enero de 2021 | por verificar |
-| 6 | La tierra | ¿…la tierra tiembla más fuerte que nunca? | Terremoto de Valdivia (Chile), 22-may-1960 | por verificar |
+| 6 (Short 09) | La tierra | ¿…la tierra tiembla tan fuerte que vibra el planeta? | Terremoto de Valdivia (Chile), 22-may-1960 | ✅ guion verificado, pendiente de aprobación |
 | 7 | Descubrimientos | ¿…encuentras una ciudad en lo alto de una montaña? | Machu Picchu y 1911 (los campesinos ya la conocían) | por verificar |
 | 8 (Short 07) | Tu cuerpo | ¿…te cae un rayo… siete veces? | Roy Sullivan, guardabosques (EE. UU.), 1942-1977 | ✅ guion verificado, pendiente de aprobación |
 | 9 | Desastres raros | ¿…una ola de melaza inunda tu calle? | Gran inundación de melaza, Boston, 1919 | por verificar |
