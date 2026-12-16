@@ -21,7 +21,7 @@ generación: 0 €. Sin vídeo IA.
 4. **Revisión rápida**: `node herramientas/fotogramas.mjs <carpeta> 0.6` → un
    fotograma por escena (montar hoja de contactos con ffmpeg `tile`).
 5. **Render**: `npx remotion render src/index.ts Piloto01 out/piloto01.mp4 --concurrency=4`
-   (en este entorno añadir `--browser-executable=` con el Chromium de `/opt/pw-browsers`).
+   (el navegador lo resuelve `herramientas/navegador.mjs`; en la nube de Claude, `--browser-executable=` con el Chromium de `/opt/pw-browsers`).
 6. **Subtítulos**: `python herramientas/subtitulos.py public/<ep>/linea_tiempo.json out/<ep>.srt`.
 7. **Revisión humana obligatoria** y retoque en Cupcut / `edicion-de-video` antes de publicar.
 

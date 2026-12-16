@@ -1,0 +1,6 @@
+# Entorno «voz/audio» (.venv-voz): mezcla, sonido sintetizado, envolventes, transcripción de control, voces por API.
+numpy>=2.0
+scipy>=1.13
+soundfile>=0.12
+httpx>=0.27
+faster-whisper>=1.1

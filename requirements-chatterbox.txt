@@ -1,0 +1,2 @@
+# Opcional (voz local gratuita, Shorts 01-02): Chatterbox Multilingual. Pesado (~3 GB con torch CPU), ~1-2 min por frase.
+chatterbox-tts==0.1.7

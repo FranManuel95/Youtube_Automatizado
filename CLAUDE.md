@@ -1,5 +1,9 @@
 # Guía operativa para Claude Code
 
+> **Guía universal para cualquier agente (Claude, ChatGPT/Codex, Cursor…): `AGENTS.md`.** Ahí están la instalación
+> (`scripts/setup.sh`), el flujo de cada tarea con comandos exactos y el índice de skills. Este archivo añade el
+> contexto estratégico y las reglas; si algo se contradice, mandan las reglas de aquí.
+
 Este repo implementa un pipeline de **producción asistida** de YouTube
 (faceless, voz IA + screencast). Lee los documentos de `/docs` para la
 metodología (retención, packaging, anti-AI-Slop), pero ten en cuenta el
@@ -22,6 +26,12 @@ informe original fueron superadas por validación empírica.
   automática.
 - **Formato del canal**: faceless total (sin cara ni voz del usuario).
   Screencast de n8n/Make + voz ElevenLabs.
+
+## Línea de producción activa (dic-2026)
+
+Shorts animados «¿Qué pasaría si…? Ya pasó» con las mascotas Chispa, Topo y Bit (voces ElevenLabs diseñadas,
+animación Remotion por código, sonido sintetizado). Flujo: `AGENTS.md` §4.1 y
+`.claude/skills/short-animado-pro/references/mascotas.md`. Referencia: Short 03.
 
 ## Contexto técnico
 

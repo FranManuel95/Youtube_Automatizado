@@ -1,6 +1,6 @@
 ---
 name: short-animado-pro
-description: Flujo de producción de Shorts animados (9:16, ≤60 s) con voz Chatterbox, Remotion, mapas OSM, cortes explicativos en SVG y sonido sintetizado, con rúbrica de calidad "nivel pro", auditor automático y registro de lecciones que mejora con cada episodio. Úsalo cuando el usuario quiera hacer un Short o episodio nuevo, mejorar/revisar uno existente, dé feedback sobre un vídeo ("esto iría antes", "más dinámico", "se oye raro"), o pregunte cómo subir el nivel de calidad.
+description: Flujo de producción de Shorts animados (9:16, ≤60 s) — incluida la plantilla de episodios con las mascotas Chispa, Topo y Bit (voces ElevenLabs) — con voz Chatterbox, Remotion, mapas OSM, cortes explicativos en SVG y sonido sintetizado, con rúbrica de calidad "nivel pro", auditor automático y registro de lecciones que mejora con cada episodio. Úsalo cuando el usuario quiera hacer un Short o episodio nuevo, mejorar/revisar uno existente, dé feedback sobre un vídeo ("esto iría antes", "más dinámico", "se oye raro"), o pregunte cómo subir el nivel de calidad.
 ---
 
 # Short animado · nivel pro

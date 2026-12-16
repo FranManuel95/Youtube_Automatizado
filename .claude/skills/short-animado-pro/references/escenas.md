@@ -113,7 +113,7 @@ Parametrizadas: `MapaEEUU` (lon, lat, estado, rotulo), `CorteCalendario` (mes, d
 - **LottieArchivo** (`short/LottieArchivo.tsx`): `src` (`lottie/x.json`), `loop`, `velocidad`, `style`.
   Bajar: `python herramientas/lottie_bajar.py buscar TEMA` / `bajar URL NOMBRE` (Lottie Simple License: uso comercial,
   sin atribución obligatoria; queda registrado en `public/lottie/registro.json`).
-- **Manim** (`/home/user/.venv-manim`, Manim CE 0.22, sin LaTeX → usar `Text`): escenas en `animacion/manim/*.py`,
+- **Manim** (`.venv-manim` con `bash scripts/setup.sh --manim`, o `/home/user/.venv-manim` en la nube; Manim CE 0.22, sin LaTeX → usar `Text`): escenas en `animacion/manim/*.py`,
   render con fondo transparente `-t --format webm -r 1080,1080` → `public/manim/` → `<OffthreadVideo transparent>`.
   ~12 s por clip. Ideal para física/escalas/gráficos de «¿qué pasaría si…?».
 - **Rive** (`@remotion/rive`, `RemotionRiveCanvas`): instalado; falta un `.riv` (se crean/remezclan en rive.app).

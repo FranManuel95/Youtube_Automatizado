@@ -1,13 +1,15 @@
-# Stack y comandos (entorno cloud Linux, CPU)
+# Stack y comandos (Linux/macOS/WSL, CPU)
 
-Rutas relativas a la raíz del repo. `$S` = carpeta del episodio en el
-scratchpad (binarios, nunca en git). `CHROME` =
-`/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.
+Rutas relativas a la raíz del repo. `$S` = carpeta de trabajo del episodio (binarios, nunca en git).
+Instalación de todo: `bash scripts/setup.sh` (ver `AGENTS.md`). Variables:
+- `$PY_VOZ` = Python con voz/audio: `.venv-voz/bin/python` (setup.sh) o `$PY_VOZ` (nube de Claude).
+- `$CHROME` = navegador para Remotion: `node -e "import('./animacion/herramientas/navegador.mjs').then(m=>console.log(m.navegador()))"`;
+  si sale `null`, quita `--browser-executable` (Remotion descarga el suyo).
 
 ## Voz (Chatterbox Multilingual, MIT · voz de referencia LibriVox/MLS, CC BY 4.0)
 
 ```bash
-HF_HUB_DISABLE_XET=1 /home/user/.venv-voz/bin/python animacion/herramientas/voz_frases.py \
+HF_HUB_DISABLE_XET=1 $PY_VOZ animacion/herramientas/voz_frases.py \
   episodios/<ep>/frases_mapa.json $S/librivox/ref_6156.wav $S/v<N> --cache $S/cache_frases
 # normalizar y publicar en Remotion
 ffmpeg -y -i $S/v<N>/voz.wav -af "highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=120,loudnorm=I=-14:TP=-1.5:LRA=9" \
@@ -21,7 +23,7 @@ se sintetizan (caché por hash de referencia + texto). ~1-2 min por frase en CPU
 ## Subtítulos por palabra
 
 ```bash
-HF_HUB_DISABLE_XET=1 /home/user/.venv-voz/bin/python animacion/herramientas/alinear_palabras.py \
+HF_HUB_DISABLE_XET=1 $PY_VOZ animacion/herramientas/alinear_palabras.py \
   $S/v<N>/voz.wav $S/v<N>/linea_tiempo.json animacion/public/<ep>/palabras.json
 ```
 El texto del guion manda; Whisper solo aporta el reloj. Revisar la zona segura con
@@ -49,7 +51,7 @@ npx remotion render src/index.ts Short01Mapa $S/video_sin_mezcla.mp4 --browser-e
 ## Sonido y mezcla
 
 ```bash
-/home/user/.venv-voz/bin/python animacion/herramientas/sonido_short.py animacion/public/<ep>/linea_tiempo.json $S/sonido
+$PY_VOZ animacion/herramientas/sonido_short.py animacion/public/<ep>/linea_tiempo.json $S/sonido
 bash animacion/herramientas/mezclar_short.sh animacion/public/<ep>/voz.wav $S/sonido/musica.wav $S/sonido/efectos.wav \
   $S/video_sin_mezcla.mp4 $S/mezcla.mp4
 ffmpeg -i $S/mezcla.mp4 -c:v libx264 -crf 24 -preset medium -c:a copy $S/<ep>_v<N>.mp4   # ~60 MB
@@ -61,7 +63,7 @@ Los instantes de los SFX se calculan con la misma fórmula que los cortes de
 
 ```bash
 # ¿la voz dice lo que pone el guion? (finales cortados, palabras cambiadas) — faster-whisper local
-HF_HUB_DISABLE_XET=1 /home/user/.venv-voz/bin/python .claude/skills/short-animado-pro/scripts/verificar_voz.py $S/v<N>/voz.wav $S/v<N>/linea_tiempo.json
+HF_HUB_DISABLE_XET=1 $PY_VOZ .claude/skills/short-animado-pro/scripts/verificar_voz.py $S/v<N>/voz.wav $S/v<N>/linea_tiempo.json
 python .claude/skills/short-animado-pro/scripts/auditar_short.py $S/<ep>_v<N>.mp4 --lt animacion/public/<ep>/linea_tiempo.json
 ```
 

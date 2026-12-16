@@ -1,5 +1,8 @@
 # Skills del proyecto
 
+> Otros agentes (ChatGPT/Codex, Cursor, Gemini…): las mismas skills están enlazadas en `/.agents/skills/` y el índice
+> de cuándo usar cada una está en `/AGENTS.md` §5. Basta con abrir el `SKILL.md` correspondiente y seguirlo.
+
 Skills de Claude Code específicas para este pipeline. Se cargan automáticamente al abrir el repo con Claude Code y se invocan solas cuando su `description` matchea el contexto. También se pueden lanzar manualmente con `/skill <nombre>`.
 
 ## Capa 1 - Skills guardia (operativas)
