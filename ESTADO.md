@@ -34,8 +34,8 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
   regenerarla cuesta ≈ 340 créditos (pendiente de tu OK) o súbeme una copia.
 - **Shorts 11 (apagón) y 12 (Filomena): hechos, SIN SUBIR** (`short11_final.mp4` 54,4 s y `short12_final.mp4`
   53,6 s, auditoría OK). Decorado nuevo `ciudad` (apagón/nevada) en `animacion/src/mascotas/ciudad.tsx`.
-- **Shorts 13 (meteorito de Cheliábinsk) y 14 (iglesia de Sau): guiones verificados**, pendientes de tu OK
-  (≈ 434 y ≈ 462 créditos).
+- **Shorts 13 (meteorito de Cheliábinsk) y 14 (iglesia de Sau): hechos, SIN SUBIR** (`short13_final.mp4` 50,6 s y
+  `short14_final.mp4` 53,7 s, auditoría OK). Decorado nuevo `pantano` + `iglesia` (`animacion/src/mascotas/sau.tsx`).
 - Cuenta nueva configurada: entorno «Youtube_Automatizado» (red), plugin ElevenLabs (voces OK), OAuth YouTube.
 
 ## Pendiente del usuario

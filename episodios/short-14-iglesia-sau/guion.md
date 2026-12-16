@@ -3,7 +3,7 @@
 Serie «¿Qué pasaría si…? Ya pasó» · tema: el agua de tu grifo · la iglesia de Sant Romà de Sau (Cataluña),
 al descubierto con la sequía de 2023.
 
-**Estado:** guion verificado (búsqueda web; abrir a mano las fuentes ★), **pendiente de aprobación del usuario**.
+**Estado:** guion verificado (búsqueda web; abrir a mano las fuentes ★), **voces generadas, animación hecha**.
 14 frases · 170 palabras · ~56 s · voces ≈ 925 caracteres → **≈ 462 créditos** de ElevenLabs (1 toma).
 
 Estructura (regla 10): **fotograma 0 en el estudio: un campanario de piedra brota del suelo del estudio entre

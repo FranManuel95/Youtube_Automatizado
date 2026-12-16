@@ -2,7 +2,7 @@
 
 Serie «¿Qué pasaría si…? Ya pasó» · tema: tu cielo · el meteoro de Cheliábinsk (Rusia), 15-feb-2013.
 
-**Estado:** guion verificado (búsqueda web; abrir a mano las fuentes ★), **pendiente de aprobación del usuario**.
+**Estado:** guion verificado (búsqueda web; abrir a mano las fuentes ★), **voces generadas, animación hecha**.
 14 frases · 151 palabras · ~52 s · voces ≈ 869 caracteres → **≈ 434 créditos** de ElevenLabs (1 toma).
 
 Estructura (regla 10): **fotograma 0 en el estudio: una bola de fuego cruza el fondo de color y las mascotas se
