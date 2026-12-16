@@ -212,7 +212,7 @@ def _n(x: float) -> str:
 def resumen(inf: InformeCanal, n: int = 8) -> str:
     c, vs = inf.canal, inf.videos
     if not vs:
-        return f"{c.title}: sin vídeos públicos."
+        return f"{c.title} ({c.url}): sin vídeos públicos. ¿Es el canal correcto? Prueba con la URL /channel/UC…"
     sh, la = shorts_y_largos(vs)
     rec, prev = tendencia(vs)
     con = concentracion(vs)

@@ -233,7 +233,12 @@ class YouTubeDataClient:
             }
             if token:
                 params["pageToken"] = token
-            data = self._get("/playlistItems", params)
+            try:
+                data = self._get("/playlistItems", params)
+            except YouTubeAPIError as exc:
+                if exc.status_code == 404:  # canal sin vídeos públicos: YouTube no crea la lista
+                    break
+                raise
             self.quota.add(1)
             for item in data.get("items", []):
                 vid = item.get("contentDetails", {}).get("videoId")
