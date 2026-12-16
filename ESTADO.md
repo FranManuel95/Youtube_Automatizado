@@ -12,7 +12,7 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
   `node animacion/herramientas/marca_canal.mjs`). No creado para niños; subidas en Privado por defecto.
 - **Short 07 v2 (Roy Sullivan, 7 rayos) renderizado y NO subido** (`short07_rayo_v2.mp4`, 41,5 s, auditoría apta;
   portada `output/portadas/portada_07_rayo.png`, segundo 0,25). Estructura fija estudio → portal → historia → portal;
-  la tormenta irrumpe en el estudio desde el fotograma 0. La v1 privada `qSNkVb_S1lo` queda obsoleta.
+  la tormenta irrumpe en el estudio desde el fotograma 0. La v1 privada `qSNkVb_S1lo` queda obsoleta. **v2 subida en privado: `0RRFu1Ri-_c`.**
 - Shorts 01-06 producidos. **04, 05 v2 y 06 PÚBLICOS** (04 `yCTIZS-sh9Q`, 05 v2 `KMjz4Pb4HjM`, 06 `zNkkTwdpuIs`); 07 v1 `qSNkVb_S1lo` privado (a borrar);
   paquetes en `episodios/short-0X-*/publicacion.md`); pendientes de tu revisión antes de hacerlos públicos. Referencias: **Short 03** (diálogo de mascotas) y **Short 04** (modo cine: viajes,
   decorados, persecuciones) → `episodios/short-0X-*/` y `animacion/public/short-0X/episodio.json`.
