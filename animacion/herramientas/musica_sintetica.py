@@ -5,6 +5,7 @@ Estilos (cada uno con capas que se suman según el `nivel` 0-1 de la sección):
   aventura  · re menor, 116 bpm: cuerdas + ostinato grave + timbales y caja militar + metales (≥ 0.7)
   tension   · 100 bpm: pedal grave oscuro + latido + trémolo agudo que sube (cámara lenta, «esperad…»)
   misterio  · la menor, 84 bpm: colchón oscuro + carillón + pulso grave
+  epica     · do mayor, 117 bpm, F–Fm–C–G: cuerdas en semicorcheas + taikos + platillo + metales heroicos (≥ 0.7) + coro (≥ 0.85)
 Secciones: [(t_seg, estilo, nivel)]; cada sección arranca su propio compás en t (los cambios caen en el corte).
 """
 
@@ -51,11 +52,11 @@ def cuerdas(notas: list[float], dur: float, brillo: float = 1800, ataque: float 
     return x * np.minimum(1, t / ataque) * np.clip((dur - t) / 0.15, 0, 1)
 
 
-def metales(notas: list[float], dur: float) -> np.ndarray:
+def metales(notas: list[float], dur: float, brillo: float = 3200) -> np.ndarray:
     n = seg(dur)
     x = sum(sierra(hz(m), n, 16) + sierra(hz(m) * 1.004, n, 16) for m in notas) / (len(notas) * 3)
     t = np.arange(n) / SR
-    claro, oscuro = filtro(x, "lowpass", 3200, 2), filtro(x, "lowpass", 700, 2)
+    claro, oscuro = filtro(x, "lowpass", brillo, 2), filtro(x, "lowpass", brillo * 0.45, 2)
     b = np.exp(-t / 0.12)  # el brillo del ataque se cierra: «¡pa-a!»
     return (claro * b + oscuro * (1 - b)) * np.minimum(1, t / 0.03) * np.clip((dur - t) / 0.08, 0, 1)
 
@@ -158,7 +159,73 @@ def misterio(out: np.ndarray, t: float, b: float, k: int, nivel: float) -> None:
         poner(out, 0.25 * bombo(), t + 2 * b)
 
 
-ESTILOS = {"comedia": (comedia, 132), "aventura": (aventura, 116), "tension": (tension, 100), "misterio": (misterio, 84)}
+# --- épica orquestal (imita la pista de ElevenLabs del Short 04: ~117 bpm, do mayor, F–Fm–C–G «heroico») ---
+def spiccato(m: float, dur: float) -> np.ndarray:
+    n = seg(dur)
+    x = sierra(hz(m), n, 10) + 0.6 * sierra(hz(m) * 1.003, n, 10)
+    return filtro(x, "lowpass", 6000, 2) * env(n, 0.003, 0.07) * 0.5
+
+
+def taiko(m: float = 33) -> np.ndarray:
+    t = _t(1.2)
+    f = hz(m) * (1 + 0.25 * np.exp(-t / 0.03))
+    cuerpo = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.4)
+    piel = filtro(ruido(len(t)), "lowpass", 900, 2) * np.exp(-t / 0.05)
+    return cuerpo + 0.6 * piel
+
+
+def platillo(dur: float = 2.2) -> np.ndarray:
+    n = seg(dur)
+    x = filtro(ruido(n), "highpass", 4000, 2) + 0.4 * filtro(ruido(n), "bandpass", [2500, 5000], 2)
+    return x * env(n, 0.002, dur * 0.45, 3) * 0.5
+
+
+def coro(notas: list[float], dur: float) -> np.ndarray:
+    """Colchón «aaah»: sierras filtradas por formantes de la vocal a."""
+    n = seg(dur)
+    x = sum(sierra(hz(m) * 2 ** (d / 12), n, 24) for m in notas for d in (-0.08, 0.09))
+    x = sum(g * filtro(x, "bandpass", [f * 0.85, f * 1.15], 2) for f, g in ((750, 1.0), (1150, 0.6), (2700, 0.25)))
+    t = np.arange(n) / SR
+    x = x * (1 + 0.04 * np.sin(2 * np.pi * 5.2 * t))  # vibrato de volumen
+    return x / (np.max(np.abs(x)) + 1e-9) * np.minimum(1, t / 0.35) * np.clip((dur - t) / 0.2, 0, 1)
+
+
+def epica(out: np.ndarray, t: float, b: float, k: int, nivel: float) -> None:
+    acordes = [[65, 69, 72], [65, 68, 72], [64, 67, 72], [62, 67, 71]]  # F  Fm  C  G
+    raices = [41, 41, 36, 43]
+    melodia = [  # (pulso, duración en pulsos, nota) — línea heroica de metales, una frase de 4 compases
+        [(0, 1.5, 72), (1.5, 0.5, 69), (2, 2, 77)],
+        [(0, 1.5, 75), (1.5, 0.5, 72), (2, 2, 68)],
+        [(0, 1, 67), (1, 1, 72), (2, 2, 76)],
+        [(0, 1.5, 74), (1.5, 0.5, 71), (2, 1, 67), (3, 1, 74)],
+    ]
+    c, r = acordes[k % 4], raices[k % 4]
+    poner(out, 0.6 * cuerdas(c + [m + 12 for m in c], 4 * b + 0.05, brillo=5000, ataque=0.08), t)
+    for i in range(16):  # semicorcheas de cuerda: el «motor» de la persecución (chelos + violines una octava arriba)
+        nota = r + 12 + [0, 0, 7, 0, 12, 0, 7, 0][i % 8]
+        poner(out, 0.22 * spiccato(nota, b / 4 + 0.02), t + i * b / 4)
+        poner(out, 0.3 * spiccato(nota + 24, b / 4 + 0.02), t + i * b / 4)
+        poner(out, (0.4 if i % 2 else 0.22) * charles(), t + i * b / 4)
+    for i in range(4):
+        poner(out, 0.1 * bajo(r + 12, b * 0.9), t + i * b)
+        poner(out, 0.12 * bajo(r, b * 0.9), t + i * b)
+    for x, g in ((0, 1.0), (1.5, 0.6), (2, 0.9), (3, 0.6), (3.5, 0.8)):
+        poner(out, 0.3 * g * taiko(38), t + x * b)
+    for x in (1, 3):
+        poner(out, 0.5 * caja(), t + x * b)
+    if k % 4 == 3:  # redoble que empuja al siguiente compás
+        for i in range(8):
+            poner(out, 0.12 * (0.5 + i / 8) * caja(), t + 3 * b + i * b / 8)
+    if k % 2 == 0:  # platillo de choque cada 2 compases (aire y brillo, como en la orquesta grabada)
+        poner(out, (1.3 if k % 4 == 0 else 0.8) * platillo(3.0), t)
+    if nivel >= 0.7:
+        for x, d, m in melodia[k % 4]:
+            poner(out, 0.8 * metales([m - 12, m], d * b * 0.95, brillo=6000), t + x * b)
+    if nivel >= 0.85:
+        poner(out, 0.22 * coro(c, 4 * b + 0.05), t)
+
+
+ESTILOS = {"comedia": (comedia, 132), "aventura": (aventura, 116), "tension": (tension, 100), "misterio": (misterio, 84), "epica": (epica, 117)}
 
 
 def componer(dur: float, secciones: list[tuple[float, str, float]], tempo: float | None = None) -> np.ndarray:

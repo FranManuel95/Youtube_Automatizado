@@ -209,3 +209,6 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
 - Coste: la música ElevenLabs (450) era casi la mitad del episodio → el usuario eligió **música sintetizada gratis**
   (`musica_sintetica.py`, secciones por estilo y nivel). El Short 04 final ya usa esta música. Objetivo: ~500 créditos por
   episodio (solo voces + efectos nuevos).
+- Para imitar una pista de referencia sin pagar: analizarla con librosa (tempo, tonalidad, acordes cada 2 s, % de energía
+  por bandas) y ajustar el estilo sintetizado hasta parecerse. Primer intento de `epica`: 64 % de energía < 120 Hz
+  (taikos y bajo) frente al 25 % de la referencia, que tiene su peso en 500-1000 Hz (cuerdas y metales).

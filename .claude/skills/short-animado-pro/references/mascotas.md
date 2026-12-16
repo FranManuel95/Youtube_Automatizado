@@ -141,7 +141,9 @@ Reglas del modo cine:
 ## Música: sintetizada y gratis por defecto (decisión dic-2026)
 
 La música de ElevenLabs costaba ~450 créditos por episodio (casi la mitad del total). Ahora se usa
-`herramientas/musica_sintetica.py` (gratis, sin licencias), con 4 estilos: `comedia`, `aventura`, `tension`, `misterio`.
+`herramientas/musica_sintetica.py` (gratis, sin licencias), con 5 estilos: `comedia`, `aventura`, `tension`, `misterio` y
+`epica` (persecuciones y clímax: imita la pista de ElevenLabs del Short 04 — 117 bpm, do mayor, F–Fm–C–G, cuerdas en
+semicorcheas, taikos, platillos, metales heroicos y coro; equilibrada midiendo su reparto de energía por bandas).
 En `episodio.json`:
 
 ```json
