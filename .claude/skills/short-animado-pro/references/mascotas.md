@@ -114,6 +114,30 @@ por debajo de 1560 va la interfaz de YouTube (no poner nada importante).
   suave, hueco antes del golpe más fuerte, más baja de noche, fundido final. Sin archivos → música y efectos sintetizados.
   Coste del 03: 4 efectos + 60 s de música ≈ 470 créditos.
 
+## Modo cine: viajes a la historia (Short 04 · `src/mascotas/cine.tsx`)
+
+Para episodios donde las mascotas **viajan dentro** de la historia. Todo es opcional en `episodio.json`:
+
+| Campo / elemento | Qué hace |
+|---|---|
+| `mundos: [{t, tipo, luz?, viaje?}]` | decorado desde t: `estudio` (fondo de color de siempre), `outback`, `presa`, `camino`; luz `dia/amanecer/atardecer/noche`; `viaje` = travelling en px/s (el decorado se desplaza en parallax de 4 capas) |
+| `bandas: [[a, b]]` | bandas negras de cine (úsalas solo en 2-3 momentos de acción) |
+| `lento: [[a, b, factor]]` | cámara lenta del «tiempo del mundo» (emús, partículas, ruedas); la voz sigue normal |
+| `plano.latigo: true` | barrido con desenfoque y desplazamiento (cuenta como corte); bueno para disimular cambios de sitio |
+| `reparto.X.trajes: [{t, traje}]` | `general` (sombrero de ala con 3 estrellas), `soldado`, `salacot`, `gorra`, `ninguno` |
+| `portal {x, y, r, absorbe, escupe}` | remolino; en `absorbe` las mascotas encogen girando hacia él (14 f) y desaparecen; en `escupe` vuelven a caer (`entra`). Hay destello blanco en ambos. Pon el cambio de `mundos` en la marca de `escupe` y deja ≥ 15 f entre absorbe y escupe |
+| `emu {x, y?, esc, corre, jefe, mira:'frente'/'camara', espejo, delante, soloCabeza, movimientos}` | emú suelto; `jefe` = más grande, negro, con ceño |
+| `bandada {n, de_x, a_x, y, prof:[p0,p1], semilla, dur, quietos, dispersa}` | N emús en profundidad; los cercanos (d > 0.85) se pintan delante de las mascotas. `quietos` + `de_x = a_x` = rebaño pastando en el horizonte. Un emú que cruza rápido = bandada de 1 con `prof [1,1]` |
+| `camion {x}` | camión de 1930 delante de las mascotas (la caja les tapa las piernas) y ellas botan con él. Ponlas dentro: caja de x−420 a x+140 |
+| `ametralladora {x, esc, espejo, dispara, atasca}` | de dibujo, sin realismo; delante de las mascotas (Topo «la maneja»); al atascarse humea y se cae el cañón |
+| `onomatopeya {texto, x, y, size, color, rot}` · `particulas {clase: polvo/plumas/confeti}` · `cartela {texto, sub, y}` | grafismo de cómic, partículas y título de película con máquina de escribir |
+
+Reglas del modo cine:
+- Sin sangre ni bajas dibujadas: el «daño» va en contadores, plumas y onomatopeyas.
+- En los decorados no cambia el color de fondo con quien habla: compensa con más cortes (cada 2-4 s).
+- Al cambiar de mundo, mueve a las mascotas con `movimientos brusco` y tapa el desplazamiento con `latigo`, una caída (`entra`) o un plano cerrado a otra cosa.
+- Revisa siempre la hoja de contactos: los emús de una bandada lenta pueden no entrar nunca en plano (ajusta `de_x`/`dur`).
+
 ## Versión en otro idioma (Short 03 → `short-03-en`)
 
 1. `episodios/<ep>-en-*/frases.json` traducido (mismas etiquetas de actuación; el contenido verificado es el mismo).

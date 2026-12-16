@@ -10,6 +10,8 @@ import {bocaDe} from './PresentadorPoses';
 export type Accion = 'reposo' | 'entra' | 'saluda' | 'senala' | 'presenta' | 'levanta' | 'piensa' | 'sorpresa' | 'salta' | 'corre' | 'sale'
   | 'empuja' | 'golpeado' | 'rie' | 'bosteza' | 'orgulloso' | 'enfada' | 'triste';
 export type MarcaAccion = {f: number; accion: Accion; mira?: [number, number]};
+// vestuario para episodios «de viaje»: se dibuja sobre la cabeza y sustituye al casco del diseño
+export type Traje = 'general' | 'soldado' | 'salacot' | 'gorra';
 export type Diseno = {
   forma: 'gota' | 'pera' | 'robot';
   color: string; sombra: string; mejillas?: string; extremidades: string; zapatos: string; guantes: string;
@@ -100,7 +102,8 @@ export const Muneco: React.FC<{
   diseno: Diseno; acciones?: MarcaAccion[]; envolvente?: number[]; desde?: number; x?: number; y?: number; escala?: number;
   espejo?: boolean; id?: string;
   visemas?: string; // una letra por fotograma: A E I O U M F C o espacio (ver armar_dialogo.py)
-}> = ({diseno: D, acciones = [], envolvente = [], desde = 0, x = 540, y = 1700, escala = 1, espejo = false, id = 'm', visemas}) => {
+  traje?: Traje;
+}> = ({diseno: D, acciones = [], envolvente = [], desde = 0, x = 540, y = 1700, escala = 1, espejo = false, id = 'm', visemas, traje}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const g = desde + f;
@@ -202,6 +205,12 @@ export const Muneco: React.FC<{
   const angMano = (h: [number, number], m: [number, number]) => (Math.atan2(m[1] - h[1], m[0] - h[0]) * 180) / Math.PI;
 
   const cuerpo = cuerpoPath(D.forma);
+  const antena = D.antena ? (
+    <g>
+      <path d={`M 0 -500 Q ${10 + Math.sin(g / 6) * 25} -560 ${Math.sin(g / 6) * 35} -${traje ? 650 : 610}`} stroke={TINTA} strokeWidth={10} fill="none" strokeLinecap="round" />
+      <circle cx={Math.sin(g / 6) * 35} cy={traje ? -655 : -615} r={24} fill={D.antena} stroke={TINTA} strokeWidth={L} />
+    </g>
+  ) : null;
   const clip = `cuerpo-${id}`;
   const ojosEsc = D.gafas || D.casco ? Math.min(pc.ojos, 1.08) : pc.ojos; // con gafas/casco no hay sitio para ojos enormes
   const ojoX = 64, ojoY = -372, ojoRx = 50 * ojosEsc, ojoRy = 60 * ojosEsc;
@@ -222,12 +231,7 @@ export const Muneco: React.FC<{
               <ellipse cx={p[0] + (k ? 30 : -30)} cy={p[1] - 6} rx={14} ry={6} fill="#fff" opacity={0.45} />
             </g>
           ))}
-          {D.antena && (
-            <g>
-              <path d={`M 0 -500 Q ${10 + Math.sin(g / 6) * 25} -560 ${Math.sin(g / 6) * 35} -610`} stroke={TINTA} strokeWidth={10} fill="none" strokeLinecap="round" />
-              <circle cx={Math.sin(g / 6) * 35} cy={-615} r={24} fill={D.antena} stroke={TINTA} strokeWidth={L} />
-            </g>
-          )}
+{!traje && antena}
           {D.orejas && [-1, 1].map((s) => (
             <ellipse key={s} cx={s * 150} cy={-440} rx={42} ry={50} transform={`rotate(${s * 25} ${s * 150} -440)`} fill={D.orejas} stroke={TINTA} strokeWidth={L} />
           ))}
@@ -239,7 +243,9 @@ export const Muneco: React.FC<{
             {D.forma === 'robot' && <rect x={-125} y={-470} width={250} height={175} rx={40} fill="#0E2A3A" opacity={0.9} />}
           </g>
           <path d={cuerpo} fill="none" stroke={TINTA} strokeWidth={L + 2} strokeLinejoin="round" />
-          {D.casco && (
+          {traje && <Sombrero traje={traje} />}
+          {traje && antena}
+          {D.casco && !traje && (
             <g>
               <path d="M -150 -440 Q -150 -560 0 -565 Q 150 -560 150 -440 Z" fill={D.casco} stroke={TINTA} strokeWidth={L} />
               <rect x={-180} y={-452} width={360} height={30} rx={15} fill={D.casco} stroke={TINTA} strokeWidth={L} />
@@ -316,6 +322,38 @@ export const Muneco: React.FC<{
       </g>
     </svg>
   );
+};
+
+// Sombreros de vestuario (coordenadas locales: la coronilla está en y ≈ -500)
+const Sombrero: React.FC<{traje: Traje}> = ({traje}) => {
+  if (traje === 'salacot') return (
+    <g>
+      <ellipse cx={0} cy={-470} rx={205} ry={30} fill="#D9C58E" stroke={TINTA} strokeWidth={L} />
+      <path d="M -150 -470 Q -155 -600 0 -605 Q 155 -600 150 -470 Z" fill="#EADBA8" stroke={TINTA} strokeWidth={L} />
+      <path d="M -148 -500 Q 0 -520 148 -500 L 150 -474 Q 0 -492 -150 -474 Z" fill="#8A6A3A" stroke={TINTA} strokeWidth={6} />
+      <ellipse cx={-60} cy={-570} rx={30} ry={12} fill="#fff" opacity={0.5} transform="rotate(-20 -60 -570)" />
+    </g>);
+  if (traje === 'gorra') return (
+    <g>
+      <path d="M -150 -478 Q -150 -585 0 -590 Q 150 -585 150 -478 Z" fill="#5E7340" stroke={TINTA} strokeWidth={L} />
+      <rect x={-155} y={-500} width={310} height={28} rx={8} fill="#3E4D2A" stroke={TINTA} strokeWidth={6} />
+      <path d="M 40 -478 Q 170 -480 225 -455 Q 160 -500 40 -496 Z" fill="#2B3320" stroke={TINTA} strokeWidth={7} />
+      <circle cx={0} cy={-540} r={20} fill="#FFD23F" stroke={TINTA} strokeWidth={6} />
+    </g>);
+  // sombrero de ala ancha australiano con el ala izquierda recogida; «general» lleva tres estrellas doradas
+  return (
+    <g>
+      <ellipse cx={20} cy={-478} rx={215} ry={30} fill="#7C6B45" stroke={TINTA} strokeWidth={L} />
+      <path d="M -130 -480 Q -135 -600 0 -606 Q 135 -600 130 -480 Z" fill="#8F7C50" stroke={TINTA} strokeWidth={L} />
+      <path d="M 0 -606 Q 8 -560 0 -520" stroke={TINTA} strokeWidth={6} fill="none" />
+      <rect x={-132} y={-512} width={264} height={32} rx={6} fill="#3E3424" stroke={TINTA} strokeWidth={6} />
+      <path d="M -200 -480 Q -250 -580 -165 -610 L -125 -492 Z" fill="#7C6B45" stroke={TINTA} strokeWidth={L} strokeLinejoin="round" />
+      <circle cx={-170} cy={-548} r={22} fill="#E9C46A" stroke={TINTA} strokeWidth={6} />
+      {traje === 'general' && [-70, 0, 70].map((sx) => (
+        <path key={sx} transform={`translate(${sx} -496) scale(0.9)`} fill="#FFD23F" stroke={TINTA} strokeWidth={3}
+          d="M 0 -14 L 4 -4 L 14 -4 L 6 3 L 9 13 L 0 7 L -9 13 L -6 3 L -14 -4 L -4 -4 Z" />
+      ))}
+    </g>);
 };
 
 // Diseños de prueba

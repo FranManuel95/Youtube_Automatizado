@@ -2,13 +2,16 @@
 // Render: npx remotion render <bundle> Mascotas out.mp4 --props='{"episodio":"short-04"}'
 import React from 'react';
 import {AbsoluteFill, Audio, CalculateMetadataFunction, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {DISENOS, MarcaAccion, Muneco} from '../short/Muneco';
+import {DISENOS, MarcaAccion, Muneco, Traje} from '../short/Muneco';
 import {LottieArchivo} from '../short/LottieArchivo';
 import {Bocadillo, Cartel, Contador, Cuadro, Efecto, Fondo, HojaTaco, Mes, Reloj, Rotulo, Sello, Subtitulo, Taco, Tarjeta, TipoEscenario, Zzz, cl, golpe} from './piezas';
 import {DatosEpisodio, Elemento, FPS, Linea, PropsMascotas, Quien, finPorDefecto, resolver} from './tipos';
+import {Ametralladora, Bandada, Bandas, Camion, Cartela, Decorado, Destello, Emu, Luz, Onomatopeya, Particulas, Portal, TipoMundo,
+  botesCamion} from './cine';
 
 // tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
-const MUNDO = new Set(['cartel', 'bocadillo', 'zzz', 'efecto']);
+const MUNDO = new Set(['cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas']);
+const DELANTE = new Set(['efecto', 'camion', 'ametralladora']); // se pintan delante de las mascotas
 type Pos = {x: number; cab: number; esc: number};
 
 const COLOR_FONDO: Record<Quien, string> = {chispa: '#FFD23F', topo: '#FF9F43', bit: '#1FD1A5'};
@@ -26,9 +29,33 @@ export const metadatosMascotas: CalculateMetadataFunction<PropsMascotas> = async
   return {durationInFrames: duracionMascotas(datos, lineas), props: {...props, datos, lineas, envolventes, visemas}};
 };
 
-const Pieza: React.FC<{e: Elemento; f: number; en: number; R: (m: string) => number; datos: DatosEpisodio; pos: (q: Quien) => Pos}> = (
-  {e, f, en, R, datos, pos}) => {
+type Ctx = {R: (m: string) => number; datos: DatosEpisodio; pos: (q: Quien) => Pos; tm: (fr: number) => number; suelo: number;
+  filtro?: 'lejos' | 'cerca'};
+const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}> = ({e, f, en, fin, c}) => {
+  const {R, pos, tm, suelo} = c;
   switch (e.tipo) {
+    case 'emu': {
+      let x = e.x, y = e.y ?? suelo;
+      for (const m of e.movimientos ?? []) {
+        const t0 = R(m.t);
+        if (f < t0) break;
+        const s = spring({frame: f - t0, fps: FPS, config: {damping: 16, stiffness: 90}});
+        x += (m.x - x) * s; if (m.y !== undefined) y += (m.y - y) * s;
+      }
+      return (
+        <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+          <Emu x={x} y={y} esc={e.esc ?? 1} tm={tm(f)} corre={e.corre} espejo={e.espejo} jefe={e.jefe} mira={e.mira} picotea={!e.jefe} soloCabeza={e.soloCabeza} />
+        </svg>);
+    }
+    case 'bandada': return <Bandada b={{n: e.n, deX: e.de_x, aX: e.a_x, y: e.y ?? suelo, prof: e.prof, semilla: e.semilla, dur: e.dur ?? 90,
+      quietos: e.quietos}} tm={tm(f)} tmEn={tm(en)} tmDispersa={e.dispersa ? tm(R(e.dispersa)) : undefined} filtro={c.filtro} />;
+    case 'portal': return <Portal x={e.x} y={e.y} r={e.r ?? 170} f={f} en={en} fin={fin} id={`p${en}`} />;
+    case 'camion': return <Camion x={e.x} y={e.y ?? suelo + 145} tm={tm(f)} />;
+    case 'ametralladora': return <Ametralladora x={e.x} y={e.y ?? suelo} esc={e.esc} f={f} espejo={e.espejo}
+      dispara={e.dispara ? R(e.dispara) : undefined} atasca={e.atasca ? R(e.atasca) : undefined} />;
+    case 'onomatopeya': return <Onomatopeya t={e.texto} x={e.x} y={e.y} f={f} en={en} size={e.size} color={e.color} rot={e.rot} />;
+    case 'particulas': return <Particulas clase={e.clase} x={e.x} y={e.y} ancho={e.ancho} n={e.n} tm={tm(f)} tmEn={tm(en)} />;
+    case 'cartela': return <Cartela t={e.texto} sub={e.sub} f={f} en={en} y={e.y} />;
     case 'rotulo': return <Rotulo t={e.texto} f={f} en={en} y={e.y} size={e.size} rot={e.rot} fondo={e.fondo} color={e.color} />;
     case 'sello': return <Sello t={e.texto} f={f} en={en} x={e.x} y={e.y} size={e.size} rot={e.rot} color={e.color} />;
     case 'contador': return <Contador f={f} en={en} dur={e.dur ?? 40} hasta={e.hasta_valor} etiqueta={e.etiqueta} y={e.y} color={e.color} />;
@@ -71,6 +98,28 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
   let k = 0;
   L.forEach((l, j) => { if (l.f0 - 3 <= f) k = j; });
   const l = L[k];
+  // tiempo del mundo (cámara lenta) y travelling: se integran fotograma a fotograma
+  const ritmo = (fr: number) => {
+    let r = 1;
+    for (const [a, b, fac] of datos.lento ?? []) {
+      const fa = R(a), fb = R(b);
+      r = Math.min(r, interpolate(fr, [fa - 4, fa, fb, fb + 4], [1, fac ?? 0.3, fac ?? 0.3, 1], cl));
+    }
+    return r;
+  };
+  const mundos = (datos.mundos ?? []).map((m) => ({...m, f0: R(m.t)})).sort((a, b) => a.f0 - b.f0);
+  const TM: number[] = [0], SC: number[] = [0];
+  for (let fr = 0; fr < durationInFrames + 2; fr++) {
+    const r = ritmo(fr);
+    let v = 0;
+    for (const m of mundos) if (m.f0 <= fr) v = m.viaje ?? 0;
+    TM.push(TM[fr] + r); SC.push(SC[fr] + (v / FPS) * r);
+  }
+  const tm = (fr: number) => TM[Math.max(0, Math.min(TM.length - 1, Math.round(fr)))];
+  const scroll = SC[Math.max(0, Math.min(SC.length - 1, f))];
+  let bandas = 0;
+  for (const [a, b] of datos.bandas ?? []) bandas = Math.max(bandas, interpolate(f, [R(a), R(a) + 8, R(b) - 8, R(b)], [0, 1, 1, 0], cl));
+
   const reparto = Object.entries(datos.reparto) as [Quien, NonNullable<DatosEpisodio['reparto'][Quien]>][];
   const colorDe = (q: Quien) => datos.reparto[q]?.color ?? COLOR_FONDO[q];
   const suelo = datos.suelo ?? 1555;
@@ -119,21 +168,51 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
     return {z, cx, cy};
   };
   let cam = {z: 1, cx: 540, cy: 960};
+  let latigo = {x: 0, blur: 0};
   for (const pl of (datos.planos ?? []).map((p) => ({...p, f0: R(p.t)})).sort((a, b) => a.f0 - b.f0)) {
     if (f < pl.f0) break;
     const destino = encuadre(pl);
-    const t = pl.corte ? 1 : spring({frame: f - pl.f0, fps, config: {damping: 18, stiffness: 70}});
+    const t = pl.corte || pl.latigo ? 1 : spring({frame: f - pl.f0, fps, config: {damping: 18, stiffness: 70}});
+    if (pl.latigo) {
+      const a = f - pl.f0, q = Math.max(0, 1 - a / 9) ** 2, dir = destino.cx >= cam.cx ? 1 : -1;
+      latigo = {x: dir * 420 * q, blur: 26 * q};
+    }
     cam = {z: cam.z + (destino.z - cam.z) * t, cx: cam.cx + (destino.cx - cam.cx) * t, cy: cam.cy + (destino.cy - cam.cy) * t};
   }
   const camara = `translate(${540 - cam.z * cam.cx}px, ${960 - cam.z * cam.cy}px) scale(${cam.z})`;
-  const temblor = `translate(${sacudida.x}px, ${sacudida.y}px) scale(${sacudida.s})`;
+  const temblor = `translate(${sacudida.x + latigo.x}px, ${sacudida.y}px) scale(${sacudida.s})`;
 
   const visibles = datos.elementos.map((e, j) => {
     const en = R(e.desde);
     const fin = e.hasta ? R(e.hasta) : finPorDefecto(e.desde, lineas, durationInFrames);
-    return {e, j, en, vivo: f >= en && f < fin, mundo: (e.capa ?? (MUNDO.has(e.tipo) ? 'mundo' : 'pantalla')) === 'mundo'};
+    return {e, j, en, fin, vivo: f >= en && f < fin, mundo: (e.capa ?? (MUNDO.has(e.tipo) ? 'mundo' : 'pantalla')) === 'mundo'};
   }).filter((x) => x.vivo);
-  const pinta = (x: typeof visibles[number]) => <Pieza key={x.j} e={x.e} f={f} en={x.en} R={R} datos={datos} pos={pos} />;
+  const ctx: Ctx = {R, datos, pos, tm, suelo};
+  const pinta = (x: typeof visibles[number], filtro?: 'lejos' | 'cerca') => (
+    <Pieza key={`${x.j}${filtro ?? ''}`} e={x.e} f={f} en={x.en} fin={x.fin} c={filtro ? {...ctx, filtro} : ctx} />);
+  const delante = (x: typeof visibles[number]) => DELANTE.has(x.e.tipo) || (x.e.tipo === 'emu' && !!x.e.delante);
+  const enCamion = visibles.some((x) => x.e.tipo === 'camion');
+
+  // portales: absorben a las mascotas (encogen y giran hacia el centro) y las escupen después (vuelven a caer)
+  const portales = datos.elementos.flatMap((e) => (e.tipo === 'portal' ? [e] : []));
+  const sucesos = portales.flatMap((e) => [
+    ...(e.absorbe ? [{f: R(e.absorbe), tipo: 'absorbe' as const, x: e.x, y: e.y}] : []),
+    ...(e.escupe ? [{f: R(e.escupe), tipo: 'escupe' as const, x: e.x, y: e.y}] : []),
+  ]).sort((a, b) => a.f - b.f);
+  const ultimo = [...sucesos].reverse().find((s) => s.f <= f);
+  const destellos = sucesos.map((s) => (s.tipo === 'absorbe' ? s.f + 14 : s.f));
+  const trajeDe = (q: Quien) => {
+    let t: string | undefined;
+    for (const x of (datos.reparto[q]?.trajes ?? []).map((v) => ({...v, f0: R(v.t)})).sort((a, b) => a.f0 - b.f0)) if (x.f0 <= f) t = x.traje;
+    return t && t !== 'ninguno' ? (t as Traje) : undefined;
+  };
+
+  // decorados: el último mundo que haya empezado (fundido de 6 fotogramas); «estudio» es el fondo de color de siempre
+  const capasMundo = (mundos.length ? mundos : [{tipo: 'estudio' as TipoMundo, f0: 0, luz: undefined as Luz | undefined}]).map((m, j, arr) => {
+    const sig = arr[j + 1];
+    const op = (j === 0 ? 1 : interpolate(f, [m.f0, m.f0 + 6], [0, 1], cl)) * (sig ? interpolate(f, [sig.f0, sig.f0 + 6], [1, 0], cl) : 1);
+    return {m, op};
+  }).filter((x) => x.op > 0);
 
   // escenarios: el último que haya empezado, con fundido de 12 fotogramas desde el anterior
   const escs = (datos.escenarios ?? []).map((e) => ({tipo: e.tipo, f0: R(e.t)})).sort((a, b) => a.f0 - b.f0);
@@ -146,30 +225,51 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
   const color = f < L[0].f0 ? colorDe(L[0].quien) : colorDe(l.quien);
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      <AbsoluteFill style={{transform: temblor}}>
+      <AbsoluteFill style={{transform: temblor, filter: latigo.blur > 0.5 ? `blur(${latigo.blur}px)` : undefined}}>
         <AbsoluteFill style={{transformOrigin: '0 0', transform: camara}}>
-          <Fondo color={color} noche={noche} suelo={suelo} escenarios={capasEsc} />
-          {visibles.filter((x) => x.mundo && x.e.tipo !== 'efecto').map(pinta)}
+          {capasMundo.map(({m, op}, j) => (
+            <AbsoluteFill key={j} style={{opacity: op}}>
+              {m.tipo === 'estudio'
+                ? <Fondo color={color} noche={noche} suelo={suelo} escenarios={capasEsc} />
+                : <Decorado tipo={m.tipo} luz={m.luz ?? 'dia'} scroll={scroll} cx={cam.cx} f={f} suelo={suelo} />}
+            </AbsoluteFill>
+          ))}
+          {visibles.filter((x) => x.mundo && !delante(x)).map((x) => pinta(x, x.e.tipo === 'bandada' ? 'lejos' : undefined))}
           {reparto.map(([q, p]) => {
             const primera = L.find((x) => x.quien === q);
             const aparece = p.aparece ? R(p.aparece) : (primera ? primera.f0 - 8 : 0);
             if (f < aparece) return null;
             const acciones: MarcaAccion[] = [{f: aparece, accion: 'entra'},
+              ...sucesos.filter((s) => s.tipo === 'escupe' && s.f > aparece).map((s) => ({f: s.f, accion: 'entra' as const})),
               ...(datos.acciones[q] ?? []).map((a) => ({f: R(a.t), accion: a.accion, mira: a.mira}))];
             const habla = l.quien === q && f <= l.f1 + 6;
-            return (
+            const x = xDe(q), e = escDe(q);
+            let tr = '';
+            if (ultimo?.tipo === 'absorbe') {
+              const t = interpolate(f - ultimo.f, [0, 14], [0, 1], {...cl, easing: (v) => v * v});
+              if (t >= 1) return null;
+              const cy = suelo - 200 * e;
+              tr = `translate(${(ultimo.x - x) * t}px, ${(ultimo.y - cy) * t}px) rotate(${t * 540}deg) scale(${1 - t})`;
+              tr = `translate(${x}px, ${cy}px) ${tr} translate(${-x}px, ${-cy}px)`;
+            }
+            const bote = enCamion ? botesCamion(tm(f)) : 0;
+            const m = (
               <Muneco key={q} diseno={DISENOS[q]} id={`ep${q}`} acciones={acciones} envolvente={envolventes[q] ?? []} visemas={visemas?.[q]}
-                x={xDe(q)} y={suelo + (habla ? 20 : 0)} escala={escDe(q)} espejo={p.espejo} />
+                x={x} y={suelo + (habla ? 20 : 0) + bote} escala={e} espejo={p.espejo} traje={trajeDe(q)} />
             );
+            return tr ? <AbsoluteFill key={q} style={{transformOrigin: '0 0', transform: tr}}>{m}</AbsoluteFill> : m;
           })}
-          {visibles.filter((x) => x.mundo && x.e.tipo === 'efecto').map(pinta)}
+          {visibles.filter((x) => x.mundo && delante(x)).map((x) => pinta(x))}
+          {visibles.filter((x) => x.mundo && x.e.tipo === 'bandada').map((x) => pinta(x, 'cerca'))}
         </AbsoluteFill>
-        {visibles.filter((x) => !x.mundo).map(pinta)}
+        {visibles.filter((x) => !x.mundo).map((x) => pinta(x))}
+        <Bandas t={bandas} />
         {f <= l.f1 + 8 && f >= l.f0 - 3 && (
           <Subtitulo f={f} texto={l.texto} quien={l.quien} color={COLOR_NOMBRE[l.quien]} f0={l.f0} f1={l.f1} y={datos.subtitulos_y ?? 880}
             palabras={l.palabras} />
         )}
       </AbsoluteFill>
+      {destellos.map((d) => <Destello key={d} f={f} en={d} />)}
       <Audio src={staticFile(datos.voz)} />
     </AbsoluteFill>
   );

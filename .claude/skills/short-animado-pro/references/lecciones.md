@@ -195,3 +195,14 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
   largos: revisar solapes en la hoja de contactos.
 - **Retención**: `retencion_episodio.py` liga cada caída a frase, plano, actuación y elementos. Pendiente de datos
   reales tras publicar.
+
+## Short 04 · Guerra de los Emús (dic-2026) — modo cine
+
+- Formato «viajan dentro»: las mascotas caen en 1932 por un portal, disfrazadas. Piezas nuevas en `src/mascotas/cine.tsx`
+  (decorado con parallax, emús/bandadas, portal, camión, ametralladora, onomatopeyas, partículas, bandas, cartela) y trajes
+  en `Muneco.tsx`. Documentado en `mascotas.md` § «Modo cine».
+- Dejar pausas sin diálogo (portal 0,9 s, persecución 0,45 s) **antes** de sintetizar: con tempo 1.12 la voz terminó a 58,3 s.
+- Fallos vistos en la hoja de contactos y corregidos: onomatopeyas descentradas (contenedor sin ancho → `width: 0`),
+  cartela demasiado ancha, emú jefe con la cabeza agachada picoteando (el jefe no picotea), bandada que llegaba tarde al plano,
+  emú del gancho demasiado rápido (movimiento con muelle → bandada lineal de 1).
+- Coste ElevenLabs del episodio ≈ 975 créditos (voces 483, efectos 41, música 450).

@@ -1,6 +1,7 @@
 // Formato de public/<episodio>/episodio.json para la plantilla de episodios con mascotas (Chispa, Topo, Bit).
 // Documentación y ejemplo: .claude/skills/short-animado-pro/references/mascotas.md
-import type {Accion} from '../short/Muneco';
+import type {Accion, Traje} from '../short/Muneco';
+import type {Luz, TipoMundo} from './cine';
 
 // Marca de tiempo relativa a las frases (1 = primera frase):
 //   "3"     inicio de la frase 3        "3+20"  20 fotogramas después     "3-6"  6 antes
@@ -18,11 +19,12 @@ export type Personaje = {
   espejo?: boolean;     // mirar a la izquierda (útil para el de la derecha)
   color?: string;       // color de fondo cuando habla
   movimientos?: {t: Marca; x: number; brusco?: boolean}[]; // desplazamientos (brusco = empujón: muelle rápido con rebote)
+  trajes?: {t: Marca; traje: Traje | 'ninguno'}[];          // vestuario desde t (sombrero de general, salacot, gorra…)
 };
 
 // Plano de cámara: desde la marca t, encuadre con zoom (1 = plano general) centrado en una mascota o en (x, y).
 // corte = cambio seco (cuenta como cambio visual fuerte); si no, la cámara viaja con un muelle.
-export type Plano = {t: Marca; zoom: number; quien?: Quien; x?: number; y?: number; corte?: boolean};
+export type Plano = {t: Marca; zoom: number; quien?: Quien; x?: number; y?: number; corte?: boolean; latigo?: boolean}; // latigo = barrido con desenfoque
 
 export type MarcaAccionEp = {t: Marca; accion: Accion; mira?: [number, number]};
 
@@ -47,6 +49,17 @@ export type Elemento = Base & (
   // imagen de archivo enmarcada (public/...), con crédito y licencia en el pie
   | {tipo: 'cuadro'; src: string; credito: string; x?: number; y: number; ancho: number; alto: number; rot?: number;
       marco?: 'oro' | 'papel'; titulo?: string}
+  // --- cine (episodios de viaje) ---
+  | {tipo: 'emu'; x: number; y?: number; esc?: number; corre?: boolean; espejo?: boolean; jefe?: boolean; mira?: 'frente' | 'camara';
+      movimientos?: {t: Marca; x: number; y?: number}[]; delante?: boolean; soloCabeza?: boolean}
+  | {tipo: 'bandada'; n: number; de_x: number; a_x: number; y?: number; prof?: [number, number]; semilla?: number; dur?: number;
+      dispersa?: Marca; quietos?: boolean; delante?: boolean}
+  | {tipo: 'portal'; x: number; y: number; r?: number; absorbe?: Marca; escupe?: Marca}
+  | {tipo: 'camion'; x: number; y?: number}
+  | {tipo: 'ametralladora'; x: number; y?: number; esc?: number; dispara?: Marca; atasca?: Marca; espejo?: boolean}
+  | {tipo: 'onomatopeya'; texto: string; x: number; y: number; size?: number; color?: string; rot?: number}
+  | {tipo: 'particulas'; clase: 'polvo' | 'plumas' | 'confeti'; x: number; y: number; ancho?: number; n?: number}
+  | {tipo: 'cartela'; texto: string; sub?: string; y?: number}
 ) & {capa?: 'mundo' | 'pantalla'}; // mundo = se acerca con la cámara; pantalla = fijo (por defecto según el tipo)
 
 export type DatosEpisodio = {
@@ -64,6 +77,10 @@ export type DatosEpisodio = {
   planos?: Plano[];
   escenarios?: {t: Marca; tipo: 'roma' | 'templo' | 'muralla' | 'pueblo' | 'campo' | 'ninguno'}[]; // silueta de fondo desde t
   cola?: number;                        // fotogramas tras la última frase
+  // --- cine ---
+  mundos?: {t: Marca; tipo: TipoMundo; luz?: Luz; viaje?: number}[]; // decorado desde t (viaje = travelling en px/s)
+  bandas?: [Marca, Marca][];            // bandas negras de cine
+  lento?: [Marca, Marca, number?][];    // cámara lenta del mundo (factor, por defecto 0.3): emús, partículas, ruedas
 };
 
 export type PropsMascotas = {
