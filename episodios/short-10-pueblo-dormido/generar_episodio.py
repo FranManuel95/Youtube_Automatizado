@@ -167,7 +167,7 @@ ep = {
           for x, c in ESTEPA],
         *[{"tipo": "casa", "desde": "13+118", "hasta": "13>-6", "x": x, "esc": 0.55, "estilo": "estepa", "color": c,
            "marca": {"t": f"13+{120 + 5 * k}", "tipo": "si"}} for k, (x, c) in enumerate(ESTEPA)],
-        {"tipo": "cartela", "desde": "13+53", "hasta": "13+115", "texto": "DECENAS DE FAMILIAS", "sub": "REALOJADAS", "y": 300},
+        {"tipo": "cartela", "desde": "13+53", "hasta": "13+115", "texto": "DECENAS DE FAMILIAS", "sub": "SE MUDARON CON AYUDA", "y": 300},
         # 14 · vuelta al estudio: bostezos… ¡abre la ventana y corre!
         {"tipo": "portal", "desde": "13>-12", "hasta": "14+30", "x": 540, "y": 620, "r": 220, "absorbe": "13>-6", "escupe": "14+2"},
         {"tipo": "zzz", "desde": "14+40", "x": 330, "y": 1190},

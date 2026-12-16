@@ -1,0 +1,70 @@
+# Paquete de publicación · Short 10 «¿Y si todo tu pueblo se queda dormido de golpe? Ya pasó»
+
+> Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
+> en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
+
+Archivo: `short10_final.mp4` (raíz del repo, fuera de git). **Sin subir.**
+Estructura (regla 10): estudio con Topo y Bit dormidos de golpe («¡RONC!», zzz) y Chispa zarandeándolos en el
+fotograma 0 → portal → Kalachi (estepa con la mina al fondo) → portal → estudio (bostezos, ventana, «¡CORRE!»,
+bucle con el inicio).
+
+## 1. Títulos para el A/B
+
+| # | Estilo | Título | Car. | Riesgo clickbait |
+|---|---|---|---|---|
+| 1 | Serie (open loop) | ¿Y si todo tu pueblo se queda dormido de golpe? Ya pasó | 54 | bajo |
+| 2 | Revelación | El pueblo de Kazajistán donde la gente se dormía de repente | 58 | bajo |
+| 3 | Paradoja | Más de 100 vecinos dormidos… y una mina al lado | 46 | bajo |
+| 4 | Open loop | Se dormían durante días y nadie sabía por qué | 45 | bajo |
+
+**A/B recomendado**: 1 · 2 · 4.
+
+## 2. Portada
+
+Propuesta: fotograma **5** («¡RONC!» con Topo y Bit dormidos) o **600** (contador «100 VECINOS DORMIDOS»).
+
+```bash
+cd animacion && npx remotion still Mascotas ../portada_10.jpg --frame=5 --props='{"episodio":"short-10"}'
+```
+
+## 3. Descripción
+
+```
+¿Y si sales a la calle… y medio pueblo se ha quedado dormido? En Kalachi (Kazajistán) pasó. 😴
+
+Desde 2013, más de cien vecinos de un pueblo de unos 600 habitantes empezaron a dormirse de repente, a veces
+durante días; al despertar algunos no recordaban nada o veían cosas. Al lado hay una vieja mina de uranio cerrada.
+El radón se descartó y, según el Gobierno de Kazajistán (2015), la mina soltaba monóxido de carbono y bajaba el
+oxígeno del aire. La causa no está cerrada del todo: hay otras hipótesis. El Gobierno ayudó a mudarse a decenas de
+familias y, con el tiempo, los casos pararon.
+
+📚 Fuentes
+- Interfax, 10-07-2015 (brifing del viceprimer ministro): interfax.ru/world/452901
+- Caravan.kz, «Стала известна причина "сонной болезни"…»
+- Informburo.kz, 12-08-2015 (unos 600 habitantes; 80 familias reubicadas).
+- Smithsonian Magazine, 2015 (radón descartado).
+- The Moscow Times, 14-01-2015 (inicio de la reubicación).
+
+⚠️ El monóxido de carbono no huele: ante mareo o mucho sueño repentino en casa, ventila, sal y llama a emergencias.
+🎙️ Voces sintéticas (ElevenLabs) · animación por código (Remotion) · música y efectos sintetizados por código.
+
+#yapaso #quepasariasi #kazajistan #misterio #curiosidades
+```
+
+## 4. Lista antes de hacerlo público
+
+- [ ] Abrir a mano las fuentes ★ del guion (Interfax y Kazinform; la segunda bloquea al agente).
+- [ ] Escuchar con auriculares «Kalachi», «Kazajistán», «radón» y «monóxido».
+- [ ] Revisar que la apertura en frío se entiende sin sonido (fotogramas 0-30).
+- [ ] YouTube Studio → «Contenido alterado o sintético»: **Sí**.
+- [ ] Elegir título y portada; hacer al menos un cambio propio.
+- [ ] Registrar tu revisión (sección 5).
+
+## 5. Registro de revisión humana (CLAUDE.md, regla 1) — lo completas tú
+
+```bash
+yt-auto publish review short-10-pueblo-dormido --stage script --minutes <N> --notes "Aprobé guion y verificación"
+yt-auto publish review short-10-pueblo-dormido --stage audio --minutes <N> --notes "Escuché las 14 frases"
+yt-auto publish review short-10-pueblo-dormido --stage editing --minutes <N> --notes "Revisé el montaje: <qué cambié>"
+yt-auto publish review short-10-pueblo-dormido --stage publishing --minutes <N> --notes "Título <x>, portada <y>, casilla IA"
+```
