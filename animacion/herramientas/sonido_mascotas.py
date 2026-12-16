@@ -243,6 +243,17 @@ def corcho() -> np.ndarray:  # ¡POP! de cava
     return x / (np.abs(x).max() + 1e-9)
 
 
+def apagon(dur: float = 1.2) -> np.ndarray:  # ¡se va la luz!: clac de interruptor + zumbido eléctrico que cae
+    n = seg(dur)
+    t = np.arange(n) / SR
+    fr = 120 * np.exp(-t * 2.2) + 25
+    z = np.sin(2 * np.pi * np.cumsum(fr) / SR) * env(n, 0.002, 0.6 * dur, 2)
+    clac = filtro(ruido(seg(0.06)), "highpass", 1500, 2) * env(seg(0.06), 0.001, 0.02, 6)
+    x = 0.8 * z
+    x[: len(clac)] += clac
+    return x / (np.abs(x).max() + 1e-9)
+
+
 def leer_audio(ruta: Path) -> np.ndarray:
     """Cualquier formato → mono float a SR (con ffmpeg)."""
     import subprocess
@@ -419,6 +430,32 @@ def main() -> None:
             poner(efx, 0.5 * timbre(), t0)
         elif tipo == "onomatopeya" and e["texto"].upper().startswith("¡POP"):
             poner(efx, 0.6 * corcho(), t0)
+        elif tipo == "oscuridad":
+            poner(efx, 0.55 * apagon(), t0)
+            if e.get("vuelve"):
+                poner(efx, 0.3 * barrido(200, 900, 0.5, 0.2), T(e["vuelve"]))
+        elif tipo == "semaforo" and e.get("apaga"):
+            poner(efx, 0.25 * bonk(), T(e["apaga"]))
+        elif tipo == "centrales":
+            n = e.get("n", 5)
+            for k in range(n):
+                tk = t0 + (e.get("dur", 60) * k / n) / 30
+                poner(efx, 0.25 * chisporroteo(0.3), tk)
+                poner(efx, 0.3 * bonk(), tk + 0.05)
+        elif tipo == "ventanas":
+            n = e.get("filas", 6) * e.get("cols", 5)
+            for k in range(0, n, 2):
+                poner(efx, 0.08 * plic(), t0 + (8 + e.get("dur", 70) * k / n) / 30)
+        elif tipo == "radio":
+            poner(efx, 0.15 * chisporroteo(0.8), t0)
+        elif tipo == "avalancha":
+            poner(efx, 0.5 * oleada(1.0), t0)
+            poner(efx, 0.6 * golpe_sordo(), t0 + e.get("dur", 16) / 30)
+        elif tipo == "bola":
+            poner(efx, 0.3 * latigazo(), t0)
+            poner(efx, 0.45 * golpe_sordo(), t0 + e.get("dur", 16) / 30)
+        elif tipo == "esquiador":
+            poner(efx, 0.18 * siseo(e.get("dur", 70) / 30), t0)
         elif tipo == "sedal" and e.get("picada"):
             poner(efx, 0.4 * plic(), T(e["picada"]))
         elif tipo == "silueta" and e.get("pose") == "corre":

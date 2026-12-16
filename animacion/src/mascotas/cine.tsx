@@ -9,7 +9,7 @@ const fuente = {fontFamily: 'Inter'} as const;
 // pseudoaleatorio estable a partir de un entero
 export const azar = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
-export type TipoMundo = 'estudio' | 'outback' | 'presa' | 'camino' | 'milpa' | 'northend' | 'bosque' | 'rio' | 'pueblo' | 'estepa';
+export type TipoMundo = 'estudio' | 'outback' | 'presa' | 'camino' | 'milpa' | 'northend' | 'bosque' | 'rio' | 'pueblo' | 'estepa' | 'ciudad';
 export type Luz = 'dia' | 'atardecer' | 'amanecer' | 'noche';
 
 const CIELO: Record<Luz, [string, string, string]> = {
