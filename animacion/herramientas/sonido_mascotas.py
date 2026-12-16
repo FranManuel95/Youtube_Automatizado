@@ -8,7 +8,10 @@ Lee animacion/public/<EPISODIO>/{episodio.json, linea_tiempo.json} y coloca los 
   gags: empujón (zas + golpe sordo), golpeado (¡bonk!), estrellas (tintineo), gota (plic), cuadro (pop + papel),
   corte de cámara (latigazo corto), desplazamiento brusco (derrape)
 Música: bucle cómico (pizzicato + bajo) que se calla 0,5 s antes del golpe más fuerte y baja en la noche.
-Campo opcional en episodio.json: "sonido": {"bips": ["2", "12"], "sin_musica": false, "tempo": 132}
+Campo opcional en episodio.json: "sonido": {"bips": ["2", "12"], "sin_musica": false, "tempo": 132,
+  "archivos": [{"t": "11+50", "src": "short-03/sonido/multitud.mp3", "vol": 0.5}],   # efectos externos (p. ej. ElevenLabs SFX)
+  "musica_archivo": "short-03/sonido/musica.mp3", "musica_vol": 0.6}                 # sustituye a la música sintetizada
+La música externa recibe las mismas automatizaciones (silencio antes del golpe más fuerte, baja en la noche, fundido final).
 """
 
 from __future__ import annotations
@@ -87,6 +90,26 @@ def latigazo() -> np.ndarray:
 
 def bip() -> np.ndarray:
     return 0.5 * np.concatenate([tono(1320, 0.07, d=0.06, arm=((1, 1),)), np.zeros(seg(0.03)), tono(1760, 0.07, d=0.06, arm=((1, 1),))])
+
+
+def leer_audio(ruta: Path) -> np.ndarray:
+    """Cualquier formato → mono float a SR (con ffmpeg)."""
+    import subprocess
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ruta), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                         check=True, capture_output=True).stdout
+    return np.frombuffer(pcm, dtype=np.float32).astype(np.float64)
+
+
+def automatizar(m: np.ndarray, dur: float, silencio: float | None, noches: list[tuple[float, float]]) -> np.ndarray:
+    n = seg(dur)
+    m = np.pad(m, (0, max(0, n - len(m))))[:n]
+    tt = np.arange(n) / SR
+    g = np.minimum(1, tt / 0.3) * np.clip((dur - tt) / 0.8, 0, 1)
+    if silencio is not None:
+        g = g * np.clip(np.abs(tt - (silencio - 0.25)) / 0.25, 0, 1) ** 0.5
+    for a, b in noches:
+        g = np.where((tt > a) & (tt < b), g * 0.35, g)
+    return m * g
 
 
 def musica(dur: float, bpm: float, silencio: float | None, noches: list[tuple[float, float]]) -> np.ndarray:
@@ -198,9 +221,17 @@ def main() -> None:
     son = datos.get("sonido", {})
     for m in son.get("bips", []):
         poner(efx, 0.35 * bip(), T(m))
+    for a in son.get("archivos", []):
+        poner(efx, a.get("vol", 0.6) * leer_audio(RAIZ / "public" / a["src"]), T(a["t"]))
 
     noches = [(T(a), T(b)) for a, b in datos.get("noche", [])]
-    mus = np.zeros(seg(dur)) if son.get("sin_musica") else musica(dur, son.get("tempo", 132), golpes[0][0] if golpes else None, noches)
+    silencio = golpes[0][0] if golpes else None
+    if son.get("sin_musica"):
+        mus = np.zeros(seg(dur))
+    elif son.get("musica_archivo"):
+        mus = son.get("musica_vol", 0.6) * automatizar(leer_audio(RAIZ / "public" / son["musica_archivo"]), dur, silencio, noches)
+    else:
+        mus = musica(dur, son.get("tempo", 132), silencio, noches)
     salida.mkdir(parents=True, exist_ok=True)
     sf.write(salida / "musica.wav", np.stack([mus, mus], 1).astype(np.float32), SR)
     sf.write(salida / "efectos.wav", np.stack([efx, efx], 1).astype(np.float32), SR)

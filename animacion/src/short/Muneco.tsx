@@ -8,7 +8,7 @@ import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {bocaDe} from './PresentadorPoses';
 
 export type Accion = 'reposo' | 'entra' | 'saluda' | 'senala' | 'presenta' | 'levanta' | 'piensa' | 'sorpresa' | 'salta' | 'corre' | 'sale'
-  | 'empuja' | 'golpeado' | 'rie' | 'bosteza' | 'orgulloso';
+  | 'empuja' | 'golpeado' | 'rie' | 'bosteza' | 'orgulloso' | 'enfada' | 'triste';
 export type MarcaAccion = {f: number; accion: Accion; mira?: [number, number]};
 export type Diseno = {
   forma: 'gota' | 'pera' | 'robot';
@@ -42,6 +42,8 @@ const POSES: Record<Accion, Pose> = {
   rie: P({mi: [95, 125], md: [-95, 125], cejas: -12, bocaO: 0.85, ojosT: 1}),
   bosteza: P({mi: [-40, -270], md: [40, -270], incl: -5, cejas: -6, bocaO: 1, ojosT: 2}),
   orgulloso: P({mi: [30, 95], md: [-30, 95], incl: -6, cejas: -10, mira: [0, -0.7]}),
+  enfada: P({mi: [-70, 60], md: [70, 60], incl: 5, cejas: 24, ojos: 0.92, mira: [0.4, 0.15]}),
+  triste: P({mi: [-25, 195], md: [25, 195], incl: 3, cejas: -10, cejaD: 14, ojos: 0.95, mira: [0, 0.9]}),
 };
 const mezcla = (a: Pose, b: Pose, t: number): Pose => {
   const m = (x: number, y: number) => x + (y - x) * t;
@@ -97,7 +99,8 @@ const cuerpoPath = (forma: Diseno['forma']) => {
 export const Muneco: React.FC<{
   diseno: Diseno; acciones?: MarcaAccion[]; envolvente?: number[]; desde?: number; x?: number; y?: number; escala?: number;
   espejo?: boolean; id?: string;
-}> = ({diseno: D, acciones = [], envolvente = [], desde = 0, x = 540, y = 1700, escala = 1, espejo = false, id = 'm'}) => {
+  visemas?: string; // una letra por fotograma: A E I O U M F C o espacio (ver armar_dialogo.py)
+}> = ({diseno: D, acciones = [], envolvente = [], desde = 0, x = 540, y = 1700, escala = 1, espejo = false, id = 'm', visemas}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const g = desde + f;
@@ -143,6 +146,10 @@ export const Muneco: React.FC<{
     sq = -0.1 * Math.sin(Math.min(1, a / 25) * Math.PI); // se estira
   } else if (acc === 'orgulloso') {
     sq = -0.06 + 0.1 * Math.exp(-a / 5) * Math.cos(a * 0.7); // saca pecho
+  } else if (acc === 'enfada') {
+    sq = 0.05 * Math.sin(a * 2.3) * Math.exp(-a / 40) + 0.04; // tiembla de rabia
+  } else if (acc === 'triste') {
+    sq = 0.08 * Math.min(1, a / 12); // se desinfla
   } else if (acc === 'sale') {
     dx = Math.pow(Math.max(0, a - 6), 1.8) * 3;
     sq = a < 6 ? 0.15 : -0.1;
@@ -166,7 +173,15 @@ export const Muneco: React.FC<{
   // --- boca ---
   const habla = envolvente.length > 0 && (envolvente[g] ?? 0) > 0.12;
   const b = bocaDe(envolvente, g);
-  const abre = Math.max(pc.bocaO * 0.9, habla ? (b === 'abierta' ? 1 : b === 'media' ? 0.55 : 0.12) : 0);
+  let abre = Math.max(pc.bocaO * 0.9, habla ? (b === 'abierta' ? 1 : b === 'media' ? 0.55 : 0.12) : 0);
+  // visema: forma de la boca según el sonido (ancho y alto relativos); M = labios cerrados
+  const vis = habla && visemas ? (visemas[g] ?? ' ') : ' ';
+  const FORMA: Record<string, [number, number]> = {A: [1, 1], E: [1.25, 0.55], I: [1.35, 0.32], O: [0.72, 0.95], U: [0.5, 0.6],
+    F: [1, 0.3], C: [0.9, 0.5]};
+  const [vw, vh] = FORMA[vis] ?? [1, 1];
+  if (vis === 'M') abre = Math.max(pc.bocaO * 0.9, 0);
+  else if (vis !== ' ' && habla) abre = Math.max(abre, 0.35);
+  const redonda = vis === 'O' || vis === 'U';
 
   // --- extremidades ---
   const hombroI: [number, number] = [-150, -262], hombroD: [number, number] = [150, -262];
@@ -276,13 +291,20 @@ export const Muneco: React.FC<{
           {D.nariz && <ellipse cx={0} cy={-312} rx={34} ry={26} fill={D.nariz} stroke={TINTA} strokeWidth={L} />}
           {/* boca */}
           {abre < 0.2 ? (
-            <path d="M -48 -268 Q 0 -232 48 -268" stroke={TINTA} strokeWidth={12} fill="none" strokeLinecap="round" />
+            vis === 'M'
+              ? <path d="M -40 -262 Q 0 -250 40 -262" stroke={TINTA} strokeWidth={14} fill="none" strokeLinecap="round" />
+              : <path d="M -48 -268 Q 0 -232 48 -268" stroke={TINTA} strokeWidth={12} fill="none" strokeLinecap="round" />
+          ) : redonda ? (
+            <g>
+              <ellipse cx={0} cy={-250} rx={34 * vw + 8 * abre} ry={(26 + 34 * abre) * vh} fill="#5A1530" stroke={TINTA} strokeWidth={L} />
+              <ellipse cx={0} cy={-250 + 14 * abre * vh} rx={18 * vw} ry={9 * vh + 3} fill="#F27A8C" />
+            </g>
           ) : (
             <g>
-              <path d={`M -${46 + 10 * abre} -268 Q 0 ${-268 + 30 + 75 * abre} ${46 + 10 * abre} -268 Q 0 ${-262 - 8 * abre} -${46 + 10 * abre} -268 Z`}
+              <path d={`M -${(46 + 10 * abre) * vw} -268 Q 0 ${-268 + (30 + 75 * abre) * vh} ${(46 + 10 * abre) * vw} -268 Q 0 ${-262 - 8 * abre} -${(46 + 10 * abre) * vw} -268 Z`}
                 fill="#5A1530" stroke={TINTA} strokeWidth={L} strokeLinejoin="round" />
-              <ellipse cx={0} cy={-268 + 18 + 52 * abre} rx={26 * abre + 6} ry={12 * abre + 4} fill="#F27A8C" />
-              {D.dientes && <rect x={-22} y={-270} width={44} height={16} rx={4} fill="#fff" stroke={TINTA} strokeWidth={5} />}
+              {vh > 0.45 && <ellipse cx={0} cy={-268 + (18 + 52 * abre) * vh} rx={(26 * abre + 6) * vw} ry={(12 * abre + 4) * vh} fill="#F27A8C" />}
+              {(D.dientes || vis === 'F' || vis === 'I') && <rect x={-22 * vw} y={-270} width={44 * vw} height={16} rx={4} fill="#fff" stroke={TINTA} strokeWidth={5} />}
             </g>
           )}
           {/* brazos y guantes (delante del cuerpo) */}

@@ -72,13 +72,19 @@ $PY_VOZ animacion/herramientas/voces_elevenlabs.py short-04 --si     # tras el O
 # 4) diálogo: une frases, quita silencios, tiempos por palabra (Whisper) y boca de cada mascota
 $PY_VOZ animacion/herramientas/armar_dialogo.py short-04 --tempo 1.07
 # 5) escena: rellenar animacion/public/short-04/episodio.json (elementos, acciones, golpes, planos de cámara,
-#    gags: empuja/golpeado/rie/bosteza/orgulloso + efectos; cuadros de archivo de Wikimedia con licencia comprobada)
+#    gags: empuja/golpeado/rie/bosteza/orgulloso/enfada/triste + efectos; cuadros de archivo de Wikimedia con licencia
+#    comprobada; escenarios de fondo; opcional: efectos y música de ElevenLabs en sonido.archivos/musica_archivo)
 cd animacion && npx tsc --noEmit
 # 6) revisión rápida con fotogramas sueltos (mirar la imagen antes de seguir)
 node herramientas/hoja_contactos.mjs Mascotas "60,300,600,900,1200,1500" ../hoja.jpg 0.33 6 '{"episodio":"short-04"}'
 # 7) render final (sonido + vídeo + mezcla + auditoría)
 bash herramientas/render_mascotas.sh short-04
 ```
+
+Versión inglesa: `armar_dialogo.py short-04-en --idioma en` + `public/short-04-en/episodio.json` traducido (ver
+`mascotas.md` § «Versión en otro idioma»). Paquete de publicación de ejemplo: `episodios/short-03-diez-dias/publicacion.md`.
+Tras publicar, con la curva de retención exportada de Studio:
+`python animacion/herramientas/retencion_episodio.py short-04 curva.csv` → caídas ligadas a frase y elemento.
 
 Entregar al usuario el mp4 y una lista de lo que debe comprobar de oído. Apuntar lo aprendido en
 `.claude/skills/short-animado-pro/references/lecciones.md`.

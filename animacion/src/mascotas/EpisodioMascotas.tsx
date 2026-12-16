@@ -4,7 +4,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, CalculateMetadataFunction, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {DISENOS, MarcaAccion, Muneco} from '../short/Muneco';
 import {LottieArchivo} from '../short/LottieArchivo';
-import {Bocadillo, Cartel, Contador, Cuadro, Efecto, Fondo, HojaTaco, Mes, Reloj, Rotulo, Sello, Subtitulo, Taco, Tarjeta, Zzz, cl, golpe} from './piezas';
+import {Bocadillo, Cartel, Contador, Cuadro, Efecto, Fondo, HojaTaco, Mes, Reloj, Rotulo, Sello, Subtitulo, Taco, Tarjeta, TipoEscenario, Zzz, cl, golpe} from './piezas';
 import {DatosEpisodio, Elemento, FPS, Linea, PropsMascotas, Quien, finPorDefecto, resolver} from './tipos';
 
 // tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
@@ -22,7 +22,8 @@ export const metadatosMascotas: CalculateMetadataFunction<PropsMascotas> = async
     return r.json();
   });
   const [datos, lineas, envolventes] = await Promise.all([leer('episodio.json'), leer('linea_tiempo.json'), leer('envolventes.json')]);
-  return {durationInFrames: duracionMascotas(datos, lineas), props: {...props, datos, lineas, envolventes}};
+  const visemas = await leer('visemas.json').catch(() => undefined); // opcional
+  return {durationInFrames: duracionMascotas(datos, lineas), props: {...props, datos, lineas, envolventes, visemas}};
 };
 
 const Pieza: React.FC<{e: Elemento; f: number; en: number; R: (m: string) => number; datos: DatosEpisodio; pos: (q: Quien) => Pos}> = (
@@ -61,7 +62,7 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; R: (m: string) => num
   }
 };
 
-export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolventes}) => {
+export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolventes, visemas}) => {
   const f = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
   if (!datos || !lineas || !envolventes) return null;
@@ -134,12 +135,20 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
   }).filter((x) => x.vivo);
   const pinta = (x: typeof visibles[number]) => <Pieza key={x.j} e={x.e} f={f} en={x.en} R={R} datos={datos} pos={pos} />;
 
+  // escenarios: el último que haya empezado, con fundido de 12 fotogramas desde el anterior
+  const escs = (datos.escenarios ?? []).map((e) => ({tipo: e.tipo, f0: R(e.t)})).sort((a, b) => a.f0 - b.f0);
+  const capasEsc: {tipo: TipoEscenario; op: number}[] = [];
+  escs.forEach((e, j) => {
+    const sig = escs[j + 1];
+    const op = interpolate(f, [e.f0, e.f0 + 12], [0, 1], cl) * (sig ? interpolate(f, [sig.f0, sig.f0 + 12], [1, 0], cl) : 1);
+    if (op > 0 && e.tipo !== 'ninguno') capasEsc.push({tipo: e.tipo as TipoEscenario, op});
+  });
   const color = f < L[0].f0 ? colorDe(L[0].quien) : colorDe(l.quien);
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       <AbsoluteFill style={{transform: temblor}}>
         <AbsoluteFill style={{transformOrigin: '0 0', transform: camara}}>
-          <Fondo color={color} noche={noche} suelo={suelo} />
+          <Fondo color={color} noche={noche} suelo={suelo} escenarios={capasEsc} />
           {visibles.filter((x) => x.mundo && x.e.tipo !== 'efecto').map(pinta)}
           {reparto.map(([q, p]) => {
             const primera = L.find((x) => x.quien === q);
@@ -149,7 +158,7 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
               ...(datos.acciones[q] ?? []).map((a) => ({f: R(a.t), accion: a.accion, mira: a.mira}))];
             const habla = l.quien === q && f <= l.f1 + 6;
             return (
-              <Muneco key={q} diseno={DISENOS[q]} id={`ep${q}`} acciones={acciones} envolvente={envolventes[q] ?? []}
+              <Muneco key={q} diseno={DISENOS[q]} id={`ep${q}`} acciones={acciones} envolvente={envolventes[q] ?? []} visemas={visemas?.[q]}
                 x={xDe(q)} y={suelo + (habla ? 20 : 0)} escala={escDe(q)} espejo={p.espejo} />
             );
           })}

@@ -34,14 +34,21 @@ def norm(w: str) -> str:
     return re.sub(r"c([ei])", r"s\1", w)
 
 
+IDIOMA = "es"  # lo cambia armar_dialogo.py --idioma
+
+
 def letras(w: str) -> str:
     """«1928» → «mil novecientos veintiocho» (num2words; si no está, tabla CIFRAS)."""
-    if w in CIFRAS:
+    if w in CIFRAS and IDIOMA == "es":
         return CIFRAS[w]
     if w.isdigit():
         try:
             from num2words import num2words
-            return num2words(int(w), lang="es")
+            if IDIOMA == "en" and len(w) == 4 and w[2:] != "00":  # 1752 → seventeen fifty-two (como se dice)
+                return f"{num2words(int(w[:2]), lang='en')} {num2words(int(w[2:]), lang='en')}"
+            if IDIOMA == "en" and len(w) == 4 and w[1:] != "000":  # 1900 → nineteen hundred
+                return f"{num2words(int(w[:2]), lang='en')} hundred"
+            return num2words(int(w), lang=IDIOMA)
         except ImportError:
             pass
     return ""

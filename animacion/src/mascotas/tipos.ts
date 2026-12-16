@@ -62,6 +62,7 @@ export type DatosEpisodio = {
   noche?: [Marca, Marca][];
   elementos: Elemento[];
   planos?: Plano[];
+  escenarios?: {t: Marca; tipo: 'roma' | 'templo' | 'muralla' | 'pueblo' | 'campo' | 'ninguno'}[]; // silueta de fondo desde t
   cola?: number;                        // fotogramas tras la última frase
 };
 
@@ -70,6 +71,7 @@ export type PropsMascotas = {
   datos?: DatosEpisodio;
   lineas?: Linea[];
   envolventes?: Record<string, number[]>;
+  visemas?: Record<string, string>;     // visemas.json (opcional)
 };
 
 // --- resolución de marcas ---

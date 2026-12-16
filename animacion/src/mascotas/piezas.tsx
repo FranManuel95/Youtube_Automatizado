@@ -17,7 +17,8 @@ export const golpe = (f: number, en: number, fuerza = 1) => {
   return {s: 1 + 0.06 * fuerza * e, x: 14 * fuerza * e * Math.sin(a * 2.1), y: 10 * fuerza * e * Math.cos(a * 2.7)};
 };
 
-export const Fondo: React.FC<{color: string; noche: number; suelo: number}> = ({color, noche, suelo}) => {
+export const Fondo: React.FC<{color: string; noche: number; suelo: number; escenarios?: {tipo: TipoEscenario; op: number}[]}> = (
+  {color, noche, suelo, escenarios = []}) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: `radial-gradient(circle at 50% 35%, #ffffff66, transparent 62%), ${color}`}}>
@@ -30,6 +31,7 @@ export const Fondo: React.FC<{color: string; noche: number; suelo: number}> = ({
       </svg>
       <AbsoluteFill style={{backgroundImage: 'radial-gradient(#00000020 3px, transparent 3.5px)', backgroundSize: '26px 26px',
         backgroundPosition: `${f * 0.6}px ${f * 0.6}px`}} />
+      {escenarios.map((e, k) => <Escenario key={k} tipo={e.tipo} op={e.op} suelo={suelo} />)}
       <div style={{position: 'absolute', left: 0, right: 0, top: suelo + 5, bottom: 0, background: '#00000022'}} />
       <AbsoluteFill style={{background: '#1C1A44', opacity: noche * 0.88}}>
         <svg width={1080} height={1920}>
@@ -42,6 +44,40 @@ export const Fondo: React.FC<{color: string; noche: number; suelo: number}> = ({
       </AbsoluteFill>
     </AbsoluteFill>
   );
+};
+
+export type TipoEscenario = 'roma' | 'templo' | 'muralla' | 'pueblo' | 'campo';
+// Silueta de contexto detrás de las mascotas (sombra del color de fondo, vale para cualquier turno). Base en y = suelo.
+export const Escenario: React.FC<{tipo: TipoEscenario; op: number; suelo: number}> = ({tipo, op, suelo}) => {
+  const f = useCurrentFrame();
+  const c = '#00000026';
+  let d: React.ReactNode = null;
+  if (tipo === 'roma') d = (<g fill={c}>
+    <rect x={300} y={-430} width={480} height={430} />
+    <path d="M 340 -430 Q 540 -760 740 -430 Z" /><rect x={520} y={-800} width={40} height={90} /><circle cx={540} cy={-815} r={22} />
+    {Array.from({length: 9}, (_, k) => <rect key={k} x={20 + k * 30} y={-260} width={16} height={260} />)}
+    {Array.from({length: 9}, (_, k) => <rect key={`d${k}`} x={800 + k * 30} y={-260} width={16} height={260} />)}
+    <rect x={0} y={-280} width={300} height={24} /><rect x={780} y={-280} width={300} height={24} /></g>);
+  if (tipo === 'templo') d = (<g fill={c}>
+    <path d="M 160 -560 L 540 -760 L 920 -560 Z" /><rect x={180} y={-560} width={720} height={40} />
+    {Array.from({length: 8}, (_, k) => <rect key={k} x={200 + k * 92} y={-520} width={46} height={500} rx={8} />)}
+    <rect x={150} y={-30} width={780} height={30} /></g>);
+  if (tipo === 'muralla') d = (<g fill={c}>
+    <rect x={0} y={-300} width={1080} height={300} />
+    {Array.from({length: 22}, (_, k) => <rect key={k} x={k * 50} y={-340} width={30} height={42} />)}
+    {[90, 540, 990].map((x) => <g key={x}><rect x={x - 80} y={-470} width={160} height={470} rx={70} />
+      {[-60, -20, 20].map((dx) => <rect key={dx} x={x + dx} y={-510} width={32} height={44} />)}</g>)}
+    <path d="M 500 0 L 500 -150 Q 540 -210 580 -150 L 580 0 Z" fill="#00000030" /></g>);
+  if (tipo === 'pueblo') d = (<g fill={c}>
+    {[[0, 330, 150], [140, 260, 130], [700, 300, 160], [860, 360, 140], [990, 280, 120]].map(([x, h, w], k) => (
+      <path key={k} d={`M ${x} 0 L ${x} ${-h} L ${x + w / 2} ${-h - 90} L ${x + w} ${-h} L ${x + w} 0 Z`} />))}
+    <rect x={500} y={-520} width={90} height={520} /><path d="M 490 -520 L 545 -720 L 600 -520 Z" />
+    <rect x={430} y={-300} width={230} height={300} />
+    {[[60, -230], [200, -170], [760, -200], [910, -250]].map(([x, y], k) => <rect key={`v${k}`} x={x} y={y} width={36} height={46} fill="#ffffff22" />)}</g>);
+  if (tipo === 'campo') d = (<g fill={c}>
+    <path d="M 0 0 L 0 -180 Q 270 -320 540 -200 Q 810 -80 1080 -240 L 1080 0 Z" />
+    <circle cx={850} cy={-480 + Math.sin(f / 30) * 4} r={60} fill="#ffffff30" /></g>);
+  return <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, opacity: op}}><g transform={`translate(0 ${suelo + 6})`}>{d}</g></svg>;
 };
 
 export const Rotulo: React.FC<{t: string; f: number; en: number; y: number; size?: number; color?: string; rot?: number; fondo?: string}> = (

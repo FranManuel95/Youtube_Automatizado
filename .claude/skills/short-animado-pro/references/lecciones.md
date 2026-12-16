@@ -177,3 +177,21 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
   son lo que más «cartoon» se siente. Cada gag = acción + efecto + sonido.
 - **Archivo real**: 3 obras de Wikimedia (Pulzone, Juan de la Miseria, Hogarth) con crédito en pantalla. Commons limita
   descargas: miniaturas 1280px, 1 cada 20-60 s, reintentos con espera; el original de la bula daba 429 y la miniatura 400.
+
+## Short 03 v3 · nivel 2 y 3 (dic-2026) — boca, escenarios, sonido real, inglés, retención
+
+- **Visemas**: una forma de boca por letra (A/E/I/O/U/M/F) vende más el diálogo que la boca por volumen, sobre todo en
+  primeros planos. Coste cero: sale de los tiempos por palabra que ya calculamos.
+- **Expresiones nuevas** `enfada` (Bit corrigiendo) y `triste` (Topo tras el «MITO») dan el contrapunto emocional
+  que faltaba entre gag y gag.
+- **Escenarios** de silueta al 15 % de opacidad: sitúan cada bloque (Ávila, Roma, pueblo inglés) sin competir con el
+  grafismo. Uno por bloque del relato.
+- **Sonido ElevenLabs** (gallo, campanas, multitud, ronquido + música de 60 s ≈ 470 créditos): mucho más rico que el
+  sintetizado; mantener la automatización (hueco antes del golpe fuerte) y volumen de música ≈ 0,3 bajo la voz.
+- **Auditor**: los zooms con muelle no cuentan como «cambio fuerte»; en frases largas hay que volver al plano general
+  con `corte`. Al arreglar un hueco puede aparecer otro (v3: 37,9 s arreglado → apareció 6,4 s en la frase de Topo).
+- **Inglés**: el mismo guion dura ~8 % más; tempo 1,14 y pausas mínimas para quedarse en 60 s. Las marcas `N+k`
+  se escalan por la duración de cada frase y se fijan a mano las ligadas a una palabra. Los rótulos ingleses son más
+  largos: revisar solapes en la hoja de contactos.
+- **Retención**: `retencion_episodio.py` liga cada caída a frase, plano, actuación y elementos. Pendiente de datos
+  reales tras publicar.

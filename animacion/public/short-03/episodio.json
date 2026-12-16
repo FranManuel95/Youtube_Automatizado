@@ -96,6 +96,35 @@
   "bips": [
    "2",
    "12"
+  ],
+  "musica_archivo": "short-03/sonido/musica.mp3",
+  "musica_vol": 0.32,
+  "archivos": [
+   {
+    "t": "1+30",
+    "src": "short-03/sonido/ronquido.mp3",
+    "vol": 0.3
+   },
+   {
+    "t": "1+70",
+    "src": "short-03/sonido/gallo.mp3",
+    "vol": 0.45
+   },
+   {
+    "t": "8+3",
+    "src": "short-03/sonido/campanas.mp3",
+    "vol": 0.4
+   },
+   {
+    "t": "11+50",
+    "src": "short-03/sonido/multitud.mp3",
+    "vol": 0.4
+   },
+   {
+    "t": "16+55",
+    "src": "short-03/sonido/ronquido.mp3",
+    "vol": 0.3
+   }
   ]
  },
  "acciones": {
@@ -292,11 +321,7 @@
    },
    {
     "t": "12+75",
-    "accion": "reposo",
-    "mira": [
-     1,
-     0
-    ]
+    "accion": "triste"
    },
    {
     "t": "13",
@@ -355,6 +380,10 @@
      1,
      0
     ]
+   },
+   {
+    "t": "6+8",
+    "accion": "enfada"
    },
    {
     "t": "8",
@@ -693,7 +722,7 @@
    "desde": "17+4",
    "hasta": "17>+60",
    "texto": "¡¿OTRA VEZ?!",
-   "y": 690,
+   "y": 600,
    "size": 100,
    "rot": -8
   },
@@ -822,7 +851,8 @@
   },
   {
    "t": "3+80",
-   "zoom": 1
+   "zoom": 1,
+   "corte": true
   },
   {
    "t": "4",
@@ -884,6 +914,48 @@
    "t": "10+127",
    "zoom": 1,
    "corte": true
+  },
+  {
+   "t": "11+50",
+   "zoom": 1.3,
+   "x": 540,
+   "y": 900,
+   "corte": true
+  },
+  {
+   "t": "12",
+   "zoom": 1,
+   "corte": true
+  }
+ ],
+ "escenarios": [
+  {
+   "t": "3",
+   "tipo": "muralla"
+  },
+  {
+   "t": "4+60",
+   "tipo": "templo"
+  },
+  {
+   "t": "8",
+   "tipo": "roma"
+  },
+  {
+   "t": "9",
+   "tipo": "muralla"
+  },
+  {
+   "t": "11",
+   "tipo": "pueblo"
+  },
+  {
+   "t": "15",
+   "tipo": "ninguno"
+  },
+  {
+   "t": "16",
+   "tipo": "muralla"
   }
  ]
 }

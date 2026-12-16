@@ -63,7 +63,8 @@ Acompaña la etiqueta con la acción del muñeco (risa → `rie`, bostezo → `b
 
 **Acciones**: `reposo · entra · saluda · senala · presenta · levanta · piensa · sorpresa · salta (en bucle) · corre · sale (se va por la derecha)`
 · **gags**: `empuja` (brazos al frente, inclinado) · `golpeado` (aplastado, tambaleo y ojos en espiral) · `rie` (ojos ^ ^, vibra) ·
-`bosteza` (se estira, ojos cerrados) · `orgulloso` (manos en la cintura, saca pecho).
+`bosteza` (se estira, ojos cerrados) · `orgulloso` (manos en la cintura, saca pecho) · `enfada` (cejas hundidas, tiembla) ·
+`triste` (cejas caídas, mira al suelo, se desinfla).
 `mira: [x, y]` entre -1 y 1. En el personaje con `espejo`, x positivo mira hacia la izquierda.
 Truco de la pelea: los que no hablan miran al que habla (`reposo` + `mira`).
 
@@ -97,6 +98,43 @@ despacio (Wikimedia devuelve 429 si hay ráfagas: 1 descarga cada 20-60 s). Anot
 Zonas: atrezo entre y≈100 y y≈850 · subtítulos desde y=880 · cabezas de las mascotas ≈ y 1150 · pies 1555 ·
 por debajo de 1560 va la interfaz de YouTube (no poner nada importante).
 
+## Nivel 2: boca, escenarios, sonido real (Short 03 v3)
+
+- **Visemas**: `armar_dialogo.py` escribe `public/<ep>/visemas.json` (una letra por fotograma y mascota, sacada de los
+  tiempos por palabra). El muñeco dibuja la boca según la vocal/consonante (A abierta, E/I estiradas con dientes, O/U
+  redondas, M/B/P labios cerrados, F/V dientes) mientras la envolvente dice que habla. Si falta el archivo, boca por volumen.
+- **Escenarios** (siluetas al fondo, cambian con fundido): `"escenarios": [{"t": "3", "tipo": "muralla"}, …]`.
+  Tipos: `roma` (cúpula y columnatas) · `templo` · `muralla` (Ávila) · `pueblo` (casas y campanario) · `campo` · `ninguno`.
+  Uno por bloque del relato, no por frase.
+- **Sonido real de ElevenLabs** (opcional, gasta créditos; avisar antes): efectos con `eleven_text_to_sound_v3`
+  (`duration_seconds`) y música con `eleven_music_v2_5` (`instrumental: true`, `duration_seconds` = duración del vídeo),
+  vía MCP `creative_generate_in_flow`. Se guardan en `public/<ep>/sonido/` (fuera de git) y se declaran en `episodio.json`:
+  `"sonido": {"musica_archivo": "short-03/sonido/musica.mp3", "musica_vol": 0.32,
+  "archivos": [{"t": "1+70", "src": "short-03/sonido/gallo.mp3", "vol": 0.45}]}`. La música se automatiza sola: entrada
+  suave, hueco antes del golpe más fuerte, más baja de noche, fundido final. Sin archivos → música y efectos sintetizados.
+  Coste del 03: 4 efectos + 60 s de música ≈ 470 créditos.
+
+## Versión en otro idioma (Short 03 → `short-03-en`)
+
+1. `episodios/<ep>-en-*/frases.json` traducido (mismas etiquetas de actuación; el contenido verificado es el mismo).
+2. Voces: las mismas voice_id hablan inglés con `eleven_v3` (≈ 570 créditos el 03).
+3. `armar_dialogo.py <ep>-en --tempo 1.14 --idioma en` (el inglés se alarga: ajustar tempo y pausas hasta ≤ 60 s;
+   `--idioma` cambia cómo se leen los años para alinear palabras: 1752 → «seventeen fifty-two»).
+4. `public/<ep>-en/episodio.json`: copia del español con `voz` cambiada, **todos los textos en pantalla traducidos**
+   (rótulos, taco, tarjetas, carteles, créditos) y las marcas `N+k` reajustadas: el desplazamiento se escala por la
+   duración de la frase y los golpes ligados a una palabra se ponen a mano mirando sus tiempos en `linea_tiempo.json`.
+   Imágenes y sonidos se reutilizan del episodio original (rutas `short-03/...`).
+5. Hoja de contactos: los textos ingleses son más largos; revisar solapes (en el 03, «CAESAR'S CALENDAR» → «CALENDAR»).
+
+## Después de publicar: curva de retención
+
+```bash
+python animacion/herramientas/retencion_episodio.py short-03 curva.csv
+```
+`curva.csv` = exportación de «Retención de la audiencia» de YouTube Studio (posición en s, mm:ss o %). Lista la retención a
+3 s, las caídas más fuertes con la frase, el plano, la actuación y lo que había en pantalla, y las subidas (relecturas).
+Cada caída es una hipótesis que se anota en `lecciones.md`.
+
 ## Reglas aprendidas (Short 03)
 
 - Cámara: primer plano con corte en el gancho y en cada remate; plano general con corte cuando entra el grafismo. Así no hay
@@ -105,6 +143,9 @@ por debajo de 1560 va la interfaz de YouTube (no poner nada importante).
   (`golpe` ≥ 1.3 + `golpeado` + `estrellas`). `sonido_mascotas.py` pone los efectos solo.
 - No pongas `bocadillo` con la misma frase que el subtítulo en un primer plano: se duplica.
 - Un `cuadro` no convive con otro grafismo grande: dale su propio hueco (p. ej. retrato → luego el calendario).
+- Un zoom con muelle (sin `corte`) no lo cuenta el auditor como cambio fuerte: en frases largas (> 4 s) usar `corte`
+  también para volver al plano general.
+- Un primer plano tapado por un grafismo grande tampoco cuenta: dale zoom ≥ 2 o sepáralo del grafismo.
 
 - Cada turno de voz cambia el color de fondo y hace crecer al que habla: cuenta como «cambio fuerte de plano».
 - Un elemento visual nuevo cada 2-4 s; el auditor avisa si un tramo pasa de 5 s sin cambio fuerte.
