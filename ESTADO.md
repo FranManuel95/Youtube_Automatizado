@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión, máx. ~40 líneas)
 
-Última actualización: 2026-12-16
+Última actualización: 2026-12-16 (noche)
 
 ## Qué es esto en una frase
 Canal de YouTube faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»** con tres mascotas (Chispa, Topo, Bit),
@@ -22,6 +22,18 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
   espectador** (su casa, su cuerpo, su día a día), en **series/plantillas** de 35-55 s y con mucho volumen
   (referentes: MapaVerso, Por Dentro De Todo).
 
+- **Short 08 (hipopótamos de Colombia) aprobado por ti y subido en PRIVADO: `L2Kq_usCPh0`** (estructura de los
+  primeros + mordisco nuevo). Borra en Studio la versión vieja `OKF-PNU3J38`. **No se sube nada sin tu permiso.**
+  Paquete: `episodios/short-08-hipopotamos/publicacion.md`. Piezas nuevas: mundo `rio`, `hipopotamo`, `manada`,
+  `verja`, `sedal`, `bicho`; sonido de portal sintetizado (ya no depende de `short-04/sonido/portal.mp3`).
+- **Shorts 09 (lotería de Sodeto) y 10 (pueblo dormido de Kalachi): hechos.** 09 subido en PRIVADO (`OUlloleuxUI`); 10 sin subir: YouTube devolvió `uploadLimitExceeded` (límite diario del canal) → reintentar mañana con tu permiso o súbelo a mano.
+  `short09_final.mp4` (53,9 s, auditoría OK) y `short10_final.mp4` (58,6 s, auditoría OK) en la raíz; paquetes en `publicacion.md`.
+  Decorados nuevos `pueblo`/`estepa` (`animacion/src/mascotas/pueblo.tsx`). El 09 necesita que confirmes a mano
+  58268 / 400.000 € en loteriasyapuestas.es.
+- **Short 07:** `episodio.json` ya reestructurado (estudio → portal → bosque), pero falta `voz.wav` en esta cuenta:
+  regenerarla cuesta ≈ 340 créditos (pendiente de tu OK) o súbeme una copia.
+- Cuenta nueva configurada: entorno «Youtube_Automatizado» (red), plugin ElevenLabs (voces OK), OAuth YouTube.
+
 ## Pendiente del usuario
 - Short 07: revisar (escuchar «veintitrés», «Bah», «Récord Guinness»), registrar revisión y hacerlo público.
 - Short 04: público; falta registrar su revisión humana (`yt-auto publish review short-04-guerra-emus ...`).
@@ -30,8 +42,8 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 - Guardar la clave de YouTube Data API como secreto de red (host `www.googleapis.com`, cabecera `X-Goog-Api-Key`).
 
 ## Siguiente paso propuesto
-**Revisión del usuario de los Shorts 04-07** (ver Pendiente) y elegir el tema del Short 08 en
-`episodios/serie-que-pasaria-si.md`. Desde el 07: **apertura en frío** (el suceso en el fotograma 0, estudio en la frase 2).
+Revisar el 09 en Studio; subir el 10 cuando se libere el límite (ya tiene tu permiso). Decidir la voz del Short 07 (≈ 340 créditos).
+Siguiente tanda: mismo esquema (regla 10) y temas «cercanos al espectador».
 
 ## Otra cuenta / listón de calidad
 Ver `CONTINUAR_EN_OTRA_CUENTA.md` (qué reponer: entorno, ElevenLabs, OAuth) y su «Listón de calidad».
