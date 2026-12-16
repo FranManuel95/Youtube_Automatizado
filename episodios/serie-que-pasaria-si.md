@@ -30,11 +30,11 @@ chiste; el humor recae en Topo, nunca en las víctimas. Título: «¿Y si [X]? Y
 | 1 (Short 05) | La tierra | ¿…te sale un volcán en el huerto? | Paricutín, Michoacán (México), 1943-1952 | ✅ producido |
 | 2 (Short 08) | Animales | ¿…te encuentras un hipopótamo en tu río? | Los hipopótamos de una hacienda privada de Colombia (1981) que se reprodujeron en libertad | ✅ guion verificado, pendiente de aprobación |
 | 3 | Animales | ¿…un ejército pierde una guerra contra pájaros? | Guerra de los Emús (Australia, 1932) | ✅ hecho (Short 04) |
-| 4 | Tu casa | ¿…se va la luz en todo el país a la vez? | Apagón de la península ibérica, 28-abr-2025 | por verificar |
+| 4 (Short 10) | Tu casa | ¿…se va la luz en todo el país a la vez? | Apagón de la península ibérica, 28-abr-2025 | ✅ guion verificado, pendiente de aprobación |
 | 5 | El clima | ¿…nieva medio metro donde nunca nieva? | Borrasca Filomena, Madrid, enero de 2021 | por verificar |
 | 6 (Short 09) | La tierra | ¿…la tierra tiembla tan fuerte que vibra el planeta? | Terremoto de Valdivia (Chile), 22-may-1960 | ✅ guion verificado, pendiente de aprobación |
 | 7 | Descubrimientos | ¿…encuentras una ciudad en lo alto de una montaña? | Machu Picchu y 1911 (los campesinos ya la conocían) | por verificar |
-| 8 (Short 07) | Tu cuerpo | ¿…te cae un rayo… siete veces? | Roy Sullivan, guardabosques (EE. UU.), 1942-1977 | ✅ guion verificado, pendiente de aprobación |
+| 8 (Short 07) | Tu cuerpo | ¿…te cae un rayo… siete veces? | Roy Sullivan, guardabosques (EE. UU.), 1942-1977 | ✅ producido (v2 subida en privado) |
 | 9 | Desastres raros | ¿…una ola de melaza inunda tu calle? | Gran inundación de melaza, Boston, 1919 | por verificar |
 
 Piezas de animación reutilizables entre episodios: portal, cartela, contador, mundos (`milpa`, `camino`,

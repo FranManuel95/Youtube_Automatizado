@@ -1,0 +1,14 @@
+[
+ [0.15, "chispa", "[gasps] ¿Y si se va la luz… en todo el país a la vez?"],
+ [0.05, "bit", "Bip. Ya pasó. España y Portugal, dos mil veinticinco. Abriendo portal."],
+ [0.8, "topo", "[annoyed] Bah. Habrá saltado el diferencial. Lo subo y listo."],
+ [0.03, "bit", "Error. A las doce y treinta y tres se apagó toda la península."],
+ [0.05, "chispa", "[shouting] ¡Más de cien trenes parados en plena vía!"],
+ [0.03, "bit", "En cinco segundos desaparecieron quince gigavatios. Más de la mitad de la electricidad."],
+ [0.05, "topo", "[proudly] Claro. Se gastó toda la luz."],
+ [0.03, "bit", "Error. Al revés. Sobró tensión y las centrales se desconectaron en cadena."],
+ [0.3, "bit", "Los expertos europeos tardaron casi un año en explicarlo del todo."],
+ [0.05, "topo", "[gulps] ¿Y cuánto duró?"],
+ [0.03, "bit", "Toda la tarde y la noche. A la mañana siguiente, casi toda la luz había vuelto."],
+ [0.3, "chispa", "Así que si se apaga tu casa… y la de enfrente… ¡corre!"]
+]
