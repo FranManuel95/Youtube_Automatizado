@@ -42,6 +42,12 @@ Episodio de referencia: `episodios/short-01-melaza/` (v1 → v3).
 
 Comandos exactos y trampas del entorno: `references/stack.md`.
 
+### Episodios con mascotas (Chispa, Topo, Bit) → plantilla
+
+Para el formato «¿Qué pasaría si…? Ya pasó» con las tres mascotas discutiendo, **no escribir código nuevo**:
+seguir `references/mascotas.md` (esqueleto → guion → voces ElevenLabs → `armar_dialogo.py` →
+`episodio.json` → hoja de contactos → `render_mascotas.sh`). Referencia: Short 03.
+
 ### Estructura narrativa (lección v3: causa antes que efecto)
 
 Orden cronológico-causal. El espectador entiende mejor la tragedia si conoce

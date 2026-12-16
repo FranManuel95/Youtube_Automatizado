@@ -1,0 +1,160 @@
+"""Música y efectos sintetizados para la plantilla de episodios con mascotas (sin licencias).
+
+Uso: python sonido_mascotas.py EPISODIO SALIDA_DIR
+Lee animacion/public/<EPISODIO>/{episodio.json, linea_tiempo.json} y coloca los efectos según lo que pasa en pantalla:
+  whoosh en cada cambio de turno · boing al caer cada mascota y en saltos/sorpresas · golpe de tampón en los sellos
+  pop en rótulos, contadores, tarjetas (y cada fila), carteles y bocadillos · papel en cada hoja del taco
+  tic en cada tachón del mes · reloj que hace tic-tac · sub-grave en golpes de cámara ≥ 1.3 · «bip» opcional
+Música: bucle cómico (pizzicato + bajo) que se calla 0,5 s antes del golpe más fuerte y baja en la noche.
+Campo opcional en episodio.json: "sonido": {"bips": ["2", "12"], "sin_musica": false, "tempo": 132}
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+sys.path.insert(0, str(Path(__file__).parent))
+import sonido_short as S  # noqa: E402
+
+SR, seg, env, filtro, ruido, poner = S.SR, S.seg, S.env, S.filtro, S.ruido, S.poner
+RAIZ = Path(__file__).resolve().parents[1]
+
+
+def tono(fr: float, dur: float, a: float = 0.004, d: float = 0.2, arm: tuple = ((1, 1), (2, 0.3), (3, 0.12))) -> np.ndarray:
+    n = seg(dur)
+    t = np.arange(n) / SR
+    return sum(np.sin(2 * np.pi * fr * k * t) * g for k, g in arm) * env(n, a, d, 5)
+
+
+def barrido(f0: float, f1: float, dur: float, tau: float) -> np.ndarray:
+    n = seg(dur)
+    t = np.arange(n) / SR
+    return np.sin(2 * np.pi * np.cumsum(f1 + (f0 - f1) * np.exp(-t / tau)) / SR)
+
+
+def pop() -> np.ndarray:
+    return barrido(1200, 300, 0.12, 0.02) * env(seg(0.12), 0.001, 0.08, 6)
+
+
+def boing() -> np.ndarray:
+    n = seg(0.45)
+    t = np.arange(n) / SR
+    fr = 180 + 220 * (1 - np.exp(-t / 0.06)) + 25 * np.sin(2 * np.pi * 14 * t)
+    return np.sin(2 * np.pi * np.cumsum(fr) / SR) * env(n, 0.003, 0.35, 4)
+
+
+def sello() -> np.ndarray:
+    n = seg(0.35)
+    grave = barrido(155, 45, 0.35, 0.08) * env(n, 0.001, 0.2, 5)
+    clic = filtro(ruido(n), "bandpass", [1500, 6000], 2) * env(n, 0.0005, 0.03, 8)
+    return np.tanh(1.6 * grave) + 0.5 * clic
+
+
+def bip() -> np.ndarray:
+    return 0.5 * np.concatenate([tono(1320, 0.07, d=0.06, arm=((1, 1),)), np.zeros(seg(0.03)), tono(1760, 0.07, d=0.06, arm=((1, 1),))])
+
+
+def musica(dur: float, bpm: float, silencio: float | None, noches: list[tuple[float, float]]) -> np.ndarray:
+    n = seg(dur)
+    out = np.zeros(n)
+    paso = 60 / bpm / 2
+    acordes = [[261.6, 329.6, 392.0], [293.7, 349.2, 440.0], [246.9, 293.7, 392.0], [261.6, 329.6, 392.0]]
+    bajos = [130.8, 146.8, 98.0, 130.8]
+    patron = [0, 2, 1, 2, 0, 2, 1, 2]
+    k, t = 0, 0.0
+    while t < dur:
+        c = int(t / (paso * 8)) % 4
+        poner(out, 0.16 * tono(acordes[c][patron[k % 8]] * 2, 0.25, d=0.12), t)
+        if k % 2 == 0:
+            poner(out, 0.28 * tono(bajos[c] * (1.5 if k % 8 == 4 else 1), 0.3, a=0.002, d=0.18, arm=((1, 1), (2, 0.5))), t)
+        if k % 4 == 2:
+            poner(out, 0.05 * filtro(ruido(seg(0.05)), "highpass", 6000) * env(seg(0.05), 0.0005, 0.02, 6), t)
+        t += paso
+        k += 1
+    tt = np.arange(n) / SR
+    g = np.minimum(1, tt / 0.3)
+    if silencio is not None:
+        g = g * np.clip(np.abs(tt - (silencio - 0.25)) / 0.25, 0, 1) ** 0.5
+    for a, b in noches:
+        g = np.where((tt > a) & (tt < b), g * 0.35, g)
+    return out * g
+
+
+def main() -> None:
+    ep, salida = sys.argv[1], Path(sys.argv[2])
+    pub = RAIZ / "public" / ep
+    datos = json.loads((pub / "episodio.json").read_text())
+    tl = json.loads((pub / "linea_tiempo.json").read_text())
+
+    def T(m: str) -> float:  # misma sintaxis que tipos.ts → segundos
+        r = re.match(r"^\s*(\d+)\s*(>)?\s*([+-]\s*\d+)?\s*$", str(m))
+        if not r:
+            raise ValueError(f"Marca no válida: {m}")
+        l = tl[int(r.group(1)) - 1]
+        base = round((l["fin"] if r.group(2) else l["ini"]) * 30)
+        return (base + (int(r.group(3).replace(" ", "")) if r.group(3) else 0)) / 30
+
+    dur = tl[-1]["fin"] + datos.get("cola", 15) / 30 + 0.5
+    efx = np.zeros(seg(dur))
+    for l in tl[1:]:
+        poner(efx, 0.35 * S.zumbido(0.35), max(0, l["ini"] - 0.2))
+    # mascotas: caída al aparecer + saltos
+    primeras = {}
+    for l in tl:
+        primeras.setdefault(l["quien"], l["ini"] - 8 / 30)
+    for q, p in datos["reparto"].items():
+        poner(efx, 0.8 * boing(), (T(p["aparece"]) if p.get("aparece") else primeras.get(q, 0)) + 10 / 30)
+    for acc in datos.get("acciones", {}).values():
+        for a in acc:
+            if a["accion"] in ("sorpresa", "salta"):
+                poner(efx, 0.5 * boing(), T(a["t"]) + 4 / 30)
+    # elementos
+    for e in datos["elementos"]:
+        t0 = T(e["desde"])
+        tipo = e["tipo"]
+        if tipo == "sello":
+            poner(efx, 0.9 * sello(), t0)
+        elif tipo in ("rotulo", "contador", "cartel", "bocadillo", "mes", "reloj"):
+            poner(efx, 0.4 * pop(), t0)
+        elif tipo == "tarjeta":
+            for t in [t0] + [T(r["t"]) for r in e["filas"]]:
+                poner(efx, 0.4 * pop(), t)
+        elif tipo == "taco":
+            for h in e["hojas"][1:]:
+                poner(efx, 0.8 * S.papel(0.4), T(h["t"]))
+            if "rafaga" in e:
+                r = e["rafaga"]
+                n = r["a"] - r["de"] + (2 if r.get("final") else 1)
+                for k in range(n):
+                    poner(efx, 0.55 * S.papel(0.18), T(r["t"]) + k * r.get("cada", 4) / 30)
+        if tipo == "mes" and e.get("tachar"):
+            t1 = T(e["tacha_desde"]) if e.get("tacha_desde") else t0 + 40 / 30
+            for k in range(e["tachar"][1] - e["tachar"][0] + 1):
+                poner(efx, 0.25 * tono(880, 0.06, d=0.04), t1 + k * 5 / 30)
+        if tipo == "reloj":
+            for k in range(8):
+                poner(efx, 0.18 * tono(2400 if k % 2 else 1800, 0.03, a=0.0005, d=0.02, arm=((1, 1),)), t0 + 0.33 + k * 0.08)
+    golpes = sorted(((T(g["t"]), g.get("fuerza", 1)) for g in datos.get("golpes", [])), key=lambda x: -x[1])
+    for t, fz in golpes:
+        if fz >= 1.3:
+            poner(efx, 0.6 * S.caida_subgrave(1.2), t)
+    son = datos.get("sonido", {})
+    for m in son.get("bips", []):
+        poner(efx, 0.35 * bip(), T(m))
+
+    noches = [(T(a), T(b)) for a, b in datos.get("noche", [])]
+    mus = np.zeros(seg(dur)) if son.get("sin_musica") else musica(dur, son.get("tempo", 132), golpes[0][0] if golpes else None, noches)
+    salida.mkdir(parents=True, exist_ok=True)
+    sf.write(salida / "musica.wav", np.stack([mus, mus], 1).astype(np.float32), SR)
+    sf.write(salida / "efectos.wav", np.stack([efx, efx], 1).astype(np.float32), SR)
+    print("ok", salida)
+
+
+if __name__ == "__main__":
+    main()

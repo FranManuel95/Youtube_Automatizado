@@ -4,118 +4,118 @@
   "quien": "chispa",
   "texto": "¿Y si te vas a dormir un jueves cuatro… y te despiertas el viernes quince?",
   "ini": 0.2,
-  "fin": 4.476
+  "fin": 4.473
  },
  {
   "i": 2,
   "quien": "bit",
   "texto": "Bip. Imposible. Faltarían diez días.",
-  "ini": 4.536,
-  "fin": 6.818
+  "ini": 4.533,
+  "fin": 6.817
  },
  {
   "i": 3,
   "quien": "topo",
   "texto": "Ejem… Pues ya pasó, jovencito. España, mil quinientos ochenta y dos.",
-  "ini": 6.968,
-  "fin": 12.405
+  "ini": 6.967,
+  "fin": 12.4
  },
  {
   "i": 4,
   "quien": "chispa",
   "texto": "¡Eh, que esto lo cuento yo! El calendario de Julio César iba mal.",
-  "ini": 12.285,
-  "fin": 16.295
+  "ini": 12.28,
+  "fin": 16.287
  },
  {
   "i": 5,
   "quien": "bit",
   "texto": "Corrección: once minutos de más cada año.",
-  "ini": 16.355,
-  "fin": 19.017
+  "ini": 16.347,
+  "fin": 19.012
  },
  {
   "i": 6,
   "quien": "topo",
   "texto": "¡Bah! Once minutos no son nada.",
-  "ini": 18.967,
-  "fin": 20.824
+  "ini": 18.962,
+  "fin": 20.821
  },
  {
   "i": 7,
   "quien": "chispa",
   "texto": "¡En mil doscientos años sí! Se acumularon diez días.",
-  "ini": 20.884,
-  "fin": 23.912
+  "ini": 20.881,
+  "fin": 23.922
  },
  {
   "i": 8,
   "quien": "bit",
   "texto": "Solución del papa Gregorio trece: borrar del cinco al catorce de octubre. Bip.",
-  "ini": 24.032,
-  "fin": 28.863
+  "ini": 24.042,
+  "fin": 28.871
  },
  {
   "i": 9,
   "quien": "topo",
   "texto": "Y del jueves cuatro, directos al viernes quince. Ni siesta ni nada.",
-  "ini": 28.923,
-  "fin": 32.842
+  "ini": 28.931,
+  "fin": 32.85
  },
  {
   "i": 10,
   "quien": "chispa",
   "texto": "¡Santa Teresa murió esa noche… y al día siguiente ya era quince! Por eso su fiesta es el quince.",
-  "ini": 32.902,
-  "fin": 38.757
+  "ini": 32.91,
+  "fin": 38.765
  },
  {
   "i": 11,
   "quien": "topo",
   "texto": "Y en Inglaterra la gente se amotinó gritando: ¡devolvednos nuestros once días!",
-  "ini": 38.957,
-  "fin": 43.641
+  "ini": 38.965,
+  "fin": 43.653
  },
  {
   "i": 12,
   "quien": "bit",
   "texto": "Bip, bip. Error. Casi seguro un mito: no hay pruebas de esos motines.",
-  "ini": 43.701,
-  "fin": 47.787
+  "ini": 43.713,
+  "fin": 47.797
  },
  {
   "i": 13,
   "quien": "topo",
   "texto": "¡Pues yo estaba allí!",
-  "ini": 47.687,
-  "fin": 48.849
+  "ini": 47.697,
+  "fin": 48.865
  },
  {
   "i": 14,
   "quien": "chispa",
   "texto": "¡Topo, que eso fue en mil setecientos cincuenta y dos!",
-  "ini": 48.729,
-  "fin": 51.271
+  "ini": 48.745,
+  "fin": 51.288
  },
  {
   "i": 15,
   "quien": "bit",
   "texto": "Lo que sí quedó: por eso mil novecientos no fue bisiesto, y dos mil sí.",
-  "ini": 51.331,
-  "fin": 55.707
+  "ini": 51.348,
+  "fin": 55.727
  },
  {
   "i": 16,
   "quien": "topo",
   "texto": "Bueno, me voy a dormir. Hoy es jueves cuatro.",
-  "ini": 55.957,
-  "fin": 58.637
+  "ini": 55.977,
+  "fin": 58.657
  },
  {
   "i": 17,
   "quien": "chispa",
   "texto": "¡Ay, madre!",
-  "ini": 58.587,
-  "fin": 59.356
+  "ini": 58.607,
+  "fin": 59.376
  }
 ]
