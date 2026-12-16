@@ -203,6 +203,20 @@ def rugido(dur: float = 0.9) -> np.ndarray:  # bostezo/rugido grave de hipopóta
     return x / (np.abs(x).max() + 1e-9)
 
 
+def mordisco() -> np.ndarray:  # ¡ÑAM! de dibujos: «bom» grave y redondo al abrir + «clac» de dientes al cerrar
+    n = seg(1.0)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    k = seg(0.16)  # abre: tono que cae 210→120 Hz, sin aspereza
+    tt = t[:k]
+    x[:k] += np.sin(2 * np.pi * np.cumsum(120 + 90 * np.exp(-tt / 0.05)) / SR) * env(k, 0.008, 0.12, 3)
+    c0, kc = seg(0.74), seg(0.06)  # cierra (la boca se cierra hacia el fotograma 22-30): golpe seco de madera
+    clac = filtro(ruido(kc), "bandpass", [900, 2600], 2) * env(kc, 0.001, 0.035, 6)
+    clac += 0.6 * np.sin(2 * np.pi * 420 * t[:kc]) * env(kc, 0.001, 0.04, 6)
+    x[c0:c0 + kc] += 0.8 * clac
+    return x / (np.abs(x).max() + 1e-9)
+
+
 def ronzal(dur: float = 0.9) -> np.ndarray:  # bisagras de una verja que se abre de golpe
     n = seg(dur)
     t = np.arange(n) / SR
@@ -362,7 +376,7 @@ def main() -> None:
             if e.get("salpica"):
                 poner(efx, 0.8 * chapuzon(), T(e["salpica"]))
             for m in e.get("boca", []):
-                poner(efx, 0.7 * rugido(), T(m))
+                poner(efx, 0.45 * mordisco(), T(m))
             if e.get("corre"):
                 fin = T(e["hasta"]) if e.get("hasta") else t0 + 2.5
                 poner(efx, 0.35 * galope(max(0.5, fin - t0)), t0)
