@@ -154,6 +154,34 @@ def chirrido(dur: float = 1.5) -> np.ndarray:  # viga de hierro que se dobla
     return x / (np.abs(x).max() + 1e-9)
 
 
+def trueno(dur: float = 2.2) -> np.ndarray:  # ¡KRAK! seco + retumbo largo que rueda (rayo cercano)
+    n = seg(dur)
+    t = np.arange(n) / SR
+    crack = filtro(ruido(n), "highpass", 1200, 2) * env(n, 0.001, 0.12, 6)
+    rodar = filtro(ruido(n, "marron"), "lowpass", 220, 4) * (0.6 + 0.4 * np.sin(2 * np.pi * 3.1 * t) ** 2) * env(n, 0.04, dur * 0.85, 1.6)
+    rodar = rodar / (np.abs(rodar).max() + 1e-9)
+    x = 0.9 * crack / (np.abs(crack).max() + 1e-9) + 0.8 * rodar + 0.7 * np.tanh(3 * barrido(90, 32, dur, 0.5))
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def chisporroteo(dur: float = 1.2) -> np.ndarray:  # chispas eléctricas: clics aleatorios + zumbido de 120 Hz
+    n = seg(dur)
+    rng = np.random.default_rng(7)
+    x = np.zeros(n)
+    for k in rng.integers(0, n - seg(0.01), int(dur * 70)):
+        x[k:k + seg(0.004)] += rng.uniform(0.3, 1.0) * rng.choice([-1, 1])
+    x = filtro(x, "highpass", 900, 2) + 0.25 * np.sign(np.sin(2 * np.pi * 120 * np.arange(n) / SR)) * 0.3
+    x = x * env(n, 0.005, dur * 0.8, 2)
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def fuego(dur: float = 2.5) -> np.ndarray:  # llamas: soplo grave + crepitar
+    n = seg(dur)
+    x = filtro(ruido(n, "marron"), "lowpass", 500, 2) * env(n, 0.3, dur * 0.8, 2)
+    x = x / (np.abs(x).max() + 1e-9) + 0.5 * chisporroteo(dur)
+    return x / (np.abs(x).max() + 1e-9)
+
+
 def leer_audio(ruta: Path) -> np.ndarray:
     """Cualquier formato → mono float a SR (con ffmpeg)."""
     import subprocess
@@ -281,6 +309,20 @@ def main() -> None:
             poner(efx, 0.6 * siseo(1.0), td)
         elif tipo == "cae" and e["objeto"] == "piedra":
             poner(efx, 0.5 * latigazo(), T(e["impacto"]) - 0.35)
+        # piezas de rayo.tsx (Short 07)
+        elif tipo == "rayo":
+            for m in e["impactos"]:
+                poner(efx, e.get("vol", 0.85) * trueno(), T(m))
+        elif tipo == "chamusca":
+            poner(efx, 0.45 * chisporroteo(1.4), t0)
+            poner(efx, 0.3 * siseo(1.2), t0 + 0.3)
+        elif tipo == "torre_vigia" and e.get("fuego"):
+            poner(efx, 0.5 * fuego(2.5), T(e["fuego"]))
+        elif tipo == "vineta":
+            poner(efx, 0.4 * pop(), t0)
+            poner(efx, 0.45 * trueno(0.9), T(e["impacto"]) if e.get("impacto") else t0 + 0.2)
+        elif tipo == "silueta" and e.get("pose") == "corre":
+            poner(efx, 0.3 * galope(e.get("dur", 60) / 30), t0)
         if tipo == "mes" and e.get("tachar"):
             t1 = T(e["tacha_desde"]) if e.get("tacha_desde") else t0 + 40 / 30
             for k in range(e["tachar"][1] - e["tachar"][0] + 1):

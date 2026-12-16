@@ -262,3 +262,22 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
   amenaza que entra por detrás (`lava` con `capa: "mundo"`). Plano con `quien` para que el subtítulo no tape la cara.
 - Gag encadenado = memoria del espectador: el sombrero que sale volando en la frase 6 cae en la cabeza de Topo en la 7.
 - Resultado: 26 cortes (antes 17), hueco máximo 2,8 s (antes 5,0 s), sin gastar créditos (mismas voces).
+
+## Short 07 · Roy Sullivan, 7 rayos (dic-2026)
+
+- **Gancho en frío: el suceso en el fotograma 0.** Dato real del canal: en el primer Short publicado solo el 50 % se
+  quedó (el fotograma 0 era Chispa sobre el fondo amarillo del estudio, sin el suceso). Desde el 07, la frase 1 NO va
+  en el estudio: arranca ya en el decorado del episodio con la imagen más fuerte (rayo sobre Topo, pelo de punta, humo
+  y cifra gigante «7 RAYOS»), cámara en movimiento y destello en los primeros 0,3 s. El estudio y el portal pasan a la
+  frase 2. El primer fotograma tiene que entenderse sin sonido.
+- Truco técnico: para que el fotograma 0 ya esté «en marcha», las marcas pueden ser negativas: `aparece: "1-30"`
+  (la caída de las mascotas ya terminó), impacto del rayo en `"1-7"` (rayo visible + destello que parpadea) y
+  `cifra` desde `"1-10"` (si empieza justo en 0 su golpe de escala la deja cortada o invisible). `poner()` recorta los
+  sonidos que empiezan antes del vídeo. Ojo: 0,15 s × 30 = 4,5 → Python redondea a 4 y JS a 5.
+- Piezas nuevas en `animacion/src/mascotas/rayo.tsx`: mundo `bosque` (tormenta con lluvia y relámpagos lejanos),
+  `rayo` (impactos sobre `quien` o en x/y, destello, `delante`), `rascacielos`, `torre_vigia` (`fuego`), `silueta`
+  (corre/pesca), `vineta` (montaje de cómic con impacto en una parte del cuerpo) y `chamusca` (pelo de punta, hollín,
+  humo; dale `hasta` antes de un `sale`, porque no sigue a la mascota cuando se va). Traje `guardabosques`.
+  Sonido: `trueno`, `chisporroteo`, `fuego`.
+- Montaje de viñetas: filas arriba (y 190-750) y abajo (y 1065-1625) dejan libre la franja de subtítulos.
+- El detector de cortes no siempre cuenta un cambio de zoom suave: en tramos de estudio, cortes cada ≤ 1 s.
