@@ -23,6 +23,7 @@ import envPrueba from '../public/prueba-topo/envolvente.json';
 import {KitDemo} from './demo/KitDemo';
 import {Casting} from './demo/Casting';
 import {EpisodioMascotas, metadatosMascotas} from './mascotas/EpisodioMascotas';
+import {AvatarCanal, BannerCanal, MARCA_DEFECTO} from './canal/Marca';
 import {PresentadorPoses, RigPoses} from './short/PresentadorPoses';
 import rigProfesor from '../public/personajes/profesor/rig_poses.json';
 
@@ -102,5 +103,8 @@ export const Root: React.FC = () => (
       defaultProps={{episodio: 'short-03'}} durationInFrames={300} fps={30} width={1080} height={1920} />
     <Composition id="KitDemo" component={KitDemo} durationInFrames={360} fps={30} width={1080} height={1920} />
     <Composition id="PruebaPoses" component={PruebaPoses} durationInFrames={210} fps={30} width={1080} height={1920} />
+    {/* imagen del canal: node herramientas/marca_canal.mjs */}
+    <Composition id="AvatarCanal" component={AvatarCanal} defaultProps={MARCA_DEFECTO} durationInFrames={30} fps={30} width={800} height={800} />
+    <Composition id="BannerCanal" component={BannerCanal} defaultProps={MARCA_DEFECTO} durationInFrames={30} fps={30} width={2560} height={1440} />
   </>
 );
