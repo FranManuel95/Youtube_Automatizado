@@ -9,7 +9,7 @@ const fuente = {fontFamily: 'Inter'} as const;
 // pseudoaleatorio estable a partir de un entero
 export const azar = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
-export type TipoMundo = 'estudio' | 'outback' | 'presa' | 'camino';
+export type TipoMundo = 'estudio' | 'outback' | 'presa' | 'camino' | 'milpa';
 export type Luz = 'dia' | 'atardecer' | 'amanecer' | 'noche';
 
 const CIELO: Record<Luz, [string, string, string]> = {
@@ -23,6 +23,13 @@ const TONO: Record<Luz, {tierra: string; lejos: string; medio: string; trigo: st
   amanecer: {tierra: '#D49A6A', lejos: '#B86E55', medio: '#86965A', trigo: '#E8B86A', velo: '#FFB38A', veloOp: 0.12},
   atardecer: {tierra: '#B9704A', lejos: '#7A3B46', medio: '#6F6A45', trigo: '#D9924A', velo: '#FF7A3C', veloOp: 0.22},
   noche: {tierra: '#4A3E5E', lejos: '#2C2548', medio: '#3A4150', trigo: '#6E6A6A', velo: '#1C1A44', veloOp: 0.45},
+};
+// milpa (campo de maíz de montaña): sierras azuladas, pinos, maíz verde y tierra oscura
+const TONO_MILPA: typeof TONO = {
+  dia: {tierra: '#8A6142', lejos: '#5B7FA6', medio: '#4E7A3E', trigo: '#8DB04A', velo: '#fff', veloOp: 0},
+  amanecer: {tierra: '#86603F', lejos: '#7E86B0', medio: '#557046', trigo: '#9AAE52', velo: '#FFB38A', veloOp: 0.12},
+  atardecer: {tierra: '#6E4A34', lejos: '#5A3A5E', medio: '#4A5238', trigo: '#8A8A40', velo: '#FF7A3C', veloOp: 0.22},
+  noche: TONO.noche,
 };
 
 // colinas que se repiten en horizontal (periodo P): suma de senos con fase desplazada por el scroll
@@ -42,7 +49,8 @@ const perfil = (base: number, amp: number, P: number, off: number, semilla: numb
 export const Decorado: React.FC<{tipo: TipoMundo; luz: Luz; scroll: number; cx: number; f: number; suelo: number}> = (
   {tipo, luz, scroll, cx, f, suelo}) => {
   const [c0, c1, c2] = CIELO[luz];
-  const T = TONO[luz];
+  const milpa = tipo === 'milpa';
+  const T = (milpa ? TONO_MILPA : TONO)[luz];
   const hor = suelo - 430; // horizonte
   const capa = (k: number) => (1 - k) * (cx - 540) - scroll * k; // desplazamiento de una capa de profundidad k
   const mod = (v: number, P: number) => ((v % P) + P) % P;
@@ -80,9 +88,19 @@ export const Decorado: React.FC<{tipo: TipoMundo; luz: Luz; scroll: number; cx: 
         <path d={perfil(hor + 40, 40, 520, -capa(0.2), 4.1)} fill={T.lejos} opacity={0.75} />
         {/* medio: matorral y postes de valla */}
         <path d={perfil(hor + 90, 26, 380, -capa(0.4), 2.2)} fill={T.medio} />
-        {Array.from({length: 12}, (_, k) => {
+        {!milpa && Array.from({length: 12}, (_, k) => {
           const x = mod(k * 180 + capa(0.4), 2160) - 540;
           return <rect key={k} x={x} y={hor + 70} width={10} height={60} fill="#5A4632" opacity={0.8} />;
+        })}
+        {milpa && Array.from({length: 16}, (_, k) => {
+          const x = mod(k * 137 + capa(0.4), 2192) - 556;
+          const h = 70 + azar(k + 21) * 70, y = hor + 95 + azar(k + 5) * 20;
+          return (
+            <g key={k}>
+              <rect x={x - 5} y={y - 14} width={10} height={18} fill="#4A3222" />
+              <path d={`M ${x} ${y - h} L ${x + h * 0.32} ${y - 10} L ${x - h * 0.32} ${y - 10} Z`} fill="#2F5A3A" />
+              <path d={`M ${x} ${y - h} L ${x + h * 0.32} ${y - 10} L ${x} ${y - 10} Z`} fill="#24482E" />
+            </g>);
         })}
         {tipo === 'presa' && (
           <g transform={`translate(${capa(0.45)} 0)`}>
@@ -91,15 +109,30 @@ export const Decorado: React.FC<{tipo: TipoMundo; luz: Luz; scroll: number; cx: 
             <ellipse cx={560} cy={hor + 132} rx={160} ry={10} fill="#fff" opacity={0.4} />
           </g>
         )}
-        {/* trigo */}
+        {/* trigo (o maíz en la milpa) */}
         <path d={perfil(hor + 170, 14, 260, -capa(0.65), 0.7)} fill={T.trigo} />
-        {Array.from({length: 40}, (_, k) => {
+        {milpa && Array.from({length: 30}, (_, k) => {
+          const x = mod(k * 72 + capa(0.65), 2160) - 540;
+          const sway = 5 * Math.sin(f / 13 + k), base = hor + 236, alto = 120 + azar(k + 40) * 40;
+          return (
+            <g key={k}>
+              <path d={`M ${x} ${base} Q ${x + sway * 0.5} ${base - alto / 2} ${x + sway} ${base - alto}`} stroke="#5E7E34" strokeWidth={7} fill="none" />
+              <path d={`M ${x} ${base - alto * 0.35} Q ${x + 34} ${base - alto * 0.5} ${x + 52 + sway} ${base - alto * 0.3}`} stroke="#6E9A3C" strokeWidth={6} fill="none" />
+              <path d={`M ${x} ${base - alto * 0.55} Q ${x - 34} ${base - alto * 0.72} ${x - 50 + sway} ${base - alto * 0.5}`} stroke="#6E9A3C" strokeWidth={6} fill="none" />
+              <ellipse cx={x + 8 + sway * 0.6} cy={base - alto * 0.62} rx={8} ry={18} fill="#F2C94C" stroke="#7A8A3A" strokeWidth={3} />
+              <path d={`M ${x + sway} ${base - alto} l -10 -18 M ${x + sway} ${base - alto} l 10 -16`} stroke="#C9A24A" strokeWidth={4} />
+            </g>);
+        })}
+        {!milpa && Array.from({length: 40}, (_, k) => {
           const x = mod(k * 54 + capa(0.65), 2160) - 540;
           const sway = 6 * Math.sin(f / 11 + k);
           return <path key={k} d={`M ${x} ${hor + 230} Q ${x + sway} ${hor + 200} ${x + sway * 1.6} ${hor + 168}`} stroke="#B8893A" strokeWidth={5} fill="none" />;
         })}
         {/* suelo cercano (o camino) */}
         <path d={perfil(hor + 250, 8, 700, -capa(0.9), 3.3)} fill={T.tierra} />
+        {milpa && [0, 1, 2, 3].map((k) => (
+          <path key={k} d={`M -600 ${hor + 300 + k * 70} L 1680 ${hor + 300 + k * 70}`} stroke="#5E4028" strokeWidth={6} opacity={0.35} />
+        ))}
         {tipo === 'camino' && (
           <g>
             <rect x={-600} y={suelo + 60} width={2280} height={160} fill="#C08A55" />
@@ -361,8 +394,8 @@ export const Onomatopeya: React.FC<{t: string; x: number; y: number; f: number; 
   );
 };
 
-// --- Partículas: polvo, plumas o confeti ---
-export const Particulas: React.FC<{clase: 'polvo' | 'plumas' | 'confeti'; x: number; y: number; ancho?: number; tm: number; tmEn: number; n?: number}> = (
+// --- Partículas: polvo, plumas, confeti o ceniza ---
+export const Particulas: React.FC<{clase: 'polvo' | 'plumas' | 'confeti' | 'ceniza'; x: number; y: number; ancho?: number; tm: number; tmEn: number; n?: number}> = (
   {clase, x, y, ancho = 600, tm, tmEn, n = 24}) => {
   const a = tm - tmEn;
   const colores = ['#FFD23F', '#FF5FA2', '#2EC4F1', '#7CF5C8', '#FF8A1F'];
@@ -376,6 +409,11 @@ export const Particulas: React.FC<{clase: 'polvo' | 'plumas' | 'confeti'; x: num
         if (clase === 'polvo') {
           const vida = (t % 40) / 40;
           return <circle key={k} cx={px - vida * 120} cy={y - vida * 90} r={20 + vida * 60} fill="#C9A47A" opacity={0.55 * (1 - vida)} />;
+        }
+        if (clase === 'ceniza') {
+          const py = -40 + ((t * (1.4 + azar(k + 8)) + azar(k + 2) * 1900) % 1960);
+          return <circle key={k} cx={px + Math.sin(t / 15 + k) * 30 - t * 0.6} cy={py} r={4 + azar(k + 6) * 7}
+            fill={k % 4 ? '#6B6560' : '#9A948C'} opacity={Math.min(1, t / 15) * 0.85} />;
         }
         const cae = clase === 'plumas' ? 2.2 : 6;
         const py = y - 200 * azar(k + 3) + t * cae;
@@ -423,4 +461,154 @@ export const Cartela: React.FC<{t: string; sub?: string; f: number; en: number; 
 export const Destello: React.FC<{f: number; en: number}> = ({f, en}) => {
   const op = interpolate(f - en, [-4, 0, 6], [0, 1, 0], cl);
   return op > 0 ? <AbsoluteFill style={{background: '#fff', opacity: op}} /> : null;
+};
+
+// --- Volcán que nace y crece por fases (pies en el origen). fase continua: 0 grieta con humo · 1 montículo ·
+// 2 cerro con bombas · 3 cono grande con columna de ceniza y coladas de lava ---
+const lerpTramos = (v: number, xs: number[], ys: number[]) => interpolate(v, xs, ys, cl);
+export const Volcan: React.FC<{x: number; y: number; esc?: number; fase: number; tm: number}> = ({x, y, esc = 1, fase, tm}) => {
+  const h = lerpTramos(fase, [0, 1, 2, 3], [0, 70, 300, 600]);
+  const w = 70 + h * 1.25, boca = 14 + h * 0.11;
+  const humoOp = Math.min(1, 0.45 + fase * 0.3);
+  const gris = fase < 2 ? '#B9B3AA' : '#6E6862';
+  const lava = interpolate(fase, [2.5, 3], [0, 1], cl);
+  const brillo = interpolate(fase, [1.4, 2], [0, 1], cl);
+  const grieta = interpolate(fase, [0, 1.2], [1, 0], cl);
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+      <g transform={`translate(${x} ${y}) scale(${esc})`}>
+        {/* columna de humo/ceniza: bocanadas que suben y se ensanchan */}
+        {Array.from({length: 14}, (_, k) => {
+          const vida = ((tm + k * 9) % 120) / 120;
+          const sube = vida * (260 + h * 1.6);
+          const r = (26 + h * 0.12) * (0.6 + vida * 1.8);
+          const dx = Math.sin(k * 1.7 + tm / 30) * 20 * vida + vida * 60;
+          return <circle key={k} cx={dx} cy={-h - 10 - sube} r={r} fill={k % 3 ? gris : '#8E8880'} opacity={humoOp * (1 - vida) * 0.85} />;
+        })}
+        {/* grieta en el suelo del principio */}
+        {grieta > 0 && (
+          <g opacity={grieta}>
+            <ellipse cx={0} cy={0} rx={190} ry={26} fill="#6E4A30" />
+            <path d="M -170 0 L -110 -8 L -70 6 L -20 -6 L 30 8 L 80 -6 L 120 6 L 175 -2" stroke="#1E1410" strokeWidth={12} fill="none" strokeLinejoin="round" />
+          </g>
+        )}
+        {/* cono */}
+        {h > 2 && (
+          <g>
+            <path d={`M ${-w} 4 Q ${-w * 0.42} ${-h * 0.7} ${-boca} ${-h} L ${boca} ${-h} Q ${w * 0.42} ${-h * 0.7} ${w} 4 Z`}
+              fill="#5A4B44" stroke={TINTA} strokeWidth={7} strokeLinejoin="round" />
+            <path d={`M ${boca * 0.3} ${-h} Q ${w * 0.3} ${-h * 0.6} ${w * 0.75} 4 L ${w} 4 Q ${w * 0.42} ${-h * 0.7} ${boca} ${-h} Z`} fill="#3E332F" />
+            {h > 120 && [0.35, 0.6, 0.82].map((q, k) => (
+              <path key={k} d={`M ${-w * q * 0.9} ${-h * (1 - q) + 6} q ${w * 0.12} -6 ${w * 0.22} 4`} stroke="#7A6A60" strokeWidth={5} fill="none" />
+            ))}
+            {brillo > 0 && <ellipse cx={0} cy={-h} rx={boca * 1.4} ry={boca * 0.45} fill="#FF7A1F" opacity={brillo * (0.75 + 0.25 * Math.sin(tm / 4))} />}
+          </g>
+        )}
+        {/* coladas de lava */}
+        {lava > 0 && (
+          <g opacity={lava}>
+            {[[-1, 0.55], [1, 0.75]].map(([lado, largo], k) => (
+              <g key={k}>
+                <path d={`M ${lado * boca * 0.4} ${-h} Q ${lado * w * 0.3} ${-h * 0.55} ${lado * w * largo} 2`} stroke="#FF6A1F" strokeWidth={26} fill="none" strokeLinecap="round" />
+                <path d={`M ${lado * boca * 0.4} ${-h} Q ${lado * w * 0.3} ${-h * 0.55} ${lado * w * largo} 2`} stroke="#FFD23F" strokeWidth={8} fill="none" strokeLinecap="round"
+                  opacity={0.6 + 0.4 * Math.sin(tm / 5 + k)} />
+              </g>
+            ))}
+          </g>
+        )}
+        {/* bombas volcánicas */}
+        {fase >= 1.8 && Array.from({length: 7}, (_, k) => {
+          const t = ((tm + k * 11) % 45) / 45;
+          const vx = (azar(k + 70) - 0.5) * (300 + h * 0.6), vy = 260 + h * 0.5 + azar(k + 3) * 140;
+          return <circle key={k} cx={vx * t} cy={-h - vy * t + vy * t * t} r={7 + azar(k) * 7} fill={k % 2 ? '#FF7A1F' : '#3A2A22'}
+            stroke={TINTA} strokeWidth={3} opacity={1 - t * 0.4} />;
+        })}
+      </g>
+    </svg>
+  );
+};
+
+// --- Edificio de referencia (escala): pisos de 24 px, pies en el origen ---
+export const Edificio: React.FC<{x: number; y: number; pisos?: number; esc?: number}> = ({x, y, pisos = 10, esc = 1}) => (
+  <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+    <g transform={`translate(${x} ${y}) scale(${esc})`}>
+      <rect x={-45} y={-pisos * 24} width={90} height={pisos * 24} fill="#D8DEE6" stroke={TINTA} strokeWidth={6} />
+      {Array.from({length: pisos}, (_, p) => [-26, 0, 26].map((wx) => (
+        <rect key={`${p}${wx}`} x={wx - 8} y={-pisos * 24 + p * 24 + 6} width={16} height={12} fill="#5FA8D9" />
+      )))}
+    </g>
+  </svg>
+);
+
+// --- Campo de lava con la torre de la iglesia asomando (pies = nivel de la lava) ---
+export const Torre: React.FC<{x: number; y: number; esc?: number; tm: number}> = ({x, y, esc = 1, tm}) => (
+  <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+    <g transform={`translate(${x} ${y}) scale(${esc})`}>
+      {/* torre: cuerpo, campanario con arco, cúpula y cruz */}
+      <rect x={-48} y={-210} width={96} height={230} fill="#EDE3CC" stroke={TINTA} strokeWidth={7} />
+      <rect x={-56} y={-222} width={112} height={16} fill="#D9CBAA" stroke={TINTA} strokeWidth={6} />
+      <rect x={-40} y={-330} width={80} height={110} fill="#EDE3CC" stroke={TINTA} strokeWidth={7} />
+      <path d="M -20 -232 L -20 -290 Q 0 -315 20 -290 L 20 -232 Z" fill="#3A2E2A" />
+      <path d="M -44 -330 Q 0 -400 44 -330 Z" fill="#D9CBAA" stroke={TINTA} strokeWidth={7} />
+      <path d="M 0 -372 L 0 -430 M -16 -410 L 16 -410" stroke={TINTA} strokeWidth={8} />
+      <rect x={-14} y={-150} width={28} height={44} rx={12} fill="#3A2E2A" />
+      {/* campo de lava negra con grietas incandescentes */}
+      <path d="M -520 0 Q -380 -38 -220 -14 Q -80 -40 40 -10 Q 200 -44 330 -12 Q 450 -36 540 -4 L 560 90 L -540 90 Z" fill="#2A2224" stroke={TINTA} strokeWidth={6} />
+      {[[-420, 20], [-250, 40], [-120, 18], [140, 30], [300, 46], [430, 22]].map(([cx, cy], k) => (
+        <path key={k} d={`M ${cx - 50} ${cy} l 30 -8 l 24 10 l 34 -6`} stroke="#FF6A1F" strokeWidth={5} fill="none"
+          opacity={0.5 + 0.5 * Math.sin(tm / 7 + k)} />
+      ))}
+    </g>
+  </svg>
+);
+
+// --- Silueta de jinete al galope; opcionalmente le siguen dos bueyes con su yugo ---
+export const Jinete: React.FC<{deX: number; aX: number; y: number; esc?: number; dur: number; f: number; en: number; bueyes?: boolean}> = (
+  {deX, aX, y, esc = 1, dur, f, en, bueyes = true}) => {
+  const a = f - en;
+  const x = interpolate(a, [0, dur], [deX, aX], cl);
+  const dir = aX < deX ? -1 : 1;
+  const S = '#2A1E1A';
+  const p = a * 0.55;
+  const pata = (bx: number, k: number, largo: number, paso: number) => {
+    const q = p * paso + k * Math.PI;
+    return <path key={`${bx}${k}`} d={`M ${bx} -70 L ${bx + Math.sin(q) * 26} ${-30 + Math.max(0, -Math.cos(q)) * -12} L ${bx + Math.sin(q) * 38} ${-Math.max(0, Math.cos(q)) * 14 * (largo / 70)}`}
+      stroke={S} strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />;
+  };
+  const bote = -Math.abs(Math.sin(p)) * 10;
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+      <g transform={`translate(${x} ${y}) scale(${esc * dir} ${esc})`}>
+        {/* caballo */}
+        <g transform={`translate(0 ${bote})`}>
+          {pata(-50, 0, 70, 1)}{pata(-35, 1, 70, 1)}{pata(45, 0.5, 70, 1)}{pata(60, 1.5, 70, 1)}
+          <ellipse cx={5} cy={-92} rx={78} ry={34} fill={S} />
+          <path d="M 60 -105 L 95 -165 L 128 -150 L 100 -96 Z" fill={S} />
+          <path d="M 92 -168 L 140 -150 L 132 -136 L 96 -146 Z" fill={S} />
+          <path d={`M -72 -100 Q -110 ${-90 + Math.sin(p) * 14} -118 -50`} stroke={S} strokeWidth={14} fill="none" strokeLinecap="round" />
+          {/* jinete con sombrero */}
+          <path d="M -6 -120 L 14 -190 L 40 -186 L 26 -118 Z" fill={S} />
+          <path d="M 24 -170 L 58 -150" stroke={S} strokeWidth={11} strokeLinecap="round" />
+          <circle cx={28} cy={-206} r={16} fill={S} />
+          <ellipse cx={28} cy={-218} rx={38} ry={7} fill={S} />
+          <path d="M 14 -220 Q 28 -246 42 -220 Z" fill={S} />
+        </g>
+        {/* bueyes con yugo, detrás */}
+        {bueyes && <rect x={-260} y={-138} width={60} height={12} rx={4} fill={S} />}
+        {bueyes && [0, 1].map((k) => (
+          <g key={k} transform={`translate(${-300 - k * 40} ${-k * 8})`} opacity={k ? 0.85 : 1}>
+            {[-45, -25, 40, 58].map((bx, j) => {
+              const q = p * 0.5 + j * 1.6 + k;
+              return <path key={j} d={`M ${bx} -60 L ${bx + Math.sin(q) * 14} 0`} stroke={S} strokeWidth={14} strokeLinecap="round" />;
+            })}
+            <ellipse cx={5} cy={-80} rx={78} ry={36} fill={S} />
+            <path d="M 60 -96 L 104 -92 L 108 -62 L 70 -62 Z" fill={S} />
+            <path d="M 80 -96 Q 74 -122 58 -126 M 92 -96 Q 104 -120 118 -122" stroke={S} strokeWidth={6} fill="none" strokeLinecap="round" />
+            <path d="M -74 -86 Q -88 -60 -84 -34" stroke={S} strokeWidth={6} fill="none" />
+            <rect x={50} y={-130} width={14} height={34} fill={S} />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
 };

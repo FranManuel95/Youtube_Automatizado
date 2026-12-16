@@ -10,12 +10,12 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 - **Canal creado** (dic-2026): «Bip, Ya Pasó» · https://www.youtube.com/channel/UCL5598Kg1yVfNBPoufQJrPQ
   (identificador recomendado `@BipYaPaso`, sin tilde). Branding en `output/canal/` (no en git; regenerar con
   `node animacion/herramientas/marca_canal.mjs`). No creado para niños; subidas en Privado por defecto.
-- Shorts 01-04 producidos. Referencias: **Short 03** (diálogo de mascotas) y **Short 04** (modo cine: viajes,
+- Shorts 01-05 producidos (05 pendiente de tu revisión). Referencias: **Short 03** (diálogo de mascotas) y **Short 04** (modo cine: viajes,
   decorados, persecuciones) → `episodios/short-0X-*/` y `animacion/public/short-0X/episodio.json`.
-- Motor de mascotas, modo cine, música sintetizada (`musica_sintetica.py`), auditor, versión inglés, retención.
+- Motor de mascotas, modo cine (piezas nuevas: mundo `milpa`, `volcan` por fases, `torre`, `jinete`, `edificio`, ceniza, sombrero `paja`), música sintetizada (`musica_sintetica.py`), auditor, versión inglés, retención.
 - Investigación de nichos gratis: `yt-auto competitive radar` (virales de canales pequeños + canales nuevos) y
   `yt-auto competitive canal` (radiografía de un canal). Hallazgo dic-2026: lo que más rinde es lo **cercano al
-  espectador** (su país, su cuerpo, su casa), en **series/plantillas** de 35-55 s y con mucho volumen
+  espectador** (su casa, su cuerpo, su día a día), en **series/plantillas** de 35-55 s y con mucho volumen
   (referentes: MapaVerso, Por Dentro De Todo).
 
 ## Pendiente del usuario
@@ -23,11 +23,11 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 - Guardar la clave de YouTube Data API como secreto de red (host `www.googleapis.com`, cabecera `X-Goog-Api-Key`).
 
 ## Siguiente paso propuesto
-**Short 05 «¿Y si te sale un volcán en el huerto? Ya pasó» (Paricutín, México 1943)** = capítulo 1 de la serie
-«Ya pasó en tu país» (`episodios/serie-ya-paso-en-tu-pais.md`). Guion verificado y storyboard listos en
-`episodios/short-05-paricutin/` (12 frases, ~42 s, ~660 créditos de ElevenLabs).
-**Esperando la aprobación del guion del usuario.** Después: voces (avisar del coste) → construir mundo `milpa`,
-elemento `volcan`, torre/lava, siluetas (~4 h, ver storyboard) → `AGENTS.md` §4.1 pasos 4-7.
+**Revisión del usuario del Short 05 «¿Y si te sale un volcán en el huerto? Ya pasó»** (Paricutín, 1943): vídeo en
+`short05_paricutin.mp4` (raíz, fuera de git); paquete en `episodios/short-05-paricutin/publicacion.md` (títulos,
+descripción con fuentes, lista: escuchar «Bip»/«bueyes», comprobar USGS Bulletin 965-D a mano, casilla IA, registro).
+Es el primer episodio de la plantilla de la serie del canal **«¿Qué pasaría si…? Ya pasó»** (hechos de cualquier
+sitio, cierre en bucle con la frase 1): `episodios/serie-que-pasaria-si.md` (ideas por tema). Después: Short 06.
 
 ## Cómo trabajar sin gastar tokens
 - El entorno se instala solo al abrir la sesión (`.claude/hooks/session-start.sh`); `PY_VOZ` ya está definido.

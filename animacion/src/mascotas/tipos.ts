@@ -58,7 +58,12 @@ export type Elemento = Base & (
   | {tipo: 'camion'; x: number; y?: number}
   | {tipo: 'ametralladora'; x: number; y?: number; esc?: number; dispara?: Marca; atasca?: Marca; espejo?: boolean}
   | {tipo: 'onomatopeya'; texto: string; x: number; y: number; size?: number; color?: string; rot?: number}
-  | {tipo: 'particulas'; clase: 'polvo' | 'plumas' | 'confeti'; x: number; y: number; ancho?: number; n?: number}
+  | {tipo: 'particulas'; clase: 'polvo' | 'plumas' | 'confeti' | 'ceniza'; x: number; y: number; ancho?: number; n?: number}
+  // volcán que crece: cada fase (0 grieta · 1 montículo · 2 cerro · 3 cono con lava) se alcanza en `dur` fotogramas desde t
+  | {tipo: 'volcan'; x: number; y?: number; esc?: number; fases: {t: Marca; fase: number; dur?: number}[]}
+  | {tipo: 'edificio'; x: number; y?: number; pisos?: number; esc?: number}   // referencia de escala
+  | {tipo: 'torre'; x: number; y?: number; esc?: number}                      // torre de iglesia en un campo de lava
+  | {tipo: 'jinete'; de_x: number; a_x: number; y?: number; esc?: number; dur?: number; bueyes?: boolean}
   | {tipo: 'cartela'; texto: string; sub?: string; y?: number}
 ) & {capa?: 'mundo' | 'pantalla'}; // mundo = se acerca con la cámara; pantalla = fijo (por defecto según el tipo)
 

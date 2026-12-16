@@ -218,3 +218,23 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
   revisar las marcas «N+x» que dependan de palabras de esa frase; (3) los emús parecían flotar: el bote del cuerpo
   arrastraba las patas → la cadera sigue al cuerpo y el pie se queda en el suelo; en el camino, la bandada va en
   `y ≈ suelo + 170` (sobre la carretera).
+
+## Short 05 · Paricutín (dic-2026) — primer episodio de la plantilla fija
+
+- **La serie es la del canal** («¿Qué pasaría si…? Ya pasó»), con hechos de cualquier sitio: no enmarcar por países ni
+  cerrar con «mañana otro…» (promete un ritmo de subida que no controlamos). Cierre bueno = **bucle con la frase 1**
+  devolviendo la situación al espectador («Así que si tu huerto empieza a temblar… ¡corre!»). Plantilla en
+  `episodios/serie-que-pasaria-si.md`.
+- Corto de verdad: 12 frases y ~115 palabras → 41,4 s de voz con tempo 1,1. Coste de voces ≈ 355 créditos en total
+  (incluidos ~26 de una frase 12 descartada): **cambiar el cierre antes de sintetizar**.
+- Piezas nuevas reutilizables: mundo `milpa`, `volcan` con `fases` (0 grieta · 1 montículo · 2 cerro con bombas ·
+  3 cono con lava; cada fase con `dur` en fotogramas, `dur: 1` = corte), `edificio` (escala), `torre` (campo de lava),
+  `jinete` (silueta con bueyes), partículas `ceniza`, traje `paja`. Sonidos sintetizados nuevos: retumbo por fase del
+  volcán, galope del jinete, siseo para onomatopeyas «¡FS…!».
+- Lo que el horizonte esconde: todo lo que nace en el suelo del fondo (`y ≈ suelo - 330`) queda **detrás de las
+  cabezas** a zoom 1. La grieta y el montículo solo se veían al apartar a Bit (`movimientos`) y poner el volcán en el
+  hueco entre dos mascotas. Para enseñar algo del fondo (la torre) con subtítulos en y 880: plano con `zoom` ~1,3 y
+  `y` ~770, que baja a las mascotas fuera de cuadro.
+- Rótulos de referencia de escala («10 PISOS») chocan con los subtítulos: mejor que el dibujo se explique solo y la
+  frase lo diga.
+- El mismo volcancito en la frase 1 y en la 12 hace que el bucle se note.

@@ -11,7 +11,7 @@ export type Accion = 'reposo' | 'entra' | 'saluda' | 'senala' | 'presenta' | 'le
   | 'empuja' | 'golpeado' | 'rie' | 'bosteza' | 'orgulloso' | 'enfada' | 'triste';
 export type MarcaAccion = {f: number; accion: Accion; mira?: [number, number]};
 // vestuario para episodios «de viaje»: se dibuja sobre la cabeza y sustituye al casco del diseño
-export type Traje = 'general' | 'soldado' | 'salacot' | 'gorra';
+export type Traje = 'general' | 'soldado' | 'salacot' | 'gorra' | 'paja';
 export type Diseno = {
   forma: 'gota' | 'pera' | 'robot';
   color: string; sombra: string; mejillas?: string; extremidades: string; zapatos: string; guantes: string;
@@ -332,6 +332,13 @@ const Sombrero: React.FC<{traje: Traje}> = ({traje}) => {
       <path d="M -150 -470 Q -155 -600 0 -605 Q 155 -600 150 -470 Z" fill="#EADBA8" stroke={TINTA} strokeWidth={L} />
       <path d="M -148 -500 Q 0 -520 148 -500 L 150 -474 Q 0 -492 -150 -474 Z" fill="#8A6A3A" stroke={TINTA} strokeWidth={6} />
       <ellipse cx={-60} cy={-570} rx={30} ry={12} fill="#fff" opacity={0.5} transform="rotate(-20 -60 -570)" />
+    </g>);
+  if (traje === 'paja') return ( // sombrero de paja de campesino, ala ancha con cinta roja
+    <g>
+      <ellipse cx={0} cy={-472} rx={235} ry={34} fill="#E3C27A" stroke={TINTA} strokeWidth={L} />
+      <path d="M -125 -474 Q -130 -590 0 -598 Q 130 -590 125 -474 Z" fill="#EDD08E" stroke={TINTA} strokeWidth={L} />
+      <rect x={-127} y={-506} width={254} height={26} rx={6} fill="#D94A3A" stroke={TINTA} strokeWidth={6} />
+      {[-180, -120, 120, 180].map((x) => <path key={x} d={`M ${x} -488 L ${x * 1.06} -458`} stroke="#B8954E" strokeWidth={4} />)}
     </g>);
   if (traje === 'gorra') return (
     <g>

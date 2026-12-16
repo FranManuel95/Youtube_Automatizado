@@ -1,6 +1,6 @@
 # Short 05 · «¿Y si te sale un volcán en el huerto? Ya pasó» (Paricutín, México, 1943)
 
-Serie: **«Ya pasó en tu país»**, capítulo 1 (plantilla en `episodios/serie-ya-paso-en-tu-pais.md`).
+Serie del canal: **«¿Qué pasaría si…? Ya pasó»**, primer episodio con la plantilla fija (`episodios/serie-que-pasaria-si.md`).
 Formato: modo cine corto. Bit abre un portal, los tres caen en una milpa de Michoacán y ven nacer el volcán.
 Duración objetivo: **38-44 s** (115 palabras; Short 04 tenía 158 para 59 s). Guion en `frases.json`;
 storyboard en `storyboard.md`.
@@ -10,15 +10,15 @@ storyboard en `storyboard.md`.
 | # | Fase | Frases |
 |---|---|---|
 | 1 | Gancho «¿Y si…? en tu…» (≤ 4 s) | 1 Chispa |
-| 2 | «Ya pasó» + país/año + portal | 2 Bit |
+| 2 | «Ya pasó» + lugar/año + portal | 2 Bit |
 | 3 | Topo mete la pata / Bit corrige | 3-4 |
 | 4 | Clímax: nace el volcán | 5-7 |
 | 5 | Consecuencia (9 años, pueblo sepultado) | 8-9 |
-| 6 | Cierre humano + gancho de serie | 10-12 |
+| 6 | Cierre humano + cierre en bucle con la frase 1 | 10-12 |
 
 ## Personajes (se respetan)
 
-- **Chispa**: gancho, reacciones («¡El suelo se hincha!») y cierre de serie.
+- **Chispa**: gancho, reacciones («¡El suelo se hincha!») y cierre en bucle («Así que si tu huerto empieza a temblar… ¡corre!»).
 - **Topo**: mete la pata dos veces («aquí nunca pasa nada», «mañana será un agujerito»).
 - **Bit**: corrige cada error con el dato en la frase siguiente.
 

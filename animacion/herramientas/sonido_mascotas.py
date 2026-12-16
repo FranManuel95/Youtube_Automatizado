@@ -95,6 +95,30 @@ def bip() -> np.ndarray:
     return 0.5 * np.concatenate([tono(1320, 0.07, d=0.06, arm=((1, 1),)), np.zeros(seg(0.03)), tono(1760, 0.07, d=0.06, arm=((1, 1),))])
 
 
+def retumbo(dur: float = 1.4) -> np.ndarray:  # temblor de tierra: ruido marrón muy grave con vaivén
+    n = seg(dur)
+    x = filtro(ruido(n, "marron"), "lowpass", 140, 4)
+    t = np.arange(n) / SR
+    x = x * (0.7 + 0.3 * np.sin(2 * np.pi * 7 * t)) * env(n, 0.08, dur * 0.8, 2)
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def siseo(dur: float = 1.0) -> np.ndarray:  # ¡FSSSS! vapor/humo saliendo
+    n = seg(dur)
+    x = filtro(ruido(n), "bandpass", [2500, 7000], 2) * env(n, 0.05, dur * 0.9, 1.5)
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def galope(dur: float = 3.0) -> np.ndarray:  # cascos al galope (grupos de 3 golpes secos)
+    out = np.zeros(seg(dur))
+    k = 0.0
+    while k < dur - 0.1:
+        for d in (0.0, 0.07, 0.15):
+            poner(out, 0.8 * golpe_sordo()[: seg(0.12)], k + d)
+        k += 0.36
+    return out
+
+
 def leer_audio(ruta: Path) -> np.ndarray:
     """Cualquier formato → mono float a SR (con ffmpeg)."""
     import subprocess
@@ -184,6 +208,13 @@ def main() -> None:
                 n = r["a"] - r["de"] + (2 if r.get("final") else 1)
                 for k in range(n):
                     poner(efx, 0.55 * S.papel(0.18), T(r["t"]) + k * r.get("cada", 4) / 30)
+        elif tipo == "volcan":
+            for fz in e.get("fases", []):
+                poner(efx, 0.7 * retumbo(1.2 + 0.3 * fz.get("fase", 0)), T(fz["t"]))
+        elif tipo == "jinete":
+            poner(efx, 0.45 * galope(e.get("dur", 90) / 30), t0)
+        elif tipo == "onomatopeya" and e["texto"].upper().startswith("¡FS"):
+            poner(efx, 0.5 * siseo(1.2), t0)
         if tipo == "mes" and e.get("tachar"):
             t1 = T(e["tacha_desde"]) if e.get("tacha_desde") else t0 + 40 / 30
             for k in range(e["tachar"][1] - e["tachar"][0] + 1):

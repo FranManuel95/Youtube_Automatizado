@@ -7,10 +7,10 @@ import {LottieArchivo} from '../short/LottieArchivo';
 import {Bocadillo, Cartel, Contador, Cuadro, Efecto, Fondo, HojaTaco, Mes, Reloj, Rotulo, Sello, Subtitulo, Taco, Tarjeta, TipoEscenario, Zzz, cl, golpe} from './piezas';
 import {DatosEpisodio, Elemento, FPS, Linea, PropsMascotas, Quien, finPorDefecto, resolver} from './tipos';
 import {Ametralladora, Bandada, Bandas, Camion, Cartela, Decorado, Destello, Emu, Luz, Onomatopeya, Particulas, Portal, TipoMundo,
-  botesCamion} from './cine';
+  botesCamion, Volcan, Edificio, Torre, Jinete} from './cine';
 
 // tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
-const MUNDO = new Set(['cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas']);
+const MUNDO = new Set(['cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete']);
 const DELANTE = new Set(['efecto', 'camion', 'ametralladora']); // se pintan delante de las mascotas
 type Pos = {x: number; cab: number; esc: number};
 
@@ -55,6 +55,17 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}>
       dispara={e.dispara ? R(e.dispara) : undefined} atasca={e.atasca ? R(e.atasca) : undefined} />;
     case 'onomatopeya': return <Onomatopeya t={e.texto} x={e.x} y={e.y} f={f} en={en} size={e.size} color={e.color} rot={e.rot} />;
     case 'particulas': return <Particulas clase={e.clase} x={e.x} y={e.y} ancho={e.ancho} n={e.n} tm={tm(f)} tmEn={tm(en)} />;
+    case 'volcan': {
+      let fase = 0;
+      for (const v of [...e.fases].map((x) => ({...x, f0: R(x.t)})).sort((a, b) => a.f0 - b.f0)) {
+        if (f < v.f0) break;
+        fase += (v.fase - fase) * interpolate(f - v.f0, [0, Math.max(1, v.dur ?? 30)], [0, 1], {...cl, easing: (t) => 1 - (1 - t) ** 2});
+      }
+      return <Volcan x={e.x} y={e.y ?? suelo - 330} esc={e.esc} fase={fase} tm={tm(f)} />;
+    }
+    case 'edificio': return <Edificio x={e.x} y={e.y ?? suelo - 330} pisos={e.pisos} esc={e.esc} />;
+    case 'torre': return <Torre x={e.x} y={e.y ?? suelo - 300} esc={e.esc} tm={tm(f)} />;
+    case 'jinete': return <Jinete deX={e.de_x} aX={e.a_x} y={e.y ?? suelo - 330} esc={e.esc} dur={e.dur ?? 90} f={f} en={en} bueyes={e.bueyes} />;
     case 'cartela': return <Cartela t={e.texto} sub={e.sub} f={f} en={en} y={e.y} />;
     case 'rotulo': return <Rotulo t={e.texto} f={f} en={en} y={e.y} size={e.size} rot={e.rot} fondo={e.fondo} color={e.color} />;
     case 'sello': return <Sello t={e.texto} f={f} en={en} x={e.x} y={e.y} size={e.size} rot={e.rot} color={e.color} />;
