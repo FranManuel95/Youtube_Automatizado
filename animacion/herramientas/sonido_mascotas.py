@@ -471,6 +471,21 @@ def main() -> None:
             poner(efx, 0.35 * oleada(min(3.0, e.get("dur", 60) / 30)), t0)
         elif tipo == "pez":
             poner(efx, 0.15 * plic(), t0 + 0.4)
+        elif tipo == "grieta":  # Short 15: el suelo se parte
+            poner(efx, 0.8 * retumbo(2.6), T(e["abre"]))
+            poner(efx, 0.5 * chirrido(0.8), T(e["abre"]) + 0.1)
+        elif tipo == "farola" and e.get("balancea"):
+            poner(efx, 0.7 * retumbo(3.0), T(e["balancea"]))
+        elif tipo == "planeta":  # ¡dooong! campana grave
+            poner(efx, 0.5 * tono(110, 2.2, a=0.002, d=1.2, arm=((1, 1), (2.76, 0.5), (5.4, 0.25))), t0 + 0.15)
+        elif tipo == "mapa_pacifico":
+            poner(efx, 0.45 * oleada(min(3.5, e.get("dur", 70) / 30)), T(e["ola"]))
+            for k in ("hawai", "japon"):
+                if e.get(k):
+                    poner(efx, 0.35 * sello(), T(e[k]))
+        elif tipo == "derrumbe":
+            poner(efx, 0.8 * reventon(), T(e["cae"]))
+            poner(efx, 0.4 * oleada(2.0), T(e["vacia"]))
         elif tipo == "sedal" and e.get("picada"):
             poner(efx, 0.4 * plic(), T(e["picada"]))
         elif tipo == "silueta" and e.get("pose") == "corre":
