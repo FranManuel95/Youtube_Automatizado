@@ -456,6 +456,21 @@ def main() -> None:
             poner(efx, 0.45 * golpe_sordo(), t0 + e.get("dur", 16) / 30)
         elif tipo == "esquiador":
             poner(efx, 0.18 * siseo(e.get("dur", 70) / 30), t0)
+        elif tipo == "bola_fuego":
+            poner(efx, 0.3 * siseo(e.get("dur", 40) / 30), t0)
+            if e.get("estalla"):
+                poner(efx, 0.7 * trueno(), t0 + e.get("dur", 40) / 30)
+        elif tipo == "cristales":
+            poner(efx, 0.5 * golpe_sordo(), t0)
+            for k in range(5):
+                poner(efx, 0.25 * tintineo(), t0 + 0.03 + k * 0.05)
+        elif tipo == "iglesia" and e.get("emerge"):
+            poner(efx, 0.5 * retumbo(1.0), T(e["emerge"]))
+            poner(efx, 0.5 * chapuzon(), T(e["emerge"]) + 0.05)
+        elif tipo == "agua":
+            poner(efx, 0.35 * oleada(min(3.0, e.get("dur", 60) / 30)), t0)
+        elif tipo == "pez":
+            poner(efx, 0.15 * plic(), t0 + 0.4)
         elif tipo == "sedal" and e.get("picada"):
             poner(efx, 0.4 * plic(), T(e["picada"]))
         elif tipo == "silueta" and e.get("pose") == "corre":

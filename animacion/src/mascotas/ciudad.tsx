@@ -31,11 +31,13 @@ export type ElementoCiudad =
   | {tipo: 'avalancha'; alto?: number; dur?: number}
   | {tipo: 'oscuridad'; nivel?: number; vuelve?: Marca}
   | {tipo: 'centrales'; n?: number; y?: number; dur?: number}
-  | {tipo: 'ventanas'; filas?: number; cols?: number; y?: number; dur?: number; etiqueta?: string};
+  | {tipo: 'ventanas'; filas?: number; cols?: number; y?: number; dur?: number; etiqueta?: string}
+  | {tipo: 'bola_fuego'; de: [number, number]; a: [number, number]; dur?: number; estalla?: boolean}
+  | {tipo: 'cristales'; x?: number; y?: number; n?: number};
 
-export const TIPOS_CIUDAD = new Set(['semaforo', 'coche', 'radio', 'esquiador', 'bola', 'avalancha', 'oscuridad', 'centrales', 'ventanas']);
+export const TIPOS_CIUDAD = new Set(['semaforo', 'coche', 'radio', 'esquiador', 'bola', 'avalancha', 'oscuridad', 'centrales', 'ventanas', 'bola_fuego', 'cristales']);
 export const MUNDO_CIUDAD = new Set(['semaforo', 'coche']);
-export const DELANTE_CIUDAD = new Set(['avalancha', 'oscuridad']);
+export const DELANTE_CIUDAD = new Set(['avalancha', 'oscuridad', 'cristales']);
 
 export type CtxCiudad = {R: (m: string) => number; suelo: number};
 
@@ -276,6 +278,63 @@ export const PiezaCiudad: React.FC<{e: ElementoCiudad; f: number; en: number; fi
                 {cae && <path d="M -20 20 L 20 60 M 20 20 L -20 60" stroke="#E5484D" strokeWidth={9 * s} strokeLinecap="round" />}
               </g>
             );
+          })}
+        </svg>
+      );
+    }
+    case 'bola_fuego': {
+      // bola de fuego que cruza el cielo con estela de humo; al final (estalla) destello blanco a pantalla completa
+      const dur = e.dur ?? 40;
+      const a = interpolate(f - en, [0, dur], [0, 1], cl);
+      const [x0, y0] = e.de, [x1, y1] = e.a;
+      const x = x0 + (x1 - x0) * a, y = y0 + (y1 - y0) * a;
+      const ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI;
+      const tras = f - en - dur;
+      const fl = e.estalla && tras >= 0 ? interpolate(tras, [0, 3, 18], [0, 1, 0], cl) : 0;
+      const largo = 900 * a;
+      return (
+        <>
+          <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={lienzo}>
+            <defs>
+              <linearGradient id="estela" x1="1" y1="0" x2="0" y2="0">
+                <stop offset="0" stopColor="#FFF6C8" stopOpacity="1" />
+                <stop offset="0.25" stopColor="#FFB23E" stopOpacity="0.9" />
+                <stop offset="1" stopColor="#D9D4CC" stopOpacity="0" />
+              </linearGradient>
+              <radialGradient id="nucleo">
+                <stop offset="0" stopColor="#FFFFFF" />
+                <stop offset="0.4" stopColor="#FFF1A8" />
+                <stop offset="1" stopColor="#FF8A2A" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            {(!e.estalla || tras < 0) && (
+              <g transform={`translate(${x} ${y}) rotate(${ang})`}>
+                <path d={`M 0 -46 Q ${-largo * 0.5} -60 ${-largo} 0 Q ${-largo * 0.5} 60 0 46 Z`} fill="url(#estela)" />
+                <circle r={120 + Math.sin(f) * 8} fill="url(#nucleo)" />
+                <circle r={40} fill="#FFFFFF" stroke={TINTA} strokeWidth={5} />
+              </g>
+            )}
+            {e.estalla && tras >= 0 && (
+              <path d={`M ${x1} ${y1} L ${x1 - (x1 - x0)} ${y1 - (y1 - y0)}`} stroke="#E6E1D8" strokeWidth={60 * Math.max(0, 1 - tras / 60)} strokeLinecap="round" opacity={0.7} />
+            )}
+          </svg>
+          {fl > 0 && <AbsoluteFill style={{background: '#FFFBEA', opacity: fl}} />}
+        </>
+      );
+    }
+    case 'cristales': {
+      // ventana que revienta: esquirlas que salen disparadas hacia la cámara
+      const t = f - en;
+      const n = e.n ?? 18, cx = e.x ?? 540, cy = e.y ?? 800;
+      return (
+        <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={lienzo}>
+          {t < 6 && <rect x={0} y={0} width={1080} height={1920} fill="#FFFFFF" opacity={0.5 * (1 - t / 6)} />}
+          {Array.from({length: n}, (_, k) => {
+            const ang = azar(k + 5) * Math.PI * 2, v = 14 + azar(k + 6) * 26;
+            const px = cx + Math.cos(ang) * v * t, py = cy + Math.sin(ang) * v * t + 0.6 * t * t;
+            const r = 30 + azar(k + 7) * 50, rot = t * (azar(k + 8) - 0.5) * 30;
+            return <path key={k} d={`M 0 ${-r} L ${r * 0.6} ${r * 0.4} L ${-r * 0.5} ${r * 0.6} Z`} transform={`translate(${px} ${py}) rotate(${rot})`}
+              fill="#CFEFFF" stroke={TINTA} strokeWidth={4} opacity={interpolate(t, [0, 30, 40], [1, 1, 0], cl)} />;
           })}
         </svg>
       );

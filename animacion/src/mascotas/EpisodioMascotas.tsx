@@ -16,11 +16,13 @@ import type {ElementoHipo} from './hipo';
 import {Estepa, MUNDO_PUEBLO, PiezaPueblo, Pueblo, TIPOS_PUEBLO} from './pueblo';
 import {Ciudad, MUNDO_CIUDAD, PiezaCiudad, TIPOS_CIUDAD} from './ciudad';
 import type {ElementoCiudad} from './ciudad';
+import {MUNDO_SAU, Pantano, PiezaSau, TIPOS_SAU} from './sau';
+import type {ElementoSau} from './sau';
 import type {ElementoPueblo} from './pueblo';
 import type {ElementoVolcan2} from './volcan2';
 
 // tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
-const MUNDO = new Set(['cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD]);
+const MUNDO = new Set(['cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU]);
 const DELANTE = new Set(['efecto', 'camion', 'ametralladora', 'chamusca']); // se pintan delante de las mascotas
 type Pos = {x: number; cab: number; esc: number};
 
@@ -114,6 +116,7 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}>
       return <Taco f={f} cabecera={e.cabecera} hojas={hojas} y={e.y} escala={esc} />;
     }
     default:
+      if (TIPOS_SAU.has(e.tipo)) return <PiezaSau e={e as ElementoSau} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_CIUDAD.has(e.tipo)) return <PiezaCiudad e={e as ElementoCiudad} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_PUEBLO.has(e.tipo)) return <PiezaPueblo e={e as ElementoPueblo} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_HIPO.has(e.tipo)) return <PiezaHipo e={e as ElementoHipo} f={f} en={en} fin={fin} c={c} />;
@@ -264,6 +267,8 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
             <AbsoluteFill key={j} style={{opacity: op}}>
               {m.tipo === 'estudio'
                 ? <Fondo color={color} noche={noche} suelo={suelo} escenarios={capasEsc} />
+                : m.tipo === 'pantano'
+                ? <Pantano luz={m.luz ?? 'dia'} scroll={scroll} cx={cam.cx} f={f} suelo={suelo} />
                 : m.tipo === 'ciudad'
                 ? <Ciudad luz={m.luz ?? 'dia'} scroll={scroll} cx={cam.cx} f={f} suelo={suelo} apagon={'apagon' in m ? m.apagon : false} nieve={'nieve' in m ? m.nieve : false} />
                 : m.tipo === 'pueblo'
