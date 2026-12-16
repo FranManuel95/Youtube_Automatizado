@@ -33,11 +33,15 @@ export const ShortEscenas: React.FC<PropsShortEscenas> = ({lt, palabras, guion, 
     const a = Math.min(durationInFrames, e.a ? F(e.a) : sig ? F(sig.de) : durationInFrames);
     const dur = Math.max(1, a - de);
     const props: Record<string, unknown> = {dur, desde: de}; // desde: fotograma global de inicio (boca con la voz)
-    Object.entries(e.props ?? {}).forEach(([clave, v]) => {
-      if (esAncla(v)) props[clave] = F(v) - de; // anclas → fotograma local de la escena
-      else if (typeof v === 'string' && v.startsWith('@')) props[clave] = guion.datos?.[v.slice(1)]; // referencia a datos
-      else props[clave] = v;
-    });
+    // anclas → fotograma local de la escena (también dentro de listas, p. ej. gestos); '@x' → guion.datos.x
+    const resolver = (v: unknown): unknown => {
+      if (esAncla(v)) return F(v) - de;
+      if (typeof v === 'string' && v.startsWith('@')) return guion.datos?.[v.slice(1)];
+      if (Array.isArray(v)) return v.map(resolver);
+      if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, resolver(x)]));
+      return v;
+    };
+    Object.entries(e.props ?? {}).forEach(([clave, v]) => { props[clave] = resolver(v); });
     const Comp = REGISTRO[e.id];
     if (!Comp) throw new Error(`escena desconocida: ${e.id}`);
     let nodo = <Comp {...props} />;

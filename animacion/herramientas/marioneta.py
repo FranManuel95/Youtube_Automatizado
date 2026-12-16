@@ -3,6 +3,7 @@
 Lee DIR/rig.json y DIR/original.png y escribe:
   DIR/cuerpo.png   personaje sin fondo, sin cabeza (conserva una franja de solape bajo el cuello)
   DIR/cabeza.png   solo la cabeza, con la boca original borrada (la boca se dibuja animada en el componente)
+  DIR/<brazo>.png  un brazo articulado (rig.brazos), con su hueco relleno en cuerpo.png
   DIR/piel.json    color de piel medido junto a la boca (para párpados y boca cerrada)
 
 Fondo: relleno por inundación desde los bordes con tolerancia de color (el generador pinta un fondo liso).
@@ -84,8 +85,30 @@ def main(d: str) -> None:
     cab_sube = poligono((W, H), rig["corte_cabeza"], dy=-rig["solape"])
     a_cab = np.where(cab, alfa, 0).astype(np.uint8)
     a_cuerpo = np.where(cab_sube, 0, alfa).astype(np.uint8)
+    # brazos articulados: capa propia y, en el cuerpo, el hueco que dejan relleno con el color de la chaqueta
+    rgb_cuerpo = rgb.copy()
+    for br in rig.get("brazos", []):
+        en_brazo = poligono((W, H), br["poligono"]) & (alfa > 0)
+        Image.fromarray(np.dstack([rgb, np.where(en_brazo, alfa, 0).astype(np.uint8)])).save(D / f"{br['nombre']}.png", optimize=True)
+        (x0, y0), (x1, y1) = br["muestra_color"]
+        color = np.median(rgb[y0:y1, x0:x1].reshape(-1, 3), axis=0).astype(np.uint8)
+        relleno = poligono((W, H), br["relleno"]) & en_brazo
+        rgb_cuerpo[relleno] = color
+        a_cuerpo[en_brazo & ~relleno] = 0
+        alfa_relleno = np.zeros((H, W), np.uint8)
+        alfa_relleno[relleno] = 255
+        trazo = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(trazo).line([tuple(p) for p in br["borde"]], fill=255, width=6, joint="curve")
+        tinta = (np.asarray(trazo) > 0) & (en_brazo | (alfa_relleno > 0))
+        rgb_cuerpo[tinta] = (34, 30, 48)
+        a_cuerpo[tinta] = 255
+    # restos sueltos que quedan en el cuerpo al sacar los brazos
+    etq, n = ndimage.label(a_cuerpo > 128)
+    if n > 1:
+        tam = ndimage.sum(np.ones_like(etq), etq, range(1, n + 1))
+        a_cuerpo[(etq > 0) & (etq != int(np.argmax(tam)) + 1)] = 0
     Image.fromarray(np.dstack([rgb_cabeza, a_cab])).save(D / "cabeza.png", optimize=True)
-    Image.fromarray(np.dstack([rgb, a_cuerpo])).save(D / "cuerpo.png", optimize=True)
+    Image.fromarray(np.dstack([rgb_cuerpo, a_cuerpo])).save(D / "cuerpo.png", optimize=True)
     hexa = "#%02X%02X%02X" % tuple(int(v) for v in piel)
     (D / "piel.json").write_text(json.dumps({"piel": hexa}))
     print("ok", D, "piel", hexa, "píxeles personaje", int((alfa > 128).sum()))

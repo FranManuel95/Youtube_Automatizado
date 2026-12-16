@@ -25,7 +25,8 @@ import envPrueba from '../public/prueba-topo/envolvente.json';
 const PruebaTopo: React.FC = () => (
   <>
     <Presentador dur={210} envolvente={envPrueba as number[]} rig={rigTopo as unknown as Rig} dir="personajes/topo"
-      fondo={{src: 'prueba-topo/gen/madriguera.png', ancho: 768, alto: 1344}} lado="centro" />
+      fondo={{src: 'prueba-topo/gen/madriguera.png', ancho: 768, alto: 1344}} lado="centro"
+      gestos={[{f: 20, gesto: 'saluda'}, {f: 55, gesto: 'explica'}, {f: 110, gesto: 'senala'}, {f: 150, gesto: 'levanta'}, {f: 185, gesto: 'reposo'}]} />
     <Audio src={staticFile('short-02/voz.wav')} />
   </>
 );

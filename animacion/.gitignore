@@ -15,3 +15,4 @@ public/short-02/relieve.bin
 public/personajes/*/cuerpo.png
 public/personajes/*/cabeza.png
 public/*/gen/*.png
+public/personajes/*/brazo_*.png

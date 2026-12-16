@@ -3,15 +3,15 @@
 import React from 'react';
 import {AbsoluteFill, Img, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Rotulo, entre} from './comun';
-import {Marioneta, Pose, Rig} from './Marioneta';
+import {MarcaGesto, Marioneta, Pose, Rig} from './Marioneta';
 
 type Fondo = {src: string; ancho: number; alto: number; zoom?: [number, number]; x?: [number, number]};
 
 export const Presentador: React.FC<{
   dur: number; desde?: number; envolvente?: number[]; rig: Rig; dir: string; fondo?: Fondo;
   lado?: 'izquierda' | 'derecha' | 'centro'; altura?: number; pose?: Pose; entra?: boolean;
-  rotulo?: {texto: string; sub?: string; grande?: boolean};
-}> = ({dur, desde = 0, envolvente = [], rig, dir, fondo, lado = 'izquierda', altura = 1050, pose = 'habla', entra = true, rotulo}) => {
+  rotulo?: {texto: string; sub?: string; grande?: boolean}; gestos?: MarcaGesto[];
+}> = ({dur, desde = 0, envolvente = [], rig, dir, fondo, lado = 'izquierda', altura = 1050, pose = 'habla', entra = true, rotulo, gestos = []}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const g = desde + f;
@@ -33,7 +33,7 @@ export const Presentador: React.FC<{
       )}
       <div style={{position: 'absolute', left: cx - (Wl * esc) / 2, top: pie - rig.suelo_y * esc + (1 - salto) * 500,
         width: Wl, height: Hl, transformOrigin: '0 0', transform: `scale(${esc})`}}>
-        <Marioneta rig={rig} dir={dir} f={g} boca={boca} pose={pose} />
+        <Marioneta rig={rig} dir={dir} f={g} boca={boca} pose={pose} gestos={gestos} fl={f} />
       </div>
       {rotulo && <Rotulo texto={rotulo.texto} sub={rotulo.sub} op={entre(f, 6, 12)} y={190} grande={rotulo.grande} />}
     </AbsoluteFill>

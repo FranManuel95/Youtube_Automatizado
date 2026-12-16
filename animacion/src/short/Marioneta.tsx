@@ -7,8 +7,35 @@ import {Img, staticFile} from 'remotion';
 export type Rig = {
   nombre: string; lienzo: [number, number]; suelo_y: number; pivote_cabeza: [number, number];
   boca: {centro: [number, number]; ancho: number}; ojos: {c: [number, number]; r: number}[]; piel: string;
+  brazos?: {nombre: string; pivote: [number, number]}[];
 };
 export type Pose = 'reposo' | 'habla' | 'asombro' | 'duda';
+// gestos del brazo articulado (grados en sentido horario desde la pose de reposo del diseño)
+export type Gesto = 'reposo' | 'explica' | 'senala' | 'levanta' | 'saluda';
+export type MarcaGesto = {f: number; gesto: Gesto};
+
+const anguloGesto = (g: Gesto, f: number) =>
+  g === 'senala' ? 95 + Math.sin(f / 13) * 3
+    : g === 'levanta' ? 150 + Math.sin(f / 11) * 4
+      : g === 'saluda' ? 140 + Math.sin(f / 3.5) * 16
+        : g === 'explica' ? 32 + Math.sin(f / 7) * 14
+          : Math.sin(f / 19) * 2;
+
+// ángulo del brazo en el fotograma local fl: cada marca transita en 7 fotogramas desde el ángulo anterior
+export const anguloBrazo = (marcas: MarcaGesto[], fl: number) => {
+  const orden = [...marcas].sort((a, b) => a.f - b.f);
+  let ang = anguloGesto('reposo', fl);
+  let previo: Gesto = 'reposo';
+  for (const m of orden) {
+    if (fl < m.f) break;
+    const u = Math.min(1, (fl - m.f) / 7);
+    const e = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
+    const desde = anguloGesto(previo, m.f);
+    ang = desde + (anguloGesto(m.gesto, fl) - desde) * e;
+    previo = m.gesto;
+  }
+  return ang;
+};
 
 const TINTA_BOCA = '#2A1712';
 const INTERIOR = '#5A1F24';
@@ -22,7 +49,9 @@ const parpadeo = (f: number, fase = 0) => {
 
 export const Marioneta: React.FC<{
   rig: Rig; dir: string; f: number; boca: number; pose?: Pose; mirada?: number; fase?: number;
-}> = ({rig, dir, f, boca, pose = 'habla', fase = 0}) => {
+  gestos?: MarcaGesto[]; fl?: number; // marcas de gesto y fotograma local en que se evalúan
+}> = ({rig, dir, f, boca, pose = 'habla', fase = 0, gestos = [], fl = 0}) => {
+  const angBrazo = anguloBrazo(gestos, fl);
   const [W, H] = rig.lienzo;
   const [px, py] = rig.pivote_cabeza;
   const [bx, by] = rig.boca.centro;
@@ -43,6 +72,10 @@ export const Marioneta: React.FC<{
     <div style={{position: 'relative', width: W, height: H, transformOrigin: `${W / 2}px ${rig.suelo_y}px`,
       transform: `rotate(${balanceo}deg) scaleY(${resp})`}}>
       <Img src={staticFile(`${dir}/cuerpo.png`)} style={{position: 'absolute', inset: 0, width: W, height: H}} />
+      {(rig.brazos ?? []).map((b) => (
+        <Img key={b.nombre} src={staticFile(`${dir}/${b.nombre}.png`)} style={{position: 'absolute', inset: 0, width: W, height: H,
+          transformOrigin: `${b.pivote[0]}px ${b.pivote[1]}px`, transform: `rotate(${angBrazo}deg)`}} />
+      ))}
       <div style={{position: 'absolute', inset: 0, transformOrigin: `${px}px ${py}px`, transform: `translateY(${sube}px) rotate(${giro}deg)`}}>
         <Img src={staticFile(`${dir}/cabeza.png`)} style={{position: 'absolute', inset: 0, width: W, height: H}} />
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0}}>
