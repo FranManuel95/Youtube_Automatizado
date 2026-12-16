@@ -1058,6 +1058,88 @@ def competitive_channel(
         console.print(table)
 
 
+@competitive_app.command("radar")
+def competitive_radar(
+    consultas: list[str] = typer.Argument(
+        ..., help='Una o varias búsquedas: "curiosidades historia" "que pasaria si"'
+    ),
+    formato: str = typer.Option(
+        "short", "--formato", "-f", help="short | medio | largo (>20 min) | cualquiera"
+    ),
+    dias: int = typer.Option(90, "--dias", help="Solo vídeos publicados en los últimos N días"),
+    max_subs: int = typer.Option(250_000, "--max-subs", help="Tope de suscriptores del canal"),
+    ratio: float = typer.Option(
+        3.0, "--ratio", help="Mínimo vistas/suscriptores para contar como viral"
+    ),
+    max_edad: int = typer.Option(
+        365, "--max-edad", help="Edad máxima (días) para «canales nuevos»"
+    ),
+    min_vistas_mes: float = typer.Option(
+        0, "--min-vistas-mes", help="p. ej. 500000 para la hoja de ruta"
+    ),
+    idioma: str = typer.Option("es", "--idioma", help="Idioma de relevancia (es, en…)"),
+    region: str | None = typer.Option(None, "--region", help="Código de país (ES, MX, US…)"),
+    rpm: float | None = typer.Option(
+        None, "--rpm", help="€ por 1.000 vistas para estimar ingresos (supuesto)"
+    ),
+    no_cache: bool = typer.Option(False, "--no-cache"),
+) -> None:
+    """Radar de nichos: virales de canales pequeños + canales nuevos que crecen → panel HTML y CSV.
+
+    Gratis (YouTube Data API v3, ~200 unidades por búsqueda) y sin IA: el agente solo lee el resumen.
+    """
+    import re as _re
+    from datetime import datetime as _dt
+
+    from yt_auto.competitive import YouTubeAPIError, YouTubeDataClient
+    from yt_auto.competitive.client import PROXY_KEY
+    from yt_auto.competitive.radar import csv_canales, csv_virales, html_panel, radar, resumen
+
+    s = get_settings()
+    clave = (
+        s.youtube_api_key or PROXY_KEY
+    )  # sin clave en .env → la pone el proxy del entorno (secreto de red)
+    try:
+        with YouTubeDataClient(clave) as client:
+            inf = radar(
+                client,
+                consultas,
+                formato=formato,
+                dias=dias,
+                max_subs=max_subs,
+                min_ratio=ratio,
+                max_edad_dias=max_edad,
+                min_vistas_mes=min_vistas_mes,
+                idioma=idioma or None,
+                region=region,
+                rpm=rpm,
+                usar_cache=not no_cache,
+            )
+    except YouTubeAPIError as exc:
+        console.print(f"[red]{exc}[/red]")
+        if exc.status_code in (400, 403):
+            console.print(
+                "[dim]¿Falta la clave? Ponla en .env (YOUTUBE_API_KEY) o como secreto de red del host "
+                "www.googleapis.com (cabecera X-Goog-Api-Key).[/dim]"
+            )
+        raise typer.Exit(code=1) from exc
+    except ValueError as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(code=1) from exc
+
+    carpeta = ROOT_DIR / "output" / "radar"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    base = _re.sub(r"[^a-z0-9]+", "-", "-".join(consultas).lower()).strip("-")[:50] or "radar"
+    base = f"{_dt.now():%Y%m%d-%H%M}_{base}"
+    (carpeta / f"{base}.html").write_text(html_panel(inf), encoding="utf-8")
+    (carpeta / f"{base}_virales.csv").write_text(csv_virales(inf), encoding="utf-8")
+    (carpeta / f"{base}_canales.csv").write_text(csv_canales(inf), encoding="utf-8")
+    console.print(resumen(inf))
+    console.print(
+        f"\n[green]Panel:[/green] {(carpeta / f'{base}.html').relative_to(ROOT_DIR)}  (+ 2 CSV)"
+    )
+
+
 @competitive_app.command("quota")
 def competitive_quota() -> None:
     """Recordatorio de cuota YouTube Data API v3."""
@@ -1073,6 +1155,7 @@ def competitive_quota() -> None:
     console.print("[bold]Coste de comandos del pipeline:[/bold]")
     console.print("  competitive scan:     ~101 unidades (cabe 99/día)")
     console.print("  competitive outliers: ~2 unidades por canal")
+    console.print("  competitive radar:    ~203 unidades por búsqueda (cabe ~49/día)")
     console.print("  competitive channel:  ~2 unidades")
     console.print()
     console.print(

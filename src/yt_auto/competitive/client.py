@@ -34,6 +34,10 @@ from yt_auto.competitive.models import (
 )
 
 _DEFAULT_BASE_URL = "https://www.googleapis.com/youtube/v3"
+# Con este valor la clave no viaja en la URL: la inyecta el proxy del entorno en la
+# cabecera X-Goog-Api-Key (secreto de red del formulario seguro). La clave real nunca
+# se escribe en el repo ni en el chat.
+PROXY_KEY = "proxy"
 _DEFAULT_TIMEOUT = 60.0
 _RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 
@@ -73,11 +77,14 @@ class YouTubeDataClient:
         if not api_key:
             raise ValueError("YOUTUBE_API_KEY vacía. Configúrala en .env.")
         self._api_key = api_key
+        headers = {"accept": "application/json"}
+        if api_key == PROXY_KEY:
+            headers["X-Goog-Api-Key"] = PROXY_KEY  # el proxy la sustituye por la clave real
         self._client = httpx.Client(
             base_url=base_url,
             timeout=timeout,
             transport=transport,
-            headers={"accept": "application/json"},
+            headers=headers,
         )
         self._max_attempts = max_attempts
         self.quota = QuotaCounter()
@@ -102,10 +109,11 @@ class YouTubeDataClient:
         max_results: int = 10,
         region_code: str | None = None,
         relevance_language: str | None = "es",
+        published_after: datetime | None = None,
     ) -> list[str]:
         """Busca canales por keyword. Devuelve channel_ids (no detalles).
 
-        Coste: 100 unidades por llamada.
+        `published_after` filtra por fecha de creación del canal. Coste: 100 unidades por llamada.
         """
         params: dict[str, Any] = {
             "part": "snippet",
@@ -114,6 +122,8 @@ class YouTubeDataClient:
             "maxResults": min(max(1, max_results), 50),
             "order": "relevance",
         }
+        if published_after:
+            params["publishedAfter"] = _rfc3339(published_after)
         if region_code:
             params["regionCode"] = region_code
         if relevance_language:
@@ -127,6 +137,40 @@ class YouTubeDataClient:
             if cid:
                 ids.append(cid)
         return ids
+
+    def search_videos(
+        self,
+        query: str,
+        *,
+        max_results: int = 50,
+        published_after: datetime | None = None,
+        video_duration: str = "any",
+        order: str = "viewCount",
+        region_code: str | None = None,
+        relevance_language: str | None = "es",
+    ) -> list[str]:
+        """Busca vídeos por keyword. Devuelve video_ids.
+
+        `video_duration`: any | short (< 4 min) | medium (4-20 min) | long (> 20 min).
+        Coste: 100 unidades por llamada.
+        """
+        params: dict[str, Any] = {
+            "part": "snippet",
+            "q": query,
+            "type": "video",
+            "maxResults": min(max(1, max_results), 50),
+            "order": order,
+            "videoDuration": video_duration,
+        }
+        if published_after:
+            params["publishedAfter"] = _rfc3339(published_after)
+        if region_code:
+            params["regionCode"] = region_code
+        if relevance_language:
+            params["relevanceLanguage"] = relevance_language
+        data = self._get("/search", params)
+        self.quota.add(100)
+        return [i["id"]["videoId"] for i in data.get("items", []) if i.get("id", {}).get("videoId")]
 
     def channels(self, channel_ids: list[str]) -> list[Channel]:
         """Detalle de canales (snippet + statistics + contentDetails).
@@ -190,7 +234,7 @@ class YouTubeDataClient:
     # ------------------------------------------------------------------
 
     def _get(self, path: str, params: dict[str, Any]) -> dict[str, Any]:
-        params_with_key = {**params, "key": self._api_key}
+        params_with_key = params if self._api_key == PROXY_KEY else {**params, "key": self._api_key}
         response: httpx.Response | None = None
         for attempt in self._retrying():
             with attempt:
@@ -268,6 +312,10 @@ def _parse_video(item: dict[str, Any]) -> Video:
         ),
         tags=snippet.get("tags", []),
     )
+
+
+def _rfc3339(dt: datetime) -> str:
+    return dt.replace(tzinfo=None, microsecond=0).isoformat() + "Z"
 
 
 def _parse_dt(value: str | None) -> datetime | None:

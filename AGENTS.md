@@ -48,7 +48,7 @@ Claves (`.env`, nunca en el chat ni en git):
 | Variable | Para qué | ¿Obligatoria? |
 |---|---|---|
 | `ELEVENLABS_API_KEY` | generar las voces de las mascotas | solo para voces |
-| `YOUTUBE_API_KEY` | `yt-auto competitive scan` (nichos) | solo para análisis |
+| `YOUTUBE_API_KEY` | `yt-auto competitive scan` / `radar` (nichos) | solo para análisis. En la nube: secreto de red del host `www.googleapis.com`, cabecera `X-Goog-Api-Key` (sin `.env`; el cliente usa el modo `proxy`) |
 | `ANTHROPIC_API_KEY` / `GEMINI_API_KEY` | funciones de `yt-auto` que llaman a modelos | no para los Shorts |
 
 Variables opcionales: `REMOTION_CHROME` (navegador para renderizar; si no existe, Remotion descarga el suyo)
@@ -104,6 +104,7 @@ Voces: `animacion/public/personajes/voces_mascotas.json` (voice_id de la cuenta 
 | Títulos para A/B | skill `title-ab-generator` |
 | Miniatura | skill `thumbnail-checklist` |
 | ¿Este nicho/tema tiene hueco? | skill `niche-validator` + `yt-auto competitive scan --query "…"` → skill `interpretar-scan` |
+| Buscar nichos/ideas automáticamente (virales de canales pequeños, canales nuevos que crecen) | `yt-auto competitive radar "búsqueda 1" "búsqueda 2" --formato short` (o `largo`; `--max-subs 250000 --ratio 3 --dias 90 --max-edad 365 --min-vistas-mes 500000 --rpm 0.05`) → panel `output/radar/*.html` + CSV; el agente solo lee el resumen impreso (~200 unidades de cuota por búsqueda, sin IA) |
 | Short documental con mapa/escenas (formato Shorts 01-02) | skill `short-animado-pro` (SKILL.md + `references/stack.md`) |
 | Me han desmonetizado | skill `monetization-appeal` (nunca enviar automáticamente) |
 | Vídeo largo / pipeline general | `yt-auto pipeline run "<tema>"`, `yt-auto info`, docs `docs/01…07` |

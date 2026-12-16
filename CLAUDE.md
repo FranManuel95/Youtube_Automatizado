@@ -62,7 +62,7 @@ animación Remotion por código, sonido sintetizado). Flujo: `AGENTS.md` §4.1 y
 | `analytics/` | retention parser, prompts Ask Studio | doc 07 |
 | `compliance/` | disclosure IA, citas obligatorias, log de edición humana | anti-purga 2026 |
 | `monetization/` | catálogo afiliados, UTMs, bloque Recursos | — |
-| `competitive/` | YouTube Data API v3: scan de nichos, outliers | — |
+| `competitive/` | YouTube Data API v3: scan de nichos, outliers, radar (virales de canales pequeños + canales nuevos) | — |
 | `pipeline/` | orquestador (VideoProject + qué es automático vs manual) | — |
 
 ## Modelos por defecto
@@ -106,6 +106,7 @@ animación Remotion por código, sonido sintetizado). Flujo: `AGENTS.md` §4.1 y
 
 - **Nuevo video**: `yt-auto pipeline run "<tema>"` → crea proyecto y dice
   qué es automático y qué manual.
+- **Buscar nichos/ideas**: `yt-auto competitive radar "..." --formato short` (panel HTML en `output/radar/`).
 - **Validar un nicho/tema**: `yt-auto competitive scan --query "..."`
   (requiere `YOUTUBE_API_KEY`; ~101 unidades de cuota por scan).
 - **Audio**: `yt-auto audio plan <script.json>` → `yt-auto audio synth
