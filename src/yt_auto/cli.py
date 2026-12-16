@@ -702,6 +702,59 @@ def publish_review(
     )
 
 
+@publish_app.command("upload")
+def publish_upload(
+    video: Path = typer.Argument(..., help="MP4 a subir (p. ej. short05_paricutin.mp4)"),
+    episodio: str | None = typer.Option(
+        None, "--episodio", help="Carpeta de episodios/ con publicacion.md (short-05-paricutin)"
+    ),
+    titulo: str | None = typer.Option(None, "--titulo", help="Sustituye al título #1 del A/B"),
+    prueba: bool = typer.Option(False, "--prueba", help="Subida de prueba: título [PRUEBA]"),
+    idioma: str = typer.Option("es", "--idioma"),
+) -> None:
+    """Sube un vídeo a YouTube SIEMPRE en PRIVADO (en tu PC; la 1.ª vez abre el navegador).
+
+    Pasarlo a público lo haces tú en YouTube Studio tras revisarlo.
+    """
+    from yt_auto.compliance import load_review_log
+    from yt_auto.config import get_settings
+    from yt_auto.publishing.uploader import (
+        Metadatos,
+        credenciales,
+        cuerpo_video,
+        leer_publicacion,
+        subir,
+    )
+
+    if not video.exists():
+        raise typer.BadParameter(f"No existe {video}")
+    if episodio:
+        pub = ROOT_DIR / "episodios" / episodio / "publicacion.md"
+        meta = leer_publicacion(pub.read_text(encoding="utf-8"))
+    else:
+        meta = Metadatos(titulo=video.stem, descripcion="Vídeo de prueba.")
+    if titulo:
+        meta.titulo = titulo
+    if prueba:
+        meta.titulo = f"[PRUEBA] {meta.titulo}"[:100]
+    elif episodio and not load_review_log(episodio).entries:
+        console.print(
+            f"[yellow]Aviso: {episodio} no tiene revisión humana registrada. Revísalo y "
+            f"regístrala con `yt-auto publish review {episodio} ...` antes de hacerlo "
+            "público.[/yellow]"
+        )
+
+    cuerpo = cuerpo_video(meta, idioma=idioma)
+    s = get_settings()
+    creds = credenciales(ROOT_DIR / s.youtube_client_secrets_file, ROOT_DIR / s.youtube_token_file)
+    console.print(f"Subiendo [bold]{video.name}[/bold] en PRIVADO: «{meta.titulo}»")
+    vid = subir(video, cuerpo, creds)
+    console.print(f"[green]Subido[/green] -> https://studio.youtube.com/video/{vid}/edit")
+    console.print(
+        "  Está en PRIVADO. Revísalo en Studio (contenido sintético ya marcado) y publícalo tú."
+    )
+
+
 @publish_app.command("list")
 def publish_list() -> None:
     """Lista planes de publicación guardados."""
