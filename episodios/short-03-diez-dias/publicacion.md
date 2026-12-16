@@ -3,7 +3,7 @@
 > Borrador preparado por el agente. **Nada se publica sin tu revisión**: tú subes el vídeo, eliges título y portada,
 > marcas la casilla de contenido sintético y registras tu revisión (sección 5).
 
-Archivos: `short03_diez_dias_v3.mp4` (ES) · `short03_ten_days_en.mp4` (EN) · portadas `portada_es.png` / `portada_en.png`
+Archivos: `short03_diez_dias_v3.mp4` (ES) · `short03_ten_days_en.mp4` (EN) · portadas `portada_es.jpg` / `portada_en.jpg`
 (fotograma del gancho, en la carpeta raíz del repo, fuera de git).
 
 ## 1. Títulos para el A/B de YouTube Studio (skill `title-ab-generator`)
@@ -46,7 +46,7 @@ Advertencias: ninguna variante roza la política de YPP. No usar el título 4 (E
 
 En Shorts la portada se elige de un fotograma (o se sube imagen en la app móvil). Propuesta: **fotograma 60**
 (taco «OCTUBRE 1582 · 4 · JUEVES» con Chispa en primer plano), exportado con
-`npx remotion still Mascotas ../portada_es.png --frame=60 --props='{"episodio":"short-03"}'`.
+`npx remotion still Mascotas ../portada_es.jpg --frame=60 --props='{"episodio":"short-03"}'`.
 
 | Criterio | Estado |
 |---|---|
