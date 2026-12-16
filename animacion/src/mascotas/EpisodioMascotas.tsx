@@ -4,8 +4,12 @@ import React from 'react';
 import {AbsoluteFill, Audio, CalculateMetadataFunction, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {DISENOS, MarcaAccion, Muneco} from '../short/Muneco';
 import {LottieArchivo} from '../short/LottieArchivo';
-import {Bocadillo, Cartel, Contador, Fondo, HojaTaco, Mes, Reloj, Rotulo, Sello, Subtitulo, Taco, Tarjeta, Zzz, cl, golpe} from './piezas';
+import {Bocadillo, Cartel, Contador, Cuadro, Efecto, Fondo, HojaTaco, Mes, Reloj, Rotulo, Sello, Subtitulo, Taco, Tarjeta, Zzz, cl, golpe} from './piezas';
 import {DatosEpisodio, Elemento, FPS, Linea, PropsMascotas, Quien, finPorDefecto, resolver} from './tipos';
+
+// tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
+const MUNDO = new Set(['cartel', 'bocadillo', 'zzz', 'efecto']);
+type Pos = {x: number; cab: number; esc: number};
 
 const COLOR_FONDO: Record<Quien, string> = {chispa: '#FFD23F', topo: '#FF9F43', bit: '#1FD1A5'};
 const COLOR_NOMBRE: Record<Quien, string> = {chispa: '#2EC4F1', topo: '#7D7AA6', bit: '#FF8A1F'};
@@ -21,7 +25,8 @@ export const metadatosMascotas: CalculateMetadataFunction<PropsMascotas> = async
   return {durationInFrames: duracionMascotas(datos, lineas), props: {...props, datos, lineas, envolventes}};
 };
 
-const Pieza: React.FC<{e: Elemento; f: number; en: number; R: (m: string) => number; datos: DatosEpisodio}> = ({e, f, en, R, datos}) => {
+const Pieza: React.FC<{e: Elemento; f: number; en: number; R: (m: string) => number; datos: DatosEpisodio; pos: (q: Quien) => Pos}> = (
+  {e, f, en, R, datos, pos}) => {
   switch (e.tipo) {
     case 'rotulo': return <Rotulo t={e.texto} f={f} en={en} y={e.y} size={e.size} rot={e.rot} fondo={e.fondo} color={e.color} />;
     case 'sello': return <Sello t={e.texto} f={f} en={en} x={e.x} y={e.y} size={e.size} rot={e.rot} color={e.color} />;
@@ -31,7 +36,10 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; R: (m: string) => num
       tachaDesde={e.tacha_desde ? R(e.tacha_desde) : en + 40} />;
     case 'tarjeta': return <Tarjeta f={f} en={en} titulo={e.titulo} y={e.y} filas={e.filas.map((r) => ({t: r.texto, en: R(r.t), color: r.color}))} />;
     case 'cartel': return <Cartel t={e.texto} x={e.x} y={e.y} f={f} en={en} rot={e.rot} cae={e.cae ? R(e.cae) : undefined} />;
-    case 'bocadillo': return <Bocadillo t={e.texto} x={datos.reparto[e.quien]?.x ?? 540} y={e.y ?? 870} f={f} en={en} color={e.color} />;
+    case 'bocadillo': return <Bocadillo t={e.texto} x={pos(e.quien).x} y={e.y ?? 870} f={f} en={en} color={e.color} />;
+    case 'efecto': { const p = pos(e.quien); return <Efecto tipo={e.efecto} f={f} en={en} x={p.x} cab={p.cab} esc={p.esc} texto={e.texto} color={e.color} />; }
+    case 'cuadro': return <Cuadro src={e.src} credito={e.credito} f={f} en={en} x={e.x ?? 540} y={e.y} ancho={e.ancho} alto={e.alto}
+      rot={e.rot} marco={e.marco} titulo={e.titulo} />;
     case 'zzz': return <Zzz f={f} en={en} x={e.x} y={e.y} color={e.color} />;
     case 'lottie': return (
       <Sequence from={en} layout="none">
@@ -73,41 +81,84 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
     const fa = R(a), fb = R(b);
     noche = Math.max(noche, interpolate(f, [fa - 3, fa + 11, fb - 8, fb], [0, 1, 1, 0], cl));
   }
-  // cámara: golpes declarados + golpe suave en cada cambio de turno
+  // posición de cada mascota (con sus desplazamientos) y escala (crece la que habla)
+  const tEsc = spring({frame: f - l.f0 + 3, fps, config: {damping: 12, stiffness: 160}});
+  const escDe = (q: Quien) => {
+    const antes = k > 0 && L[k - 1].quien === q ? 1 : 0, ahora = l.quien === q ? 1 : 0;
+    return esc.base + esc.crece * (antes + (ahora - antes) * tEsc);
+  };
+  const xDe = (q: Quien) => {
+    const p = datos.reparto[q];
+    if (!p) return 540;
+    let x = p.x;
+    for (const m of p.movimientos ?? []) {
+      const t0 = R(m.t);
+      if (f < t0) break;
+      const s = spring({frame: f - t0, fps, config: m.brusco ? {damping: 9, stiffness: 260} : {damping: 16, stiffness: 90}});
+      x = x + (m.x - x) * s;
+    }
+    return x;
+  };
+  const pos = (q: Quien): Pos => { const e = escDe(q); return {x: xDe(q), cab: suelo - 380 * e, esc: e}; };
+
+  // cámara: planos (zoom y encuadre) + golpes declarados + golpe suave en cada cambio de turno
   const golpes = (datos.golpes ?? []).map((g) => ({f: R(g.t), fuerza: g.fuerza ?? 1}));
   if (datos.golpe_cada_turno) L.slice(1).forEach((x) => {
     if (!golpes.some((g) => Math.abs(g.f - x.f0) < 8)) golpes.push({f: x.f0, fuerza: datos.golpe_cada_turno!});
   });
-  let cam = {s: 1, x: 0, y: 0};
-  for (const g of golpes) { const c = golpe(f, g.f, g.fuerza); cam = {s: cam.s * c.s, x: cam.x + c.x, y: cam.y + c.y}; }
+  let sacudida = {s: 1, x: 0, y: 0};
+  for (const g of golpes) { const c = golpe(f, g.f, g.fuerza); sacudida = {s: sacudida.s * c.s, x: sacudida.x + c.x, y: sacudida.y + c.y}; }
+  const encuadre = (pl: {zoom: number; quien?: Quien; x?: number; y?: number}) => {
+    const z = Math.max(1, pl.zoom);
+    let cx = pl.x ?? 540, cy = pl.y ?? 960;
+    // la cara queda en el tercio bajo (≈ y 1290 en pantalla) para que el subtítulo (y ≈ 880) no la tape
+    if (pl.quien) { const p = pos(pl.quien); cx = p.x; cy = p.cab - 330 / z; }
+    cx = Math.min(Math.max(cx, 540 / z), 1080 - 540 / z);
+    cy = Math.min(Math.max(cy, 960 / z), 1920 - 960 / z);
+    return {z, cx, cy};
+  };
+  let cam = {z: 1, cx: 540, cy: 960};
+  for (const pl of (datos.planos ?? []).map((p) => ({...p, f0: R(p.t)})).sort((a, b) => a.f0 - b.f0)) {
+    if (f < pl.f0) break;
+    const destino = encuadre(pl);
+    const t = pl.corte ? 1 : spring({frame: f - pl.f0, fps, config: {damping: 18, stiffness: 70}});
+    cam = {z: cam.z + (destino.z - cam.z) * t, cx: cam.cx + (destino.cx - cam.cx) * t, cy: cam.cy + (destino.cy - cam.cy) * t};
+  }
+  const camara = `translate(${540 - cam.z * cam.cx}px, ${960 - cam.z * cam.cy}px) scale(${cam.z})`;
+  const temblor = `translate(${sacudida.x}px, ${sacudida.y}px) scale(${sacudida.s})`;
+
+  const visibles = datos.elementos.map((e, j) => {
+    const en = R(e.desde);
+    const fin = e.hasta ? R(e.hasta) : finPorDefecto(e.desde, lineas, durationInFrames);
+    return {e, j, en, vivo: f >= en && f < fin, mundo: (e.capa ?? (MUNDO.has(e.tipo) ? 'mundo' : 'pantalla')) === 'mundo'};
+  }).filter((x) => x.vivo);
+  const pinta = (x: typeof visibles[number]) => <Pieza key={x.j} e={x.e} f={f} en={x.en} R={R} datos={datos} pos={pos} />;
 
   const color = f < L[0].f0 ? colorDe(L[0].quien) : colorDe(l.quien);
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      <Fondo color={color} noche={noche} suelo={suelo} />
-      <AbsoluteFill style={{transform: `translate(${cam.x}px, ${cam.y}px) scale(${cam.s})`}}>
-        {datos.elementos.map((e, j) => {
-          const en = R(e.desde);
-          const fin = e.hasta ? R(e.hasta) : finPorDefecto(e.desde, lineas, durationInFrames);
-          if (f < en || f >= fin) return null;
-          return <Pieza key={j} e={e} f={f} en={en} R={R} datos={datos} />;
-        })}
-        {reparto.map(([q, p]) => {
-          const primera = L.find((x) => x.quien === q);
-          const aparece = p.aparece ? R(p.aparece) : (primera ? primera.f0 - 8 : 0);
-          if (f < aparece) return null;
-          const acciones: MarcaAccion[] = [{f: aparece, accion: 'entra'},
-            ...(datos.acciones[q] ?? []).map((a) => ({f: R(a.t), accion: a.accion, mira: a.mira}))];
-          const habla = l.quien === q && f <= l.f1 + 6;
-          const antes = k > 0 && L[k - 1].quien === q ? 1 : 0, ahora = l.quien === q ? 1 : 0;
-          const t = spring({frame: f - l.f0 + 3, fps, config: {damping: 12, stiffness: 160}});
-          return (
-            <Muneco key={q} diseno={DISENOS[q]} id={`ep${q}`} acciones={acciones} envolvente={envolventes[q] ?? []}
-              x={p.x} y={suelo + (habla ? 20 : 0)} escala={esc.base + esc.crece * (antes + (ahora - antes) * t)} espejo={p.espejo} />
-          );
-        })}
+      <AbsoluteFill style={{transform: temblor}}>
+        <AbsoluteFill style={{transformOrigin: '0 0', transform: camara}}>
+          <Fondo color={color} noche={noche} suelo={suelo} />
+          {visibles.filter((x) => x.mundo && x.e.tipo !== 'efecto').map(pinta)}
+          {reparto.map(([q, p]) => {
+            const primera = L.find((x) => x.quien === q);
+            const aparece = p.aparece ? R(p.aparece) : (primera ? primera.f0 - 8 : 0);
+            if (f < aparece) return null;
+            const acciones: MarcaAccion[] = [{f: aparece, accion: 'entra'},
+              ...(datos.acciones[q] ?? []).map((a) => ({f: R(a.t), accion: a.accion, mira: a.mira}))];
+            const habla = l.quien === q && f <= l.f1 + 6;
+            return (
+              <Muneco key={q} diseno={DISENOS[q]} id={`ep${q}`} acciones={acciones} envolvente={envolventes[q] ?? []}
+                x={xDe(q)} y={suelo + (habla ? 20 : 0)} escala={escDe(q)} espejo={p.espejo} />
+            );
+          })}
+          {visibles.filter((x) => x.mundo && x.e.tipo === 'efecto').map(pinta)}
+        </AbsoluteFill>
+        {visibles.filter((x) => !x.mundo).map(pinta)}
         {f <= l.f1 + 8 && f >= l.f0 - 3 && (
-          <Subtitulo f={f} texto={l.texto} quien={l.quien} color={COLOR_NOMBRE[l.quien]} f0={l.f0} f1={l.f1} y={datos.subtitulos_y ?? 880} />
+          <Subtitulo f={f} texto={l.texto} quien={l.quien} color={COLOR_NOMBRE[l.quien]} f0={l.f0} f1={l.f1} y={datos.subtitulos_y ?? 880}
+            palabras={l.palabras} />
         )}
       </AbsoluteFill>
       <Audio src={staticFile(datos.voz)} />

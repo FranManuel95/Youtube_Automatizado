@@ -5,6 +5,8 @@ Lee animacion/public/<EPISODIO>/{episodio.json, linea_tiempo.json} y coloca los 
   whoosh en cada cambio de turno · boing al caer cada mascota y en saltos/sorpresas · golpe de tampón en los sellos
   pop en rótulos, contadores, tarjetas (y cada fila), carteles y bocadillos · papel en cada hoja del taco
   tic en cada tachón del mes · reloj que hace tic-tac · sub-grave en golpes de cámara ≥ 1.3 · «bip» opcional
+  gags: empujón (zas + golpe sordo), golpeado (¡bonk!), estrellas (tintineo), gota (plic), cuadro (pop + papel),
+  corte de cámara (latigazo corto), desplazamiento brusco (derrape)
 Música: bucle cómico (pizzicato + bajo) que se calla 0,5 s antes del golpe más fuerte y baja en la noche.
 Campo opcional en episodio.json: "sonido": {"bips": ["2", "12"], "sin_musica": false, "tempo": 132}
 """
@@ -54,6 +56,33 @@ def sello() -> np.ndarray:
     grave = barrido(155, 45, 0.35, 0.08) * env(n, 0.001, 0.2, 5)
     clic = filtro(ruido(n), "bandpass", [1500, 6000], 2) * env(n, 0.0005, 0.03, 8)
     return np.tanh(1.6 * grave) + 0.5 * clic
+
+
+def bonk() -> np.ndarray:
+    n = seg(0.4)
+    madera = barrido(900, 380, 0.4, 0.03) * env(n, 0.0005, 0.12, 7)
+    return 0.7 * np.tanh(2 * madera) + 0.5 * boing()[:n] * 0.6
+
+
+def tintineo() -> np.ndarray:
+    out = np.zeros(seg(0.7))
+    for k, fr in enumerate([2093, 2637, 3136, 2637, 3520]):
+        poner(out, 0.25 * tono(fr, 0.2, a=0.001, d=0.15, arm=((1, 1), (3, 0.2))), k * 0.1)
+    return out
+
+
+def plic() -> np.ndarray:
+    return 0.6 * barrido(600, 1800, 0.12, 0.03) * env(seg(0.12), 0.001, 0.07, 6)
+
+
+def golpe_sordo() -> np.ndarray:
+    n = seg(0.3)
+    return np.tanh(2 * barrido(120, 50, 0.3, 0.05) * env(n, 0.001, 0.15, 5)) + 0.3 * filtro(ruido(n), "lowpass", 800) * env(n, 0.001, 0.05, 6)
+
+
+def latigazo() -> np.ndarray:
+    n = seg(0.16)
+    return filtro(ruido(n), "bandpass", [2500, 9000], 2) * env(n, 0.002, 0.1, 4)
 
 
 def bip() -> np.ndarray:
@@ -114,6 +143,18 @@ def main() -> None:
         for a in acc:
             if a["accion"] in ("sorpresa", "salta"):
                 poner(efx, 0.5 * boing(), T(a["t"]) + 4 / 30)
+            elif a["accion"] == "empuja":
+                poner(efx, 0.4 * S.zumbido(0.3), T(a["t"]))
+                poner(efx, 0.7 * golpe_sordo(), T(a["t"]) + 4 / 30)
+            elif a["accion"] == "golpeado":
+                poner(efx, 0.8 * bonk(), T(a["t"]))
+    for p in datos["reparto"].values():
+        for m in p.get("movimientos", []):
+            if m.get("brusco"):
+                poner(efx, 0.3 * filtro(ruido(seg(0.35)), "bandpass", [300, 2500], 2) * env(seg(0.35), 0.01, 0.25, 3), T(m["t"]))
+    for pl in datos.get("planos", []):
+        if pl.get("corte") and T(pl["t"]) > 0.1:
+            poner(efx, 0.25 * latigazo(), T(pl["t"]) - 0.03)
     # elementos
     for e in datos["elementos"]:
         t0 = T(e["desde"])
@@ -122,6 +163,16 @@ def main() -> None:
             poner(efx, 0.9 * sello(), t0)
         elif tipo in ("rotulo", "contador", "cartel", "bocadillo", "mes", "reloj"):
             poner(efx, 0.4 * pop(), t0)
+        elif tipo == "cuadro":
+            poner(efx, 0.4 * pop(), t0)
+            poner(efx, 0.6 * S.papel(0.35), t0 + 0.05)
+        elif tipo == "efecto":
+            if e["efecto"] == "estrellas":
+                poner(efx, 0.6 * tintineo(), t0)
+            elif e["efecto"] == "gota":
+                poner(efx, 0.5 * plic(), t0)
+            elif e["efecto"] in ("signo", "vena"):
+                poner(efx, 0.3 * pop(), t0)
         elif tipo == "tarjeta":
             for t in [t0] + [T(r["t"]) for r in e["filas"]]:
                 poner(efx, 0.4 * pop(), t)

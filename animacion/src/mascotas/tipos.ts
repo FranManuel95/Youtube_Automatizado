@@ -9,14 +9,20 @@ export type Marca = string;
 
 export type Quien = 'chispa' | 'topo' | 'bit';
 
-export type Linea = {i: number; quien: Quien; texto: string; ini: number; fin: number};
+// palabras: [ini, fin] en segundos de cada palabra del texto (armar_dialogo.py con faster-whisper); opcional
+export type Linea = {i: number; quien: Quien; texto: string; ini: number; fin: number; palabras?: [number, number][]};
 
 export type Personaje = {
   x: number;            // posición horizontal del pie (0-1080)
   aparece?: Marca;      // cuándo cae en escena (por defecto, antes de su primera frase)
   espejo?: boolean;     // mirar a la izquierda (útil para el de la derecha)
   color?: string;       // color de fondo cuando habla
+  movimientos?: {t: Marca; x: number; brusco?: boolean}[]; // desplazamientos (brusco = empujón: muelle rápido con rebote)
 };
+
+// Plano de cámara: desde la marca t, encuadre con zoom (1 = plano general) centrado en una mascota o en (x, y).
+// corte = cambio seco (cuenta como cambio visual fuerte); si no, la cámara viaja con un muelle.
+export type Plano = {t: Marca; zoom: number; quien?: Quien; x?: number; y?: number; corte?: boolean};
 
 export type MarcaAccionEp = {t: Marca; accion: Accion; mira?: [number, number]};
 
@@ -36,7 +42,12 @@ export type Elemento = Base & (
   | {tipo: 'bocadillo'; texto: string; quien: Quien; y?: number; color?: string}
   | {tipo: 'zzz'; x: number; y: number; color?: string}
   | {tipo: 'lottie'; src: string; x: number; y: number; ancho: number; loop?: boolean}
-);
+  // efecto de cómic pegado a la cabeza de una mascota (la sigue si se mueve)
+  | {tipo: 'efecto'; efecto: 'gota' | 'vena' | 'estrellas' | 'rayos' | 'signo'; quien: Quien; texto?: string; color?: string}
+  // imagen de archivo enmarcada (public/...), con crédito y licencia en el pie
+  | {tipo: 'cuadro'; src: string; credito: string; x?: number; y: number; ancho: number; alto: number; rot?: number;
+      marco?: 'oro' | 'papel'; titulo?: string}
+) & {capa?: 'mundo' | 'pantalla'}; // mundo = se acerca con la cámara; pantalla = fijo (por defecto según el tipo)
 
 export type DatosEpisodio = {
   titulo: string;
@@ -50,6 +61,7 @@ export type DatosEpisodio = {
   golpe_cada_turno?: number;            // golpe suave automático al cambiar de turno (0 = no)
   noche?: [Marca, Marca][];
   elementos: Elemento[];
+  planos?: Plano[];
   cola?: number;                        // fotogramas tras la última frase
 };
 

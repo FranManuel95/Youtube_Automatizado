@@ -9,8 +9,8 @@ Todo el vídeo sale de un JSON: no hay que escribir código nuevo por episodio.
 |---|---|---|---|
 | 1 | Esqueleto | `python animacion/herramientas/nuevo_episodio_mascotas.py short-04 tema "Título"` | — |
 | 2 | Guion + datos | editar `episodios/short-04-tema/frases.json` y `guion.md` (skill `fact-check-datos`) | tabla verificada + **aprobación del usuario** |
-| 3 | Voces | ElevenLabs MCP `creative_generate_speech`, una llamada por frase, `eleven_v3`, `generations_count: 1`, voice_id de `animacion/public/personajes/voces_mascotas.json`, todas en el mismo `flow_id`. Descargar en orden a `animacion/public/short-04/frases/NN.mp3` | decir el coste antes (~0,5 créditos/carácter). Nunca repetir una llamada para reintentar |
-| 4 | Diálogo | `animacion/herramientas/armar_dialogo.py short-04 --tempo 1.07` (con `.venv-voz`) | ≤ 60 s; si no, pausas negativas en interrupciones |
+| 3 | Voces | ElevenLabs MCP `creative_generate_speech`, una llamada por frase, `eleven_v3`, `generations_count: 1`, voice_id de `animacion/public/personajes/voces_mascotas.json`, todas en el mismo `flow_id`. Descargar en orden a `animacion/public/short-04/frases/NN.mp3` (o `voces_elevenlabs.py short-04 --si` con API key) | decir el coste antes (~0,5 créditos/carácter). Nunca repetir una llamada para reintentar |
+| 4 | Diálogo | `animacion/herramientas/armar_dialogo.py short-04 --tempo 1.07` (con `.venv-voz`): monta `voz.wav`, `linea_tiempo.json` con **tiempos por palabra** (faster-whisper) y las envolventes | ≤ 60 s contando la `cola`; si no, pausas negativas o `--tempo 1.09` |
 | 5 | Pronunciación | transcribir con faster-whisper (decodificar a wav 16 kHz con ffmpeg) | dudas → al usuario |
 | 6 | Escena | rellenar `animacion/public/short-04/episodio.json` (formato abajo) | `npx tsc --noEmit` |
 | 7 | Revisión rápida | `node herramientas/hoja_contactos.mjs Mascotas "f1,f2,…" hoja.jpg 0.33 6 '{"episodio":"short-04"}'` | nada tapado, textos legibles |
@@ -33,7 +33,9 @@ Un elemento sin `hasta` desaparece al empezar la frase siguiente a su `desde`.
   "reparto": {                              // los tres o solo algunos
     "chispa": {"x": 220, "aparece": "1-6"}, // aparece: cuándo cae (por defecto, justo antes de su 1.ª frase)
     "topo":   {"x": 540},
-    "bit":    {"x": 860, "espejo": true}    // espejo: mira hacia la izquierda
+    "bit":    {"x": 860, "espejo": true},   // espejo: mira hacia la izquierda
+    // movimientos: se desplaza a x en la marca t (brusco = empujón con rebote)
+    // "topo": {"x": 540, "movimientos": [{"t": "4+6", "x": 640, "brusco": true}, {"t": "5+10", "x": 540}]}
   },
   "escala": {"base": 0.62, "crece": 0.08},  // opcional: tamaño y cuánto crece el que habla
   "golpe_cada_turno": 0.6,                  // sacudida suave en cada cambio de turno
@@ -41,6 +43,12 @@ Un elemento sin `hasta` desaparece al empezar la frase siguiente a su `desde`.
   "noche": [["16", "17+2"]],                // tramos de noche (luna, estrellas, música baja)
   "cola": 19,                               // fotogramas tras la última frase
   "sonido": {"bips": ["2", "12"], "tempo": 132, "sin_musica": false},
+  "planos": [                               // cámara (opcional); zoom 1 = plano general
+    {"t": "1-6", "zoom": 1.9, "quien": "chispa", "corte": true}, // primer plano de quien (la cara queda bajo el subtítulo)
+    {"t": "1+90", "zoom": 1, "corte": true},  // corte seco a general (cuenta como cambio fuerte)
+    {"t": "12+19", "zoom": 1.35, "quien": "topo"}, // sin corte: la cámara viaja con un muelle
+    {"t": "4", "zoom": 1.15, "x": 440, "y": 1150} // o encuadre por coordenadas
+  ],
   "acciones": {                             // además de la caída inicial automática
     "chispa": [{"t": "1+16", "accion": "presenta"}, {"t": "2", "accion": "reposo", "mira": [1, 0]}]
   },
@@ -48,7 +56,14 @@ Un elemento sin `hasta` desaparece al empezar la frase siguiente a su `desde`.
 }
 ```
 
-**Acciones**: `reposo · entra · saluda · senala · presenta · levanta · piensa · sorpresa · salta (en bucle) · corre · sale (se va por la derecha)`.
+**Actuación de voz (eleven_v3)**: etiquetas en inglés al principio de la frase en `frases.json`: `[clears throat]`, `[scoffs]`,
+`[proudly]`, `[laughing]`, `[yawns]`, `[gasps]`, `[sighs]`, `[whispers]`. Se envían a ElevenLabs pero `armar_dialogo.py` las quita
+del subtítulo. Cada etiqueta de sonido (risa, bostezo) añade 0,3-0,9 s: recalcula la duración.
+Acompaña la etiqueta con la acción del muñeco (risa → `rie`, bostezo → `bosteza`, orgullo → `orgulloso`).
+
+**Acciones**: `reposo · entra · saluda · senala · presenta · levanta · piensa · sorpresa · salta (en bucle) · corre · sale (se va por la derecha)`
+· **gags**: `empuja` (brazos al frente, inclinado) · `golpeado` (aplastado, tambaleo y ojos en espiral) · `rie` (ojos ^ ^, vibra) ·
+`bosteza` (se estira, ojos cerrados) · `orgulloso` (manos en la cintura, saca pecho).
 `mira: [x, y]` entre -1 y 1. En el personaje con `espejo`, x positivo mira hacia la izquierda.
 Truco de la pelea: los que no hablan miran al que habla (`reposo` + `mira`).
 
@@ -67,11 +82,29 @@ Truco de la pelea: los que no hablan miran al que habla (`reposo` + `mira`).
 | `bocadillo` | texto, quien, y (870), color | frase corta sobre un personaje |
 | `zzz` | x, y, color | sueño |
 | `lottie` | src (`lottie/x.json`), x, y, ancho, loop | animación de LottieFiles (`lottie_bajar.py`) |
+| `efecto` | efecto (`gota` · `vena` · `estrellas` · `rayos` · `signo`), quien, texto (signo: «?», «!?»), color | cómic pegado a la cabeza de la mascota (la sigue y se acerca con la cámara) |
+| `cuadro` | src (`short-04/archivo/x.jpg`), credito, x, y, ancho, alto, rot, marco (`oro`/`papel`), titulo | imagen de archivo enmarcada con zoom lento y **crédito/licencia en el pie** |
+
+Capas: `cartel`, `bocadillo`, `zzz` y `efecto` viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en
+pantalla (siempre legible). Se puede forzar con `"capa": "mundo" | "pantalla"`.
+
+**Imágenes de archivo** (autoridad real, anti-AI-slop): Wikimedia Commons. Licencia con
+`api.php?action=query&prop=imageinfo&iiprop=url|extmetadata&titles=File:…` (campo `LicenseShortName`); solo dominio público,
+CC0, CC BY o CC BY-SA (con atribución en el `credito`). Descargar miniaturas `…/thumb/…/1280px-…` de `upload.wikimedia.org`
+despacio (Wikimedia devuelve 429 si hay ráfagas: 1 descarga cada 20-60 s). Anotar fuente y licencia en
+`public/<ep>/archivo/CREDITOS.md` y en la descripción del vídeo.
 
 Zonas: atrezo entre y≈100 y y≈850 · subtítulos desde y=880 · cabezas de las mascotas ≈ y 1150 · pies 1555 ·
 por debajo de 1560 va la interfaz de YouTube (no poner nada importante).
 
 ## Reglas aprendidas (Short 03)
+
+- Cámara: primer plano con corte en el gancho y en cada remate; plano general con corte cuando entra el grafismo. Así no hay
+  tramos de > 5 s sin cambio fuerte (el 03 v1 tenía uno de 7,7 s entre 4,4 y 12,2 s).
+- Gag físico = acción + efecto + sonido: empujón (`empuja` + `movimientos` brusco + `golpeado` + `gota`), golpe del sello
+  (`golpe` ≥ 1.3 + `golpeado` + `estrellas`). `sonido_mascotas.py` pone los efectos solo.
+- No pongas `bocadillo` con la misma frase que el subtítulo en un primer plano: se duplica.
+- Un `cuadro` no convive con otro grafismo grande: dale su propio hueco (p. ej. retrato → luego el calendario).
 
 - Cada turno de voz cambia el color de fondo y hace crecer al que habla: cuenta como «cambio fuerte de plano».
 - Un elemento visual nuevo cada 2-4 s; el auditor avisa si un tramo pasa de 5 s sin cambio fuerte.

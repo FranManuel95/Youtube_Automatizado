@@ -162,3 +162,18 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
   cambio fuerte de plano en cada turno sin cortar la escena.
 - Subtítulos con `-webkit-text-stroke` gordo empastan las letras: usar contorno con `textShadow` (16 direcciones).
 - Transcribir con faster-whisper: PyAV falla al abrir mp3 → decodificar con ffmpeg a wav 16 kHz y pasar numpy.
+
+## Short 03 v2 · «más top» (dic-2026) — actuación, gags, cámara, palabra a palabra, archivo
+
+- **Actuación de voz**: etiquetas de eleven_v3 al inicio de 6 frases (`[clears throat]`, `[scoffs]`, `[proudly]`,
+  `[laughing]`, `[yawns]`, `[gasps]`): 146 créditos. La risa y el bostezo suenan de verdad, pero suman ~2,4 s →
+  hubo que apretar pausas (Chispa se ríe *encima* de Topo: solape −0,4 s) y subir a `--tempo 1.09`. 62,4 s → 59,6 s.
+- **Subtítulo palabra a palabra**: `armar_dialogo.py` pasa cada frase recortada por faster-whisper (`small`) y alinea con
+  el texto del guion (`alinear_palabras.py`). Cada palabra entra con un pequeño «pop» justo cuando se dice.
+  La API de ElevenLabs también devuelve tiempos por palabra (`words`), pero sin el recorte/tempo aplicados.
+- **Cámara**: primeros planos con corte en gancho y remates; la cara se encuadra en el tercio bajo (`cab − 330/zoom`)
+  para no quedar debajo del subtítulo. El grafismo va en capa fija (no se acerca) y los efectos en el mundo.
+- **Gags físicos**: el empujón (frase 4) y el sello «MITO» que deja a Topo con ojos en espiral y estrellas (frase 12)
+  son lo que más «cartoon» se siente. Cada gag = acción + efecto + sonido.
+- **Archivo real**: 3 obras de Wikimedia (Pulzone, Juan de la Miseria, Hogarth) con crédito en pantalla. Commons limita
+  descargas: miniaturas 1280px, 1 cada 20-60 s, reintentos con espera; el original de la bula daba 429 y la miniatura 400.

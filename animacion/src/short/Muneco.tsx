@@ -7,7 +7,8 @@ import React from 'react';
 import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {bocaDe} from './PresentadorPoses';
 
-export type Accion = 'reposo' | 'entra' | 'saluda' | 'senala' | 'presenta' | 'levanta' | 'piensa' | 'sorpresa' | 'salta' | 'corre' | 'sale';
+export type Accion = 'reposo' | 'entra' | 'saluda' | 'senala' | 'presenta' | 'levanta' | 'piensa' | 'sorpresa' | 'salta' | 'corre' | 'sale'
+  | 'empuja' | 'golpeado' | 'rie' | 'bosteza' | 'orgulloso';
 export type MarcaAccion = {f: number; accion: Accion; mira?: [number, number]};
 export type Diseno = {
   forma: 'gota' | 'pera' | 'robot';
@@ -20,9 +21,10 @@ const L = 9; // grosor de línea
 type Pose = {
   mi: [number, number]; md: [number, number]; // mano izquierda/derecha relativas a su hombro
   dedoI: number; dedoD: number; incl: number; cejas: number; cejaD: number; ojos: number; bocaO: number; mira: [number, number];
+  ojosT: 0 | 1 | 2 | 3; // 0 normales · 1 felices (^ ^) · 2 cerrados · 3 mareados (espiral)
 };
 const P = (p: Partial<Pose>): Pose => ({mi: [-45, 165], md: [45, 165], dedoI: 0, dedoD: 0, incl: 0, cejas: 0, cejaD: 0, ojos: 1,
-  bocaO: 0, mira: [0, 0], ...p});
+  bocaO: 0, mira: [0, 0], ojosT: 0, ...p});
 const POSES: Record<Accion, Pose> = {
   reposo: P({}),
   entra: P({mi: [-120, -120], md: [120, -120], cejas: -14, ojos: 1.15, bocaO: 0.6}),
@@ -35,12 +37,18 @@ const POSES: Record<Accion, Pose> = {
   salta: P({mi: [-120, -210], md: [120, -210], cejas: -18, ojos: 1.1, bocaO: 0.7}),
   corre: P({incl: 10, cejas: 8, mira: [1, 0]}),
   sale: P({incl: 12, cejas: 4, mira: [1, 0]}),
+  empuja: P({mi: [330, -10], md: [250, -10], incl: 14, cejas: 14, mira: [1, 0]}),
+  golpeado: P({mi: [-140, -40], md: [140, -40], incl: -10, cejas: -20, ojos: 0.9, bocaO: 0.55, ojosT: 3}),
+  rie: P({mi: [95, 125], md: [-95, 125], cejas: -12, bocaO: 0.85, ojosT: 1}),
+  bosteza: P({mi: [-40, -270], md: [40, -270], incl: -5, cejas: -6, bocaO: 1, ojosT: 2}),
+  orgulloso: P({mi: [30, 95], md: [-30, 95], incl: -6, cejas: -10, mira: [0, -0.7]}),
 };
 const mezcla = (a: Pose, b: Pose, t: number): Pose => {
   const m = (x: number, y: number) => x + (y - x) * t;
   return {mi: [m(a.mi[0], b.mi[0]), m(a.mi[1], b.mi[1])], md: [m(a.md[0], b.md[0]), m(a.md[1], b.md[1])],
     dedoI: t > 0.5 ? b.dedoI : a.dedoI, dedoD: t > 0.5 ? b.dedoD : a.dedoD, incl: m(a.incl, b.incl), cejas: m(a.cejas, b.cejas),
-    cejaD: m(a.cejaD, b.cejaD), ojos: m(a.ojos, b.ojos), bocaO: m(a.bocaO, b.bocaO), mira: [m(a.mira[0], b.mira[0]), m(a.mira[1], b.mira[1])]};
+    cejaD: m(a.cejaD, b.cejaD), ojos: m(a.ojos, b.ojos), bocaO: m(a.bocaO, b.bocaO), mira: [m(a.mira[0], b.mira[0]), m(a.mira[1], b.mira[1])],
+    ojosT: t > 0.5 ? b.ojosT : a.ojosT};
 };
 
 // tubo de goma: curva cuadrática del hombro a la mano con el codo desplazado hacia fuera
@@ -124,6 +132,17 @@ export const Muneco: React.FC<{
       const b = (a - t1 - 15) % 26;
       if (b < 18) { const t = b / 18; alto = 4 * 140 * t * (1 - t); } else sq = 0.15 * Math.sin(((b - 18) / 8) * Math.PI);
     }
+  } else if (acc === 'golpeado') {
+    // aplastado de golpe y tambaleo que se apaga
+    sq = a < 3 ? 0.42 * (a / 3) : 0.42 * Math.exp(-(a - 3) / 5) * Math.cos((a - 3) * 0.7);
+  } else if (acc === 'empuja') {
+    sq = a < 5 ? 0.12 : -0.06 * Math.exp(-(a - 5) / 6);
+  } else if (acc === 'rie') {
+    sq = 0.07 * Math.abs(Math.sin(a * 0.55)); alto = 10 * Math.abs(Math.sin(a * 0.55));
+  } else if (acc === 'bosteza') {
+    sq = -0.1 * Math.sin(Math.min(1, a / 25) * Math.PI); // se estira
+  } else if (acc === 'orgulloso') {
+    sq = -0.06 + 0.1 * Math.exp(-a / 5) * Math.cos(a * 0.7); // saca pecho
   } else if (acc === 'sale') {
     dx = Math.pow(Math.max(0, a - 6), 1.8) * 3;
     sq = a < 6 ? 0.15 : -0.1;
@@ -138,6 +157,7 @@ export const Muneco: React.FC<{
   const fase = (g / fps) * Math.PI * 2 * 2.6;
   const rebote = corre ? Math.abs(Math.sin(fase)) * 22 : 0;
   const sx = 1 + sq + resp * 0.5, sy = 1 - sq * 0.9 - resp;
+  const tambaleo = acc === 'golpeado' ? 11 * Math.exp(-a / 14) * Math.sin(a * 0.8) : acc === 'rie' ? 3 * Math.sin(a * 1.1) : 0;
 
   // --- ojos, parpadeo, mirada ---
   const ciclo = (g + (id.charCodeAt(0) % 7) * 13) % 96;
@@ -178,7 +198,7 @@ export const Muneco: React.FC<{
       {/* sombra en el suelo (se encoge al subir) */}
       <ellipse cx={x + dx} cy={y + 6} rx={(190 * escala) / (1 + alto / 500)} ry={26 * escala} fill="#000" opacity={0.18 / (1 + alto / 400)} />
       <g transform={`translate(${x + dx} ${y - (alto + rebote) * escala}) scale(${(espejo ? -1 : 1) * escala} ${escala})`}>
-        <g transform={`rotate(${pc.incl + (corre ? 0 : balanceo)}) scale(${sx} ${sy})`}>
+        <g transform={`rotate(${pc.incl + tambaleo + (corre ? 0 : balanceo)}) scale(${sx} ${sy})`}>
           {/* piernas y zapatos */}
           {([[-cadera, pieI], [cadera, pieD]] as [number, [number, number]][]).map(([hx, p], k) => (
             <g key={k}>
@@ -214,13 +234,31 @@ export const Muneco: React.FC<{
           {/* ojos */}
           {[-1, 1].map((s) => (
             <g key={s}>
-              <ellipse cx={s * ojoX} cy={ojoY} rx={ojoRx} ry={ojoRy} fill="#fff" stroke={TINTA} strokeWidth={L} />
-              <circle cx={s * ojoX + miraX} cy={ojoY + miraY + 4} r={22 * Math.min(1, 0.85 + 0.15 * pc.ojos)} fill={TINTA} />
-              <circle cx={s * ojoX + miraX + 8} cy={ojoY + miraY - 6} r={7} fill="#fff" />
+              {pc.ojosT === 1 || pc.ojosT === 2 ? (
+                // felices (^) o cerrados (—): sin globo blanco
+                <path d={pc.ojosT === 1 ? `M ${s * ojoX - 40} ${ojoY + 12} Q ${s * ojoX} ${ojoY - 40} ${s * ojoX + 40} ${ojoY + 12}`
+                  : `M ${s * ojoX - 40} ${ojoY + 4} Q ${s * ojoX} ${ojoY + 18} ${s * ojoX + 40} ${ojoY + 4}`}
+                  stroke={TINTA} strokeWidth={13} fill="none" strokeLinecap="round" />
+              ) : (
+                <>
+                  <ellipse cx={s * ojoX} cy={ojoY} rx={ojoRx} ry={ojoRy} fill="#fff" stroke={TINTA} strokeWidth={L} />
+                  {pc.ojosT === 3 ? (
+                    <path d={Array.from({length: 22}, (_, k) => {
+                      const ang = k * 0.75 + g * 0.5 * s, r = 2 + k * 1.55;
+                      return `${k ? 'L' : 'M'} ${(s * ojoX + r * Math.cos(ang)).toFixed(1)} ${(ojoY + r * Math.sin(ang)).toFixed(1)}`;
+                    }).join(' ')} stroke={TINTA} strokeWidth={6} fill="none" strokeLinecap="round" />
+                  ) : (
+                    <>
+                      <circle cx={s * ojoX + miraX} cy={ojoY + miraY + 4} r={22 * Math.min(1, 0.85 + 0.15 * pc.ojos)} fill={TINTA} />
+                      <circle cx={s * ojoX + miraX + 8} cy={ojoY + miraY - 6} r={7} fill="#fff" />
+                    </>
+                  )}
+                </>
+              )}
               {/* párpado */}
               <clipPath id={`ojo-${id}-${s}`}><ellipse cx={s * ojoX} cy={ojoY} rx={ojoRx} ry={ojoRy} /></clipPath>
-              <rect x={s * ojoX - 60} y={ojoY - 70} width={120} height={140 * parpado} fill={D.color} clipPath={`url(#ojo-${id}-${s})`} />
-              {parpado > 0.5 && <path d={`M ${s * ojoX - 44} ${ojoY + 4} Q ${s * ojoX} ${ojoY + 16} ${s * ojoX + 44} ${ojoY + 4}`} stroke={TINTA} strokeWidth={L} fill="none" strokeLinecap="round" />}
+              <rect x={s * ojoX - 60} y={ojoY - 70} width={120} height={pc.ojosT ? 0 : 140 * parpado} fill={D.color} clipPath={`url(#ojo-${id}-${s})`} />
+              {pc.ojosT === 0 && parpado > 0.5 && <path d={`M ${s * ojoX - 44} ${ojoY + 4} Q ${s * ojoX} ${ojoY + 16} ${s * ojoX + 44} ${ojoY + 4}`} stroke={TINTA} strokeWidth={L} fill="none" strokeLinecap="round" />}
               {/* ceja */}
               <path d={`M ${s * ojoX - 34} ${ojoY - ojoRy - 22 + pc.cejas * 0.6} Q ${s * ojoX} ${ojoY - ojoRy - 42 + pc.cejas} ${s * ojoX + 34} ${ojoY - ojoRy - 22 + pc.cejas * 0.6}`}
                 transform={`rotate(${s * (pc.cejas * 0.4) + (s > 0 ? pc.cejaD : 0)} ${s * ojoX} ${ojoY - ojoRy - 30})`}

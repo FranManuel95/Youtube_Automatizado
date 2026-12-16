@@ -1,12 +1,16 @@
 """Monta la pista de diálogo de un episodio con mascotas a partir de las frases sueltas (mp3 de ElevenLabs).
 
-Uso: python armar_dialogo.py EPISODIO [--tempo 1.07] [--max 60]
+Uso: python armar_dialogo.py EPISODIO [--tempo 1.07] [--max 60] [--sin-palabras]
   EPISODIO   nombre de la carpeta (p. ej. short-04). Lee:
                episodios/<EPISODIO-*>/frases.json   [[pausa_s, personaje, texto], ...]
                animacion/public/<EPISODIO>/frases/NN.mp3  (01.mp3, 02.mp3…, en el orden de frases.json)
              La pausa es el hueco ANTES de la frase; negativa = la frase pisa a la anterior (interrupción).
   --tempo    acelera la voz (1.0 = natural; hasta ~1.08 no se nota)
   --max      avisa si la duración supera estos segundos
+  --sin-palabras  no calcula los tiempos por palabra (faster-whisper); el subtítulo los reparte por longitud
+
+Etiquetas de actuación de eleven_v3 («[laughs]», «[sighs]», «[clears throat]»…): van en frases.json para que
+voces_elevenlabs.py las mande a la API, pero se quitan del texto de linea_tiempo.json (no salen en el subtítulo).
 
 Escribe en animacion/public/<EPISODIO>/:
   voz.wav              diálogo completo (48 kHz, -16 LUFS)
@@ -18,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -25,8 +30,38 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from envolvente import envolvente  # noqa: E402
+import numpy as np  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[2]
+ETIQUETA = re.compile(r"\[[^\]]*\]\s*")
+
+
+def sin_etiquetas(texto: str) -> str:
+    return re.sub(r"\s+", " ", ETIQUETA.sub("", texto)).strip()
+
+
+def tiempos_palabras(linea: list[dict], wavs: list[Path]) -> bool:
+    """Añade a cada frase «palabras»: [[ini, fin], ...] (s absolutos), una por palabra del texto, con faster-whisper.
+    El texto del guion manda; Whisper solo pone el reloj (ver alinear_palabras.py)."""
+    try:
+        import soundfile as sf
+        from faster_whisper import WhisperModel
+        from alinear_palabras import alinear, expandir
+    except ImportError as e:
+        print(f"(sin tiempos por palabra: falta {e.name}; instala requirements-voz.txt)")
+        return False
+    modelo = WhisperModel("small", device="cpu", compute_type="int8")
+    for x, wav in zip(linea, wavs):
+        audio, sr = sf.read(str(wav), dtype="float32")
+        if sr != 16000:
+            audio = np.interp(np.arange(0, len(audio), sr / 16000), np.arange(len(audio)), audio).astype("float32")
+        segs, _ = modelo.transcribe(audio, language="es", word_timestamps=True, beam_size=5)
+        oidas = [(w.word.strip(), w.start, w.end) for s in segs for w in (s.words or [])]
+        d = x["fin"] - x["ini"]
+        pal = alinear(x["texto"].split(), expandir(oidas), 0.0, d)
+        x["palabras"] = [[round(x["ini"] + min(max(p["ini"], 0), d), 3), round(x["ini"] + min(max(p["fin"], p["ini"], 0), d), 3)]
+                         for p in pal]
+    return True
 SILENCIO = "silenceremove=start_periods=1:start_threshold=-45dB"
 
 
@@ -55,6 +90,7 @@ def main() -> None:
     ap.add_argument("episodio")
     ap.add_argument("--tempo", type=float, default=1.0)
     ap.add_argument("--max", type=float, default=60.0)
+    ap.add_argument("--sin-palabras", action="store_true")
     a = ap.parse_args()
 
     dirs = sorted((RAIZ / "episodios").glob(f"{a.episodio}*"))
@@ -77,12 +113,14 @@ def main() -> None:
         ffmpeg("-i", str(src), "-af", filtro, "-ar", "48000", "-ac", "1", str(out))
         d = duracion(out)
         t = max(0.0, t + pausa)
-        linea.append({"i": i, "quien": quien, "texto": texto, "ini": round(t, 3), "fin": round(t + d, 3)})
+        linea.append({"i": i, "quien": quien, "texto": sin_etiquetas(texto), "ini": round(t, 3), "fin": round(t + d, 3)})
         partes.append((out, t))
         t += d
 
     mezclar(partes, pub / "voz.wav", ",apad=pad_dur=0.5,loudnorm=I=-16:TP=-1.5")
     total = duracion(pub / "voz.wav")
+    if not a.sin_palabras and tiempos_palabras(linea, [p for p, _ in partes]):
+        print("tiempos por palabra: ok (faster-whisper)")
     (pub / "linea_tiempo.json").write_text(json.dumps(linea, ensure_ascii=False, indent=1))
 
     envs = {}

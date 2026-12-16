@@ -65,12 +65,14 @@ Guía completa: `.claude/skills/short-animado-pro/references/mascotas.md`. En re
 python animacion/herramientas/nuevo_episodio_mascotas.py short-04 tema-corto "Título"
 # 2) guion: editar episodios/short-04-*/frases.json  ([pausa_s, "chispa|topo|bit", "texto"])
 #    + tabla de verificación en guion.md  → PEDIR APROBACIÓN DEL USUARIO
+#    actuación opcional: etiquetas eleven_v3 al inicio de la frase («[laughing] ¡Topo…»); no salen en el subtítulo
 # 3) voces (gasta créditos de ElevenLabs: primero estimar y avisar)
 $PY_VOZ animacion/herramientas/voces_elevenlabs.py short-04          # estimación
 $PY_VOZ animacion/herramientas/voces_elevenlabs.py short-04 --si     # tras el OK del usuario
-# 4) diálogo: une frases, quita silencios, tiempos y boca de cada mascota
+# 4) diálogo: une frases, quita silencios, tiempos por palabra (Whisper) y boca de cada mascota
 $PY_VOZ animacion/herramientas/armar_dialogo.py short-04 --tempo 1.07
-# 5) escena: rellenar animacion/public/short-04/episodio.json (elementos, acciones, golpes)
+# 5) escena: rellenar animacion/public/short-04/episodio.json (elementos, acciones, golpes, planos de cámara,
+#    gags: empuja/golpeado/rie/bosteza/orgulloso + efectos; cuadros de archivo de Wikimedia con licencia comprobada)
 cd animacion && npx tsc --noEmit
 # 6) revisión rápida con fotogramas sueltos (mirar la imagen antes de seguir)
 node herramientas/hoja_contactos.mjs Mascotas "60,300,600,900,1200,1500" ../hoja.jpg 0.33 6 '{"episodio":"short-04"}'

@@ -1,80 +1,878 @@
 {
-  "titulo": "¿Y si te saltaras 10 días? Ya pasó",
-  "voz": "short-03/voz.wav",
-  "reparto": {
-    "chispa": {"x": 220, "aparece": "1-6"},
-    "topo": {"x": 540, "aparece": "3-4"},
-    "bit": {"x": 860, "aparece": "2-8", "espejo": true}
+ "titulo": "¿Y si te saltaras 10 días? Ya pasó",
+ "voz": "short-03/voz.wav",
+ "reparto": {
+  "chispa": {
+   "x": 220,
+   "aparece": "1-6",
+   "movimientos": [
+    {
+     "t": "4",
+     "x": 330,
+     "brusco": true
+    },
+    {
+     "t": "4+45",
+     "x": 220
+    }
+   ]
   },
-  "golpe_cada_turno": 0.6,
-  "golpes": [
-    {"t": "1+92", "fuerza": 1}, {"t": "4", "fuerza": 1}, {"t": "6", "fuerza": 0.7}, {"t": "7", "fuerza": 0.8},
-    {"t": "8+59", "fuerza": 0.6}, {"t": "9+32", "fuerza": 1.4}, {"t": "12+19", "fuerza": 1.5}, {"t": "13", "fuerza": 0.8},
-    {"t": "14", "fuerza": 0.9}, {"t": "15+60", "fuerza": 0.6}, {"t": "17", "fuerza": 1.5}
-  ],
-  "noche": [["16", "17+2"]],
-  "cola": 19,
-  "sonido": {"bips": ["2", "12"]},
-  "acciones": {
-    "chispa": [
-      {"t": "1+16", "accion": "presenta"}, {"t": "1+92", "accion": "sorpresa"}, {"t": "2", "accion": "reposo", "mira": [1, 0]},
-      {"t": "4", "accion": "sorpresa"}, {"t": "4+23", "accion": "levanta"}, {"t": "4+63", "accion": "presenta"},
-      {"t": "5", "accion": "reposo", "mira": [1, 0]}, {"t": "7", "accion": "sorpresa"}, {"t": "7+23", "accion": "presenta"},
-      {"t": "8", "accion": "reposo", "mira": [1, 0]}, {"t": "10", "accion": "presenta"}, {"t": "10+73", "accion": "levanta"},
-      {"t": "11", "accion": "reposo", "mira": [1, 0]}, {"t": "13+9", "accion": "sorpresa"}, {"t": "14", "accion": "senala"},
-      {"t": "15", "accion": "reposo", "mira": [1, 0]}, {"t": "16+21", "accion": "reposo", "mira": [0.6, 0]}, {"t": "17", "accion": "sorpresa"}
-    ],
-    "topo": [
-      {"t": "3+19", "accion": "piensa"}, {"t": "3+91", "accion": "levanta"}, {"t": "4", "accion": "reposo", "mira": [-1, 0]},
-      {"t": "5", "accion": "reposo", "mira": [1, 0]}, {"t": "6", "accion": "saluda"}, {"t": "7", "accion": "reposo", "mira": [-1, 0]},
-      {"t": "8", "accion": "reposo", "mira": [1, 0]}, {"t": "9", "accion": "presenta"}, {"t": "9+62", "accion": "levanta"},
-      {"t": "10", "accion": "reposo", "mira": [-1, 0]}, {"t": "11", "accion": "levanta"}, {"t": "11+56", "accion": "salta"},
-      {"t": "12", "accion": "reposo", "mira": [1, 0]}, {"t": "12+29", "accion": "sorpresa"}, {"t": "12+59", "accion": "reposo", "mira": [1, 0]},
-      {"t": "13", "accion": "levanta"}, {"t": "14", "accion": "reposo", "mira": [-1, 0]}, {"t": "15", "accion": "reposo", "mira": [1, 0]},
-      {"t": "16", "accion": "piensa"}, {"t": "16+56", "accion": "sale"}
-    ],
-    "bit": [
-      {"t": "2+4", "accion": "levanta"}, {"t": "3", "accion": "reposo", "mira": [1, 0]}, {"t": "5", "accion": "levanta"},
-      {"t": "6+2", "accion": "reposo", "mira": [1, 0]}, {"t": "8", "accion": "presenta"}, {"t": "8+59", "accion": "senala"},
-      {"t": "9", "accion": "reposo", "mira": [1, 0]}, {"t": "12", "accion": "sorpresa"}, {"t": "12+21", "accion": "senala"},
-      {"t": "13+3", "accion": "reposo", "mira": [1, 0]}, {"t": "15", "accion": "levanta"}, {"t": "15+60", "accion": "presenta"},
-      {"t": "15>", "accion": "reposo", "mira": [1, 0]}, {"t": "17", "accion": "sorpresa"}
-    ]
+  "topo": {
+   "x": 540,
+   "aparece": "3-4",
+   "movimientos": [
+    {
+     "t": "4+6",
+     "x": 640,
+     "brusco": true
+    },
+    {
+     "t": "5+10",
+     "x": 540
+    }
+   ]
   },
-  "elementos": [
-    {"tipo": "taco", "desde": "1-6", "hasta": "4", "cabecera": "OCTUBRE 1582", "y": 520,
-     "hojas": [{"t": "1-6", "dia": 4, "nombre": "JUEVES"}, {"t": "1+98", "dia": 15, "nombre": "VIERNES"}]},
-    {"tipo": "zzz", "desde": "1+34", "hasta": "1+98", "x": 760, "y": 210},
-    {"tipo": "sello", "desde": "2+24", "hasta": "4", "texto": "−10 DÍAS", "y": 640},
-    {"tipo": "sello", "desde": "3+81", "hasta": "4", "texto": "ESPAÑA · 1582", "y": 250, "size": 92, "rot": 6, "color": "#2B2350"},
-    {"tipo": "rotulo", "desde": "4+3", "texto": "CALENDARIO", "y": 330, "size": 110},
-    {"tipo": "rotulo", "desde": "4+51", "texto": "DE JULIO CÉSAR", "y": 500, "size": 96, "rot": 2, "fondo": "#FFD23F"},
-    {"tipo": "sello", "desde": "4+86", "texto": "FALLA", "y": 720, "size": 110},
-    {"tipo": "reloj", "desde": "5", "texto": "+11 MIN / AÑO", "minutos": 11},
-    {"tipo": "rotulo", "desde": "6", "texto": "11 MIN...", "y": 420, "size": 130},
-    {"tipo": "contador", "desde": "7", "hasta_valor": 1200, "etiqueta": "AÑOS", "y": 250, "dur": 40},
-    {"tipo": "contador", "desde": "7+43", "hasta_valor": 10, "etiqueta": "DÍAS DE DESFASE", "y": 560, "dur": 30, "color": "#E8213A"},
-    {"tipo": "mes", "desde": "8", "titulo": "OCTUBRE 1582", "dias": 31, "tachar": [5, 14], "tacha_desde": "8+40", "resaltar": [4, 15]},
-    {"tipo": "rotulo", "desde": "8+9", "texto": "GREGORIO XIII", "y": 115, "size": 80, "fondo": "#FFD23F"},
-    {"tipo": "taco", "desde": "9", "cabecera": "OCTUBRE 1582", "y": 540, "escala": [0.9, 1],
-     "hojas": [{"t": "9", "dia": 4, "nombre": "JUEVES"}],
-     "rafaga": {"t": "9+32", "de": 5, "a": 14, "cada": 4, "nombre": "¡BORRADO!", "final": {"dia": 15, "nombre": "VIERNES"}}},
-    {"tipo": "sello", "desde": "9+77", "texto": "¡ZAS!", "x": 800, "y": 250, "size": 110, "rot": 14},
-    {"tipo": "tarjeta", "desde": "10", "titulo": "SANTA TERESA DE JESÚS", "filas": [
-      {"texto": "murió: noche del 4", "t": "10+23"}, {"texto": "⬇", "t": "10+63", "color": "#E8213A"},
-      {"texto": "al día siguiente: 15", "t": "10+73"}, {"texto": "fiesta: 15 de octubre", "t": "10+123", "color": "#E8213A"}]},
-    {"tipo": "rotulo", "desde": "11", "hasta": "14-3", "texto": "INGLATERRA · 1752", "y": 110, "size": 78},
-    {"tipo": "cartel", "desde": "11+26", "hasta": "14-3", "texto": "¡DEVOLVED-NOS 11 DÍAS!", "x": 300, "y": 560, "rot": -6, "cae": "12+29"},
-    {"tipo": "cartel", "desde": "11+56", "hasta": "14-3", "texto": "¡QUEREMOS NUESTROS DÍAS!", "x": 780, "y": 600, "rot": 7, "cae": "12+35"},
-    {"tipo": "sello", "desde": "12+19", "hasta": "14-3", "texto": "MITO", "y": 560, "size": 200},
-    {"tipo": "bocadillo", "desde": "12+5", "hasta": "12+109", "texto": "ERROR", "quien": "bit", "color": "#E8213A"},
-    {"tipo": "bocadillo", "desde": "13+2", "hasta": "13+39", "texto": "¡YO ESTABA ALLÍ!", "quien": "topo"},
-    {"tipo": "contador", "desde": "14", "hasta_valor": 1752, "etiqueta": "¡HACE SIGLOS, TOPO!", "y": 340, "dur": 1},
-    {"tipo": "tarjeta", "desde": "15", "hasta": "16-3", "titulo": "LO QUE SÍ QUEDÓ", "filas": [
-      {"texto": "1900 ✗ no bisiesto", "t": "15+45", "color": "#E8213A"}, {"texto": "2000 ✓ bisiesto", "t": "15+90", "color": "#16A34A"}]},
-    {"tipo": "taco", "desde": "16+11", "hasta": "17>+60", "cabecera": "OCTUBRE 1582", "y": 520, "escala": [0.6, 1],
-     "hojas": [{"t": "16+11", "dia": 4, "nombre": "JUEVES"}]},
-    {"tipo": "zzz", "desde": "16+21", "hasta": "17-6", "x": 760, "y": 210, "color": "#fff"},
-    {"tipo": "sello", "desde": "17+4", "hasta": "17>+60", "texto": "¡¿OTRA VEZ?!", "y": 820, "size": 100, "rot": -8}
+  "bit": {
+   "x": 860,
+   "aparece": "2-8",
+   "espejo": true
+  }
+ },
+ "golpe_cada_turno": 0.6,
+ "golpes": [
+  {
+   "t": "1+92",
+   "fuerza": 1
+  },
+  {
+   "t": "4",
+   "fuerza": 1
+  },
+  {
+   "t": "6",
+   "fuerza": 0.7
+  },
+  {
+   "t": "7",
+   "fuerza": 0.8
+  },
+  {
+   "t": "8+59",
+   "fuerza": 0.6
+  },
+  {
+   "t": "9+32",
+   "fuerza": 1.4
+  },
+  {
+   "t": "12+19",
+   "fuerza": 1.5
+  },
+  {
+   "t": "13",
+   "fuerza": 0.8
+  },
+  {
+   "t": "14",
+   "fuerza": 0.9
+  },
+  {
+   "t": "15+60",
+   "fuerza": 0.6
+  },
+  {
+   "t": "17",
+   "fuerza": 1.5
+  }
+ ],
+ "noche": [
+  [
+   "16",
+   "17+2"
   ]
+ ],
+ "cola": 9,
+ "sonido": {
+  "bips": [
+   "2",
+   "12"
+  ]
+ },
+ "acciones": {
+  "chispa": [
+   {
+    "t": "1+16",
+    "accion": "presenta"
+   },
+   {
+    "t": "1+92",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "2",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "4+2",
+    "accion": "empuja"
+   },
+   {
+    "t": "4+23",
+    "accion": "levanta"
+   },
+   {
+    "t": "4+63",
+    "accion": "presenta"
+   },
+   {
+    "t": "5",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "7",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "7+23",
+    "accion": "presenta"
+   },
+   {
+    "t": "8",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "10",
+    "accion": "presenta"
+   },
+   {
+    "t": "10+73",
+    "accion": "levanta"
+   },
+   {
+    "t": "11",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "13+9",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "14",
+    "accion": "rie"
+   },
+   {
+    "t": "14+24",
+    "accion": "senala"
+   },
+   {
+    "t": "15",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "16+45",
+    "accion": "reposo",
+    "mira": [
+     0.6,
+     0
+    ]
+   },
+   {
+    "t": "17",
+    "accion": "sorpresa"
+   }
+  ],
+  "topo": [
+   {
+    "t": "3+2",
+    "accion": "orgulloso"
+   },
+   {
+    "t": "3+40",
+    "accion": "piensa"
+   },
+   {
+    "t": "3+91",
+    "accion": "levanta"
+   },
+   {
+    "t": "4+6",
+    "accion": "golpeado"
+   },
+   {
+    "t": "4+50",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "5",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "6",
+    "accion": "saluda"
+   },
+   {
+    "t": "7",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "8",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "9",
+    "accion": "presenta"
+   },
+   {
+    "t": "9+62",
+    "accion": "levanta"
+   },
+   {
+    "t": "10",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "11",
+    "accion": "levanta"
+   },
+   {
+    "t": "11+56",
+    "accion": "salta"
+   },
+   {
+    "t": "12",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "12+21",
+    "accion": "golpeado"
+   },
+   {
+    "t": "12+75",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "13",
+    "accion": "orgulloso"
+   },
+   {
+    "t": "14",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "15",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "16",
+    "accion": "bosteza"
+   },
+   {
+    "t": "16+40",
+    "accion": "piensa"
+   },
+   {
+    "t": "16+85",
+    "accion": "sale"
+   }
+  ],
+  "bit": [
+   {
+    "t": "2+4",
+    "accion": "levanta"
+   },
+   {
+    "t": "3",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "5",
+    "accion": "levanta"
+   },
+   {
+    "t": "6+2",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "8",
+    "accion": "presenta"
+   },
+   {
+    "t": "8+59",
+    "accion": "senala"
+   },
+   {
+    "t": "9",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "12",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "12+21",
+    "accion": "senala"
+   },
+   {
+    "t": "13+3",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "15",
+    "accion": "levanta"
+   },
+   {
+    "t": "15+60",
+    "accion": "presenta"
+   },
+   {
+    "t": "15>",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "17",
+    "accion": "sorpresa"
+   }
+  ]
+ },
+ "elementos": [
+  {
+   "tipo": "taco",
+   "desde": "1-6",
+   "hasta": "4",
+   "cabecera": "OCTUBRE 1582",
+   "y": 520,
+   "hojas": [
+    {
+     "t": "1-6",
+     "dia": 4,
+     "nombre": "JUEVES"
+    },
+    {
+     "t": "1+98",
+     "dia": 15,
+     "nombre": "VIERNES"
+    }
+   ]
+  },
+  {
+   "tipo": "zzz",
+   "desde": "1+34",
+   "hasta": "1+98",
+   "x": 760,
+   "y": 210
+  },
+  {
+   "tipo": "sello",
+   "desde": "2+24",
+   "hasta": "4",
+   "texto": "−10 DÍAS",
+   "y": 640
+  },
+  {
+   "tipo": "sello",
+   "desde": "3+81",
+   "hasta": "4",
+   "texto": "ESPAÑA · 1582",
+   "y": 250,
+   "size": 92,
+   "rot": 6,
+   "color": "#2B2350"
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "4+3",
+   "texto": "CALENDARIO",
+   "y": 330,
+   "size": 110
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "4+51",
+   "texto": "DE JULIO CÉSAR",
+   "y": 500,
+   "size": 96,
+   "rot": 2,
+   "fondo": "#FFD23F"
+  },
+  {
+   "tipo": "sello",
+   "desde": "4+86",
+   "texto": "FALLA",
+   "y": 720,
+   "size": 110
+  },
+  {
+   "tipo": "reloj",
+   "desde": "5",
+   "texto": "+11 MIN / AÑO",
+   "minutos": 11
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "6",
+   "texto": "11 MIN...",
+   "y": 420,
+   "size": 130
+  },
+  {
+   "tipo": "contador",
+   "desde": "7",
+   "hasta_valor": 1200,
+   "etiqueta": "AÑOS",
+   "y": 250,
+   "dur": 40
+  },
+  {
+   "tipo": "contador",
+   "desde": "7+43",
+   "hasta_valor": 10,
+   "etiqueta": "DÍAS DE DESFASE",
+   "y": 560,
+   "dur": 30,
+   "color": "#E8213A"
+  },
+  {
+   "tipo": "mes",
+   "desde": "8+45",
+   "titulo": "OCTUBRE 1582",
+   "dias": 31,
+   "tachar": [
+    5,
+    14
+   ],
+   "tacha_desde": "8+62",
+   "resaltar": [
+    4,
+    15
+   ]
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "8+9",
+   "texto": "GREGORIO XIII",
+   "y": 115,
+   "size": 80,
+   "fondo": "#FFD23F"
+  },
+  {
+   "tipo": "taco",
+   "desde": "9",
+   "cabecera": "OCTUBRE 1582",
+   "y": 540,
+   "escala": [
+    0.9,
+    1
+   ],
+   "hojas": [
+    {
+     "t": "9",
+     "dia": 4,
+     "nombre": "JUEVES"
+    }
+   ],
+   "rafaga": {
+    "t": "9+32",
+    "de": 5,
+    "a": 14,
+    "cada": 4,
+    "nombre": "¡BORRADO!",
+    "final": {
+     "dia": 15,
+     "nombre": "VIERNES"
+    }
+   }
+  },
+  {
+   "tipo": "sello",
+   "desde": "9+77",
+   "texto": "¡ZAS!",
+   "x": 800,
+   "y": 250,
+   "size": 110,
+   "rot": 14
+  },
+  {
+   "tipo": "tarjeta",
+   "desde": "10+40",
+   "titulo": "SANTA TERESA DE JESÚS",
+   "filas": [
+    {
+     "texto": "murió: noche del 4",
+     "t": "10+44"
+    },
+    {
+     "texto": "⬇",
+     "t": "10+63",
+     "color": "#E8213A"
+    },
+    {
+     "texto": "al día siguiente: 15",
+     "t": "10+73"
+    },
+    {
+     "texto": "fiesta: 15 de octubre",
+     "t": "10+123",
+     "color": "#E8213A"
+    }
+   ]
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "11",
+   "hasta": "14-3",
+   "texto": "INGLATERRA · 1752",
+   "y": 110,
+   "size": 78
+  },
+  {
+   "tipo": "cartel",
+   "desde": "11+50",
+   "hasta": "14-3",
+   "texto": "¡DEVOLVED-NOS 11 DÍAS!",
+   "x": 300,
+   "y": 560,
+   "rot": -6,
+   "cae": "12+29"
+  },
+  {
+   "tipo": "cartel",
+   "desde": "11+70",
+   "hasta": "14-3",
+   "texto": "¡QUEREMOS NUESTROS DÍAS!",
+   "x": 780,
+   "y": 600,
+   "rot": 7,
+   "cae": "12+35"
+  },
+  {
+   "tipo": "sello",
+   "desde": "12+19",
+   "hasta": "14-3",
+   "texto": "MITO",
+   "y": 560,
+   "size": 200
+  },
+  {
+   "tipo": "bocadillo",
+   "desde": "12+5",
+   "hasta": "12+109",
+   "texto": "ERROR",
+   "quien": "bit",
+   "color": "#E8213A"
+  },
+  {
+   "tipo": "contador",
+   "desde": "14+50",
+   "hasta_valor": 1752,
+   "etiqueta": "¡HACE SIGLOS, TOPO!",
+   "y": 340,
+   "dur": 1
+  },
+  {
+   "tipo": "tarjeta",
+   "desde": "15",
+   "hasta": "16-3",
+   "titulo": "LO QUE SÍ QUEDÓ",
+   "filas": [
+    {
+     "texto": "1900 ✗ no bisiesto",
+     "t": "15+45",
+     "color": "#E8213A"
+    },
+    {
+     "texto": "2000 ✓ bisiesto",
+     "t": "15+90",
+     "color": "#16A34A"
+    }
+   ]
+  },
+  {
+   "tipo": "taco",
+   "desde": "16+40",
+   "hasta": "17>+60",
+   "cabecera": "OCTUBRE 1582",
+   "y": 520,
+   "escala": [
+    0.6,
+    1
+   ],
+   "hojas": [
+    {
+     "t": "16+40",
+     "dia": 4,
+     "nombre": "JUEVES"
+    }
+   ]
+  },
+  {
+   "tipo": "zzz",
+   "desde": "16+50",
+   "hasta": "17-6",
+   "x": 760,
+   "y": 210,
+   "color": "#fff"
+  },
+  {
+   "tipo": "sello",
+   "desde": "17+4",
+   "hasta": "17>+60",
+   "texto": "¡¿OTRA VEZ?!",
+   "y": 690,
+   "size": 100,
+   "rot": -8
+  },
+  {
+   "tipo": "efecto",
+   "efecto": "vena",
+   "quien": "chispa",
+   "desde": "4",
+   "hasta": "4+45"
+  },
+  {
+   "tipo": "efecto",
+   "efecto": "rayos",
+   "quien": "chispa",
+   "desde": "4+2",
+   "hasta": "4+20"
+  },
+  {
+   "tipo": "efecto",
+   "efecto": "gota",
+   "quien": "topo",
+   "desde": "4+14",
+   "hasta": "5"
+  },
+  {
+   "tipo": "efecto",
+   "efecto": "signo",
+   "texto": "¿?",
+   "quien": "bit",
+   "desde": "2+37",
+   "hasta": "3-4"
+  },
+  {
+   "tipo": "efecto",
+   "efecto": "estrellas",
+   "quien": "topo",
+   "desde": "12+21",
+   "hasta": "12+80"
+  },
+  {
+   "tipo": "efecto",
+   "efecto": "rayos",
+   "quien": "topo",
+   "desde": "13",
+   "hasta": "13>+4",
+   "color": "#FFFFFF"
+  },
+  {
+   "tipo": "efecto",
+   "efecto": "gota",
+   "quien": "topo",
+   "desde": "14+50",
+   "hasta": "15"
+  },
+  {
+   "tipo": "efecto",
+   "efecto": "signo",
+   "texto": "!?",
+   "quien": "chispa",
+   "desde": "17",
+   "hasta": "17>+60",
+   "color": "#FFFFFF"
+  },
+  {
+   "tipo": "cuadro",
+   "desde": "8+3",
+   "hasta": "8+45",
+   "src": "short-03/archivo/gregorio.jpg",
+   "credito": "Scipione Pulzone · dominio público (Wikimedia Commons)",
+   "x": 540,
+   "y": 250,
+   "ancho": 440,
+   "alto": 520,
+   "rot": -3
+  },
+  {
+   "tipo": "cuadro",
+   "desde": "10",
+   "hasta": "10+40",
+   "src": "short-03/archivo/teresa.jpg",
+   "credito": "Fray Juan de la Miseria, 1576 · foto Jl FilpoC, CC BY-SA 4.0",
+   "x": 540,
+   "y": 230,
+   "ancho": 420,
+   "alto": 440,
+   "rot": -4,
+   "titulo": "SANTA TERESA"
+  },
+  {
+   "tipo": "cuadro",
+   "desde": "11+4",
+   "hasta": "11+48",
+   "src": "short-03/archivo/hogarth.jpg",
+   "credito": "W. Hogarth, An Election Entertainment, 1755 · CC0",
+   "x": 540,
+   "y": 240,
+   "ancho": 900,
+   "alto": 420,
+   "rot": -3,
+   "marco": "oro"
+  }
+ ],
+ "planos": [
+  {
+   "t": "1-6",
+   "zoom": 1.9,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "1+90",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "2",
+   "zoom": 1.7,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "3-4",
+   "zoom": 1.6,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "3+80",
+   "zoom": 1
+  },
+  {
+   "t": "4",
+   "zoom": 1.15,
+   "x": 440,
+   "y": 1150,
+   "corte": true
+  },
+  {
+   "t": "5",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "6",
+   "zoom": 1.7,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "7",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "12+19",
+   "zoom": 1.35,
+   "quien": "topo"
+  },
+  {
+   "t": "13",
+   "zoom": 1.9,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "14",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "16",
+   "zoom": 1.25,
+   "quien": "topo"
+  },
+  {
+   "t": "17",
+   "zoom": 1.8,
+   "quien": "chispa",
+   "corte": true
+  }
+ ]
 }

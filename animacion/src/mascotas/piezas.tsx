@@ -1,6 +1,6 @@
 // Piezas de atrezo reutilizables para los episodios con mascotas (estilo «cartoon» de tinta gruesa).
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import '@fontsource/inter/latin-900.css';
 import '@fontsource/inter/latin-800.css';
 
@@ -215,24 +215,124 @@ export const Zzz: React.FC<{f: number; en: number; x: number; y: number; color?:
 // subtítulos palabra a palabra con contorno (textShadow en 16 direcciones: el text-stroke grueso empasta las letras)
 const CONTORNO = [...Array(16)].map((_, k) => `${(6 * Math.cos((k * Math.PI) / 8)).toFixed(1)}px ${(6 * Math.sin((k * Math.PI) / 8)).toFixed(1)}px 0 ${TINTA}`)
   .join(', ') + `, 0 10px 0 ${TINTA}`;
-export const Subtitulo: React.FC<{f: number; texto: string; quien: string; color: string; f0: number; f1: number; y: number}> = (
-  {f, texto, quien, color, f0, f1, y}) => {
-  const palabras = texto.split(' ');
-  const pesos = palabras.map((p) => p.length + 2);
+// palabras: [ini, fin] en segundos (opcional). Con ellas cada palabra aparece justo cuando se dice; sin ellas, el
+// tiempo de la frase se reparte por longitud de palabra.
+export const Subtitulo: React.FC<{f: number; texto: string; quien: string; color: string; f0: number; f1: number; y: number;
+  palabras?: [number, number][]}> = ({f, texto, quien, color, f0, f1, y, palabras}) => {
+  const ws = texto.split(' ');
+  const pesos = ws.map((p) => p.length + 2);
   const tot = pesos.reduce((a, b) => a + b, 0);
   let acc = 0;
   const u = (f - f0) / Math.max(1, f1 - f0);
+  const exacto = palabras && palabras.length === ws.length;
   return (
     <div style={{position: 'absolute', top: y, left: 50, right: 50, textAlign: 'center', ...fuente, fontWeight: 900,
       letterSpacing: '0.03em', wordSpacing: '0.08em', fontSize: 58, lineHeight: 1.25, color: '#fff', textShadow: CONTORNO}}>
       <span style={{display: 'inline-block', background: color, color: '#fff', textShadow: 'none', fontSize: 38,
         padding: '2px 18px', borderRadius: 12, border: `5px solid ${TINTA}`, marginBottom: 8}}>{quien.toUpperCase()}</span>
       <br />
-      {palabras.map((p, k) => {
-        const ini = acc / tot; acc += pesos[k];
-        const on = u >= ini;
-        return <span key={k} style={{opacity: on ? 1 : 0, color: on && u < acc / tot + 0.05 ? '#FFE14D' : '#fff'}}>{p} </span>;
+      {ws.map((p, k) => {
+        let on: boolean, activa: boolean, a = 99;
+        if (exacto) {
+          const ini = palabras![k][0] * 30 - 2, fin = palabras![k][1] * 30;
+          on = f >= ini; activa = on && f < Math.max(fin, ini + 5); a = f - ini;
+        } else {
+          const ini = acc / tot; acc += pesos[k];
+          on = u >= ini; activa = on && u < acc / tot + 0.05;
+        }
+        const s = interpolate(a, [0, 3, 6], [0.6, 1.12, 1], cl);
+        return <span key={k} style={{display: 'inline-block', opacity: on ? 1 : 0, transform: `scale(${s})`,
+          color: activa ? '#FFE14D' : '#fff', marginRight: '0.28em'}}>{p}</span>;
       })}
+    </div>
+  );
+};
+
+// Efectos de cómic sobre la cabeza de una mascota. (x, cab) = centro de la cabeza en pantalla; esc = escala de la mascota.
+export const Efecto: React.FC<{tipo: 'gota' | 'vena' | 'estrellas' | 'rayos' | 'signo'; f: number; en: number; x: number; cab: number;
+  esc: number; texto?: string; color?: string}> = ({tipo, f, en, x, cab, esc, texto, color}) => {
+  const a = f - en;
+  const p = pop(f, en);
+  const k = esc / 0.62; // tamaño relativo a la escala base
+  if (tipo === 'gota') {
+    const caida = (a % 40) / 40;
+    return (
+      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+        <g transform={`translate(${x + 120 * k} ${cab - 110 * k + caida * 60 * k}) scale(${p * k})`} opacity={1 - Math.max(0, caida - 0.75) * 4}>
+          <path d="M 0 -48 C 18 -18 30 0 30 16 C 30 34 16 46 0 46 C -16 46 -30 34 -30 16 C -30 0 -18 -18 0 -48 Z"
+            fill={color ?? '#7FD8FF'} stroke={TINTA} strokeWidth={7} />
+          <ellipse cx={-10} cy={12} rx={6} ry={10} fill="#fff" opacity={0.8} />
+        </g>
+      </svg>);
+  }
+  if (tipo === 'vena') {
+    const late = 1 + 0.15 * Math.max(0, Math.sin(a * 0.6));
+    return (
+      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+        <g transform={`translate(${x - 105 * k} ${cab - 150 * k}) scale(${p * late * k}) rotate(-15)`} fill="none" strokeLinecap="round">
+          {[0, 90, 180, 270].map((r) => (
+            <path key={r} d="M 10 -40 Q 8 -14 36 -10" transform={`rotate(${r})`} stroke={TINTA} strokeWidth={22} />))}
+          {[0, 90, 180, 270].map((r) => (
+            <path key={r} d="M 10 -40 Q 8 -14 36 -10" transform={`rotate(${r})`} stroke={color ?? ROJO} strokeWidth={11} />))}
+        </g>
+      </svg>);
+  }
+  if (tipo === 'estrellas') {
+    return (
+      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+        {[0, 1, 2, 3].map((n) => {
+          const ang = a * 0.18 + (n * Math.PI) / 2;
+          const sx = x + Math.cos(ang) * 150 * k, sy = cab - 190 * k + Math.sin(ang) * 40 * k;
+          const delante = Math.sin(ang) > 0;
+          return (
+            <g key={n} transform={`translate(${sx} ${sy}) scale(${p * k * (delante ? 1 : 0.75)}) rotate(${a * 6})`} opacity={delante ? 1 : 0.7}>
+              <path d="M 0 -34 L 10 -10 L 34 -10 L 15 6 L 22 32 L 0 17 L -22 32 L -15 6 L -34 -10 L -10 -10 Z"
+                fill={color ?? '#FFE14D'} stroke={TINTA} strokeWidth={6} strokeLinejoin="round" />
+            </g>);
+        })}
+      </svg>);
+  }
+  if (tipo === 'rayos') {
+    return (
+      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+        {Array.from({length: 7}, (_, n) => {
+          const ang = (-150 + n * 20) * Math.PI / 180;
+          const r0 = 230 * k + 12 * Math.sin(a * 0.9 + n), r1 = r0 + 70 * k * p;
+          return <line key={n} x1={x + Math.cos(ang) * r0} y1={cab + Math.sin(ang) * r0} x2={x + Math.cos(ang) * r1}
+            y2={cab + Math.sin(ang) * r1} stroke={color ?? TINTA} strokeWidth={12} strokeLinecap="round" />;
+        })}
+      </svg>);
+  }
+  // signo: «?», «!», «!?»… flotando sobre la cabeza
+  return (
+    <div style={{position: 'absolute', left: x - 150, width: 300, top: cab - 330 * k + Math.sin(a / 5) * 8, textAlign: 'center',
+      transform: `scale(${p}) rotate(${Math.sin(a / 7) * 8}deg)`, ...fuente, fontWeight: 900, fontSize: 130 * k,
+      color: color ?? '#FFE14D', textShadow: CONTORNO}}>{texto ?? '?'}</div>
+  );
+};
+
+// Imagen de archivo enmarcada que entra girando, con un zoom lento (Ken Burns) y el crédito en el pie.
+export const Cuadro: React.FC<{src: string; credito: string; f: number; en: number; x: number; y: number; ancho: number; alto: number;
+  rot?: number; marco?: 'oro' | 'papel'; titulo?: string}> = ({src, credito, f, en, x, y, ancho, alto, rot = -4, marco = 'oro', titulo}) => {
+  const a = f - en;
+  const s = interpolate(a, [0, 6, 11], [0.2, 1.08, 1], cl);
+  const giro = interpolate(a, [0, 8], [rot - 25, rot], cl) + Math.sin(a / 20) * 1.2;
+  const kb = 1 + a * 0.0012;
+  const borde = marco === 'oro'
+    ? {background: 'linear-gradient(135deg, #F6D365, #B8860B 45%, #FFE9A8 60%, #A0730B)', padding: 18}
+    : {background: '#F4E9D0', padding: 12};
+  return (
+    <div style={{position: 'absolute', left: x - ancho / 2, top: y, width: ancho, transform: `scale(${s}) rotate(${giro}deg)`}}>
+      {titulo && <div style={{...fuente, fontWeight: 900, fontSize: 44, textAlign: 'center', color: '#fff', textShadow: CONTORNO,
+        marginBottom: 10}}>{titulo}</div>}
+      <div style={{...borde, border: `7px solid ${TINTA}`, borderRadius: 10, boxShadow: `12px 12px 0 ${TINTA}`}}>
+        <div style={{width: '100%', height: alto, overflow: 'hidden', border: `4px solid ${TINTA}`}}>
+          <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 20%',
+            transform: `scale(${kb})`, filter: marco === 'papel' ? 'sepia(0.25) contrast(1.05)' : 'none'}} />
+        </div>
+      </div>
+      <div style={{...fuente, fontWeight: 800, fontSize: 21, color: '#fff', background: '#1B1530cc', borderRadius: 8,
+        padding: '3px 10px', marginTop: 8, textAlign: 'center'}}>{credito}</div>
     </div>
   );
 };
