@@ -238,3 +238,16 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
 - Rótulos de referencia de escala («10 PISOS») chocan con los subtítulos: mejor que el dibujo se explique solo y la
   frase lo diga.
 - El mismo volcancito en la frase 1 y en la 12 hace que el bucle se note.
+
+## Short 06 · Melaza de Boston (dic-2026)
+
+- **Mascotas desde la frase 1**: el motor hace entrar a cada mascota justo antes de su primera frase; si una no habla
+  hasta tarde (Topo en el 05), no aparece en el arranque. Poner `reparto.<mascota>.aparece: "1"` para Chispa y Topo;
+  Bit puede seguir entrando en su «Bip. Ya pasó» como gag.
+- Piezas nuevas reutilizables: mundo `northend` (calle de 1919 con tren elevado), `tanque` con `fases` (0 entero ·
+  1 marrón con goteras · 2 remaches · 3 reventado), `ola` (frente que avanza de `de_x` a `a_x`, `espesa`, `delante`),
+  `elevado` que se dobla (`dobla`), `termometro`, `bomba` tachable (`tacha`), partículas `melaza`.
+- Rótulo bajo un `contador`: el contador ocupa hasta y ≈ 620 con su etiqueta; un rótulo extra va en y ≈ 720 (en 560
+  pisaba «PERSONAS MURIERON» y en 800 rozaba los subtítulos).
+- Tono con víctimas reales: frases 8-9 sin gags, banda negra + cámara lenta en la cifra de muertos.
+- Producción interrumpida a mitad: guardar el trabajo parcial con commit (tsc limpio) para que otra sesión lo retome.
