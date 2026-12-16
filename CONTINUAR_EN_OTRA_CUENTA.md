@@ -20,8 +20,12 @@ Lo que vive en git viaja solo (código, guiones, `ESTADO.md`, lecciones). Lo que
 ## Listón de calidad (no bajar de aquí)
 - Referencias: **Short 04** (emús), **Short 05 v2** (volcán) y **Short 07** (rayo). Lecciones en
   `.claude/skills/short-animado-pro/references/lecciones.md`.
-- **Apertura en frío**: el suceso en el fotograma 0, entendible sin sonido; estudio y portal en la frase 2.
+- **Estructura fija** (como los Shorts 01-04): empieza en el **estudio de fondo de color** → portal → la historia →
+  portal de vuelta al estudio. Nunca empezar en el lugar de la historia (es incongruente).
+- **Gancho**: el suceso **irrumpe en el estudio** desde el fotograma 0 (un rayo cae en el estudio sobre Topo, un
+  hipopótamo entra intentando comérselos…), entendible sin sonido, con cifra grande.
 - Las tres mascotas desde la frase 1; nada de mascotas en fila mirando (> 3 s); gags físicos sobre Topo;
   persecución/carrera; primeros planos; cifras grandes con golpe; cierre en bucle con «¡CORRE!».
 - Auditoría: ≤ 60 s, −14 ± 1,5 LUFS, pico ≤ −1 dBTP, ningún hueco sin cambio fuerte > 3,5 s.
+- **No subir nada a YouTube sin permiso explícito del usuario para ese vídeo concreto.**
 - Datos verificados con fuente primaria (skill `fact-check-datos`); revisión humana registrada antes de publicar.

@@ -20,7 +20,7 @@ repetitivo y el usuario revisa, decide y sube. NO convertir esto en generación 
 
 1. No publicar contenido sin un paso de edición humana documentado (`compliance.HumanReviewLog`).
 2. No commitear `.env`, `client_secret.json`, `token.json` ni binarios pesados. No pegar API keys en chat.
-3. No subir audio/video a servicios públicos sin autorización explícita.
+3. No subir audio/video a servicios públicos (YouTube incluido) sin autorización explícita del usuario para ese vídeo.
 4. No tocar la rama `main`. Trabajar sobre `claude/setup-dev-environment-Qa16G` u otra rama de feature.
 5. No apelar desmonetizaciones de forma automatizada.
 6. **No incluir datos/estadísticas en guiones sin verificar contra fuente primaria** (skill `fact-check-datos`).
