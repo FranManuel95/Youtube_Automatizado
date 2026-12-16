@@ -119,3 +119,14 @@ Parametrizadas: `MapaEEUU` (lon, lat, estado, rotulo), `CorteCalendario` (mes, d
 - **Rive** (`@remotion/rive`, `RemotionRiveCanvas`): instalado; falta un `.riv` (se crean/remezclan en rive.app).
 - Demo de todo junto: composición `KitDemo` (`src/demo/`).
 
+## Mascota animada por código (`short/Muneco.tsx`) — preferida para personajes con dinamismo
+
+Estilo cartoon «rubber hose»: brazos/piernas son tubos curvos (no se cortan), squash & stretch, anticipación y rebote,
+ojos con mirada y parpadeo, cejas, boca por la voz (picos de la envolvente). Diseños en `DISENOS`: `chispa` (gota azul
+con antena), `topo` (pera gris-violeta, casco y gafas), `bit` (robot naranja con pantalla). Nuevo diseño = colores y
+accesorios (`forma` gota|pera|robot, `gafas`, `casco`, `antena`, `orejas`, `nariz`, `mejillas`, `dientes`).
+Props: `diseno`, `acciones [{f, accion, mira?}]`, `envolvente`, `desde`, `x`, `y` (pies), `escala`, `espejo`, `id` (único).
+Acciones: reposo, entra (cae del cielo y aplasta), saluda, senala, presenta, levanta, piensa, sorpresa (saltito),
+salta (celebra en bucle), corre (ciclo de carrera), sale (arranca corriendo). Con escala 1.2 en x≈490 la mano que señala
+cabe en 1080. Demo con fondo de rayos y golpes de cámara: composición `Casting` (`src/demo/Casting.tsx`).
+
