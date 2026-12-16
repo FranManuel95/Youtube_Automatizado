@@ -1,0 +1,11 @@
+{
+ "madriguera": {
+  "prompt": "cozy underground laboratory inside a burrow, earthy tunnel walls with roots, wooden shelves with books and glass flasks, a chalkboard with planet drawings, hanging lamp, flat 2D cartoon background illustration, thick clean dark outlines, flat colors, soft cel shading, warm lighting, no characters, no people, no text",
+  "semilla": 5,
+  "ancho": 768,
+  "alto": 1344,
+  "modelo": "stabilityai/stable-diffusion-xl-base-1.0 + ByteDance/SDXL-Lightning/sdxl_lightning_4step_lora.safetensors (4 pasos, guidance 0)",
+  "fecha": "2026-12-16T00:14:03",
+  "sha256": "efbaae2c1bf2089bb30ca2518cfe6eed6d1e68041dcdf0744ac597f4f0f5a6ea"
+ }
+}

@@ -32,7 +32,7 @@ export const ShortEscenas: React.FC<PropsShortEscenas> = ({lt, palabras, guion, 
     const sig = guion.escenas[k + 1];
     const a = Math.min(durationInFrames, e.a ? F(e.a) : sig ? F(sig.de) : durationInFrames);
     const dur = Math.max(1, a - de);
-    const props: Record<string, unknown> = {dur};
+    const props: Record<string, unknown> = {dur, desde: de}; // desde: fotograma global de inicio (boca con la voz)
     Object.entries(e.props ?? {}).forEach(([clave, v]) => {
       if (esAncla(v)) props[clave] = F(v) - de; // anclas → fotograma local de la escena
       else if (typeof v === 'string' && v.startsWith('@')) props[clave] = guion.datos?.[v.slice(1)]; // referencia a datos

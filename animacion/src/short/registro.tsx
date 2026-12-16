@@ -9,10 +9,11 @@ import {CorteAltura, CorteFuga, CorteRecrecido, CorteRoca, GanchoPresa} from './
 import {CorteBalanza, CorteCita, CortePortapapeles, CorteRotura, MoralejaPresa} from './presa/Desenlace';
 import {MapaValle} from './presa/MapaValle';
 import {Valle3D} from './presa/Valle3D';
+import {Presentador} from './Presentador';
 
 export const REGISTRO: Record<string, React.FC<any>> = {
   // genéricas
-  MapaEEUU, FotoArchivo, CorteCalendario, CorteFirma, CorteMoraleja, OlaFinal,
+  MapaEEUU, FotoArchivo, Presentador, CorteCalendario, CorteFirma, CorteMoraleja, OlaFinal,
   // Short 01 (melaza)
   CorteInfo, CorteConstruccion, CorteGoteo, CorteRemaches, CorteFrio, CorteBomba, CorteJuicio,
   // Short 02 (St. Francis)

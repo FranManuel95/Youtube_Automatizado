@@ -132,3 +132,8 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
   el agua solo donde el terreno queda bajo «lecho + calado» (si no, es una mancha que ignora el valle); cámara baja en
   el cañón que sube hacia el mar. Sin GPU va bien con `--gl=swangle` (render completo 4 min 40 s, igual que sin 3D).
   `relieve.bin` e `inundacion.png` no van a git: se regeneran con el script.
+- **Generador local (SDXL + Lightning, CPU)**: ~30-40 s por imagen, 0 €. Cargar en bfloat16 con `torch_dtype`
+  (en diffusers 0.35 `dtype=` se ignora y carga float32 → sin memoria). Ignora «no props / fondo blanco» a menudo:
+  elegir semilla y limpiar al recortar. No sirve para mapas ni datos (inventa continentes).
+- **Marioneta desde una imagen**: borrar la boca original con un degradado de piel (el inpaint de OpenCV arrastra
+  líneas de tinta) y dibujar la boca en SVG; la cabeza separa bien rotando ±3° si el cuerpo conserva una franja de solape.

@@ -15,6 +15,20 @@ import ltShort02 from '../public/short-02/linea_tiempo.json';
 import palabrasShort02 from '../public/short-02/palabras.json';
 import escenasShort02 from '../public/short-02/escenas.json';
 import valleShort02 from '../public/short-02/valle.json';
+import {Audio, staticFile} from 'remotion';
+import {Presentador} from './short/Presentador';
+import type {Rig} from './short/Marioneta';
+import rigTopo from '../public/personajes/topo/rig.json';
+import envPrueba from '../public/prueba-topo/envolvente.json';
+
+// Prueba de la marioneta: el topo «dice» los primeros 7 s de la voz del Short 02 sobre un fondo generado
+const PruebaTopo: React.FC = () => (
+  <>
+    <Presentador dur={210} envolvente={envPrueba as number[]} rig={rigTopo as unknown as Rig} dir="personajes/topo"
+      fondo={{src: 'prueba-topo/gen/madriguera.png', ancho: 768, alto: 1344}} lado="centro" />
+    <Audio src={staticFile('short-02/voz.wav')} />
+  </>
+);
 
 const lt = lt01 as unknown as LineaTiempo;
 const ltS1 = ltShort01 as unknown as LineaTiempoShort;
@@ -65,5 +79,6 @@ export const Root: React.FC = () => (
         </div>
       )}
     />
+    <Composition id="PruebaTopo" component={PruebaTopo} durationInFrames={210} fps={30} width={1080} height={1920} />
   </>
 );

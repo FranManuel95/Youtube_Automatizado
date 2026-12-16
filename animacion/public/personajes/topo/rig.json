@@ -1,0 +1,105 @@
+{
+ "nombre": "Profesor Topo",
+ "origen": {
+  "modelo": "SDXL base 1.0 + SDXL-Lightning 4 pasos",
+  "semilla": 27,
+  "prompt": "an elderly professor mole character with small round spectacles, a dark miner helmet with a lamp, white shirt, red tie, tweed vest and dark blue jacket, chubby, big pink nose, kind curious smile, full body, standing straight in a neutral A-pose, arms slightly away from the body, front view, thick clean dark outlines, flat colors, soft cel shading, simple readable shapes, isolated on pure plain white background, no props, 2D vector character design, animation model sheet"
+ },
+ "lienzo": [
+  1024,
+  1024
+ ],
+ "borrar": [
+  {
+   "caja": [
+    790,
+    340,
+    895,
+    472
+   ],
+   "nota": "bombilla flotante"
+  }
+ ],
+ "suelo_y": 893,
+ "corte_cabeza": [
+  [
+   0,
+   0
+  ],
+  [
+   1024,
+   0
+  ],
+  [
+   1024,
+   262
+  ],
+  [
+   690,
+   262
+  ],
+  [
+   662,
+   300
+  ],
+  [
+   600,
+   343
+  ],
+  [
+   512,
+   353
+  ],
+  [
+   424,
+   343
+  ],
+  [
+   362,
+   300
+  ],
+  [
+   334,
+   262
+  ],
+  [
+   0,
+   262
+  ]
+ ],
+ "solape": 16,
+ "pivote_cabeza": [
+  512,
+  340
+ ],
+ "boca": {
+  "elipse": [
+   518,
+   283,
+   44,
+   29
+  ],
+  "centro": [
+   516,
+   256
+  ],
+  "ancho": 76
+ },
+ "ojos": [
+  {
+   "c": [
+    468,
+    168
+   ],
+   "r": 19
+  },
+  {
+   "c": [
+    560,
+    168
+   ],
+   "r": 19
+  }
+ ],
+ "piel": "#EAC9B4"
+}

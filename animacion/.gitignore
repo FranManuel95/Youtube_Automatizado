@@ -12,3 +12,6 @@ public/short-01/archivo/
 public/short-02/*.png
 public/short-02/archivo/
 public/short-02/relieve.bin
+public/personajes/*/cuerpo.png
+public/personajes/*/cabeza.png
+public/*/gen/*.png

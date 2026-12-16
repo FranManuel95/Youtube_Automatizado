@@ -77,3 +77,13 @@ Ordenadas por impacto estimado / esfuerzo. Marcar con fecha al implementarla.
 
 Parametrizadas: `MapaEEUU` (lon, lat, estado, rotulo), `CorteCalendario` (mes, dia, anio…), `CorteFirma`
 (plano tanque/presa, sello, fondo), `CorteMoraleja` (cifra, etiqueta, sello, objeto), `OlaFinal` (colores).
+
+## Personajes y fondos generados (dic-2026)
+
+- **Presentador** (`short/Presentador.tsx`): fondo ilustrado con deriva + marioneta hablando.
+  Props: `rig` (`@topo` → `public/personajes/topo/rig.json`), `dir`, `envolvente` (`@env`), `fondo {src, ancho, alto, zoom?, x?}`,
+  `lado` izquierda|derecha|centro, `altura` (px de la figura), `pose` habla|reposo|asombro|duda, `entra`, `rotulo`.
+  ShortEscenas pasa `desde` (fotograma global) para sincronizar la boca.
+- **Marioneta** (`short/Marioneta.tsx`): capas cuerpo/cabeza de `herramientas/marioneta.py` + boca y párpados en SVG.
+- Flujo: `generar_imagen.py` (diseño y fondos, registro de prompts) → `marioneta.py DIR` (capas) →
+  `envolvente.py voz.wav env.json` (boca) → escena `Presentador`. Prueba: composición `PruebaTopo`.

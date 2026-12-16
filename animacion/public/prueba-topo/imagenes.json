@@ -1,0 +1,7 @@
+{
+ "estilo_imagenes": "flat 2D cartoon background illustration, thick clean dark outlines, flat colors, soft cel shading, warm lighting, no characters, no people, no text",
+ "imagenes": [
+  {"nombre": "madriguera", "semilla": 5, "ancho": 768, "alto": 1344,
+   "prompt": "cozy underground laboratory inside a burrow, earthy tunnel walls with roots, wooden shelves with books and glass flasks, a chalkboard with planet drawings, hanging lamp"}
+ ]
+}
