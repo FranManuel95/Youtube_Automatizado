@@ -10,7 +10,7 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 - **Canal creado** (dic-2026): «Bip, Ya Pasó» · https://www.youtube.com/channel/UCL5598Kg1yVfNBPoufQJrPQ
   (identificador recomendado `@BipYaPaso`, sin tilde). Branding en `output/canal/` (no en git; regenerar con
   `node animacion/herramientas/marca_canal.mjs`). No creado para niños; subidas en Privado por defecto.
-- Shorts 01-06 producidos. **04, 05 y 06 subidos en PRIVADO por API** (04 `yCTIZS-sh9Q`, 05 `Lf2cN8Kx1Lc`, 06 `zNkkTwdpuIs`;
+- Shorts 01-06 producidos. **04, 05 y 06 subidos en PRIVADO por API** (04 `yCTIZS-sh9Q`, 05 v2 `KMjz4Pb4HjM` (borrar la v1 `Lf2cN8Kx1Lc`), 06 `zNkkTwdpuIs`;
   paquetes en `episodios/short-0X-*/publicacion.md`); pendientes de tu revisión antes de hacerlos públicos. Referencias: **Short 03** (diálogo de mascotas) y **Short 04** (modo cine: viajes,
   decorados, persecuciones) → `episodios/short-0X-*/` y `animacion/public/short-0X/episodio.json`.
 - Subida: `yt-auto publish upload VIDEO --episodio short-0X-…` (siempre privado, contenido sintético marcado). En la nube:
