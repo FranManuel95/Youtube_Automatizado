@@ -1,0 +1,89 @@
+{
+ "duracion": 57.338,
+ "frases": [
+  {
+   "i": 0,
+   "texto": "Por la mañana, el ingeniero dijo que la presa era segura.",
+   "inicio": 0.4,
+   "fin": 3.872
+  },
+  {
+   "i": 1,
+   "texto": "Esa noche, mató a más de cuatrocientas personas.",
+   "inicio": 4.122,
+   "fin": 6.866
+  },
+  {
+   "i": 2,
+   "texto": "California, mil novecientos veintiocho. Una presa de sesenta metros guarda el agua de Los Ángeles.",
+   "inicio": 7.216,
+   "fin": 12.981
+  },
+  {
+   "i": 3,
+   "texto": "La habían hecho más alta a mitad de obra… sin ensanchar la base.",
+   "inicio": 13.281,
+   "fin": 16.507
+  },
+  {
+   "i": 4,
+   "texto": "Y estaba apoyada sobre una roca que el agua deshacía.",
+   "inicio": 16.807,
+   "fin": 19.84
+  },
+  {
+   "i": 5,
+   "texto": "Doce de marzo. El vigilante avisa: hay fugas de agua con barro.",
+   "inicio": 20.19,
+   "fin": 24.062
+  },
+  {
+   "i": 6,
+   "texto": "El ingeniero jefe, Mulholland, la inspecciona, y la declara segura.",
+   "inicio": 24.362,
+   "fin": 28.742
+  },
+  {
+   "i": 7,
+   "texto": "Tres minutos antes de medianoche, revienta.",
+   "inicio": 29.092,
+   "fin": 31.934
+  },
+  {
+   "i": 8,
+   "texto": "Una ola de veinte metros arrasa el valle hasta el mar.",
+   "inicio": 32.234,
+   "fin": 35.054
+  },
+  {
+   "i": 9,
+   "texto": "Los primeros en morir, probablemente, el vigilante y su familia.",
+   "inicio": 35.354,
+   "fin": 39.369
+  },
+  {
+   "i": 10,
+   "texto": "Mulholland lo asumió: si hubo un error humano, el humano fui yo.",
+   "inicio": 39.669,
+   "fin": 44.222
+  },
+  {
+   "i": 11,
+   "texto": "Y el jurado concluyó: una gran presa no puede depender de un solo hombre.",
+   "inicio": 44.522,
+   "fin": 48.676
+  },
+  {
+   "i": 12,
+   "texto": "Al año siguiente, California empezó a revisar sus presas por ley.",
+   "inicio": 48.976,
+   "fin": 52.846
+  },
+  {
+   "i": 13,
+   "texto": "Más de cuatrocientas vidas. Por fiarse de un solo hombre.",
+   "inicio": 53.546,
+   "fin": 57.038
+  }
+ ]
+}

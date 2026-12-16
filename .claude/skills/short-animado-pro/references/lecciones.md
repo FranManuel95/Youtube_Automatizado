@@ -1,0 +1,220 @@
+# Lecciones aprendidas
+
+Formato: **fecha · episodio/versión** — lo que dijo el usuario (literal, si lo
+hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promueven
+(ver SKILL.md, "Bucle de mejora").
+
+## Narrativa
+
+- **2026-12 · short-01 v2** — *"lo de los tornillos, que lo pintaron de marrón
+  porque goteaba, eso iría antes que cuando estalla, ¿no?"* → la causa iba
+  como epílogo y el espectador no la conectaba con la tragedia → **orden
+  causal: el defecto antes del fallo** → SKILL.md "Estructura narrativa".
+
+- **2026-12 · short-01 v3** — *"el final queda muy cutre, no cuenta nada"* →
+  el cierre solo describía el presente ("hay un parque") sin consecuencia ni
+  sentido; el desenlace más fuerte (excusa → juicio → cambio de normas) estaba
+  verificado en el piloto y se había quedado fuera por recortar → **el cierre
+  responde "¿y qué?": consecuencia o lección + vuelta al gancho para el
+  bucle**. Antes de recortar un guion largo, comprobar que no se pierde el
+  remate → SKILL.md "Estructura narrativa", rúbrica #11.
+
+- **2026-12 · short-01 v7** — *"no me acaba de gustar el final, lo de la placa
+  de la ola que no era de agua"* → repetir literalmente la frase del gancho
+  para forzar el bucle suena a truco y diluye el remate tras la consecuencia →
+  **última frase = moraleja rotunda y corta (cifra + causa); el bucle se hace
+  con la imagen** (vuelve el «21» del gancho con el mismo estilo y la ola
+  barre a la pantalla inicial). Dejar 0,7 s de silencio antes de la moraleja y
+  ≥ 1 s de cola tras ella para que el último sello se lea.
+
+## Dinamismo
+
+- **2026-12 · short-01 v2** — *"me gustaría que hubiera más escenas o cosas
+  más dinámicas"* → 45 s de un único mapa con cámara lenta; el auditor da 0
+  cortes fuertes → **cambio fuerte cada ≤ 5 s y animar cada verbo de acción**
+  → SKILL.md "Densidad visual", rúbrica #4, `auditar_short.py`.
+  Resultado v3: *"Mucho mejor, la verdad."*
+- **2026-12 · short-01 v3 (auditor)** — tras el estallido quedan 19,9 s sin
+  cambio fuerte (solo mapa) → pendiente: un corte en el "giro" (víctimas
+  atrapadas / rescate) y otro en el cierre (placa) → próximo episodio.
+
+## Visual
+
+- **short-01 v5** — el gancho arrancaba con una ilustración estática y fundidos
+  (12 s sin cambio fuerte) → **gancho cinético**: algo grande en pantalla desde el
+  fotograma 0, la cifra golpea exactamente con su palabra (tiempos de
+  `palabras.json`) y el giro ("no era de agua") tiene su propio corte.
+- **short-01 v5** — un desenfoque de movimiento aplicado a toda la escena emborronaba
+  también el rótulo → la estela solo en la capa que se mueve, nunca en los textos.
+- **short-01 v5** — los subtítulos invadían la columna de botones de Shorts → zona
+  segura fija (`ZONA_SUBS`) y guía roja en los stills de revisión.
+
+- **short-01 v1** — en los stills, las palabras de los subtítulos se pegaban
+  ("MILNOVECIENTOS") → `display:inline-block`, `gap 10px 34px`, padding.
+- **short-01 v1** — la melaza tapaba el tanque cuando la voz hablaba de él →
+  el elemento del que habla la voz debe verse siempre (bajar opacidad de lo
+  que lo tape).
+- **short-01 v1** — el parallax 2.5D enseñaba el borde reflejado al final →
+  zoom base ≥ 1,10 en `parallax.py`.
+- **short-01** — la ilustración de prueba tenía dos tanques (había uno) →
+  revisar las imágenes IA contra los hechos, no solo la estética.
+- **short-01 v3** — un tanque gris en el mapa contradecía "lo pintaron de
+  marrón" → el color de un objeto debe ser coherente con lo narrado.
+
+- **short-01 v6** — las fotos reales de 1919 (dominio público) colocadas en la
+  palabra exacta («arrasó», «vías», «atrapó») con flash de magnesio pasan de 14 a 22
+  cortes fuertes y dan autoridad real → **material de archivo en el clímax y en las
+  consecuencias; el dibujo, para explicar lo que no se fotografió** (el interior del
+  tanque, el juicio). Comprobar la licencia en la página de cada archivo de
+  Commons: la portada del Globe era CC BY, no dominio público.
+- **Entorno** — Commons limita las peticiones (429) a clientes anónimos: reintentar con
+  espera y pedir miniaturas (`/thumb/…/1920px-…`) si falla el original.
+
+## Audio
+
+- **2026-12 · short-01 v8 (bloque F)** — el clímax sonaba "plano" aunque el
+  golpe era fuerte → **la tensión se construye con contraste, no con volumen**:
+  riser (ruido con filtro que se abre + tono ascendente) durante los remaches,
+  **0,35-0,4 s de silencio digital total** (música y efectos a cero; la voz ya
+  calla) y en la rotura golpe + caída de sub-grave 60→30 Hz (+16 dB bajo 60 Hz
+  frente al fondo). Reverb por escena con máscara suave: seca en los cortes de
+  papel, amplia en el mapa. Ojo: el sub-grave sube el pico real tras el AAC
+  (-0,5 dBTP con limitador 0.75) → limitador final a 0.66 (-3,3 dBTP, -15 LUFS).
+
+- **short-01 v1** — `loudnorm` de una pasada dejó -16,8 LUFS → medir con
+  `ebur128` y aplicar ganancia + limitador (`mezclar_short.sh`).
+- **short-01 v3 (auditor)** — pico real de +0,2 dBTP tras codificar en AAC con
+  el limitador a 0,89 → limitador a 0,75 → -14,4 LUFS / -2,2 dBTP.
+- **short-01 v4** — Chatterbox avisó de "forcing EOS" (posible final
+  cortado) y no había forma de comprobarlo → `verificar_voz.py` transcribe cada
+  frase con faster-whisper y la compara con el guion. Señaló "Coteaba" y "días"
+  (por "Goteaba" y "vías") en frases ya aprobadas: pendiente de oído humano.
+- **short-01 v4** — un contador de años llegaba a "1 año" cuando la voz decía
+  "cinco" → los números animados deben alcanzar su valor en la palabra que
+  los dice, no al final de la frase.
+- **short-01 v5** — regenerar con otra semilla las frases que Whisper entendía mal
+  ("Coteaba", "días") las dejó correctas (13/13 en `verificar_voz.py`). Regla: si
+  Whisper falla una palabra, probar otra toma antes de molestar al usuario.
+- **short-01 v5** — 65 s → 59,9 s sin quitar contenido: pausas 0,45 → 0,3 s,
+  `--tempo 1.04` y una frase compactada; la cola final se acorta porque la última
+  pausa ya está en la línea de tiempo.
+- Claude no puede escuchar: todo juicio de timbre, ritmo o naturalidad de la
+  voz lo da el usuario. Generar solo las frases nuevas (caché de
+  `voz_frases.py`) para que el usuario solo tenga que volver a escuchar esas.
+
+## Entorno
+
+- HF Xet bloqueado → `HF_HUB_DISABLE_XET=1` para descargar modelos.
+- Overpass API se cae a través del proxy → usar la API oficial de OSM
+  (`api.openstreetmap.org/api/0.6/map?bbox=…`).
+- Créditos de Higgsfield agotados y el usuario rechazó Kaggle y ElevenLabs:
+  no volver a pedirlos; las imágenes siguen siendo el eslabón débil.
+
+## Short 02 · St. Francis v1 (plantilla escenas.json)
+
+- **Plantilla**: un episodio nuevo = `public/short-NN/escenas.json` + escenas nuevas en `src/short/registro.tsx`.
+  Las anclas (`{"f": frase, "p": "regex", "fin", "s", "k"}`) se resuelven igual en TS (`short/anclas.ts`) y en
+  Python (`herramientas/anclas.py`); `sonido_escenas.py` lee el mismo JSON → imagen y sonido no se desincronizan.
+  Whoosh + papel en cada «hoja» y flash en cada foto se añaden solos.
+- **Voz**: Chatterbox deja 1-2 s de «basura» a −20/−30 dB al final de algunas frases → `recortar_colas.py`
+  (Whisper + corte a 0,15 s de la última palabra). `--compactar 0.6` quita silencios internos largos.
+  El verificador normaliza cifras con num2words (400/1928/60 ya no dan falsos avisos).
+- **Mapas sin Overpass**: si overpass-api.de corta la conexión, la API oficial de OSM basta:
+  `node/{id}/ways` permite seguir un cauce aguas abajo y una costa way a way; bbox diminutos para pueblos.
+  Mapa vectorial en SVG (`presa/MapaValle.tsx`) en vez de PNG: nítido a cualquier zoom, etiquetas en pantalla.
+- **Auditor y hojas de papel**: una hoja crema que entra sobre fondo crema NO cuenta como «cambio fuerte»
+  (scene < 0,22) aunque el ojo sí lo vea. Alternar fondos (noche, azul) en tramos largos de cortes lo resuelve:
+  el hueco pasó de 18,4 s a 13,0 s. Pendiente: el tramo 7-20 s (mapa → altura → recrecido → roca), todo papel.
+- **Foto vertical**: buscar fotos en álbumes escaneados (Rijksmuseum CC0): una copia vertical recortada llena el 9:16
+  sin perder nada.
+- **Plano 3D del valle (`Valle3D`, @remotion/three)**: relieve real (Terrain Tiles/USGS, `herramientas/relieve_valle.py`)
+  en estilo grabado por shader (papel + sombreado + curvas de nivel). Claves: suavizar el MDT 1 pasada (más = dunas);
+  el agua solo donde el terreno queda bajo «lecho + calado» (si no, es una mancha que ignora el valle); cámara baja en
+  el cañón que sube hacia el mar. Sin GPU va bien con `--gl=swangle` (render completo 4 min 40 s, igual que sin 3D).
+  `relieve.bin` e `inundacion.png` no van a git: se regeneran con el script.
+- **Generador local (SDXL + Lightning, CPU)**: ~30-40 s por imagen, 0 €. Cargar en bfloat16 con `torch_dtype`
+  (en diffusers 0.35 `dtype=` se ignora y carga float32 → sin memoria). Ignora «no props / fondo blanco» a menudo:
+  elegir semilla y limpiar al recortar. No sirve para mapas ni datos (inventa continentes).
+- **Marioneta desde una imagen**: borrar la boca original con un degradado de piel (el inpaint de OpenCV arrastra
+  líneas de tinta) y dibujar la boca en SVG; la cabeza separa bien rotando ±3° si el cuerpo conserva una franja de solape.
+- **Personaje en poses (no marioneta)**: recortar el diseño y girar brazos queda «a negasto» (rechazado). Funciona
+  generar cada pose entera con ControlNet OpenPose (xinsir, CN 1.0) + IP-Adapter Plus (0.55) y **la misma semilla y
+  prompt base** para todas: con semilla 7 la ropa no cambia; con otra semilla (3) la chaqueta cambiaba de color.
+  SDXL no dibuja un índice señalando (pone un objeto en la mano): evitar «señalar», usar «presenta» (palma abierta).
+  «Reposo» con el brazo colgando sacaba dos bastones: mano sobre la barriga lo arregla. Memoria: codificadores en un
+  proceso y UNet+ControlNet en otro (juntos no caben en 14 GB). Bocas: inpaint solo de la boca a 2x sobre recorte de la
+  cara y pegado con máscara suave → fuera de la boca píxeles idénticos (sin parpadeo). Boca por picos de la voz, no por
+  umbral fijo: con umbral se quedaba abierta medio segundo seguido.
+- **Personaje: vectorial por piezas > imagen de IA**. El topo de SDXL (marioneta o poses) se rechazó: manos cortadas,
+  poses rígidas, cara que cambia. Open Peeps (vectorial, CC0) cambia de pose y de cara sin cortes. Ojo al encuadre:
+  `react-peeps` encuadra un busto (viewBox 850x1200); para cuerpo entero usar ~1460x2760 o la mano que señala se sale.
+- **Remotion 4.0.539 → 4.0.550** (para Elements): Short 02 renderiza igual (comprobado con hoja de contactos).
+
+
+## Short 03 · diez días (dic-2026) — primer episodio con las tres mascotas
+
+- **Diálogo multipersonaje**: una frase por línea en `frases.json` (`[pausa, personaje, texto]`), una llamada
+  ElevenLabs por frase con la voz guardada (`voces_mascotas.json`), `eleven_v3`, 1 toma. ~0,5 créditos/carácter.
+- **Bajar de 60 s sin recortar guion**: quitar silencios de cada frase, solapes negativos (-0,1 s) donde un
+  personaje interrumpe (queda más cómico) y `atempo=1.07`. 65,4 s → 59,9 s.
+- **Boca por personaje**: una envolvente por mascota (solo sus frases) → nadie mueve la boca cuando habla otro.
+- **Quién habla**: el que habla crece (+0,08 de escala con muelle) y el fondo cambia al color de su turno:
+  cambio fuerte de plano en cada turno sin cortar la escena.
+- Subtítulos con `-webkit-text-stroke` gordo empastan las letras: usar contorno con `textShadow` (16 direcciones).
+- Transcribir con faster-whisper: PyAV falla al abrir mp3 → decodificar con ffmpeg a wav 16 kHz y pasar numpy.
+
+## Short 03 v2 · «más top» (dic-2026) — actuación, gags, cámara, palabra a palabra, archivo
+
+- **Actuación de voz**: etiquetas de eleven_v3 al inicio de 6 frases (`[clears throat]`, `[scoffs]`, `[proudly]`,
+  `[laughing]`, `[yawns]`, `[gasps]`): 146 créditos. La risa y el bostezo suenan de verdad, pero suman ~2,4 s →
+  hubo que apretar pausas (Chispa se ríe *encima* de Topo: solape −0,4 s) y subir a `--tempo 1.09`. 62,4 s → 59,6 s.
+- **Subtítulo palabra a palabra**: `armar_dialogo.py` pasa cada frase recortada por faster-whisper (`small`) y alinea con
+  el texto del guion (`alinear_palabras.py`). Cada palabra entra con un pequeño «pop» justo cuando se dice.
+  La API de ElevenLabs también devuelve tiempos por palabra (`words`), pero sin el recorte/tempo aplicados.
+- **Cámara**: primeros planos con corte en gancho y remates; la cara se encuadra en el tercio bajo (`cab − 330/zoom`)
+  para no quedar debajo del subtítulo. El grafismo va en capa fija (no se acerca) y los efectos en el mundo.
+- **Gags físicos**: el empujón (frase 4) y el sello «MITO» que deja a Topo con ojos en espiral y estrellas (frase 12)
+  son lo que más «cartoon» se siente. Cada gag = acción + efecto + sonido.
+- **Archivo real**: 3 obras de Wikimedia (Pulzone, Juan de la Miseria, Hogarth) con crédito en pantalla. Commons limita
+  descargas: miniaturas 1280px, 1 cada 20-60 s, reintentos con espera; el original de la bula daba 429 y la miniatura 400.
+
+## Short 03 v3 · nivel 2 y 3 (dic-2026) — boca, escenarios, sonido real, inglés, retención
+
+- **Visemas**: una forma de boca por letra (A/E/I/O/U/M/F) vende más el diálogo que la boca por volumen, sobre todo en
+  primeros planos. Coste cero: sale de los tiempos por palabra que ya calculamos.
+- **Expresiones nuevas** `enfada` (Bit corrigiendo) y `triste` (Topo tras el «MITO») dan el contrapunto emocional
+  que faltaba entre gag y gag.
+- **Escenarios** de silueta al 15 % de opacidad: sitúan cada bloque (Ávila, Roma, pueblo inglés) sin competir con el
+  grafismo. Uno por bloque del relato.
+- **Sonido ElevenLabs** (gallo, campanas, multitud, ronquido + música de 60 s ≈ 470 créditos): mucho más rico que el
+  sintetizado; mantener la automatización (hueco antes del golpe fuerte) y volumen de música ≈ 0,3 bajo la voz.
+- **Auditor**: los zooms con muelle no cuentan como «cambio fuerte»; en frases largas hay que volver al plano general
+  con `corte`. Al arreglar un hueco puede aparecer otro (v3: 37,9 s arreglado → apareció 6,4 s en la frase de Topo).
+- **Inglés**: el mismo guion dura ~8 % más; tempo 1,14 y pausas mínimas para quedarse en 60 s. Las marcas `N+k`
+  se escalan por la duración de cada frase y se fijan a mano las ligadas a una palabra. Los rótulos ingleses son más
+  largos: revisar solapes en la hoja de contactos.
+- **Retención**: `retencion_episodio.py` liga cada caída a frase, plano, actuación y elementos. Pendiente de datos
+  reales tras publicar.
+
+## Short 04 · Guerra de los Emús (dic-2026) — modo cine
+
+- Formato «viajan dentro»: las mascotas caen en 1932 por un portal, disfrazadas. Piezas nuevas en `src/mascotas/cine.tsx`
+  (decorado con parallax, emús/bandadas, portal, camión, ametralladora, onomatopeyas, partículas, bandas, cartela) y trajes
+  en `Muneco.tsx`. Documentado en `mascotas.md` § «Modo cine».
+- Dejar pausas sin diálogo (portal 0,9 s, persecución 0,45 s) **antes** de sintetizar: con tempo 1.12 la voz terminó a 58,3 s.
+- Fallos vistos en la hoja de contactos y corregidos: onomatopeyas descentradas (contenedor sin ancho → `width: 0`),
+  cartela demasiado ancha, emú jefe con la cabeza agachada picoteando (el jefe no picotea), bandada que llegaba tarde al plano,
+  emú del gancho demasiado rápido (movimiento con muelle → bandada lineal de 1).
+- Coste ElevenLabs del episodio ≈ 975 créditos (voces 483, efectos 41, música 450).
+- Coste: la música ElevenLabs (450) era casi la mitad del episodio → el usuario eligió **música sintetizada gratis**
+  (`musica_sintetica.py`, secciones por estilo y nivel). El Short 04 final ya usa esta música. Objetivo: ~500 créditos por
+  episodio (solo voces + efectos nuevos).
+- Para imitar una pista de referencia sin pagar: analizarla con librosa (tempo, tonalidad, acordes cada 2 s, % de energía
+  por bandas) y ajustar el estilo sintetizado hasta parecerse. Primer intento de `epica`: 64 % de energía < 120 Hz
+  (taikos y bajo) frente al 25 % de la referencia, que tiene su peso en 500-1000 Hz (cuerdas y metales).
+- Revisión del usuario (Short 04): (1) sobran las etiquetas con el nombre encima del subtítulo → `"nombres": false`;
+  (2) una voz puede traer pausas largas grabadas dentro de la frase (Bit se quedaba 1,2 s callado entre «Con» y «dos
+  soldados») → `armar_dialogo.py` acorta ahora a 0,3 s todo silencio interno > 0,45 s (`--pausa-max`) y hay que
+  revisar las marcas «N+x» que dependan de palabras de esa frase; (3) los emús parecían flotar: el bote del cuerpo
+  arrastraba las patas → la cadera sigue al cuerpo y el pie se queda en el suelo; en el camino, la bandada va en
+  `y ≈ suelo + 170` (sobre la carretera).

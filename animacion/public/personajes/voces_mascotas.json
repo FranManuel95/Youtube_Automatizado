@@ -1,0 +1,17 @@
+{
+  "_nota": "Voces diseñadas con ElevenLabs Voice Design (cuenta del usuario, 2026-12-16). Voces sintéticas originales, no clonadas de ninguna persona. Marcar 'contenido alterado/sintético' en YouTube Studio.",
+  "chispa": {
+    "voice_id": "JXKC6g96nvqwJJ4ZfeLH",
+    "descripcion": "Voz cómica muy aguda y enérgica de criatura de dibujos animados, habla rápido, entusiasta y algo chillona, con risitas, acento de España."
+  },
+  "topo": {
+    "voice_id": "zfAnVqMiY4hPF30s4KLM",
+    "descripcion": "Voz cómica de topo minero mayor, grave y un poco ronca, habla despacio y con tono de sabelotodo despistado, refunfuña y carraspea, acento de España.",
+    "aviso": "'Ejem, ejem' sale como carraspeo, no como palabra."
+  },
+  "bit": {
+    "voice_id": "UHXz0uB51wGSSDX9prQb",
+    "descripcion": "Voz cómica de robot pequeño, aguda y metálica, entonación algo robótica pero simpática y nerviosa, habla con precisión exagerada, acento de España.",
+    "aviso": "'Bip' puede sonar a 'vip'; probar 'Biip' o 'Bip-bip' en guiones."
+  }
+}

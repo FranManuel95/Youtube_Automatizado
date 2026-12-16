@@ -1,0 +1,2 @@
+# Opcional: animaciones matemáticas con Manim CE (necesita cairo/pango del sistema; sin LaTeX → usar Text).
+manim==0.22.1

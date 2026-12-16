@@ -1,0 +1,18 @@
+node_modules/
+out/
+*.mp4
+*.wav
+*.mp3
+
+# Short 01: binarios regenerables
+public/short-01/*.png
+public/short-01/archivo/
+
+# Short 02: binarios regenerables
+public/short-02/*.png
+public/short-02/archivo/
+public/short-02/relieve.bin
+public/personajes/*/cuerpo.png
+public/personajes/*/cabeza.png
+public/*/gen/*.png
+public/personajes/*/brazo_*.png

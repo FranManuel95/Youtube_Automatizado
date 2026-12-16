@@ -1,0 +1,32 @@
+{
+ "lienzo": [
+  925,
+  975
+ ],
+ "suelo_y": 905,
+ "poses": {
+  "reposo": {
+   "media": "reposo_media.webp",
+   "cerrada": "reposo_cerrada.webp",
+   "abierta": "reposo_abierta.webp"
+  },
+  "exclama": {
+   "media": "exclama_media.webp",
+   "cerrada": "exclama_cerrada.webp",
+   "abierta": "exclama_abierta.webp"
+  },
+  "levanta": {
+   "media": "levanta_media.webp",
+   "cerrada": "levanta_cerrada.webp",
+   "abierta": "levanta_abierta.webp"
+  },
+  "presenta": {
+   "media": "presenta_media.webp",
+   "cerrada": "presenta_cerrada.webp",
+   "abierta": "presenta_abierta.webp"
+  },
+  "piensa": {
+   "media": "piensa_media.webp"
+  }
+ }
+}
