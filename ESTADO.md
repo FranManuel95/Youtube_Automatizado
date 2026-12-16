@@ -7,6 +7,9 @@ Canal de YouTube faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó
 hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados gratis. El usuario revisa y sube.
 
 ## Hecho
+- **Canal creado** (dic-2026): «Bip, Ya Pasó» · https://www.youtube.com/channel/UCL5598Kg1yVfNBPoufQJrPQ
+  (identificador recomendado `@BipYaPaso`, sin tilde). Branding en `output/canal/` (no en git; regenerar con
+  `node animacion/herramientas/marca_canal.mjs`). No creado para niños; subidas en Privado por defecto.
 - Shorts 01-04 producidos. Referencias: **Short 03** (diálogo de mascotas) y **Short 04** (modo cine: viajes,
   decorados, persecuciones) → `episodios/short-0X-*/` y `animacion/public/short-0X/episodio.json`.
 - Motor de mascotas, modo cine, música sintetizada (`musica_sintetica.py`), auditor, versión inglés, retención.
