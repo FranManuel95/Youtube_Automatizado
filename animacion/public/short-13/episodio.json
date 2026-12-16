@@ -1,0 +1,1043 @@
+{
+ "titulo": "¿Y si una bola de fuego cruza el cielo de tu ciudad? Ya pasó",
+ "voz": "short-13/voz.wav",
+ "nombres": false,
+ "reparto": {
+  "chispa": {
+   "x": 540,
+   "aparece": "1-30",
+   "movimientos": [
+    {
+     "t": "3-10",
+     "x": 220,
+     "brusco": true
+    },
+    {
+     "t": "14+2",
+     "x": 540,
+     "brusco": true
+    },
+    {
+     "t": "14+126",
+     "x": 1100,
+     "brusco": true
+    }
+   ]
+  },
+  "topo": {
+   "x": 260,
+   "aparece": "1-30",
+   "movimientos": [
+    {
+     "t": "3-10",
+     "x": 540,
+     "brusco": true
+    },
+    {
+     "t": "11",
+     "x": 540,
+     "brusco": true
+    },
+    {
+     "t": "14+2",
+     "x": 260,
+     "brusco": true
+    },
+    {
+     "t": "14+130",
+     "x": -200,
+     "brusco": true
+    }
+   ]
+  },
+  "bit": {
+   "x": 840,
+   "aparece": "1-30",
+   "espejo": true,
+   "movimientos": [
+    {
+     "t": "3-10",
+     "x": 860,
+     "brusco": true
+    },
+    {
+     "t": "14+2",
+     "x": 840,
+     "brusco": true
+    },
+    {
+     "t": "14+134",
+     "x": 1250,
+     "brusco": true
+    }
+   ]
+  }
+ },
+ "golpe_cada_turno": 0.6,
+ "golpes": [
+  {
+   "t": "1-5",
+   "fuerza": 1.2
+  },
+  {
+   "t": "1+48",
+   "fuerza": 1.0
+  },
+  {
+   "t": "2+54",
+   "fuerza": 0.8
+  },
+  {
+   "t": "3+48",
+   "fuerza": 0.8
+  },
+  {
+   "t": "4+26",
+   "fuerza": 1.0
+  },
+  {
+   "t": "4+62",
+   "fuerza": 1.1
+  },
+  {
+   "t": "5",
+   "fuerza": 0.9
+  },
+  {
+   "t": "6",
+   "fuerza": 1.6
+  },
+  {
+   "t": "6+47",
+   "fuerza": 1.0
+  },
+  {
+   "t": "7+24",
+   "fuerza": 0.8
+  },
+  {
+   "t": "8+65",
+   "fuerza": 1.8
+  },
+  {
+   "t": "8+107",
+   "fuerza": 1.5
+  },
+  {
+   "t": "9",
+   "fuerza": 0.8
+  },
+  {
+   "t": "10+8",
+   "fuerza": 1.2
+  },
+  {
+   "t": "10+124",
+   "fuerza": 1.0
+  },
+  {
+   "t": "11+31",
+   "fuerza": 0.9
+  },
+  {
+   "t": "12+63",
+   "fuerza": 0.9
+  },
+  {
+   "t": "12+116",
+   "fuerza": 1.0
+  },
+  {
+   "t": "12+150",
+   "fuerza": 1.2
+  },
+  {
+   "t": "13",
+   "fuerza": 0.8
+  },
+  {
+   "t": "14+11",
+   "fuerza": 1.2
+  },
+  {
+   "t": "14+126",
+   "fuerza": 1.5
+  }
+ ],
+ "noche": [],
+ "cola": 19,
+ "mundos": [
+  {
+   "t": "1-30",
+   "tipo": "estudio"
+  },
+  {
+   "t": "3-10",
+   "tipo": "ciudad",
+   "luz": "dia",
+   "nieve": true
+  },
+  {
+   "t": "14+2",
+   "tipo": "estudio"
+  }
+ ],
+ "planos": [
+  {
+   "t": "1-30",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "1+48",
+   "zoom": 1.6,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "1+80",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "2",
+   "zoom": 1.7,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "2+54",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "3-10",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "3+40",
+   "zoom": 1.8,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "4",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "4+62",
+   "zoom": 1.5,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "5",
+   "zoom": 1.95,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "6",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "6+47",
+   "zoom": 1.5,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "7",
+   "zoom": 1.8,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "8",
+   "zoom": 1.6,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "8+65",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "8+107",
+   "zoom": 1.4,
+   "x": 540,
+   "y": 1150,
+   "corte": true
+  },
+  {
+   "t": "8+124",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "9",
+   "zoom": 1.95,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "10",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "10+81",
+   "zoom": 1.5,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "10+124",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "11",
+   "zoom": 1.8,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "12",
+   "zoom": 1.6,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "12+63",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "12+150",
+   "zoom": 1.3,
+   "x": 540,
+   "y": 1150,
+   "corte": true
+  },
+  {
+   "t": "13",
+   "zoom": 1.95,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "14+2",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "14+11",
+   "zoom": 1.5,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "14+60",
+   "zoom": 1.0,
+   "corte": true
+  }
+ ],
+ "bandas": [],
+ "sonido": {
+  "bips": [
+   "2"
+  ],
+  "musica_vol": 0.6,
+  "archivos": [],
+  "musica": {
+   "estilo": "comedia",
+   "secciones": [
+    {
+     "t": "1-30",
+     "estilo": "epica",
+     "nivel": 0.8
+    },
+    {
+     "t": "1+82",
+     "estilo": "comedia",
+     "nivel": 0.5
+    },
+    {
+     "t": "2+148",
+     "estilo": "misterio",
+     "nivel": 0.4
+    },
+    {
+     "t": "3-10",
+     "estilo": "aventura",
+     "nivel": 0.5
+    },
+    {
+     "t": "4",
+     "estilo": "tension",
+     "nivel": 0.6
+    },
+    {
+     "t": "6",
+     "estilo": "epica",
+     "nivel": 0.85
+    },
+    {
+     "t": "7",
+     "estilo": "comedia",
+     "nivel": 0.45
+    },
+    {
+     "t": "8+65",
+     "estilo": "tension",
+     "nivel": 0.75
+    },
+    {
+     "t": "9",
+     "estilo": "misterio",
+     "nivel": 0.45
+    },
+    {
+     "t": "10+124",
+     "estilo": "aventura",
+     "nivel": 0.55
+    },
+    {
+     "t": "11",
+     "estilo": "comedia",
+     "nivel": 0.5
+    },
+    {
+     "t": "12",
+     "estilo": "misterio",
+     "nivel": 0.5
+    },
+    {
+     "t": "12+150",
+     "estilo": "epica",
+     "nivel": 0.75
+    },
+    {
+     "t": "13",
+     "estilo": "misterio",
+     "nivel": 0.4
+    },
+    {
+     "t": "14+2",
+     "estilo": "comedia",
+     "nivel": 0.6
+    },
+    {
+     "t": "14+126",
+     "estilo": "epica",
+     "nivel": 0.9
+    }
+   ]
+  }
+ },
+ "acciones": {
+  "chispa": [
+   {
+    "t": "1-30",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "1+17",
+    "accion": "senala",
+    "mira": [
+     1,
+     -0.7
+    ]
+   },
+   {
+    "t": "1+60",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "2",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "3",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "3+48",
+    "accion": "piensa"
+   },
+   {
+    "t": "4",
+    "accion": "senala",
+    "mira": [
+     1,
+     -0.7
+    ]
+   },
+   {
+    "t": "5",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "6",
+    "accion": "golpeado"
+   },
+   {
+    "t": "6+30",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "7",
+    "accion": "piensa"
+   },
+   {
+    "t": "8",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "8+65",
+    "accion": "golpeado"
+   },
+   {
+    "t": "9",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "10",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "10+124",
+    "accion": "rie"
+   },
+   {
+    "t": "11",
+    "accion": "piensa"
+   },
+   {
+    "t": "12",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "12+150",
+    "accion": "salta"
+   },
+   {
+    "t": "13",
+    "accion": "piensa"
+   },
+   {
+    "t": "14+2",
+    "accion": "salta"
+   },
+   {
+    "t": "14+66",
+    "accion": "senala",
+    "mira": [
+     1,
+     -0.7
+    ]
+   },
+   {
+    "t": "14+126",
+    "accion": "corre"
+   }
+  ],
+  "topo": [
+   {
+    "t": "1-30",
+    "accion": "golpeado"
+   },
+   {
+    "t": "1+40",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "2",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "3",
+    "accion": "rie"
+   },
+   {
+    "t": "3+62",
+    "accion": "orgulloso"
+   },
+   {
+    "t": "4",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "4+26",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "5",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "6",
+    "accion": "golpeado"
+   },
+   {
+    "t": "7",
+    "accion": "orgulloso"
+   },
+   {
+    "t": "8",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "8+65",
+    "accion": "golpeado"
+   },
+   {
+    "t": "9",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "10",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "11",
+    "accion": "salta"
+   },
+   {
+    "t": "11+31",
+    "accion": "senala",
+    "mira": [
+     1,
+     -0.5
+    ]
+   },
+   {
+    "t": "12",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "12+168",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "13",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "14+2",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "14+126",
+    "accion": "corre"
+   }
+  ],
+  "bit": [
+   {
+    "t": "1-30",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "1+40",
+    "accion": "senala",
+    "mira": [
+     -1,
+     -0.7
+    ]
+   },
+   {
+    "t": "2",
+    "accion": "presenta"
+   },
+   {
+    "t": "2+148",
+    "accion": "senala",
+    "mira": [
+     -1,
+     -0.3
+    ]
+   },
+   {
+    "t": "3",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "4",
+    "accion": "presenta"
+   },
+   {
+    "t": "4+62",
+    "accion": "levanta"
+   },
+   {
+    "t": "5",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "6",
+    "accion": "golpeado"
+   },
+   {
+    "t": "6+30",
+    "accion": "presenta"
+   },
+   {
+    "t": "7",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "8",
+    "accion": "presenta"
+   },
+   {
+    "t": "8+65",
+    "accion": "golpeado"
+   },
+   {
+    "t": "9",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "10",
+    "accion": "presenta"
+   },
+   {
+    "t": "10+124",
+    "accion": "levanta"
+   },
+   {
+    "t": "11",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "12",
+    "accion": "presenta"
+   },
+   {
+    "t": "12+150",
+    "accion": "senala",
+    "mira": [
+     -1,
+     0.3
+    ]
+   },
+   {
+    "t": "13",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "14+2",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "14+126",
+    "accion": "corre"
+   }
+  ]
+ },
+ "elementos": [
+  {
+   "tipo": "bola_fuego",
+   "desde": "1-30",
+   "hasta": "1+40",
+   "de": [
+    -250,
+    120
+   ],
+   "a": [
+    1350,
+    520
+   ],
+   "dur": 56
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "1-30",
+   "texto": "¡FIUUU!",
+   "x": 760,
+   "y": 720,
+   "size": 100,
+   "color": "#FFE75A",
+   "rot": 8,
+   "hasta": "1+16"
+  },
+  {
+   "tipo": "efecto",
+   "desde": "1+60",
+   "hasta": "2",
+   "efecto": "gota",
+   "quien": "topo"
+  },
+  {
+   "tipo": "sello",
+   "desde": "2+54",
+   "hasta": "2+148",
+   "texto": "¡YA PASÓ!",
+   "y": 560
+  },
+  {
+   "tipo": "portal",
+   "desde": "2+148",
+   "hasta": "3+25",
+   "x": 540,
+   "y": 620,
+   "r": 220,
+   "absorbe": "2>-6",
+   "escupe": "3-10"
+  },
+  {
+   "tipo": "cartela",
+   "desde": "3-10",
+   "hasta": "3+70",
+   "texto": "CHELIÁBINSK, RUSIA",
+   "sub": "15 DE FEBRERO DE 2013",
+   "y": 250
+  },
+  {
+   "tipo": "bola_fuego",
+   "desde": "4+10",
+   "hasta": "4+60",
+   "de": [
+    1350,
+    120
+   ],
+   "a": [
+    -300,
+    560
+   ],
+   "dur": 48
+  },
+  {
+   "tipo": "cartela",
+   "desde": "4+62",
+   "hasta": "5",
+   "texto": "UN METEORITO",
+   "sub": "DEL TAMAÑO DE UN AUTOBÚS",
+   "y": 300
+  },
+  {
+   "tipo": "bola_fuego",
+   "desde": "6-22",
+   "hasta": "6+60",
+   "de": [
+    1250,
+    60
+   ],
+   "a": [
+    640,
+    380
+   ],
+   "dur": 22,
+   "estalla": true
+  },
+  {
+   "tipo": "cifra",
+   "desde": "6+47",
+   "hasta": "7",
+   "texto": "+20 km",
+   "sub": "DE ALTURA",
+   "y": 330,
+   "size": 200
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "8+65",
+   "texto": "¡BUUUM!",
+   "x": 540,
+   "y": 560,
+   "size": 150,
+   "color": "#FF8A2A",
+   "rot": -6,
+   "hasta": "8+100"
+  },
+  {
+   "tipo": "cristales",
+   "desde": "8+107",
+   "hasta": "8+150",
+   "x": 540,
+   "y": 900,
+   "n": 22
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "8+124",
+   "hasta": "9",
+   "texto": "MILES DE EDIFICIOS",
+   "y": 330,
+   "size": 90
+  },
+  {
+   "tipo": "contador",
+   "desde": "10+8",
+   "hasta": "10+120",
+   "hasta_valor": 1500,
+   "etiqueta": "HERIDOS, CASI TODOS POR CRISTALES",
+   "y": 300,
+   "dur": 30
+  },
+  {
+   "tipo": "sello",
+   "desde": "10+124",
+   "hasta": "11",
+   "texto": "NADIE MURIÓ",
+   "y": 420,
+   "color": "#3BB273"
+  },
+  {
+   "tipo": "ventana",
+   "desde": "11",
+   "hasta": "12",
+   "x": 540,
+   "y": 520,
+   "esc": 0.8
+  },
+  {
+   "tipo": "cartela",
+   "desde": "12+60",
+   "hasta": "12+114",
+   "texto": "UN COLEGIO",
+   "sub": "UNA PROFESORA",
+   "y": 300
+  },
+  {
+   "tipo": "cifra",
+   "desde": "12+116",
+   "hasta": "12+148",
+   "texto": "44",
+   "sub": "ALUMNOS",
+   "y": 330,
+   "size": 240
+  },
+  {
+   "tipo": "sello",
+   "desde": "12+150",
+   "hasta": "13",
+   "texto": "¡DEBAJO DE LAS MESAS!",
+   "y": 420,
+   "size": 70
+  },
+  {
+   "tipo": "portal",
+   "desde": "13>-12",
+   "hasta": "14+10",
+   "x": 540,
+   "y": 620,
+   "r": 220,
+   "absorbe": "13>-6",
+   "escupe": "14+2"
+  },
+  {
+   "tipo": "sello",
+   "desde": "14+11",
+   "hasta": "14+60",
+   "texto": "¡NI UN RASGUÑO!",
+   "y": 520,
+   "color": "#3BB273"
+  },
+  {
+   "tipo": "bola_fuego",
+   "desde": "14+66",
+   "de": [
+    -250,
+    120
+   ],
+   "a": [
+    1350,
+    520
+   ],
+   "dur": 56
+  },
+  {
+   "tipo": "sello",
+   "desde": "14+126",
+   "texto": "¡LEJOS DE LAS VENTANAS!",
+   "y": 420,
+   "size": 64
+  }
+ ]
+}

@@ -311,7 +311,8 @@ export const PiezaCiudad: React.FC<{e: ElementoCiudad; f: number; en: number; fi
               <g transform={`translate(${x} ${y}) rotate(${ang})`}>
                 <path d={`M 0 -46 Q ${-largo * 0.5} -60 ${-largo} 0 Q ${-largo * 0.5} 60 0 46 Z`} fill="url(#estela)" />
                 <circle r={120 + Math.sin(f) * 8} fill="url(#nucleo)" />
-                <circle r={40} fill="#FFFFFF" stroke={TINTA} strokeWidth={5} />
+                <circle r={78} fill="#FF9A3C" stroke={TINTA} strokeWidth={5} opacity={0.9} />
+                <circle r={50} fill="#FFFFFF" stroke={TINTA} strokeWidth={5} />
               </g>
             )}
             {e.estalla && tras >= 0 && (
