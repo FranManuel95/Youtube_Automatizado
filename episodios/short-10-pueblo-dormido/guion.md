@@ -46,10 +46,11 @@ Coste estimado: 951 × 0,5 ≈ **476 créditos** (una toma). No se ha gastado na
 
 ## Verificación (skill `fact-check-datos`)
 
-> **Limitación de red en esta sesión:** WebFetch no resuelve `interfax.ru`, `tengrinews.kz`, `nu.edu.kz` ni
-> `themoscowtimes.com`, así que la verificación se hizo con WebSearch (que lee y cita esas páginas), cruzando
-> varias fuentes independientes por dato. **Antes de publicar, abrir a mano las URL marcadas con ★** y confirmar
-> la cita; son la fuente primaria o la agencia que cita al Gobierno.
+> **Comprobado a mano el 16-dic-2026** descargando las páginas: Interfax 452901 (10-jul-2015) dice literalmente
+> «законсервированная урановая шахта… угарный газ и углеводород… снижается кислород» (viceprimer ministro
+> Saparbáyev), «с марта 2013 года… сонливость, потерю памяти и галлюцинации» y «порядка 600 человек»;
+> Informburo (12-ago-2015): «около 600 человек — 226 дворов» y «переселили 80 семей». Kazinform (★) da 403 al
+> robot: es redundante, las otras dos ya cubren cada dato.
 
 | Dato del guion | Fuente | Estado |
 |---|---|---|

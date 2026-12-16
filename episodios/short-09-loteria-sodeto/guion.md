@@ -70,7 +70,7 @@ segunda mano), el título del documental, lo que hicieron los premiados con el d
 nombre de la lotera y los impuestos sobre premios (en 2011 no existía el gravamen, pero no hace falta decirlo).
 
 **Veredicto:** APROBADO PARA PRODUCIR, condicionado a que el usuario confirme en la web de SELAE el resultado del
-sorteo 102/2011 (58268, 400.000 €/décimo), porque esta sesión no pudo abrir la página oficial.
+sorteo 102/2011 (58268, 400.000 €/décimo), porque esta sesión no pudo abrir la página oficial (SELAE responde 403 a robots; el BOE no publica resultados de sorteos: revisado el sumario del 1 al 31-dic-2011).
 
 ## Fuentes para la descripción
 - Loterías y Apuestas del Estado, resultados del Sorteo Extraordinario de Navidad 2011 (sorteo 102/2011).

@@ -210,6 +210,15 @@ def ronzal(dur: float = 0.9) -> np.ndarray:  # bisagras de una verja que se abre
     return x / (np.abs(x).max() + 1e-9)
 
 
+def portal(dur: float = 1.3) -> np.ndarray:  # remolino del portal: barrido que sube con trémolo + aire
+    n = seg(dur)
+    t = np.arange(n) / SR
+    x = barrido(180, 1400, dur, dur * 0.6) * (0.6 + 0.4 * np.sin(2 * np.pi * 14 * t))
+    x = x + 0.5 * filtro(ruido(n), "bandpass", [300, 3000], 2)
+    x = x * env(n, 0.15, dur * 0.7, 2)
+    return x / (np.abs(x).max() + 1e-9)
+
+
 def leer_audio(ruta: Path) -> np.ndarray:
     """Cualquier formato → mono float a SR (con ffmpeg)."""
     import subprocess
@@ -363,6 +372,8 @@ def main() -> None:
         elif tipo == "verja" and e.get("abre"):
             poner(efx, 0.45 * ronzal(), T(e["abre"]))
             poner(efx, 0.6 * golpe_sordo(), T(e["abre"]) + 0.2)
+        elif tipo == "portal":
+            poner(efx, 0.35 * portal(), T(e["absorbe"]) - 0.6 if e.get("absorbe") else t0)
         elif tipo == "sedal" and e.get("picada"):
             poner(efx, 0.4 * plic(), T(e["picada"]))
         elif tipo == "silueta" and e.get("pose") == "corre":
