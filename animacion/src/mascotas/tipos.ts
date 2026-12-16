@@ -2,6 +2,7 @@
 // Documentación y ejemplo: .claude/skills/short-animado-pro/references/mascotas.md
 import type {Accion, Traje} from '../short/Muneco';
 import type {Luz, TipoMundo} from './cine';
+import type {ElementoVolcan2} from './volcan2';
 
 // Marca de tiempo relativa a las frases (1 = primera frase):
 //   "3"     inicio de la frase 3        "3+20"  20 fotogramas después     "3-6"  6 antes
@@ -17,6 +18,7 @@ export type Personaje = {
   x: number;            // posición horizontal del pie (0-1080)
   aparece?: Marca;      // cuándo cae en escena (por defecto, antes de su primera frase)
   espejo?: boolean;     // mirar a la izquierda (útil para el de la derecha)
+  espejos?: {t: Marca; espejo: boolean}[]; // cambios de orientación desde t (p. ej. para huir corriendo)
   color?: string;       // color de fondo cuando habla
   movimientos?: {t: Marca; x: number; brusco?: boolean}[]; // desplazamientos (brusco = empujón: muelle rápido con rebote)
   trajes?: {t: Marca; traje: Traje | 'ninguno'}[];          // vestuario desde t (sombrero de general, salacot, gorra…)
@@ -73,6 +75,7 @@ export type Elemento = Base & (
   | {tipo: 'elevado'; x: number; y: number; ancho?: number; dobla?: Marca}          // tren elevado que se dobla
   | {tipo: 'termometro'; x?: number; y?: number; de?: number; a?: number; dur?: number; etiqueta?: string}
   | {tipo: 'bomba'; x?: number; y?: number; tacha?: Marca; texto?: string}       // bomba con mecha; tacha = X roja
+  | ElementoVolcan2                                                          // cifra, lava, tapon, cae (volcan2.tsx)
 ) & {capa?: 'mundo' | 'pantalla'}; // mundo = se acerca con la cámara; pantalla = fijo (por defecto según el tipo)
 
 export type DatosEpisodio = {

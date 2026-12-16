@@ -238,3 +238,15 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
 - Rótulos de referencia de escala («10 PISOS») chocan con los subtítulos: mejor que el dibujo se explique solo y la
   frase lo diga.
 - El mismo volcancito en la frase 1 y en la 12 hace que el bucle se note.
+
+## Short 05 v2 (Paricutín) — de «espectadores» a «protagonistas» (dic-2026)
+- El usuario notó que el 05 no llegaba al nivel del 04 sin saber por qué. Causa medida en la hoja de contactos: las
+  mascotas **miraban el volcán en fila ~25 s**. Regla: en cada frase, al menos una mascota *le pasa algo* (gag, golpe,
+  huida) además de reaccionar; la amenaza tiene que **alcanzarlas** (lava a los pies, piedra en la cabeza), no quedarse al fondo.
+- Piezas nuevas en `animacion/src/mascotas/volcan2.tsx`: `cifra` (número gigante con onda, sustituye a contadores
+  pequeños), `lava` (río que persigue), `tapon` (gag del sombrero que tapa la grieta y sale disparado), `cae` (piedra que
+  rebota / sombrero que vuelve a la cabeza). Reparto: `espejos` para girar a una mascota (Bit huye en la misma dirección).
+- Persecución barata como en el 04: mascotas con `corre` en el sitio + `mundos.viaje` (travelling) + bandas de cine +
+  amenaza que entra por detrás (`lava` con `capa: "mundo"`). Plano con `quien` para que el subtítulo no tape la cara.
+- Gag encadenado = memoria del espectador: el sombrero que sale volando en la frase 6 cae en la cabeza de Topo en la 7.
+- Resultado: 26 cortes (antes 17), hueco máximo 2,8 s (antes 5,0 s), sin gastar créditos (mismas voces).
