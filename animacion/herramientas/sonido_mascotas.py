@@ -119,6 +119,41 @@ def galope(dur: float = 3.0) -> np.ndarray:  # cascos al galope (grupos de 3 gol
     return out
 
 
+def remaches(n_golpes: int = 6, dur: float = 0.9) -> np.ndarray:  # chapa tensa: «¡ping!» metálicos que saltan
+    out = np.zeros(seg(dur))
+    for k in range(n_golpes):
+        fr = 1800 + 900 * np.sin(k * 2.3)
+        poner(out, 0.5 * tono(fr, 0.18, a=0.0005, d=0.12, arm=((1, 1), (2.7, 0.4), (5.1, 0.2))), k * dur / n_golpes)
+    return out
+
+
+def reventon(dur: float = 1.6) -> np.ndarray:  # el tanque revienta: crujido de chapa + estallido grave
+    n = seg(dur)
+    cruj = filtro(ruido(n), "bandpass", [400, 3000], 2) * env(n, 0.002, 0.5, 3)
+    grave = barrido(120, 35, dur, 0.25) * env(n, 0.002, dur * 0.8, 2)
+    x = 0.6 * cruj + np.tanh(2 * grave)
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def oleada(dur: float = 3.0) -> np.ndarray:  # masa espesa que avanza: rugido grave con chapoteos
+    n = seg(dur)
+    t = np.arange(n) / SR
+    x = filtro(ruido(n, "marron"), "lowpass", 320, 4) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.3 * t)) * env(n, 0.25, dur * 0.7, 2)
+    x = x / (np.abs(x).max() + 1e-9)
+    for k in range(int(dur * 4)):
+        poner(x, 0.25 * barrido(260, 90, 0.15, 0.04) * env(seg(0.15), 0.002, 0.1, 5), 0.1 + k * 0.25 + 0.05 * np.sin(k))
+    return x
+
+
+def chirrido(dur: float = 1.5) -> np.ndarray:  # viga de hierro que se dobla
+    n = seg(dur)
+    t = np.arange(n) / SR
+    fr = 220 - 90 * t / dur + 12 * np.sin(2 * np.pi * 9 * t)
+    x = np.sin(2 * np.pi * np.cumsum(fr) / SR) + 0.4 * np.sin(2 * np.pi * np.cumsum(fr * 2.01) / SR)
+    x = x * env(n, 0.05, dur * 0.8, 2) + 0.3 * filtro(ruido(n), "bandpass", [600, 2000], 2) * env(n, 0.01, 0.3, 4)
+    return x / (np.abs(x).max() + 1e-9)
+
+
 def leer_audio(ruta: Path) -> np.ndarray:
     """Cualquier formato → mono float a SR (con ffmpeg)."""
     import subprocess
@@ -211,6 +246,24 @@ def main() -> None:
         elif tipo == "volcan":
             for fz in e.get("fases", []):
                 poner(efx, 0.7 * retumbo(1.2 + 0.3 * fz.get("fase", 0)), T(fz["t"]))
+        elif tipo == "tanque":
+            for fz in e.get("fases", []):
+                if 1.5 <= fz.get("fase", 0) < 2.5:
+                    poner(efx, 0.5 * remaches(7, 0.9), T(fz["t"]))
+                elif fz.get("fase", 0) >= 2.5:
+                    poner(efx, 0.9 * reventon(), T(fz["t"]))
+        elif tipo == "ola":
+            d_ola = e.get("dur", 60) / 30 + 0.8
+            poner(efx, min(0.8, 0.25 + e.get("alto", 420) / 900) * oleada(d_ola), t0)
+        elif tipo == "elevado" and e.get("dobla"):
+            poner(efx, 0.6 * chirrido(), T(e["dobla"]))
+        elif tipo == "bomba":
+            poner(efx, 0.35 * siseo(min(2.5, (T(e["tacha"]) - t0) if e.get("tacha") else 1.5)), t0)
+        elif tipo == "termometro":
+            poner(efx, 0.3 * barrido(1400, 500, 1.0, 0.4) * env(seg(1.0), 0.01, 0.8, 2), t0 + 0.2)
+        elif tipo == "particulas" and e.get("clase") == "melaza":
+            for k in range(e.get("n", 6)):
+                poner(efx, 0.45 * plic(), t0 + 0.47 + 0.12 * k)
         elif tipo == "jinete":
             poner(efx, 0.45 * galope(e.get("dur", 90) / 30), t0)
         elif tipo == "onomatopeya" and e["texto"].upper().startswith("¡FS"):

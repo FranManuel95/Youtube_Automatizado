@@ -7,10 +7,10 @@ import {LottieArchivo} from '../short/LottieArchivo';
 import {Bocadillo, Cartel, Contador, Cuadro, Efecto, Fondo, HojaTaco, Mes, Reloj, Rotulo, Sello, Subtitulo, Taco, Tarjeta, TipoEscenario, Zzz, cl, golpe} from './piezas';
 import {DatosEpisodio, Elemento, FPS, Linea, PropsMascotas, Quien, finPorDefecto, resolver} from './tipos';
 import {Ametralladora, Bandada, Bandas, Camion, Cartela, Decorado, Destello, Emu, Luz, Onomatopeya, Particulas, Portal, TipoMundo,
-  botesCamion, Volcan, Edificio, Torre, Jinete} from './cine';
+  botesCamion, Volcan, Edificio, Torre, Jinete, Tanque, Ola, Elevado, Termometro, Bomba} from './cine';
 
 // tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
-const MUNDO = new Set(['cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete']);
+const MUNDO = new Set(['cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado']);
 const DELANTE = new Set(['efecto', 'camion', 'ametralladora']); // se pintan delante de las mascotas
 type Pos = {x: number; cab: number; esc: number};
 
@@ -55,14 +55,20 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}>
       dispara={e.dispara ? R(e.dispara) : undefined} atasca={e.atasca ? R(e.atasca) : undefined} />;
     case 'onomatopeya': return <Onomatopeya t={e.texto} x={e.x} y={e.y} f={f} en={en} size={e.size} color={e.color} rot={e.rot} />;
     case 'particulas': return <Particulas clase={e.clase} x={e.x} y={e.y} ancho={e.ancho} n={e.n} tm={tm(f)} tmEn={tm(en)} />;
-    case 'volcan': {
+    case 'tanque': case 'volcan': {
       let fase = 0;
       for (const v of [...e.fases].map((x) => ({...x, f0: R(x.t)})).sort((a, b) => a.f0 - b.f0)) {
         if (f < v.f0) break;
         fase += (v.fase - fase) * interpolate(f - v.f0, [0, Math.max(1, v.dur ?? 30)], [0, 1], {...cl, easing: (t) => 1 - (1 - t) ** 2});
       }
-      return <Volcan x={e.x} y={e.y ?? suelo - 330} esc={e.esc} fase={fase} tm={tm(f)} />;
+      return e.tipo === 'tanque' ? <Tanque x={e.x} y={e.y ?? suelo - 330} esc={e.esc} fase={fase} tm={tm(f)} />
+        : <Volcan x={e.x} y={e.y ?? suelo - 330} esc={e.esc} fase={fase} tm={tm(f)} />;
     }
+    case 'ola': return <Ola deX={e.de_x} aX={e.a_x} y={e.y ?? suelo + 40} alto={e.alto ?? 420} dur={e.dur ?? 60} f={f} en={en}
+      espesa={e.espesa ? R(e.espesa) : undefined} />;
+    case 'elevado': return <Elevado x={e.x} y={e.y} ancho={e.ancho ?? 900} f={f} dobla={e.dobla ? R(e.dobla) : undefined} />;
+    case 'termometro': return <Termometro x={e.x ?? 540} y={e.y ?? 560} f={f} en={en} de={e.de} a={e.a} dur={e.dur} etiqueta={e.etiqueta} />;
+    case 'bomba': return <Bomba x={e.x ?? 540} y={e.y ?? 520} f={f} en={en} tacha={e.tacha ? R(e.tacha) : undefined} texto={e.texto} />;
     case 'edificio': return <Edificio x={e.x} y={e.y ?? suelo - 330} pisos={e.pisos} esc={e.esc} />;
     case 'torre': return <Torre x={e.x} y={e.y ?? suelo - 300} esc={e.esc} tm={tm(f)} />;
     case 'jinete': return <Jinete deX={e.de_x} aX={e.a_x} y={e.y ?? suelo - 330} esc={e.esc} dur={e.dur ?? 90} f={f} en={en} bueyes={e.bueyes} />;
@@ -201,7 +207,7 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
   const ctx: Ctx = {R, datos, pos, tm, suelo};
   const pinta = (x: typeof visibles[number], filtro?: 'lejos' | 'cerca') => (
     <Pieza key={`${x.j}${filtro ?? ''}`} e={x.e} f={f} en={x.en} fin={x.fin} c={filtro ? {...ctx, filtro} : ctx} />);
-  const delante = (x: typeof visibles[number]) => DELANTE.has(x.e.tipo) || (x.e.tipo === 'emu' && !!x.e.delante);
+  const delante = (x: typeof visibles[number]) => DELANTE.has(x.e.tipo) || ((x.e.tipo === 'emu' || x.e.tipo === 'ola') && !!x.e.delante);
   const enCamion = visibles.some((x) => x.e.tipo === 'camion');
 
   // portales: absorben a las mascotas (encogen y giran hacia el centro) y las escupen después (vuelven a caer)

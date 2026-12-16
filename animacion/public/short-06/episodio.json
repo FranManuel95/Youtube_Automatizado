@@ -1,31 +1,356 @@
 {
  "titulo": "¿Y si una ola de melaza arrasara tu calle? Ya pasó",
  "voz": "short-06/voz.wav",
+ "nombres": false,
  "reparto": {
   "chispa": {
-   "x": 220
+   "x": 220,
+   "movimientos": [
+    {
+     "t": "2>",
+     "x": 130
+    },
+    {
+     "t": "11>",
+     "x": 220
+    }
+   ]
   },
   "topo": {
-   "x": 540
+   "x": 540,
+   "trajes": [
+    {
+     "t": "3-10",
+     "traje": "gorra"
+    },
+    {
+     "t": "12+2",
+     "traje": "ninguno"
+    }
+   ],
+   "movimientos": [
+    {
+     "t": "2>",
+     "x": 560
+    },
+    {
+     "t": "7+33",
+     "x": 500
+    },
+    {
+     "t": "8+19",
+     "x": 450,
+     "brusco": true
+    },
+    {
+     "t": "11>",
+     "x": 540
+    }
+   ]
   },
   "bit": {
    "x": 860,
-   "espejo": true
+   "espejo": true,
+   "movimientos": [
+    {
+     "t": "2>",
+     "x": 330
+    },
+    {
+     "t": "11>",
+     "x": 860
+    }
+   ]
   }
  },
  "golpe_cada_turno": 0.6,
  "golpes": [
   {
-   "t": "1+30",
-   "fuerza": 1
+   "t": "1+53",
+   "fuerza": 0.8
+  },
+  {
+   "t": "5+28",
+   "fuerza": 1.5
+  },
+  {
+   "t": "6+45",
+   "fuerza": 1.0
+  },
+  {
+   "t": "8+30",
+   "fuerza": 0.9
+  },
+  {
+   "t": "11+110",
+   "fuerza": 0.9
+  },
+  {
+   "t": "12+50",
+   "fuerza": 0.8
   }
  ],
  "noche": [],
  "cola": 19,
+ "mundos": [
+  {
+   "t": "1-10",
+   "tipo": "estudio"
+  },
+  {
+   "t": "3-10",
+   "tipo": "northend",
+   "luz": "dia"
+  },
+  {
+   "t": "12+2",
+   "tipo": "estudio"
+  }
+ ],
+ "bandas": [
+  [
+   "9",
+   "10"
+  ]
+ ],
+ "lento": [
+  [
+   "9",
+   "9>",
+   0.4
+  ]
+ ],
+ "planos": [
+  {
+   "t": "1-6",
+   "zoom": 1.6,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "1+53",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "2",
+   "zoom": 1.7,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "2+45",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "3-10",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "3+40",
+   "zoom": 1.35,
+   "x": 700,
+   "y": 1200,
+   "corte": true
+  },
+  {
+   "t": "4",
+   "zoom": 1.5,
+   "x": 830,
+   "y": 980,
+   "corte": true
+  },
+  {
+   "t": "5",
+   "zoom": 1.7,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "5+24",
+   "zoom": 1.5,
+   "x": 830,
+   "y": 980,
+   "latigo": true
+  },
+  {
+   "t": "6",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "6+57",
+   "zoom": 1.3,
+   "x": 540,
+   "y": 900,
+   "corte": true
+  },
+  {
+   "t": "6+110",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "7",
+   "zoom": 1.6,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "7+72",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "8+19",
+   "zoom": 1.2,
+   "x": 540,
+   "y": 1200,
+   "latigo": true
+  },
+  {
+   "t": "8+58",
+   "zoom": 1.5,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "8+121",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "9",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "9+54",
+   "zoom": 1.3,
+   "x": 540,
+   "y": 800,
+   "corte": true
+  },
+  {
+   "t": "10",
+   "zoom": 1.8,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "11",
+   "zoom": 1.6,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "11+40",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "11+103",
+   "zoom": 1.2,
+   "x": 540,
+   "y": 1100,
+   "corte": true
+  },
+  {
+   "t": "12+2",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "12+40",
+   "zoom": 1.6,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "12+62",
+   "zoom": 1,
+   "corte": true
+  }
+ ],
  "sonido": {
   "bips": [
    "2"
-  ]
+  ],
+  "musica_vol": 0.6,
+  "archivos": [
+   {
+    "t": "2+100",
+    "src": "short-04/sonido/portal.mp3",
+    "vol": 0.5
+   },
+   {
+    "t": "11>-20",
+    "src": "short-04/sonido/portal.mp3",
+    "vol": 0.45
+   }
+  ],
+  "musica": {
+   "estilo": "aventura",
+   "secciones": [
+    {
+     "t": "1-10",
+     "estilo": "comedia",
+     "nivel": 0.5
+    },
+    {
+     "t": "2+100",
+     "estilo": "misterio",
+     "nivel": 0.4
+    },
+    {
+     "t": "3-10",
+     "estilo": "comedia",
+     "nivel": 0.55
+    },
+    {
+     "t": "4",
+     "estilo": "tension",
+     "nivel": 0.5
+    },
+    {
+     "t": "5",
+     "estilo": "tension",
+     "nivel": 0.8
+    },
+    {
+     "t": "6",
+     "estilo": "epica",
+     "nivel": 0.9
+    },
+    {
+     "t": "7",
+     "estilo": "comedia",
+     "nivel": 0.45
+    },
+    {
+     "t": "8",
+     "estilo": "tension",
+     "nivel": 0.7
+    },
+    {
+     "t": "9",
+     "estilo": "misterio",
+     "nivel": 0.35
+    },
+    {
+     "t": "11",
+     "estilo": "aventura",
+     "nivel": 0.6
+    },
+    {
+     "t": "12+2",
+     "estilo": "comedia",
+     "nivel": 0.55
+    }
+   ]
+  }
  },
  "acciones": {
   "chispa": [
@@ -40,12 +365,88 @@
      1,
      0
     ]
+   },
+   {
+    "t": "5",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "6+60",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "7",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "9",
+    "accion": "triste"
+   },
+   {
+    "t": "11",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "12",
+    "accion": "senala"
+   },
+   {
+    "t": "12+62",
+    "accion": "sale"
    }
   ],
   "topo": [
    {
     "t": "3",
-    "accion": "levanta"
+    "accion": "orgulloso"
+   },
+   {
+    "t": "4+20",
+    "accion": "golpeado"
+   },
+   {
+    "t": "5",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "7",
+    "accion": "rie"
+   },
+   {
+    "t": "8+19",
+    "accion": "corre"
+   },
+   {
+    "t": "8+40",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "9",
+    "accion": "triste"
+   },
+   {
+    "t": "10",
+    "accion": "enfada"
+   },
+   {
+    "t": "11",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "12+62",
+    "accion": "sale"
    }
   ],
   "bit": [
@@ -60,6 +461,38 @@
      1,
      0
     ]
+   },
+   {
+    "t": "4",
+    "accion": "senala"
+   },
+   {
+    "t": "6",
+    "accion": "levanta"
+   },
+   {
+    "t": "8",
+    "accion": "senala"
+   },
+   {
+    "t": "9",
+    "accion": "reposo"
+   },
+   {
+    "t": "11",
+    "accion": "senala"
+   },
+   {
+    "t": "12",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "12+62",
+    "accion": "sale"
    }
   ]
  },
@@ -67,15 +500,257 @@
   {
    "tipo": "rotulo",
    "desde": "1",
-   "texto": "GANCHO",
-   "y": 330,
-   "size": 110
+   "hasta": "2",
+   "texto": "¿UNA OLA DE MELAZA?",
+   "y": 300,
+   "size": 82
+  },
+  {
+   "tipo": "particulas",
+   "desde": "1+35",
+   "hasta": "2",
+   "clase": "melaza",
+   "x": 540,
+   "y": 1590,
+   "ancho": 900,
+   "n": 7
+  },
+  {
+   "tipo": "ola",
+   "desde": "1+53",
+   "hasta": "2",
+   "de_x": -300,
+   "a_x": 1500,
+   "y": 1610,
+   "alto": 130,
+   "dur": 30,
+   "delante": true
   },
   {
    "tipo": "sello",
-   "desde": "2+20",
-   "texto": "¡IMPOSIBLE!",
-   "y": 600
+   "desde": "2+14",
+   "hasta": "2+100",
+   "texto": "¡YA PASÓ!",
+   "y": 560
+  },
+  {
+   "tipo": "portal",
+   "desde": "2+100",
+   "hasta": "3+25",
+   "x": 540,
+   "y": 620,
+   "r": 220,
+   "absorbe": "2>-6",
+   "escupe": "3-10"
+  },
+  {
+   "tipo": "elevado",
+   "desde": "3-10",
+   "hasta": "12+2",
+   "x": 540,
+   "y": 700,
+   "ancho": 1500,
+   "dobla": "6+45"
+  },
+  {
+   "tipo": "cartela",
+   "desde": "3-10",
+   "hasta": "3+80",
+   "texto": "BOSTON, EE. UU.",
+   "sub": "15 DE ENERO DE 1919",
+   "y": 250
+  },
+  {
+   "tipo": "tanque",
+   "desde": "3-10",
+   "hasta": "12+2",
+   "x": 830,
+   "y": 1480,
+   "esc": 1.05,
+   "fases": [
+    {
+     "t": "3-10",
+     "fase": 0,
+     "dur": 1
+    },
+    {
+     "t": "4+15",
+     "fase": 1,
+     "dur": 45
+    },
+    {
+     "t": "5",
+     "fase": 2,
+     "dur": 20
+    },
+    {
+     "t": "5+28",
+     "fase": 3,
+     "dur": 8
+    }
+   ]
+  },
+  {
+   "tipo": "efecto",
+   "desde": "4+20",
+   "hasta": "5",
+   "efecto": "gota",
+   "quien": "topo",
+   "color": "#4A2512"
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "5+5",
+   "hasta": "5+28",
+   "texto": "¡PAM! ¡PAM!",
+   "x": 560,
+   "y": 520,
+   "size": 100,
+   "color": "#FFD23F",
+   "rot": -6
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "5+28",
+   "hasta": "6",
+   "texto": "¡CRAAAC!",
+   "x": 540,
+   "y": 560,
+   "size": 130,
+   "color": "#C9844A",
+   "rot": 5
+  },
+  {
+   "tipo": "ola",
+   "desde": "6",
+   "hasta": "12+2",
+   "de_x": 1000,
+   "a_x": -700,
+   "y": 1595,
+   "alto": 650,
+   "dur": 150
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "6+5",
+   "hasta": "6+57",
+   "texto": "8.700.000 LITROS",
+   "y": 300,
+   "size": 84
+  },
+  {
+   "tipo": "ola",
+   "desde": "7",
+   "hasta": "12+2",
+   "de_x": 1300,
+   "a_x": 820,
+   "y": 1595,
+   "alto": 520,
+   "dur": 120
+  },
+  {
+   "tipo": "ola",
+   "desde": "8+12",
+   "hasta": "12+2",
+   "de_x": 1300,
+   "a_x": 400,
+   "y": 1600,
+   "alto": 110,
+   "dur": 26,
+   "espesa": "8+73",
+   "delante": true
+  },
+  {
+   "tipo": "termometro",
+   "desde": "8+58",
+   "hasta": "8+130",
+   "x": 540,
+   "y": 560,
+   "dur": 40,
+   "etiqueta": "SE ENFRÍA… Y SE ESPESA"
+  },
+  {
+   "tipo": "contador",
+   "desde": "9+5",
+   "hasta": "10",
+   "hasta_valor": 21,
+   "etiqueta": "PERSONAS MURIERON",
+   "y": 300,
+   "dur": 25,
+   "color": "#FFFFFF"
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "9+67",
+   "hasta": "10",
+   "texto": "~150 HERIDOS",
+   "y": 560,
+   "size": 70
+  },
+  {
+   "tipo": "bomba",
+   "desde": "11+3",
+   "hasta": "11+103",
+   "x": 540,
+   "y": 500,
+   "tacha": "11+40",
+   "texto": "¿UNA BOMBA?"
+  },
+  {
+   "tipo": "tarjeta",
+   "desde": "11+42",
+   "hasta": "11+103",
+   "titulo": "EL JUICIO",
+   "y": 150,
+   "filas": [
+    {
+     "texto": "+5 AÑOS",
+     "t": "11+60"
+    }
+   ]
+  },
+  {
+   "tipo": "sello",
+   "desde": "11+110",
+   "hasta": "11>",
+   "texto": "MAL CONSTRUIDO",
+   "y": 520,
+   "size": 74
+  },
+  {
+   "tipo": "portal",
+   "desde": "11>-10",
+   "hasta": "12+30",
+   "x": 540,
+   "y": 620,
+   "r": 220,
+   "absorbe": "11>-6",
+   "escupe": "12+2"
+  },
+  {
+   "tipo": "particulas",
+   "desde": "12+30",
+   "clase": "melaza",
+   "x": 540,
+   "y": 1590,
+   "ancho": 900,
+   "n": 7
+  },
+  {
+   "tipo": "ola",
+   "desde": "12+48",
+   "de_x": -300,
+   "a_x": 1500,
+   "y": 1610,
+   "alto": 130,
+   "dur": 30,
+   "delante": true
+  },
+  {
+   "tipo": "sello",
+   "desde": "12+59",
+   "texto": "¡CORRE!",
+   "y": 520
   }
  ]
 }

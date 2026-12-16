@@ -58,13 +58,21 @@ export type Elemento = Base & (
   | {tipo: 'camion'; x: number; y?: number}
   | {tipo: 'ametralladora'; x: number; y?: number; esc?: number; dispara?: Marca; atasca?: Marca; espejo?: boolean}
   | {tipo: 'onomatopeya'; texto: string; x: number; y: number; size?: number; color?: string; rot?: number}
-  | {tipo: 'particulas'; clase: 'polvo' | 'plumas' | 'confeti' | 'ceniza'; x: number; y: number; ancho?: number; n?: number}
+  | {tipo: 'particulas'; clase: 'polvo' | 'plumas' | 'confeti' | 'ceniza' | 'melaza'; x: number; y: number; ancho?: number; n?: number}
   // volcán que crece: cada fase (0 grieta · 1 montículo · 2 cerro · 3 cono con lava) se alcanza en `dur` fotogramas desde t
   | {tipo: 'volcan'; x: number; y?: number; esc?: number; fases: {t: Marca; fase: number; dur?: number}[]}
   | {tipo: 'edificio'; x: number; y?: number; pisos?: number; esc?: number}   // referencia de escala
   | {tipo: 'torre'; x: number; y?: number; esc?: number}                      // torre de iglesia en un campo de lava
   | {tipo: 'jinete'; de_x: number; a_x: number; y?: number; esc?: number; dur?: number; bueyes?: boolean}
   | {tipo: 'cartela'; texto: string; sub?: string; y?: number}
+  // --- Short 06 (melaza) ---
+  // tanque: fases 0 entero · 1 pintado de marrón con goteras · 2 remaches que saltan · 3 reventado (dur en fotogramas, 1 = corte)
+  | {tipo: 'tanque'; x: number; y?: number; esc?: number; fases: {t: Marca; fase: number; dur?: number}[]}
+  // ola de melaza que avanza de de_x a a_x (frente) en dur fotogramas; delante = se pinta delante de las mascotas (pies pegados)
+  | {tipo: 'ola'; de_x: number; a_x: number; y?: number; alto?: number; dur?: number; espesa?: Marca; delante?: boolean}
+  | {tipo: 'elevado'; x: number; y: number; ancho?: number; dobla?: Marca}          // tren elevado que se dobla
+  | {tipo: 'termometro'; x?: number; y?: number; de?: number; a?: number; dur?: number; etiqueta?: string}
+  | {tipo: 'bomba'; x?: number; y?: number; tacha?: Marca; texto?: string}       // bomba con mecha; tacha = X roja
 ) & {capa?: 'mundo' | 'pantalla'}; // mundo = se acerca con la cámara; pantalla = fijo (por defecto según el tipo)
 
 export type DatosEpisodio = {
