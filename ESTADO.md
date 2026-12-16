@@ -27,7 +27,7 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
   Paquete: `episodios/short-08-hipopotamos/publicacion.md`. Piezas nuevas: mundo `rio`, `hipopotamo`, `manada`,
   `verja`, `sedal`, `bicho`; sonido de portal sintetizado (ya no depende de `short-04/sonido/portal.mp3`).
 - **Shorts 09 (lotería de Sodeto) y 10 (pueblo dormido de Kalachi): voces y animación hechas, SIN SUBIR.**
-  `short09_final.mp4` (53,9 s, auditoría OK) y `short10_final.mp4` en la raíz; paquetes en `publicacion.md`.
+  `short09_final.mp4` (53,9 s, auditoría OK) y `short10_final.mp4` (58,6 s, auditoría OK) en la raíz; paquetes en `publicacion.md`.
   Decorados nuevos `pueblo`/`estepa` (`animacion/src/mascotas/pueblo.tsx`). El 09 necesita que confirmes a mano
   58268 / 400.000 € en loteriasyapuestas.es.
 - **Short 07:** `episodio.json` ya reestructurado (estudio → portal → bosque), pero falta `voz.wav` en esta cuenta:
