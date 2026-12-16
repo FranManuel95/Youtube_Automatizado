@@ -11,7 +11,7 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
   (identificador recomendado `@BipYaPaso`, sin tilde). Branding en `output/canal/` (no en git; regenerar con
   `node animacion/herramientas/marca_canal.mjs`). No creado para niños; subidas en Privado por defecto.
 - **Short 07 (Roy Sullivan, 7 rayos) producido y subido en PRIVADO** (`qSNkVb_S1lo`); estrena la «apertura en frío» (el suceso en el fotograma 0). Pendiente de tu revisión: `episodios/short-07-rayo/publicacion.md`.
-- Shorts 01-06 producidos. **04, 05 y 06 subidos en PRIVADO por API** (04 `yCTIZS-sh9Q`, 05 v2 `KMjz4Pb4HjM` (borrar la v1 `Lf2cN8Kx1Lc`), 06 `zNkkTwdpuIs`;
+- Shorts 01-06 producidos. **04, 05 v2 y 06 PÚBLICOS** (04 `yCTIZS-sh9Q`, 05 v2 `KMjz4Pb4HjM`, 06 `zNkkTwdpuIs`); 07 `qSNkVb_S1lo` en privado;
   paquetes en `episodios/short-0X-*/publicacion.md`); pendientes de tu revisión antes de hacerlos públicos. Referencias: **Short 03** (diálogo de mascotas) y **Short 04** (modo cine: viajes,
   decorados, persecuciones) → `episodios/short-0X-*/` y `animacion/public/short-0X/episodio.json`.
 - Subida: `yt-auto publish upload VIDEO --episodio short-0X-…` (siempre privado, contenido sintético marcado). En la nube:
@@ -24,8 +24,8 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 
 ## Pendiente del usuario
 - Short 07: revisar (escuchar «veintitrés», «Bah», «Récord Guinness»), registrar revisión y hacerlo público.
-- Short 04: escuchar frases 7, 12 y 14; comprobar artículos Trove 2315329 y 18516559; registrar revisión; hacer público.
-- Short 05 v2 y 06: **revisados** (registro en `output/_compliance/human_review.jsonl`). Hacerlos públicos en Studio (mejor uno al día) y borrar la v1 del 05 (`Lf2cN8Kx1Lc`).
+- Short 04: público; falta registrar su revisión humana (`yt-auto publish review short-04-guerra-emus ...`).
+- Shorts 05 v2 y 06 revisados y públicos. Primer dato: 50 % se quedó viendo → desde el 07, gancho en frío (suceso en el fotograma 0).
 - Si la subida por API queda «Bloqueado (privado)», subir el mp4 a mano (la app de Google no está auditada).
 - Guardar la clave de YouTube Data API como secreto de red (host `www.googleapis.com`, cabecera `X-Goog-Api-Key`).
 
