@@ -119,3 +119,37 @@ def subir(video: Path, cuerpo: dict[str, Any], creds: Any) -> str:  # pragma: no
         if estado:
             print(f"  subido {int(estado.progress() * 100)} %")
     return str(resp["id"])
+
+
+def autorizar_sin_navegador(
+    client_secret: Path, token: Path, estado: Path, respuesta: str | None = None
+) -> str:  # pragma: no cover - red
+    """OAuth en dos pasos para entornos sin navegador (sesión en la nube).
+
+    1.º sin `respuesta`: devuelve el enlace que el usuario abre en SU navegador (guarda el
+       verificador PKCE en `estado`). 2.º con `respuesta` = la dirección `http://localhost/?code=…`
+       a la que Google le redirige: canjea el código y guarda `token`.
+    """
+    import json
+
+    from google_auth_oauthlib.flow import Flow  # type: ignore[import-untyped]
+
+    flow = Flow.from_client_secrets_file(
+        str(client_secret), SCOPES, redirect_uri="http://localhost"
+    )
+    if respuesta is None:
+        url, st = flow.authorization_url(access_type="offline", prompt="consent")
+        estado.write_text(json.dumps({"state": st, "verifier": flow.code_verifier}), "utf-8")
+        return str(url)
+    datos = json.loads(estado.read_text("utf-8"))
+    flow = Flow.from_client_secrets_file(
+        str(client_secret), SCOPES, redirect_uri="http://localhost", state=datos["state"]
+    )
+    flow.code_verifier = datos["verifier"]
+    import os
+
+    os.environ.setdefault("OAUTHLIB_INSECURE_TRANSPORT", "1")  # redirect http://localhost
+    flow.fetch_token(authorization_response=respuesta.strip())
+    token.write_text(flow.credentials.to_json(), encoding="utf-8")
+    estado.unlink(missing_ok=True)
+    return str(token)
