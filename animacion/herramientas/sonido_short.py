@@ -58,6 +58,8 @@ def reverb(x: np.ndarray, cola: float = 2.4, mezcla: float = 0.3) -> np.ndarray:
 
 def poner(pista: np.ndarray, sonido: np.ndarray, t: float, g: float = 1.0) -> None:
     i = seg(t)
+    if i < 0:  # empieza antes del vídeo (apertura en frío): se recorta el principio
+        sonido, i = sonido[-i:], 0
     if i >= len(pista):
         return
     j = min(len(pista), i + len(sonido))

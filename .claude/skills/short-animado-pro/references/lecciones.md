@@ -218,3 +218,66 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
   revisar las marcas «N+x» que dependan de palabras de esa frase; (3) los emús parecían flotar: el bote del cuerpo
   arrastraba las patas → la cadera sigue al cuerpo y el pie se queda en el suelo; en el camino, la bandada va en
   `y ≈ suelo + 170` (sobre la carretera).
+
+## Short 05 · Paricutín (dic-2026) — primer episodio de la plantilla fija
+
+- **La serie es la del canal** («¿Qué pasaría si…? Ya pasó»), con hechos de cualquier sitio: no enmarcar por países ni
+  cerrar con «mañana otro…» (promete un ritmo de subida que no controlamos). Cierre bueno = **bucle con la frase 1**
+  devolviendo la situación al espectador («Así que si tu huerto empieza a temblar… ¡corre!»). Plantilla en
+  `episodios/serie-que-pasaria-si.md`.
+- Corto de verdad: 12 frases y ~115 palabras → 41,4 s de voz con tempo 1,1. Coste de voces ≈ 355 créditos en total
+  (incluidos ~26 de una frase 12 descartada): **cambiar el cierre antes de sintetizar**.
+- Piezas nuevas reutilizables: mundo `milpa`, `volcan` con `fases` (0 grieta · 1 montículo · 2 cerro con bombas ·
+  3 cono con lava; cada fase con `dur` en fotogramas, `dur: 1` = corte), `edificio` (escala), `torre` (campo de lava),
+  `jinete` (silueta con bueyes), partículas `ceniza`, traje `paja`. Sonidos sintetizados nuevos: retumbo por fase del
+  volcán, galope del jinete, siseo para onomatopeyas «¡FS…!».
+- Lo que el horizonte esconde: todo lo que nace en el suelo del fondo (`y ≈ suelo - 330`) queda **detrás de las
+  cabezas** a zoom 1. La grieta y el montículo solo se veían al apartar a Bit (`movimientos`) y poner el volcán en el
+  hueco entre dos mascotas. Para enseñar algo del fondo (la torre) con subtítulos en y 880: plano con `zoom` ~1,3 y
+  `y` ~770, que baja a las mascotas fuera de cuadro.
+- Rótulos de referencia de escala («10 PISOS») chocan con los subtítulos: mejor que el dibujo se explique solo y la
+  frase lo diga.
+- El mismo volcancito en la frase 1 y en la 12 hace que el bucle se note.
+
+## Short 06 · Melaza de Boston (dic-2026)
+
+- **Mascotas desde la frase 1**: el motor hace entrar a cada mascota justo antes de su primera frase; si una no habla
+  hasta tarde (Topo en el 05), no aparece en el arranque. Poner `reparto.<mascota>.aparece: "1"` para Chispa y Topo;
+  Bit puede seguir entrando en su «Bip. Ya pasó» como gag.
+- Piezas nuevas reutilizables: mundo `northend` (calle de 1919 con tren elevado), `tanque` con `fases` (0 entero ·
+  1 marrón con goteras · 2 remaches · 3 reventado), `ola` (frente que avanza de `de_x` a `a_x`, `espesa`, `delante`),
+  `elevado` que se dobla (`dobla`), `termometro`, `bomba` tachable (`tacha`), partículas `melaza`.
+- Rótulo bajo un `contador`: el contador ocupa hasta y ≈ 620 con su etiqueta; un rótulo extra va en y ≈ 720 (en 560
+  pisaba «PERSONAS MURIERON» y en 800 rozaba los subtítulos).
+- Tono con víctimas reales: frases 8-9 sin gags, banda negra + cámara lenta en la cifra de muertos.
+- Producción interrumpida a mitad: guardar el trabajo parcial con commit (tsc limpio) para que otra sesión lo retome.
+## Short 05 v2 (Paricutín) — de «espectadores» a «protagonistas» (dic-2026)
+- El usuario notó que el 05 no llegaba al nivel del 04 sin saber por qué. Causa medida en la hoja de contactos: las
+  mascotas **miraban el volcán en fila ~25 s**. Regla: en cada frase, al menos una mascota *le pasa algo* (gag, golpe,
+  huida) además de reaccionar; la amenaza tiene que **alcanzarlas** (lava a los pies, piedra en la cabeza), no quedarse al fondo.
+- Piezas nuevas en `animacion/src/mascotas/volcan2.tsx`: `cifra` (número gigante con onda, sustituye a contadores
+  pequeños), `lava` (río que persigue), `tapon` (gag del sombrero que tapa la grieta y sale disparado), `cae` (piedra que
+  rebota / sombrero que vuelve a la cabeza). Reparto: `espejos` para girar a una mascota (Bit huye en la misma dirección).
+- Persecución barata como en el 04: mascotas con `corre` en el sitio + `mundos.viaje` (travelling) + bandas de cine +
+  amenaza que entra por detrás (`lava` con `capa: "mundo"`). Plano con `quien` para que el subtítulo no tape la cara.
+- Gag encadenado = memoria del espectador: el sombrero que sale volando en la frase 6 cae en la cabeza de Topo en la 7.
+- Resultado: 26 cortes (antes 17), hueco máximo 2,8 s (antes 5,0 s), sin gastar créditos (mismas voces).
+
+## Short 07 · Roy Sullivan, 7 rayos (dic-2026)
+
+- **Gancho en frío: el suceso en el fotograma 0.** Dato real del canal: en el primer Short publicado solo el 50 % se
+  quedó (el fotograma 0 era Chispa sobre el fondo amarillo del estudio, sin el suceso). Desde el 07, la frase 1 NO va
+  en el estudio: arranca ya en el decorado del episodio con la imagen más fuerte (rayo sobre Topo, pelo de punta, humo
+  y cifra gigante «7 RAYOS»), cámara en movimiento y destello en los primeros 0,3 s. El estudio y el portal pasan a la
+  frase 2. El primer fotograma tiene que entenderse sin sonido.
+- Truco técnico: para que el fotograma 0 ya esté «en marcha», las marcas pueden ser negativas: `aparece: "1-30"`
+  (la caída de las mascotas ya terminó), impacto del rayo en `"1-7"` (rayo visible + destello que parpadea) y
+  `cifra` desde `"1-10"` (si empieza justo en 0 su golpe de escala la deja cortada o invisible). `poner()` recorta los
+  sonidos que empiezan antes del vídeo. Ojo: 0,15 s × 30 = 4,5 → Python redondea a 4 y JS a 5.
+- Piezas nuevas en `animacion/src/mascotas/rayo.tsx`: mundo `bosque` (tormenta con lluvia y relámpagos lejanos),
+  `rayo` (impactos sobre `quien` o en x/y, destello, `delante`), `rascacielos`, `torre_vigia` (`fuego`), `silueta`
+  (corre/pesca), `vineta` (montaje de cómic con impacto en una parte del cuerpo) y `chamusca` (pelo de punta, hollín,
+  humo; dale `hasta` antes de un `sale`, porque no sigue a la mascota cuando se va). Traje `guardabosques`.
+  Sonido: `trueno`, `chisporroteo`, `fuego`.
+- Montaje de viñetas: filas arriba (y 190-750) y abajo (y 1065-1625) dejan libre la franja de subtítulos.
+- El detector de cortes no siempre cuenta un cambio de zoom suave: en tramos de estudio, cortes cada ≤ 1 s.

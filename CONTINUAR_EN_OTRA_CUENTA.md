@@ -1,0 +1,27 @@
+# Continuar el proyecto desde otra cuenta de Claude (sin perder calidad)
+
+Lo que vive en git viaja solo (código, guiones, `ESTADO.md`, lecciones). Lo que **no** viaja hay que reponerlo:
+
+| Qué | Dónde se repone | Cómo |
+|---|---|---|
+| Repo | claude.ai/code → nueva sesión | Conectar GitHub con acceso a `FranManuel95/Youtube_Automatizado` (push incluido) y elegir la rama de trabajo (o `main` si ya está fusionada). |
+| Entorno de red | Ajustes del entorno (Claude Code en la nube) | Red **limitada** con gestores de paquetes y MCP permitidos, y estos hosts: `api.us.elevenlabs.io`, `elevenlabsusercontent.com`, `www.googleapis.com`, `www.remotion.dev`, `overpass-api.de`, `api.openstreetmap.org`, `commons.wikimedia.org`, `upload.wikimedia.org`, `elevation-tiles-prod.s3.amazonaws.com`, `huggingface.co`, `cdn-lfs.huggingface.co`, `cas-bridge.xethub.hf.co`, `cas-server.xethub.hf.co`, `cdn.hf.co`, `us.aws.cdn.hf.co`. El agente puede proponerlo él mismo si se le pide «configura el entorno». |
+| Dependencias | Nada | El hook `.claude/hooks/session-start.sh` instala Python, `.venv-voz`, ffmpeg y Remotion al abrir. |
+| Voces | Conector **ElevenLabs** de claude.ai | Conectarlo a la **misma cuenta de ElevenLabs** (las voces de Chispa, Topo y Bit viven allí; IDs en `animacion/public/personajes/voces_mascotas.json`). Con otra cuenta de ElevenLabs las voces cambian. |
+| Clave YouTube (radar) | Secreto de red del entorno | Host `www.googleapis.com`, cabecera `X-Goog-Api-Key`. Nunca en el chat. |
+| Subida a YouTube | Adjuntar el archivo en el chat | Subir `client_secret_….json` (OAuth de escritorio) como adjunto y pedir «autoriza la subida»: el agente usa `uploader.autorizar_sin_navegador` (enlace → pegas la dirección `http://localhost/?…`). `token.json` no viaja: se re-autoriza en cada sesión nueva. |
+| Binarios (mp3/wav/mp4) | No hace falta | Fuera de git. Para re-renderizar un Short viejo sin pagar voces otra vez, guarda tú las carpetas `animacion/public/short-0X/frases/`. |
+
+## Primer mensaje recomendado en la nueva cuenta
+
+> Lee ESTADO.md y CONTINUAR_EN_OTRA_CUENTA.md. Trabaja en segundo plano. Siguiente: el Short que toque, al
+> nivel de los Shorts 04, 05 v2 y 07 (apertura en frío), sin gastar créditos sin decirme el coste.
+
+## Listón de calidad (no bajar de aquí)
+- Referencias: **Short 04** (emús), **Short 05 v2** (volcán) y **Short 07** (rayo). Lecciones en
+  `.claude/skills/short-animado-pro/references/lecciones.md`.
+- **Apertura en frío**: el suceso en el fotograma 0, entendible sin sonido; estudio y portal en la frase 2.
+- Las tres mascotas desde la frase 1; nada de mascotas en fila mirando (> 3 s); gags físicos sobre Topo;
+  persecución/carrera; primeros planos; cifras grandes con golpe; cierre en bucle con «¡CORRE!».
+- Auditoría: ≤ 60 s, −14 ± 1,5 LUFS, pico ≤ −1 dBTP, ningún hueco sin cambio fuerte > 3,5 s.
+- Datos verificados con fuente primaria (skill `fact-check-datos`); revisión humana registrada antes de publicar.

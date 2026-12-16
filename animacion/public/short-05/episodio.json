@@ -1,0 +1,1077 @@
+{
+ "titulo": "¿Y si te sale un volcán en el huerto? Ya pasó",
+ "voz": "short-05/voz.wav",
+ "nombres": false,
+ "reparto": {
+  "chispa": {
+   "x": 220,
+   "movimientos": [
+    {
+     "t": "9+128",
+     "x": 200,
+     "brusco": true
+    },
+    {
+     "t": "11",
+     "x": 220,
+     "brusco": true
+    }
+   ]
+  },
+  "topo": {
+   "aparece": "1",
+   "x": 540,
+   "movimientos": [
+    {
+     "t": "6+15",
+     "x": 600
+    },
+    {
+     "t": "7-3",
+     "x": 540,
+     "brusco": true
+    },
+    {
+     "t": "9+128",
+     "x": 400,
+     "brusco": true
+    },
+    {
+     "t": "11",
+     "x": 540,
+     "brusco": true
+    }
+   ],
+   "trajes": [
+    {
+     "t": "3-10",
+     "traje": "paja"
+    },
+    {
+     "t": "6+38",
+     "traje": "ninguno"
+    },
+    {
+     "t": "7+75",
+     "traje": "paja"
+    },
+    {
+     "t": "12+2",
+     "traje": "ninguno"
+    }
+   ]
+  },
+  "bit": {
+   "aparece": "1",
+   "x": 860,
+   "espejo": true,
+   "espejos": [
+    {
+     "t": "9+50",
+     "espejo": false
+    },
+    {
+     "t": "9+128",
+     "espejo": true
+    }
+   ],
+   "movimientos": [
+    {
+     "t": "5-4",
+     "x": 960
+    },
+    {
+     "t": "7-3",
+     "x": 860,
+     "brusco": true
+    },
+    {
+     "t": "9+128",
+     "x": 880,
+     "brusco": true
+    },
+    {
+     "t": "11",
+     "x": 860,
+     "brusco": true
+    }
+   ]
+  }
+ },
+ "golpe_cada_turno": 0.6,
+ "golpes": [
+  {
+   "t": "1+40",
+   "fuerza": 0.8
+  },
+  {
+   "t": "4+15",
+   "fuerza": 0.8
+  },
+  {
+   "t": "4+30",
+   "fuerza": 0.8
+  },
+  {
+   "t": "4+45",
+   "fuerza": 0.9
+  },
+  {
+   "t": "5+30",
+   "fuerza": 1.0
+  },
+  {
+   "t": "6>-12",
+   "fuerza": 0.9
+  },
+  {
+   "t": "7-3",
+   "fuerza": 1.4
+  },
+  {
+   "t": "8+30",
+   "fuerza": 1.3
+  },
+  {
+   "t": "9+11",
+   "fuerza": 1.3
+  },
+  {
+   "t": "9+50",
+   "fuerza": 1.0
+  },
+  {
+   "t": "12+40",
+   "fuerza": 0.8
+  },
+  {
+   "t": "12+52",
+   "fuerza": 1.0
+  }
+ ],
+ "noche": [],
+ "cola": 19,
+ "mundos": [
+  {
+   "t": "1-10",
+   "tipo": "estudio"
+  },
+  {
+   "t": "3-10",
+   "tipo": "milpa",
+   "luz": "dia"
+  },
+  {
+   "t": "7-3",
+   "tipo": "milpa",
+   "luz": "amanecer"
+  },
+  {
+   "t": "8",
+   "tipo": "milpa",
+   "luz": "dia"
+  },
+  {
+   "t": "9",
+   "tipo": "milpa",
+   "luz": "atardecer"
+  },
+  {
+   "t": "9+50",
+   "tipo": "milpa",
+   "luz": "atardecer",
+   "viaje": 420
+  },
+  {
+   "t": "9+128",
+   "tipo": "milpa",
+   "luz": "atardecer"
+  },
+  {
+   "t": "12+2",
+   "tipo": "estudio"
+  }
+ ],
+ "planos": [
+  {
+   "t": "1-6",
+   "zoom": 1.6,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "1+40",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "2",
+   "zoom": 1.7,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "2+60",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "3-10",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "3+30",
+   "zoom": 1.6,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "3+58",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "4",
+   "zoom": 1.25,
+   "x": 540,
+   "y": 1250,
+   "corte": true
+  },
+  {
+   "t": "5",
+   "zoom": 1.5,
+   "x": 760,
+   "y": 1300,
+   "corte": true
+  },
+  {
+   "t": "5+45",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "5+79",
+   "zoom": 1.7,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "6",
+   "zoom": 1.35,
+   "x": 640,
+   "y": 1250,
+   "corte": true
+  },
+  {
+   "t": "6>-12",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "7-3",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "7+60",
+   "zoom": 1.5,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "8",
+   "zoom": 1.6,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "8+30",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "9",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "9+50",
+   "zoom": 1,
+   "latigo": true
+  },
+  {
+   "t": "9+80",
+   "zoom": 1.5,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "9+104",
+   "zoom": 1.3,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "9+128",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "10",
+   "zoom": 2.3,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "11",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "11+66",
+   "zoom": 1.3,
+   "x": 600,
+   "y": 1250,
+   "corte": true
+  },
+  {
+   "t": "11+108",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "12+2",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "12+40",
+   "zoom": 1.6,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "12+64",
+   "zoom": 1,
+   "corte": true
+  }
+ ],
+ "sonido": {
+  "bips": [
+   "2"
+  ],
+  "musica_vol": 0.6,
+  "archivos": [
+   {
+    "t": "2+60",
+    "src": "short-04/sonido/portal.mp3",
+    "vol": 0.5
+   },
+   {
+    "t": "11>-20",
+    "src": "short-04/sonido/portal.mp3",
+    "vol": 0.45
+   }
+  ],
+  "musica": {
+   "estilo": "aventura",
+   "secciones": [
+    {
+     "t": "1-10",
+     "estilo": "comedia",
+     "nivel": 0.5
+    },
+    {
+     "t": "2+60",
+     "estilo": "misterio",
+     "nivel": 0.4
+    },
+    {
+     "t": "3-10",
+     "estilo": "comedia",
+     "nivel": 0.55
+    },
+    {
+     "t": "4",
+     "estilo": "tension",
+     "nivel": 0.5
+    },
+    {
+     "t": "5",
+     "estilo": "tension",
+     "nivel": 0.7
+    },
+    {
+     "t": "6",
+     "estilo": "comedia",
+     "nivel": 0.45
+    },
+    {
+     "t": "7-3",
+     "estilo": "epica",
+     "nivel": 0.8
+    },
+    {
+     "t": "9",
+     "estilo": "epica",
+     "nivel": 1.0
+    },
+    {
+     "t": "9+50",
+     "estilo": "epica",
+     "nivel": 1.0
+    },
+    {
+     "t": "9+128",
+     "estilo": "misterio",
+     "nivel": 0.5
+    },
+    {
+     "t": "11",
+     "estilo": "aventura",
+     "nivel": 0.8
+    },
+    {
+     "t": "12+2",
+     "estilo": "comedia",
+     "nivel": 0.55
+    }
+   ]
+  }
+ },
+ "acciones": {
+  "chispa": [
+   {
+    "t": "1+15",
+    "accion": "presenta"
+   },
+   {
+    "t": "2",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "3+58",
+    "accion": "piensa"
+   },
+   {
+    "t": "4+15",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "5",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "5+79",
+    "accion": "enfada"
+   },
+   {
+    "t": "6",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "7-3",
+    "accion": "sorpresa",
+    "mira": [
+     1,
+     -0.5
+    ]
+   },
+   {
+    "t": "7+80",
+    "accion": "rie"
+   },
+   {
+    "t": "8",
+    "accion": "salta"
+   },
+   {
+    "t": "8+30",
+    "accion": "reposo",
+    "mira": [
+     1,
+     -0.3
+    ]
+   },
+   {
+    "t": "9",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "9+50",
+    "accion": "corre"
+   },
+   {
+    "t": "9+128",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "9+157",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "10",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "11+20",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "11+40",
+    "accion": "reposo",
+    "mira": [
+     1,
+     -0.2
+    ]
+   },
+   {
+    "t": "11+110",
+    "accion": "salta"
+   },
+   {
+    "t": "12",
+    "accion": "senala"
+   },
+   {
+    "t": "12+66",
+    "accion": "sale"
+   }
+  ],
+  "topo": [
+   {
+    "t": "1+42",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "2",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "3",
+    "accion": "orgulloso"
+   },
+   {
+    "t": "3+45",
+    "accion": "presenta"
+   },
+   {
+    "t": "4+15",
+    "accion": "golpeado"
+   },
+   {
+    "t": "5",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "6",
+    "accion": "rie"
+   },
+   {
+    "t": "6+30",
+    "accion": "empuja"
+   },
+   {
+    "t": "6+50",
+    "accion": "orgulloso"
+   },
+   {
+    "t": "6>-12",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "7-3",
+    "accion": "sorpresa",
+    "mira": [
+     0,
+     -0.6
+    ]
+   },
+   {
+    "t": "7+75",
+    "accion": "golpeado"
+   },
+   {
+    "t": "7+100",
+    "accion": "reposo"
+   },
+   {
+    "t": "8+52",
+    "accion": "golpeado"
+   },
+   {
+    "t": "8+80",
+    "accion": "enfada"
+   },
+   {
+    "t": "9",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "9+50",
+    "accion": "corre"
+   },
+   {
+    "t": "9+128",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "9+150",
+    "accion": "triste"
+   },
+   {
+    "t": "10",
+    "accion": "piensa"
+   },
+   {
+    "t": "11",
+    "accion": "reposo",
+    "mira": [
+     1,
+     -0.3
+    ]
+   },
+   {
+    "t": "11+110",
+    "accion": "salta"
+   },
+   {
+    "t": "12+66",
+    "accion": "sale"
+   }
+  ],
+  "bit": [
+   {
+    "t": "1+50",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "2",
+    "accion": "levanta"
+   },
+   {
+    "t": "3",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "3+58",
+    "accion": "piensa"
+   },
+   {
+    "t": "4",
+    "accion": "senala"
+   },
+   {
+    "t": "5",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "5+40",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "6+50",
+    "accion": "piensa"
+   },
+   {
+    "t": "7",
+    "accion": "senala"
+   },
+   {
+    "t": "7+80",
+    "accion": "rie"
+   },
+   {
+    "t": "8+30",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "9",
+    "accion": "levanta"
+   },
+   {
+    "t": "9+50",
+    "accion": "corre"
+   },
+   {
+    "t": "9+128",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "9+140",
+    "accion": "senala"
+   },
+   {
+    "t": "11",
+    "accion": "senala"
+   },
+   {
+    "t": "11+110",
+    "accion": "levanta"
+   },
+   {
+    "t": "12",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "12+66",
+    "accion": "sale"
+   }
+  ]
+ },
+ "elementos": [
+  {
+   "tipo": "rotulo",
+   "desde": "1",
+   "hasta": "2",
+   "texto": "¿UN VOLCÁN… EN TU HUERTO?",
+   "y": 300,
+   "size": 78
+  },
+  {
+   "tipo": "volcan",
+   "desde": "1+40",
+   "hasta": "2+60",
+   "x": 380,
+   "y": 1560,
+   "esc": 0.35,
+   "fases": [
+    {
+     "t": "1+40",
+     "fase": 0,
+     "dur": 1
+    },
+    {
+     "t": "1+50",
+     "fase": 1,
+     "dur": 12
+    }
+   ]
+  },
+  {
+   "tipo": "sello",
+   "desde": "2+12",
+   "hasta": "2+60",
+   "texto": "¡YA PASÓ!",
+   "y": 560
+  },
+  {
+   "tipo": "portal",
+   "desde": "2+60",
+   "hasta": "3+25",
+   "x": 540,
+   "y": 620,
+   "r": 220,
+   "absorbe": "2>-6",
+   "escupe": "3-10"
+  },
+  {
+   "tipo": "cartela",
+   "desde": "3-10",
+   "hasta": "3+80",
+   "texto": "MICHOACÁN, MÉXICO",
+   "sub": "20 DE FEBRERO DE 1943",
+   "y": 250
+  },
+  {
+   "tipo": "cifra",
+   "desde": "4+28",
+   "hasta": "5",
+   "texto": "+1 MES",
+   "sub": "TEMBLANDO",
+   "y": 330
+  },
+  {
+   "tipo": "volcan",
+   "desde": "5",
+   "hasta": "7-3",
+   "x": 760,
+   "y": 1565,
+   "esc": 0.8,
+   "fases": [
+    {
+     "t": "5",
+     "fase": 0,
+     "dur": 1
+    },
+    {
+     "t": "5+28",
+     "fase": 0.6,
+     "dur": 40
+    },
+    {
+     "t": "5+80",
+     "fase": 1,
+     "dur": 25
+    }
+   ]
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "5+50",
+   "hasta": "5+79",
+   "texto": "¡FSSSS!",
+   "x": 760,
+   "y": 1150,
+   "size": 100,
+   "color": "#B9B3AA",
+   "rot": -6
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "5+88",
+   "hasta": "6",
+   "texto": "¡PUAJ!",
+   "x": 300,
+   "y": 560,
+   "size": 110,
+   "color": "#8DB04A",
+   "rot": 8
+  },
+  {
+   "tipo": "tapon",
+   "desde": "6+38",
+   "hasta": "7-3",
+   "x": 760,
+   "y": 1512,
+   "esc": 0.5,
+   "despega": "6>-12",
+   "capa": "mundo"
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "6>-12",
+   "hasta": "7-3",
+   "texto": "¡FIUUU!",
+   "x": 700,
+   "y": 620,
+   "size": 100,
+   "color": "#FFD23F",
+   "rot": -8
+  },
+  {
+   "tipo": "volcan",
+   "desde": "7-3",
+   "hasta": "9+50",
+   "x": 700,
+   "esc": 1,
+   "fases": [
+    {
+     "t": "7-3",
+     "fase": 1.4,
+     "dur": 1
+    },
+    {
+     "t": "7+33",
+     "fase": 2,
+     "dur": 35
+    },
+    {
+     "t": "8+30",
+     "fase": 2.7,
+     "dur": 40
+    },
+    {
+     "t": "9",
+     "fase": 3,
+     "dur": 20
+    }
+   ]
+  },
+  {
+   "tipo": "edificio",
+   "desde": "7+60",
+   "hasta": "8",
+   "x": 250,
+   "pisos": 10
+  },
+  {
+   "tipo": "cae",
+   "desde": "7+30",
+   "hasta": "7+76",
+   "objeto": "sombrero",
+   "quien": "topo",
+   "impacto": "7+75",
+   "capa": "mundo"
+  },
+  {
+   "tipo": "efecto",
+   "desde": "7+75",
+   "hasta": "7+105",
+   "efecto": "estrellas",
+   "quien": "topo"
+  },
+  {
+   "tipo": "cifra",
+   "desde": "8+30",
+   "hasta": "9",
+   "texto": "9 AÑOS",
+   "sub": "CRECIENDO",
+   "y": 330
+  },
+  {
+   "tipo": "particulas",
+   "desde": "8+30",
+   "hasta": "12+2",
+   "clase": "ceniza",
+   "x": 540,
+   "y": 0,
+   "ancho": 1300,
+   "n": 70
+  },
+  {
+   "tipo": "cae",
+   "desde": "8+30",
+   "hasta": "9",
+   "objeto": "piedra",
+   "quien": "topo",
+   "impacto": "8+52",
+   "capa": "mundo"
+  },
+  {
+   "tipo": "efecto",
+   "desde": "8+52",
+   "hasta": "8+82",
+   "efecto": "estrellas",
+   "quien": "topo"
+  },
+  {
+   "tipo": "cifra",
+   "desde": "9+11",
+   "hasta": "9+50",
+   "texto": "+400",
+   "sub": "METROS",
+   "y": 330
+  },
+  {
+   "tipo": "lava",
+   "desde": "9+50",
+   "hasta": "9+128",
+   "de_x": -700,
+   "a_x": 90,
+   "y": 1580,
+   "alto": 190,
+   "dur": 26,
+   "capa": "mundo"
+  },
+  {
+   "tipo": "torre",
+   "desde": "9+128",
+   "hasta": "11",
+   "x": 650,
+   "y": 1530,
+   "esc": 0.88
+  },
+  {
+   "tipo": "volcan",
+   "desde": "11",
+   "hasta": "11+90",
+   "x": 900,
+   "y": 1180,
+   "esc": 0.5,
+   "fases": [
+    {
+     "t": "11",
+     "fase": 3,
+     "dur": 1
+    }
+   ]
+  },
+  {
+   "tipo": "jinete",
+   "desde": "11+5",
+   "hasta": "11>",
+   "de_x": 1350,
+   "a_x": -500,
+   "y": 1190,
+   "esc": 1.2,
+   "dur": 120
+  },
+  {
+   "tipo": "portal",
+   "desde": "11+90",
+   "hasta": "12+30",
+   "x": 540,
+   "y": 620,
+   "r": 220,
+   "absorbe": "11>-6",
+   "escupe": "12+2"
+  },
+  {
+   "tipo": "volcan",
+   "desde": "12+30",
+   "x": 380,
+   "y": 1560,
+   "esc": 0.35,
+   "fases": [
+    {
+     "t": "12+30",
+     "fase": 0,
+     "dur": 1
+    },
+    {
+     "t": "12+48",
+     "fase": 1,
+     "dur": 12
+    }
+   ]
+  },
+  {
+   "tipo": "sello",
+   "desde": "12+66",
+   "texto": "¡CORRE!",
+   "y": 520
+  }
+ ],
+ "bandas": [
+  [
+   "9+50",
+   "9+128"
+  ]
+ ]
+}

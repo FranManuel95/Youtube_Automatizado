@@ -7,11 +7,15 @@ import {LottieArchivo} from '../short/LottieArchivo';
 import {Bocadillo, Cartel, Contador, Cuadro, Efecto, Fondo, HojaTaco, Mes, Reloj, Rotulo, Sello, Subtitulo, Taco, Tarjeta, TipoEscenario, Zzz, cl, golpe} from './piezas';
 import {DatosEpisodio, Elemento, FPS, Linea, PropsMascotas, Quien, finPorDefecto, resolver} from './tipos';
 import {Ametralladora, Bandada, Bandas, Camion, Cartela, Decorado, Destello, Emu, Luz, Onomatopeya, Particulas, Portal, TipoMundo,
-  botesCamion} from './cine';
+  botesCamion, Volcan, Edificio, Torre, Jinete, Tanque, Ola, Elevado, Termometro, Bomba} from './cine';
+import {PiezaVolcan2} from './volcan2';
+import {Bosque, PiezaRayo, TIPOS_RAYO} from './rayo';
+import type {ElementoRayo} from './rayo';
+import type {ElementoVolcan2} from './volcan2';
 
 // tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
-const MUNDO = new Set(['cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas']);
-const DELANTE = new Set(['efecto', 'camion', 'ametralladora']); // se pintan delante de las mascotas
+const MUNDO = new Set(['cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca']);
+const DELANTE = new Set(['efecto', 'camion', 'ametralladora', 'chamusca']); // se pintan delante de las mascotas
 type Pos = {x: number; cab: number; esc: number};
 
 const COLOR_FONDO: Record<Quien, string> = {chispa: '#FFD23F', topo: '#FF9F43', bit: '#1FD1A5'};
@@ -55,6 +59,23 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}>
       dispara={e.dispara ? R(e.dispara) : undefined} atasca={e.atasca ? R(e.atasca) : undefined} />;
     case 'onomatopeya': return <Onomatopeya t={e.texto} x={e.x} y={e.y} f={f} en={en} size={e.size} color={e.color} rot={e.rot} />;
     case 'particulas': return <Particulas clase={e.clase} x={e.x} y={e.y} ancho={e.ancho} n={e.n} tm={tm(f)} tmEn={tm(en)} />;
+    case 'tanque': case 'volcan': {
+      let fase = 0;
+      for (const v of [...e.fases].map((x) => ({...x, f0: R(x.t)})).sort((a, b) => a.f0 - b.f0)) {
+        if (f < v.f0) break;
+        fase += (v.fase - fase) * interpolate(f - v.f0, [0, Math.max(1, v.dur ?? 30)], [0, 1], {...cl, easing: (t) => 1 - (1 - t) ** 2});
+      }
+      return e.tipo === 'tanque' ? <Tanque x={e.x} y={e.y ?? suelo - 330} esc={e.esc} fase={fase} tm={tm(f)} />
+        : <Volcan x={e.x} y={e.y ?? suelo - 330} esc={e.esc} fase={fase} tm={tm(f)} />;
+    }
+    case 'ola': return <Ola deX={e.de_x} aX={e.a_x} y={e.y ?? suelo + 40} alto={e.alto ?? 420} dur={e.dur ?? 60} f={f} en={en}
+      espesa={e.espesa ? R(e.espesa) : undefined} />;
+    case 'elevado': return <Elevado x={e.x} y={e.y} ancho={e.ancho ?? 900} f={f} dobla={e.dobla ? R(e.dobla) : undefined} />;
+    case 'termometro': return <Termometro x={e.x ?? 540} y={e.y ?? 560} f={f} en={en} de={e.de} a={e.a} dur={e.dur} etiqueta={e.etiqueta} />;
+    case 'bomba': return <Bomba x={e.x ?? 540} y={e.y ?? 520} f={f} en={en} tacha={e.tacha ? R(e.tacha) : undefined} texto={e.texto} />;
+    case 'edificio': return <Edificio x={e.x} y={e.y ?? suelo - 330} pisos={e.pisos} esc={e.esc} />;
+    case 'torre': return <Torre x={e.x} y={e.y ?? suelo - 300} esc={e.esc} tm={tm(f)} />;
+    case 'jinete': return <Jinete deX={e.de_x} aX={e.a_x} y={e.y ?? suelo - 330} esc={e.esc} dur={e.dur ?? 90} f={f} en={en} bueyes={e.bueyes} />;
     case 'cartela': return <Cartela t={e.texto} sub={e.sub} f={f} en={en} y={e.y} />;
     case 'rotulo': return <Rotulo t={e.texto} f={f} en={en} y={e.y} size={e.size} rot={e.rot} fondo={e.fondo} color={e.color} />;
     case 'sello': return <Sello t={e.texto} f={f} en={en} x={e.x} y={e.y} size={e.size} rot={e.rot} color={e.color} />;
@@ -86,6 +107,9 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}>
       const esc = e.escala ? interpolate(f - en, [0, 12], e.escala, cl) : 1;
       return <Taco f={f} cabecera={e.cabecera} hojas={hojas} y={e.y} escala={esc} />;
     }
+    default:
+      if (TIPOS_RAYO.has(e.tipo)) return <PiezaRayo e={e as ElementoRayo} f={f} en={en} fin={fin} c={c} />;
+      return <PiezaVolcan2 e={e as ElementoVolcan2} f={f} en={en} fin={fin} c={c} />;
   }
 };
 
@@ -190,7 +214,7 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
   const ctx: Ctx = {R, datos, pos, tm, suelo};
   const pinta = (x: typeof visibles[number], filtro?: 'lejos' | 'cerca') => (
     <Pieza key={`${x.j}${filtro ?? ''}`} e={x.e} f={f} en={x.en} fin={x.fin} c={filtro ? {...ctx, filtro} : ctx} />);
-  const delante = (x: typeof visibles[number]) => DELANTE.has(x.e.tipo) || (x.e.tipo === 'emu' && !!x.e.delante);
+  const delante = (x: typeof visibles[number]) => DELANTE.has(x.e.tipo) || ((x.e.tipo === 'emu' || x.e.tipo === 'ola' || x.e.tipo === 'rayo') && !!x.e.delante);
   const enCamion = visibles.some((x) => x.e.tipo === 'camion');
 
   // portales: absorben a las mascotas (encogen y giran hacia el centro) y las escupen después (vuelven a caer)
@@ -231,6 +255,8 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
             <AbsoluteFill key={j} style={{opacity: op}}>
               {m.tipo === 'estudio'
                 ? <Fondo color={color} noche={noche} suelo={suelo} escenarios={capasEsc} />
+                : m.tipo === 'bosque'
+                ? <Bosque luz={m.luz ?? 'dia'} scroll={scroll} cx={cam.cx} f={f} suelo={suelo} />
                 : <Decorado tipo={m.tipo} luz={m.luz ?? 'dia'} scroll={scroll} cx={cam.cx} f={f} suelo={suelo} />}
             </AbsoluteFill>
           ))}
@@ -255,7 +281,7 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
             const bote = enCamion ? botesCamion(tm(f)) : 0;
             const m = (
               <Muneco key={q} diseno={DISENOS[q]} id={`ep${q}`} acciones={acciones} envolvente={envolventes[q] ?? []} visemas={visemas?.[q]}
-                x={x} y={suelo + (habla ? 20 : 0) + bote} escala={e} espejo={p.espejo} traje={trajeDe(q)} />
+                x={x} y={suelo + (habla ? 20 : 0) + bote} escala={e} espejo={(p.espejos ?? []).reduce((v, m) => (f >= R(m.t) ? m.espejo : v), p.espejo)} traje={trajeDe(q)} />
             );
             return tr ? <AbsoluteFill key={q} style={{transformOrigin: '0 0', transform: tr}}>{m}</AbsoluteFill> : m;
           })}
