@@ -28,7 +28,7 @@ chiste; el humor recae en Topo, nunca en las víctimas. Título: «¿Y si [X]? Y
 | # | Tema | Gancho «¿Y si…?» | Hecho | Estado |
 |---|---|---|---|---|
 | 1 (Short 05) | La tierra | ¿…te sale un volcán en el huerto? | Paricutín, Michoacán (México), 1943-1952 | ✅ producido |
-| 2 | Animales | ¿…aparecen hipopótamos en tu río? | Los hipopótamos de la hacienda Nápoles (Colombia) que se reprodujeron en libertad | por verificar |
+| 2 (Short 08) | Animales | ¿…te encuentras un hipopótamo en tu río? | Los hipopótamos de una hacienda privada de Colombia (1981) que se reprodujeron en libertad | ✅ guion verificado, pendiente de aprobación |
 | 3 | Animales | ¿…un ejército pierde una guerra contra pájaros? | Guerra de los Emús (Australia, 1932) | ✅ hecho (Short 04) |
 | 4 | Tu casa | ¿…se va la luz en todo el país a la vez? | Apagón de la península ibérica, 28-abr-2025 | por verificar |
 | 5 | El clima | ¿…nieva medio metro donde nunca nieva? | Borrasca Filomena, Madrid, enero de 2021 | por verificar |
