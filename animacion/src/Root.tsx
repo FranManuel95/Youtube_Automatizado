@@ -22,6 +22,7 @@ import rigTopo from '../public/personajes/topo/rig.json';
 import envPrueba from '../public/prueba-topo/envolvente.json';
 import {KitDemo} from './demo/KitDemo';
 import {Casting} from './demo/Casting';
+import {DiezDias, DUR_DIEZ_DIAS} from './short03/DiezDias';
 import {PresentadorPoses, RigPoses} from './short/PresentadorPoses';
 import rigProfesor from '../public/personajes/profesor/rig_poses.json';
 
@@ -96,6 +97,7 @@ export const Root: React.FC = () => (
     />
     <Composition id="PruebaTopo" component={PruebaTopo} durationInFrames={210} fps={30} width={1080} height={1920} />
     <Composition id="Casting" component={Casting} durationInFrames={480} fps={30} width={1080} height={1920} />
+    <Composition id="DiezDias" component={DiezDias} durationInFrames={DUR_DIEZ_DIAS} fps={30} width={1080} height={1920} />
     <Composition id="KitDemo" component={KitDemo} durationInFrames={360} fps={30} width={1080} height={1920} />
     <Composition id="PruebaPoses" component={PruebaPoses} durationInFrames={210} fps={30} width={1080} height={1920} />
   </>

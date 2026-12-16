@@ -150,3 +150,15 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
   `react-peeps` encuadra un busto (viewBox 850x1200); para cuerpo entero usar ~1460x2760 o la mano que señala se sale.
 - **Remotion 4.0.539 → 4.0.550** (para Elements): Short 02 renderiza igual (comprobado con hoja de contactos).
 
+
+## Short 03 · diez días (dic-2026) — primer episodio con las tres mascotas
+
+- **Diálogo multipersonaje**: una frase por línea en `frases.json` (`[pausa, personaje, texto]`), una llamada
+  ElevenLabs por frase con la voz guardada (`voces_mascotas.json`), `eleven_v3`, 1 toma. ~0,5 créditos/carácter.
+- **Bajar de 60 s sin recortar guion**: quitar silencios de cada frase, solapes negativos (-0,1 s) donde un
+  personaje interrumpe (queda más cómico) y `atempo=1.07`. 65,4 s → 59,9 s.
+- **Boca por personaje**: una envolvente por mascota (solo sus frases) → nadie mueve la boca cuando habla otro.
+- **Quién habla**: el que habla crece (+0,08 de escala con muelle) y el fondo cambia al color de su turno:
+  cambio fuerte de plano en cada turno sin cortar la escena.
+- Subtítulos con `-webkit-text-stroke` gordo empastan las letras: usar contorno con `textShadow` (16 direcciones).
+- Transcribir con faster-whisper: PyAV falla al abrir mp3 → decodificar con ffmpeg a wav 16 kHz y pasar numpy.
