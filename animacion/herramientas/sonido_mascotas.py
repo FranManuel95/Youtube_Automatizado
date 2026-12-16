@@ -182,6 +182,78 @@ def fuego(dur: float = 2.5) -> np.ndarray:  # llamas: soplo grave + crepitar
     return x / (np.abs(x).max() + 1e-9)
 
 
+def chapuzon(dur: float = 1.1) -> np.ndarray:  # ¡CHOF! hipopótamo que sale del agua: golpe grave + agua que cae
+    n = seg(dur)
+    golpe = filtro(ruido(n, "marron"), "lowpass", 220, 4) * env(n, 0.005, 0.25, 4)
+    agua = filtro(ruido(n), "bandpass", [600, 4500], 2) * env(n, 0.03, dur * 0.85, 2)
+    t = np.arange(n) / SR
+    gotas = sum(np.sin(2 * np.pi * (900 + 500 * k) * t) * np.exp(-((t - 0.25 - 0.11 * k) ** 2) / 0.0006) for k in range(5))
+    x = golpe + 0.6 * agua + 0.25 * gotas
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def rugido(dur: float = 0.9) -> np.ndarray:  # bostezo/rugido grave de hipopótamo: zumbido de 70-110 Hz con aspereza
+    n = seg(dur)
+    t = np.arange(n) / SR
+    f0 = 110 - 40 * t / dur
+    fase = 2 * np.pi * np.cumsum(f0) / SR
+    x = sum(np.sin(k * fase) / k for k in range(1, 7)) * (0.75 + 0.25 * np.sin(2 * np.pi * 23 * t))
+    x = x + 0.4 * filtro(ruido(n, "marron"), "lowpass", 400, 2)
+    x = x * env(n, 0.06, dur * 0.7, 2)
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def mordisco() -> np.ndarray:  # ¡ÑAM! de dibujos: «bom» grave y redondo al abrir + «clac» de dientes al cerrar
+    n = seg(1.0)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    k = seg(0.16)  # abre: tono que cae 210→120 Hz, sin aspereza
+    tt = t[:k]
+    x[:k] += np.sin(2 * np.pi * np.cumsum(120 + 90 * np.exp(-tt / 0.05)) / SR) * env(k, 0.008, 0.12, 3)
+    c0, kc = seg(0.74), seg(0.06)  # cierra (la boca se cierra hacia el fotograma 22-30): golpe seco de madera
+    clac = filtro(ruido(kc), "bandpass", [900, 2600], 2) * env(kc, 0.001, 0.035, 6)
+    clac += 0.6 * np.sin(2 * np.pi * 420 * t[:kc]) * env(kc, 0.001, 0.04, 6)
+    x[c0:c0 + kc] += 0.8 * clac
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def ronzal(dur: float = 0.9) -> np.ndarray:  # bisagras de una verja que se abre de golpe
+    n = seg(dur)
+    t = np.arange(n) / SR
+    x = np.sin(2 * np.pi * (700 + 500 * np.sin(2 * np.pi * 3 * t)) * t) * env(n, 0.02, dur * 0.6, 2)
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def portal(dur: float = 1.3) -> np.ndarray:  # remolino del portal: barrido que sube con trémolo + aire
+    n = seg(dur)
+    t = np.arange(n) / SR
+    x = barrido(180, 1400, dur, dur * 0.6) * (0.6 + 0.4 * np.sin(2 * np.pi * 14 * t))
+    x = x + 0.5 * filtro(ruido(n), "bandpass", [300, 3000], 2)
+    x = x * env(n, 0.15, dur * 0.7, 2)
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def timbre() -> np.ndarray:  # ¡ding-dong! de puerta
+    return np.concatenate([tono(988, 0.45, d=0.4, arm=((1, 1), (2, 0.2))), tono(784, 0.7, d=0.6, arm=((1, 1), (2, 0.2)))]) * 0.8
+
+
+def corcho() -> np.ndarray:  # ¡POP! de cava
+    n = seg(0.25)
+    x = barrido(900, 300, 0.25, 0.03) * env(n, 0.001, 0.08, 5) + 0.5 * filtro(ruido(n), "highpass", 2000, 2) * env(n, 0.001, 0.03, 6)
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def apagon(dur: float = 1.2) -> np.ndarray:  # ¡se va la luz!: clac de interruptor + zumbido eléctrico que cae
+    n = seg(dur)
+    t = np.arange(n) / SR
+    fr = 120 * np.exp(-t * 2.2) + 25
+    z = np.sin(2 * np.pi * np.cumsum(fr) / SR) * env(n, 0.002, 0.6 * dur, 2)
+    clac = filtro(ruido(seg(0.06)), "highpass", 1500, 2) * env(seg(0.06), 0.001, 0.02, 6)
+    x = 0.8 * z
+    x[: len(clac)] += clac
+    return x / (np.abs(x).max() + 1e-9)
+
+
 def leer_audio(ruta: Path) -> np.ndarray:
     """Cualquier formato → mono float a SR (con ffmpeg)."""
     import subprocess
@@ -321,6 +393,86 @@ def main() -> None:
         elif tipo == "vineta":
             poner(efx, 0.4 * pop(), t0)
             poner(efx, 0.45 * trueno(0.9), T(e["impacto"]) if e.get("impacto") else t0 + 0.2)
+        elif tipo == "hipopotamo":
+            if e.get("salpica"):
+                poner(efx, 0.8 * chapuzon(), T(e["salpica"]))
+            for m in e.get("boca", []):
+                poner(efx, 0.45 * mordisco(), T(m))
+            if e.get("corre"):
+                fin = T(e["hasta"]) if e.get("hasta") else t0 + 2.5
+                poner(efx, 0.35 * galope(max(0.5, fin - t0)), t0)
+        elif tipo == "manada":
+            for k in range(min(e["n"], 24)):
+                poner(efx, 0.22 * plic(), t0 + (e.get("dur", 40) * k / max(1, e["n"])) / 30)
+        elif tipo == "verja" and e.get("abre"):
+            poner(efx, 0.45 * ronzal(), T(e["abre"]))
+            poner(efx, 0.6 * golpe_sordo(), T(e["abre"]) + 0.2)
+        elif tipo == "portal":
+            poner(efx, 0.35 * portal(), T(e["absorbe"]) - 0.6 if e.get("absorbe") else t0)
+        elif tipo == "casa":
+            for m in e.get("abre", []):
+                poner(efx, 0.3 * ronzal(0.5), T(m))
+            if e.get("enciende"):
+                poner(efx, 0.4 * pop(), T(e["enciende"]))
+            if e.get("marca"):
+                poner(efx, 0.5 * (tintineo() if e["marca"]["tipo"] == "si" else bonk()), T(e["marca"]["t"]))
+        elif tipo == "decimo":
+            poner(efx, 0.35 * pop(), t0)
+        elif tipo == "casitas":
+            for k in range(e["n"]):
+                poner(efx, (0.35 if e.get("falta") == k else 0.12) * (bonk() if e.get("falta") == k else plic()), t0 + (e.get("dur", 60) * k / e["n"]) / 30)
+        elif tipo == "niebla":
+            poner(efx, 0.35 * siseo(2.0), t0)
+        elif tipo == "ventana" and e.get("abre"):
+            poner(efx, 0.5 * latigazo(), T(e["abre"]))
+            poner(efx, 0.3 * portal(), T(e["abre"]) + 0.05)
+        elif tipo == "onomatopeya" and e["texto"].upper().startswith("¡DING"):
+            poner(efx, 0.5 * timbre(), t0)
+        elif tipo == "onomatopeya" and e["texto"].upper().startswith("¡POP"):
+            poner(efx, 0.6 * corcho(), t0)
+        elif tipo == "oscuridad":
+            poner(efx, 0.55 * apagon(), t0)
+            if e.get("vuelve"):
+                poner(efx, 0.3 * barrido(200, 900, 0.5, 0.2), T(e["vuelve"]))
+        elif tipo == "semaforo" and e.get("apaga"):
+            poner(efx, 0.25 * bonk(), T(e["apaga"]))
+        elif tipo == "centrales":
+            n = e.get("n", 5)
+            for k in range(n):
+                tk = t0 + (e.get("dur", 60) * k / n) / 30
+                poner(efx, 0.25 * chisporroteo(0.3), tk)
+                poner(efx, 0.3 * bonk(), tk + 0.05)
+        elif tipo == "ventanas":
+            n = e.get("filas", 6) * e.get("cols", 5)
+            for k in range(0, n, 2):
+                poner(efx, 0.08 * plic(), t0 + (8 + e.get("dur", 70) * k / n) / 30)
+        elif tipo == "radio":
+            poner(efx, 0.15 * chisporroteo(0.8), t0)
+        elif tipo == "avalancha":
+            poner(efx, 0.5 * oleada(1.0), t0)
+            poner(efx, 0.6 * golpe_sordo(), t0 + e.get("dur", 16) / 30)
+        elif tipo == "bola":
+            poner(efx, 0.3 * latigazo(), t0)
+            poner(efx, 0.45 * golpe_sordo(), t0 + e.get("dur", 16) / 30)
+        elif tipo == "esquiador":
+            poner(efx, 0.18 * siseo(e.get("dur", 70) / 30), t0)
+        elif tipo == "bola_fuego":
+            poner(efx, 0.3 * siseo(e.get("dur", 40) / 30), t0)
+            if e.get("estalla"):
+                poner(efx, 0.7 * trueno(), t0 + e.get("dur", 40) / 30)
+        elif tipo == "cristales":
+            poner(efx, 0.5 * golpe_sordo(), t0)
+            for k in range(5):
+                poner(efx, 0.25 * tintineo(), t0 + 0.03 + k * 0.05)
+        elif tipo == "iglesia" and e.get("emerge"):
+            poner(efx, 0.5 * retumbo(1.0), T(e["emerge"]))
+            poner(efx, 0.5 * chapuzon(), T(e["emerge"]) + 0.05)
+        elif tipo == "agua":
+            poner(efx, 0.35 * oleada(min(3.0, e.get("dur", 60) / 30)), t0)
+        elif tipo == "pez":
+            poner(efx, 0.15 * plic(), t0 + 0.4)
+        elif tipo == "sedal" and e.get("picada"):
+            poner(efx, 0.4 * plic(), T(e["picada"]))
         elif tipo == "silueta" and e.get("pose") == "corre":
             poner(efx, 0.3 * galope(e.get("dur", 60) / 30), t0)
         if tipo == "mes" and e.get("tachar"):

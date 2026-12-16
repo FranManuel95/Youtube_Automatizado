@@ -26,6 +26,12 @@ repetitivo y el usuario revisa, decide y sube. NO convertir esto en generación 
 6. **No incluir datos/estadísticas en guiones sin verificar contra fuente primaria** (skill `fact-check-datos`).
 7. No automatizar el screencast ni eliminar la revisión humana: ese 30 % manual es el foso contra la purga anti-AI-Slop.
 8. Responder siempre en español. Servicios de pago (ElevenLabs…): decir el coste antes y esperar el OK.
+9. **No subir vídeos a YouTube sin permiso explícito del usuario para ESE vídeo** (gasta cuota/créditos). Primero
+   se le enseña el mp4 aquí (SendUserFile) y solo se sube si lo pide.
+10. **Estructura de los Shorts (como los primeros):** se abre en el fondo de color (estudio) con el suceso del gancho
+    ocurriendo ahí en el fotograma 0 (p. ej. el hipopótamo intenta comerse a las mascotas); Bit abre el portal y
+    viajan al decorado de la historia, donde se quedan; al final vuelven por el portal al estudio (bucle con el
+    inicio). Nunca empezar en el decorado de la historia para luego pasar al estudio y volver a viajar.
 
 ## Contexto técnico
 

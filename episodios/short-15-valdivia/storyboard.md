@@ -1,4 +1,4 @@
-# Storyboard · Short 09 «¿Y si la tierra tiembla tan fuerte que vibra el planeta?»
+# Storyboard · Short 15 «¿Y si la tierra tiembla tan fuerte que vibra el planeta?»
 
 Estructura fija: **estudio de color → portal → historia (Valdivia, 1960) → portal → estudio**. El gancho irrumpe
 EN el estudio desde el fotograma 0 y se entiende sin sonido. Las tres mascotas en escena desde la frase 1; nada

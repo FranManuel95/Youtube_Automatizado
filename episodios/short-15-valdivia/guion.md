@@ -1,4 +1,4 @@
-# Short 09 · «¿Y si la tierra tiembla tan fuerte que vibra el planeta? Ya pasó»
+# Short 15 · «¿Y si la tierra tiembla tan fuerte que vibra el planeta? Ya pasó»
 
 Serie «¿Qué pasaría si…? Ya pasó» · tema: la tierra · terremoto de Valdivia (Chile), 22 de mayo de 1960, el más
 fuerte registrado con instrumentos.

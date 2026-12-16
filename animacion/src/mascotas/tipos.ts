@@ -4,6 +4,10 @@ import type {Accion, Traje} from '../short/Muneco';
 import type {Luz, TipoMundo} from './cine';
 import type {ElementoVolcan2} from './volcan2';
 import type {ElementoRayo} from './rayo';
+import type {ElementoHipo} from './hipo';
+import type {ElementoPueblo} from './pueblo';
+import type {ElementoCiudad} from './ciudad';
+import type {ElementoSau} from './sau';
 
 // Marca de tiempo relativa a las frases (1 = primera frase):
 //   "3"     inicio de la frase 3        "3+20"  20 fotogramas después     "3-6"  6 antes
@@ -78,6 +82,10 @@ export type Elemento = Base & (
   | {tipo: 'bomba'; x?: number; y?: number; tacha?: Marca; texto?: string}       // bomba con mecha; tacha = X roja
   | ElementoVolcan2                                                          // cifra, lava, tapon, cae (volcan2.tsx)
   | ElementoRayo                                                             // rayo, rascacielos, torre_vigia, silueta, vineta, chamusca (rayo.tsx)
+  | ElementoHipo                                                             // hipopotamo, manada, verja, sedal, bicho (hipo.tsx)
+  | ElementoSau                                                              // iglesia, agua, pez (sau.tsx)
+  | ElementoCiudad                                                           // semaforo, coche, radio, esquiador, bola, avalancha, oscuridad, centrales, ventanas (ciudad.tsx)
+  | ElementoPueblo                                                           // casa, decimo, vecino, casitas, niebla, ventana, nevada (pueblo.tsx)
 ) & {capa?: 'mundo' | 'pantalla'}; // mundo = se acerca con la cámara; pantalla = fijo (por defecto según el tipo)
 
 export type DatosEpisodio = {
@@ -96,7 +104,7 @@ export type DatosEpisodio = {
   escenarios?: {t: Marca; tipo: 'roma' | 'templo' | 'muralla' | 'pueblo' | 'campo' | 'ninguno'}[]; // silueta de fondo desde t
   cola?: number;                        // fotogramas tras la última frase
   // --- cine ---
-  mundos?: {t: Marca; tipo: TipoMundo; luz?: Luz; viaje?: number}[]; // decorado desde t (viaje = travelling en px/s)
+  mundos?: {t: Marca; tipo: TipoMundo; luz?: Luz; viaje?: number; apagon?: boolean; nieve?: boolean}[]; // decorado desde t (viaje = travelling en px/s)
   nombres?: boolean;                    // false = sin la etiqueta con el nombre de quien habla encima del subtítulo
   bandas?: [Marca, Marca][];            // bandas negras de cine
   lento?: [Marca, Marca, number?][];    // cámara lenta del mundo (factor, por defecto 0.3): emús, partículas, ruedas
