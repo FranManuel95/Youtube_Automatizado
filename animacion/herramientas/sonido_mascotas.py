@@ -268,6 +268,19 @@ def main() -> None:
             poner(efx, 0.45 * galope(e.get("dur", 90) / 30), t0)
         elif tipo == "onomatopeya" and e["texto"].upper().startswith("¡FS"):
             poner(efx, 0.5 * siseo(1.2), t0)
+        # piezas de volcan2.tsx (Short 05 v2)
+        elif tipo == "cifra":
+            poner(efx, 0.8 * golpe_sordo(), t0)
+            poner(efx, 0.6 * sello(), t0 + 0.08)
+        elif tipo == "lava":
+            poner(efx, 0.7 * oleada(e.get("dur", 60) / 30 + 1.5), t0)
+        elif tipo == "tapon":
+            td = T(e["despega"])
+            poner(efx, 0.3 * siseo(max(0.3, td - t0)), t0)
+            poner(efx, 0.8 * pop(), td)
+            poner(efx, 0.6 * siseo(1.0), td)
+        elif tipo == "cae" and e["objeto"] == "piedra":
+            poner(efx, 0.5 * latigazo(), T(e["impacto"]) - 0.35)
         if tipo == "mes" and e.get("tachar"):
             t1 = T(e["tacha_desde"]) if e.get("tacha_desde") else t0 + 40 / 30
             for k in range(e["tachar"][1] - e["tachar"][0] + 1):

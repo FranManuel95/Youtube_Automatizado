@@ -8,6 +8,7 @@ import {Bocadillo, Cartel, Contador, Cuadro, Efecto, Fondo, HojaTaco, Mes, Reloj
 import {DatosEpisodio, Elemento, FPS, Linea, PropsMascotas, Quien, finPorDefecto, resolver} from './tipos';
 import {Ametralladora, Bandada, Bandas, Camion, Cartela, Decorado, Destello, Emu, Luz, Onomatopeya, Particulas, Portal, TipoMundo,
   botesCamion, Volcan, Edificio, Torre, Jinete, Tanque, Ola, Elevado, Termometro, Bomba} from './cine';
+import {PiezaVolcan2} from './volcan2';
 
 // tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
 const MUNDO = new Set(['cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado']);
@@ -103,6 +104,7 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}>
       const esc = e.escala ? interpolate(f - en, [0, 12], e.escala, cl) : 1;
       return <Taco f={f} cabecera={e.cabecera} hojas={hojas} y={e.y} escala={esc} />;
     }
+    default: return <PiezaVolcan2 e={e} f={f} en={en} fin={fin} c={c} />;
   }
 };
 
@@ -272,7 +274,7 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
             const bote = enCamion ? botesCamion(tm(f)) : 0;
             const m = (
               <Muneco key={q} diseno={DISENOS[q]} id={`ep${q}`} acciones={acciones} envolvente={envolventes[q] ?? []} visemas={visemas?.[q]}
-                x={x} y={suelo + (habla ? 20 : 0) + bote} escala={e} espejo={p.espejo} traje={trajeDe(q)} />
+                x={x} y={suelo + (habla ? 20 : 0) + bote} escala={e} espejo={(p.espejos ?? []).reduce((v, m) => (f >= R(m.t) ? m.espejo : v), p.espejo)} traje={trajeDe(q)} />
             );
             return tr ? <AbsoluteFill key={q} style={{transformOrigin: '0 0', transform: tr}}>{m}</AbsoluteFill> : m;
           })}
