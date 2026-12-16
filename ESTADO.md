@@ -23,8 +23,7 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 
 ## Pendiente del usuario
 - Short 04: escuchar frases 7, 12 y 14; comprobar artículos Trove 2315329 y 18516559; registrar revisión; hacer público.
-- Short 05: escuchar «Bip»/«Bah»/«bueyes»; comprobar USGS Bulletin 965-D; registrar revisión; hacer público.
-- Short 06: escuchar las palabras dudosas de `publicacion.md` §4; confirmar «pintado de marrón»; registrar; publicar.
+- Short 05 v2 y 06: **revisados** (registro en `output/_compliance/human_review.jsonl`). Hacerlos públicos en Studio (mejor uno al día) y borrar la v1 del 05 (`Lf2cN8Kx1Lc`).
 - Si la subida por API queda «Bloqueado (privado)», subir el mp4 a mano (la app de Google no está auditada).
 - Guardar la clave de YouTube Data API como secreto de red (host `www.googleapis.com`, cabecera `X-Goog-Api-Key`).
 
