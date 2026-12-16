@@ -4,7 +4,7 @@
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
 Archivo: `short09_final.mp4` (raíz del repo, fuera de git; 53,9 s; auditoría OK: −14,2 LUFS, pico −3,4 dBTP,
-43 cortes). **Sin subir.**
+43 cortes). **Subido en PRIVADO: `OUlloleuxUI`** (con tu permiso, 16-dic-2026).
 Estructura (regla 10): estudio con fiesta, corchos y décimos 58268 en el fotograma 0 y Chispa triste → portal →
 Sodeto → portal → estudio («¡ding-dong!… ¡corre a abrir!», bucle con el inicio).
 

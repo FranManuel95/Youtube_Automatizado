@@ -3,7 +3,7 @@
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
-Archivo: `short10_final.mp4` (raíz del repo, fuera de git; 58,6 s; auditoría OK: −14,2 LUFS, pico −3,3 dBTP, 36 cortes). **Sin subir.**
+Archivo: `short10_final.mp4` (raíz del repo, fuera de git; 58,6 s; auditoría OK: −14,2 LUFS, pico −3,3 dBTP, 36 cortes). **Sin subir:** YouTube rechazó la subida por límite diario de subidas del canal (`uploadLimitExceeded`); reintentar mañana o subirlo a mano.
 Estructura (regla 10): estudio con Topo y Bit dormidos de golpe («¡RONC!», zzz) y Chispa zarandeándolos en el
 fotograma 0 → portal → Kalachi (estepa con la mina al fondo) → portal → estudio (bostezos, ventana, «¡CORRE!»,
 bucle con el inicio).

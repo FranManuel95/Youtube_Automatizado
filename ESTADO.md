@@ -26,7 +26,7 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
   primeros + mordisco nuevo). Borra en Studio la versión vieja `OKF-PNU3J38`. **No se sube nada sin tu permiso.**
   Paquete: `episodios/short-08-hipopotamos/publicacion.md`. Piezas nuevas: mundo `rio`, `hipopotamo`, `manada`,
   `verja`, `sedal`, `bicho`; sonido de portal sintetizado (ya no depende de `short-04/sonido/portal.mp3`).
-- **Shorts 09 (lotería de Sodeto) y 10 (pueblo dormido de Kalachi): voces y animación hechas, SIN SUBIR.**
+- **Shorts 09 (lotería de Sodeto) y 10 (pueblo dormido de Kalachi): hechos.** 09 subido en PRIVADO (`OUlloleuxUI`); 10 sin subir: YouTube devolvió `uploadLimitExceeded` (límite diario del canal) → reintentar mañana con tu permiso o súbelo a mano.
   `short09_final.mp4` (53,9 s, auditoría OK) y `short10_final.mp4` (58,6 s, auditoría OK) en la raíz; paquetes en `publicacion.md`.
   Decorados nuevos `pueblo`/`estepa` (`animacion/src/mascotas/pueblo.tsx`). El 09 necesita que confirmes a mano
   58268 / 400.000 € en loteriasyapuestas.es.
@@ -42,7 +42,7 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 - Guardar la clave de YouTube Data API como secreto de red (host `www.googleapis.com`, cabecera `X-Goog-Api-Key`).
 
 ## Siguiente paso propuesto
-Revisar los Shorts 09 y 10 y decir si se suben (en privado). Decidir la voz del Short 07 (≈ 340 créditos).
+Revisar el 09 en Studio; subir el 10 cuando se libere el límite (ya tiene tu permiso). Decidir la voz del Short 07 (≈ 340 créditos).
 Siguiente tanda: mismo esquema (regla 10) y temas «cercanos al espectador».
 
 ## Otra cuenta / listón de calidad
