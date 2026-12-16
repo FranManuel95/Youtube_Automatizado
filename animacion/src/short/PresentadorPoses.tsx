@@ -13,7 +13,7 @@ type Fondo = {src: string; ancho: number; alto: number; zoom?: [number, number];
 // boca a 15 fps (cada 2 fotogramas), como en la animación clásica. Se abre en los picos de la voz (sílabas) y no por
 // nivel absoluto: con umbral fijo se quedaba abierta medio segundo seguido y parecía atascada.
 const suave = (env: number[], i: number) => ((env[i - 1] ?? 0) + (env[i] ?? 0) * 2 + (env[i + 1] ?? 0)) / 4;
-const bocaDe = (env: number[], g: number): EstadoBoca => {
+export const bocaDe = (env: number[], g: number): EstadoBoca => {
   const k = g - (g % 2);
   const v = suave(env, k);
   if (v < 0.16) return 'cerrada';

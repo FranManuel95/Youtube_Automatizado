@@ -94,3 +94,28 @@ Parametrizadas: `MapaEEUU` (lon, lat, estado, rotulo), `CorteCalendario` (mes, d
   Poses del profesor: reposo, exclama, levanta, presenta, piensa (esta sin bocas: tapa la boca con la mano → usar en silencios).
   Flujo: `poses_personaje.py` (ControlNet OpenPose + IP-Adapter, semilla fija) → `bocas_personaje.py` (inpaint de la
   boca) → `elenco.py DIR` (sin fondo, mismo recorte, webp) . Prueba: composición `PruebaPoses`.
+
+## Kit de herramientas pro (dic-2026)
+
+- **Skills oficiales de Remotion**: `animacion/.agents/skills` (enlazadas en `animacion/.claude/skills`), instaladas con
+  `npx remotion skills add`; `/remotion-best-practices` enruta al resto (markup, captions, maps, elements, render…).
+- **Elements** (componentes de vídeo listos, código propio en el repo):
+  `NODE_USE_ENV_PROXY=1 npx remotion elements use https://www.remotion.dev/elements/<cat>/<nombre> --composition ID --yes`.
+  Catálogo: `curl https://www.remotion.dev/elements/index.md` (captions animados, contadores, gráficos, marcadores a mano,
+  líneas de velocidad, mapas, globo…). Vienen con texto de ejemplo en inglés: parametrizarlos (ver `src/demo/*.element.tsx`).
+  **Fuentes**: cambiar `@remotion/google-fonts` por `@fontsource/*` (el navegador del render no pasa por el proxy y
+  fallaría al bajar la fuente; además así no depende de internet).
+- **PersonajePeep** (`short/PersonajePeep.tsx`): personaje vectorial dibujado a mano (Open Peeps CC0 vía `react-peeps` MIT).
+  27 cuerpos de pie (`RestingWB`, `PointingFingerWB`, `CrossedArmsWB`, `EasingWB`, `WalkingWB`…), 34 caras, pelo, gafas,
+  barba. Props: `envolvente`, `desde`, `marcas [{f, cuerpo?, cara?}]`, `tono` neutro|alegre|asombro (caras para hablar),
+  `pelo`, `gafas`, `barba`, `tinta`, `relleno`, `alto` (px), `plano` entero|busto, `x`, `y` (pies), `espejo`, `entra`.
+  Habla alternando caras cerrada/media/abierta por picos de la voz; parpadea en silencios.
+- **LottieArchivo** (`short/LottieArchivo.tsx`): `src` (`lottie/x.json`), `loop`, `velocidad`, `style`.
+  Bajar: `python herramientas/lottie_bajar.py buscar TEMA` / `bajar URL NOMBRE` (Lottie Simple License: uso comercial,
+  sin atribución obligatoria; queda registrado en `public/lottie/registro.json`).
+- **Manim** (`/home/user/.venv-manim`, Manim CE 0.22, sin LaTeX → usar `Text`): escenas en `animacion/manim/*.py`,
+  render con fondo transparente `-t --format webm -r 1080,1080` → `public/manim/` → `<OffthreadVideo transparent>`.
+  ~12 s por clip. Ideal para física/escalas/gráficos de «¿qué pasaría si…?».
+- **Rive** (`@remotion/rive`, `RemotionRiveCanvas`): instalado; falta un `.riv` (se crean/remezclan en rive.app).
+- Demo de todo junto: composición `KitDemo` (`src/demo/`).
+

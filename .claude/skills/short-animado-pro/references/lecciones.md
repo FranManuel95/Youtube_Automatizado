@@ -145,3 +145,8 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
   proceso y UNet+ControlNet en otro (juntos no caben en 14 GB). Bocas: inpaint solo de la boca a 2x sobre recorte de la
   cara y pegado con máscara suave → fuera de la boca píxeles idénticos (sin parpadeo). Boca por picos de la voz, no por
   umbral fijo: con umbral se quedaba abierta medio segundo seguido.
+- **Personaje: vectorial por piezas > imagen de IA**. El topo de SDXL (marioneta o poses) se rechazó: manos cortadas,
+  poses rígidas, cara que cambia. Open Peeps (vectorial, CC0) cambia de pose y de cara sin cortes. Ojo al encuadre:
+  `react-peeps` encuadra un busto (viewBox 850x1200); para cuerpo entero usar ~1460x2760 o la mano que señala se sale.
+- **Remotion 4.0.539 → 4.0.550** (para Elements): Short 02 renderiza igual (comprobado con hoja de contactos).
+

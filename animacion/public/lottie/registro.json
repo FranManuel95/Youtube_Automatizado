@@ -1,0 +1,32 @@
+{
+ "tierra": {
+  "pagina": "https://lottiefiles.com/free-animation/earth-globe-rotating-with-seamless-loop-animation-JCaWQIWtSh",
+  "archivo": "https://assets-v2.lottiefiles.com/a/6217e77e-116a-11ee-bce7-aff384f0d366/cVGnPY3yJ1.lottie",
+  "licencia": "Lottie Simple License (FL 9.13.21) · https://lottiefiles.com/page/license",
+  "fecha": "2026-12-16",
+  "ancho": 512,
+  "alto": 512,
+  "fps": 60,
+  "fotogramas": 324
+ },
+ "explosion": {
+  "pagina": "https://lottiefiles.com/free-animation/cartoon-explosion-sYPNbqTOdd",
+  "archivo": "https://assets-v2.lottiefiles.com/a/fca5c3e8-117d-11ee-ab8f-4b575743c98d/HQgzqh9lHI.lottie",
+  "licencia": "Lottie Simple License (FL 9.13.21) · https://lottiefiles.com/page/license",
+  "fecha": "2026-12-16",
+  "ancho": 1080,
+  "alto": 1080,
+  "fps": 30,
+  "fotogramas": 20
+ },
+ "rayo": {
+  "pagina": "https://lottiefiles.com/free-animation/basic-bolt-2HYnZdo4GQ",
+  "archivo": "https://assets-v2.lottiefiles.com/a/44ae4a38-1152-11ee-8eea-03e7be69fdca/M0exKi0NBS.lottie",
+  "licencia": "Lottie Simple License (FL 9.13.21) · https://lottiefiles.com/page/license",
+  "fecha": "2026-12-16",
+  "ancho": 612,
+  "alto": 792,
+  "fps": 29.9700012207031,
+  "fotogramas": 33.0000013441176
+ }
+}

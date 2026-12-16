@@ -11,10 +11,12 @@ import {MapaValle} from './presa/MapaValle';
 import {Valle3D} from './presa/Valle3D';
 import {Presentador} from './Presentador';
 import {PresentadorPoses} from './PresentadorPoses';
+import {LottieArchivo} from './LottieArchivo';
+import {PersonajePeep} from './PersonajePeep';
 
 export const REGISTRO: Record<string, React.FC<any>> = {
   // genéricas
-  MapaEEUU, FotoArchivo, Presentador, PresentadorPoses,CorteCalendario, CorteFirma, CorteMoraleja, OlaFinal,
+  MapaEEUU, FotoArchivo, Presentador, PresentadorPoses, LottieArchivo, PersonajePeep, CorteCalendario, CorteFirma, CorteMoraleja, OlaFinal,
   // Short 01 (melaza)
   CorteInfo, CorteConstruccion, CorteGoteo, CorteRemaches, CorteFrio, CorteBomba, CorteJuicio,
   // Short 02 (St. Francis)
