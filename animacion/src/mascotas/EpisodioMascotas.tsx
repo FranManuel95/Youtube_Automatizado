@@ -11,10 +11,12 @@ import {Ametralladora, Bandada, Bandas, Camion, Cartela, Decorado, Destello, Emu
 import {PiezaVolcan2} from './volcan2';
 import {Bosque, PiezaRayo, TIPOS_RAYO} from './rayo';
 import type {ElementoRayo} from './rayo';
+import {PiezaHipo, Rio, TIPOS_HIPO} from './hipo';
+import type {ElementoHipo} from './hipo';
 import type {ElementoVolcan2} from './volcan2';
 
 // tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
-const MUNDO = new Set(['cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca']);
+const MUNDO = new Set(['cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho']);
 const DELANTE = new Set(['efecto', 'camion', 'ametralladora', 'chamusca']); // se pintan delante de las mascotas
 type Pos = {x: number; cab: number; esc: number};
 
@@ -108,6 +110,7 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}>
       return <Taco f={f} cabecera={e.cabecera} hojas={hojas} y={e.y} escala={esc} />;
     }
     default:
+      if (TIPOS_HIPO.has(e.tipo)) return <PiezaHipo e={e as ElementoHipo} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_RAYO.has(e.tipo)) return <PiezaRayo e={e as ElementoRayo} f={f} en={en} fin={fin} c={c} />;
       return <PiezaVolcan2 e={e as ElementoVolcan2} f={f} en={en} fin={fin} c={c} />;
   }
@@ -214,7 +217,7 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
   const ctx: Ctx = {R, datos, pos, tm, suelo};
   const pinta = (x: typeof visibles[number], filtro?: 'lejos' | 'cerca') => (
     <Pieza key={`${x.j}${filtro ?? ''}`} e={x.e} f={f} en={x.en} fin={x.fin} c={filtro ? {...ctx, filtro} : ctx} />);
-  const delante = (x: typeof visibles[number]) => DELANTE.has(x.e.tipo) || ((x.e.tipo === 'emu' || x.e.tipo === 'ola' || x.e.tipo === 'rayo') && !!x.e.delante);
+  const delante = (x: typeof visibles[number]) => DELANTE.has(x.e.tipo) || ((x.e.tipo === 'emu' || x.e.tipo === 'ola' || x.e.tipo === 'rayo' || x.e.tipo === 'hipopotamo') && !!x.e.delante);
   const enCamion = visibles.some((x) => x.e.tipo === 'camion');
 
   // portales: absorben a las mascotas (encogen y giran hacia el centro) y las escupen después (vuelven a caer)
@@ -255,6 +258,8 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
             <AbsoluteFill key={j} style={{opacity: op}}>
               {m.tipo === 'estudio'
                 ? <Fondo color={color} noche={noche} suelo={suelo} escenarios={capasEsc} />
+                : m.tipo === 'rio'
+                ? <Rio luz={m.luz ?? 'dia'} scroll={scroll} cx={cam.cx} f={f} suelo={suelo} />
                 : m.tipo === 'bosque'
                 ? <Bosque luz={m.luz ?? 'dia'} scroll={scroll} cx={cam.cx} f={f} suelo={suelo} />
                 : <Decorado tipo={m.tipo} luz={m.luz ?? 'dia'} scroll={scroll} cx={cam.cx} f={f} suelo={suelo} />}

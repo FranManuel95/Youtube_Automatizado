@@ -182,6 +182,34 @@ def fuego(dur: float = 2.5) -> np.ndarray:  # llamas: soplo grave + crepitar
     return x / (np.abs(x).max() + 1e-9)
 
 
+def chapuzon(dur: float = 1.1) -> np.ndarray:  # ¡CHOF! hipopótamo que sale del agua: golpe grave + agua que cae
+    n = seg(dur)
+    golpe = filtro(ruido(n, "marron"), "lowpass", 220, 4) * env(n, 0.005, 0.25, 4)
+    agua = filtro(ruido(n), "bandpass", [600, 4500], 2) * env(n, 0.03, dur * 0.85, 2)
+    t = np.arange(n) / SR
+    gotas = sum(np.sin(2 * np.pi * (900 + 500 * k) * t) * np.exp(-((t - 0.25 - 0.11 * k) ** 2) / 0.0006) for k in range(5))
+    x = golpe + 0.6 * agua + 0.25 * gotas
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def rugido(dur: float = 0.9) -> np.ndarray:  # bostezo/rugido grave de hipopótamo: zumbido de 70-110 Hz con aspereza
+    n = seg(dur)
+    t = np.arange(n) / SR
+    f0 = 110 - 40 * t / dur
+    fase = 2 * np.pi * np.cumsum(f0) / SR
+    x = sum(np.sin(k * fase) / k for k in range(1, 7)) * (0.75 + 0.25 * np.sin(2 * np.pi * 23 * t))
+    x = x + 0.4 * filtro(ruido(n, "marron"), "lowpass", 400, 2)
+    x = x * env(n, 0.06, dur * 0.7, 2)
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def ronzal(dur: float = 0.9) -> np.ndarray:  # bisagras de una verja que se abre de golpe
+    n = seg(dur)
+    t = np.arange(n) / SR
+    x = np.sin(2 * np.pi * (700 + 500 * np.sin(2 * np.pi * 3 * t)) * t) * env(n, 0.02, dur * 0.6, 2)
+    return x / (np.abs(x).max() + 1e-9)
+
+
 def leer_audio(ruta: Path) -> np.ndarray:
     """Cualquier formato → mono float a SR (con ffmpeg)."""
     import subprocess
@@ -321,6 +349,22 @@ def main() -> None:
         elif tipo == "vineta":
             poner(efx, 0.4 * pop(), t0)
             poner(efx, 0.45 * trueno(0.9), T(e["impacto"]) if e.get("impacto") else t0 + 0.2)
+        elif tipo == "hipopotamo":
+            if e.get("salpica"):
+                poner(efx, 0.8 * chapuzon(), T(e["salpica"]))
+            for m in e.get("boca", []):
+                poner(efx, 0.7 * rugido(), T(m))
+            if e.get("corre"):
+                fin = T(e["hasta"]) if e.get("hasta") else t0 + 2.5
+                poner(efx, 0.35 * galope(max(0.5, fin - t0)), t0)
+        elif tipo == "manada":
+            for k in range(min(e["n"], 24)):
+                poner(efx, 0.22 * plic(), t0 + (e.get("dur", 40) * k / max(1, e["n"])) / 30)
+        elif tipo == "verja" and e.get("abre"):
+            poner(efx, 0.45 * ronzal(), T(e["abre"]))
+            poner(efx, 0.6 * golpe_sordo(), T(e["abre"]) + 0.2)
+        elif tipo == "sedal" and e.get("picada"):
+            poner(efx, 0.4 * plic(), T(e["picada"]))
         elif tipo == "silueta" and e.get("pose") == "corre":
             poner(efx, 0.3 * galope(e.get("dur", 60) / 30), t0)
         if tipo == "mes" and e.get("tachar"):
