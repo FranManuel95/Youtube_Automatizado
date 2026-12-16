@@ -32,6 +32,10 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
   58268 / 400.000 € en loteriasyapuestas.es.
 - **Short 07:** `episodio.json` ya reestructurado (estudio → portal → bosque), pero falta `voz.wav` en esta cuenta:
   regenerarla cuesta ≈ 340 créditos (pendiente de tu OK) o súbeme una copia.
+- **Shorts 11 (apagón) y 12 (Filomena): hechos, SIN SUBIR** (`short11_final.mp4` 54,4 s y `short12_final.mp4`
+  53,6 s, auditoría OK). Decorado nuevo `ciudad` (apagón/nevada) en `animacion/src/mascotas/ciudad.tsx`.
+- **Shorts 13 (meteorito de Cheliábinsk) y 14 (iglesia de Sau): guiones verificados**, pendientes de tu OK
+  (≈ 434 y ≈ 462 créditos).
 - Cuenta nueva configurada: entorno «Youtube_Automatizado» (red), plugin ElevenLabs (voces OK), OAuth YouTube.
 
 ## Pendiente del usuario

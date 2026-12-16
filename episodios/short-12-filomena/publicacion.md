@@ -3,7 +3,7 @@
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
-Archivo: `short12_final.mp4` (raíz del repo, fuera de git). **Sin subir.**
+Archivo: `short12_final.mp4` (raíz del repo, fuera de git; 53,6 s; auditoría OK: −14,2 LUFS, pico −2,7 dBTP, 59 cortes). **Sin subir.**
 Estructura (regla 10): alud de nieve sobre las mascotas en el estudio en el fotograma 0 → portal → Madrid nevado →
 portal → estudio (otro alud, bucle con el inicio).
 
