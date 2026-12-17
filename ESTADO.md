@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión, máx. ~40 líneas)
 
-Última actualización: 2026-12-16 (noche)
+Última actualización: 2026-12-17
 
 ## Qué es esto en una frase
 Canal de YouTube faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»** con tres mascotas (Chispa, Topo, Bit),
@@ -36,6 +36,10 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
   53,6 s, auditoría OK). Decorado nuevo `ciudad` (apagón/nevada) en `animacion/src/mascotas/ciudad.tsx`.
 - **Shorts 13 (meteorito de Cheliábinsk) y 14 (iglesia de Sau): hechos, SIN SUBIR** (`short13_final.mp4` 50,6 s y
   `short14_final.mp4` 53,7 s, auditoría OK). Decorado nuevo `pantano` + `iglesia` (`animacion/src/mascotas/sau.tsx`).
+- **Shorts 15 (terremoto de Valdivia), 16 (Skylab en Esperance) y 17 (edificio de Indiana Bell movido): hechos, SIN SUBIR**
+  (`short15_final.mp4` 46,7 s, `short16_final.mp4` 47,3 s, `short17_final.mp4` 43,1 s; auditoría apta; portadas en
+  `output/portadas/portada_1{5,6,7}_*.png`; paquetes en `episodios/short-1X-*/publicacion.md`). Piezas en
+  `animacion/src/mascotas/{valdivia,skylab,indiana}.tsx`. Voces ≈1.122 créditos.
 - Cuenta nueva configurada: entorno «Youtube_Automatizado» (red), plugin ElevenLabs (voces OK), OAuth YouTube.
 
 ## Pendiente del usuario
@@ -46,6 +50,7 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 - Guardar la clave de YouTube Data API como secreto de red (host `www.googleapis.com`, cabecera `X-Goog-Api-Key`).
 
 ## Siguiente paso propuesto
+Revisar los Shorts 15-17 (dudas en el informe: pronunciaciones, destello de 1 fotograma en el portal del 15, multa a «NASA» vs «EE. UU.» en el 16) y dar permiso de subida por vídeo.
 Revisar el 09 en Studio; subir el 10 cuando se libere el límite (ya tiene tu permiso). Decidir la voz del Short 07 (≈ 340 créditos).
 Siguiente tanda: mismo esquema (regla 10) y temas «cercanos al espectador».
 
