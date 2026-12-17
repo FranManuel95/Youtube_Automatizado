@@ -3,6 +3,7 @@
 import type {Accion, Traje} from '../short/Muneco';
 import type {Gag} from '../short/gags';
 import type {Luz, TipoMundo} from './cine';
+import type {ClaseInteraccion} from './movimiento';
 import type {ElementoVolcan2} from './volcan2';
 import type {ElementoRayo} from './rayo';
 import type {ElementoHipo} from './hipo';
@@ -14,6 +15,7 @@ import type {ElementoSkylab} from './skylab';
 import type {ElementoIndiana} from './indiana';
 import type {ElementoEscena} from './escenas';
 import type {ElementoRecursos} from './recursos';
+import type {ElementoBiblioteca, MundoGenerico} from './biblioteca_elementos';
 
 // Marca de tiempo relativa a las frases (1 = primera frase):
 //   "3"     inicio de la frase 3        "3+20"  20 fotogramas después     "3-6"  6 antes
@@ -31,15 +33,24 @@ export type Personaje = {
   espejo?: boolean;     // mirar a la izquierda (útil para el de la derecha)
   espejos?: {t: Marca; espejo: boolean}[]; // cambios de orientación desde t (p. ej. para huir corriendo)
   color?: string;       // color de fondo cuando habla
-  movimientos?: {t: Marca; x: number; brusco?: boolean}[]; // desplazamientos (brusco = empujón: muelle rápido con rebote)
+  // desplazamientos. Sin «accion»: muelle de siempre (brusco = empujón). Con «accion» (anda · corre · gatea · nada · vuela ·
+  // trepa · resbala · arrastrado · salta · cae): se desplaza con ese ciclo y los pies siguen la distancia (no patinan).
+  // y = altura final sobre el suelo en px · dur = fotogramas · alto = altura del arco de «salta» · gira: false = no se vuelve
+  movimientos?: {t: Marca; x: number; y?: number; brusco?: boolean; accion?: string; dur?: number; alto?: number; gira?: boolean; objeto?: string}[];
   trajes?: {t: Marca; traje: Traje | 'ninguno'}[];          // vestuario desde t (sombrero de general, salacot, gorra…)
 };
 
 // Plano de cámara: desde la marca t, encuadre con zoom (1 = plano general) centrado en una mascota o en (x, y).
 // corte = cambio seco (cuenta como cambio visual fuerte); si no, la cámara viaja con un muelle.
-export type Plano = {t: Marca; zoom: number; quien?: Quien; x?: number; y?: number; corte?: boolean; latigo?: boolean}; // latigo = barrido con desenfoque
+// Recetas: seguimiento = quien (la cámara sigue a la mascota cada fotograma) · whip pan = latigo · plano detalle = zoom 2.2-3
+// sobre quien o (x, y) · paneo / dolly = «a»: tras llegar al encuadre, la cámara viaja en línea hasta «a» en a.dur fotogramas
+// (paneo: cambia x/y; dolly: cambia zoom; ambos a la vez = travelling).
+export type Plano = {t: Marca; zoom: number; quien?: Quien; x?: number; y?: number; corte?: boolean; latigo?: boolean; // latigo = barrido con desenfoque
+  a?: {x?: number; y?: number; zoom?: number; quien?: Quien; dur?: number}};
 
-export type MarcaAccionEp = {t: Marca; accion: Accion; mira?: [number, number]};
+// acción de una mascota desde t. objeto: lo que lleva en la mano (come → muslo|manzana|pizza|helado|bocata ·
+// carga → caja|roca|saco|cofre|sandia). Lista completa de acciones: src/short/locomocion.ts y references/mascotas.md
+export type MarcaAccionEp = {t: Marca; accion: Accion; mira?: [number, number]; objeto?: string};
 
 type Base = {desde: Marca; hasta?: Marca}; // hasta por defecto: inicio de la frase siguiente a «desde»
 
@@ -64,6 +75,12 @@ export type Elemento = Base & (
   //         mandibula · escondido* · abollado* · hundido · vuela_paraguas · enredado · pegado      (* necesitan casco)
   //   Bit: error404 · antena_chispas      Chispa: erizada · ojos_tapados · antena_chispas
   | {tipo: 'gag'; gag: Gag; quien: Quien; objeto?: string; propio?: boolean}
+  //   ampliación: corazones · bombilla · derretida · mareo · vapor · revolcon · ojos_estrella · sonrojo (cualquiera) ·
+  //   pantallazo_azul · cortocircuito · escaneo · descargando (Bit)
+  // interacción entre dos mascotas (src/mascotas/movimiento.ts): se acercan, actúan y vuelven a su sitio al acabar
+  //   choca (choque de manos) · abrazo · empujon (quien empuja a con) · carga (quien levanta a con) · hombros (con se sube a
+  //   hombros de quien) · pelea (nube de pelea cómica) · esconde (con se esconde detrás de quien) · tira_mano (quien arrastra a con)
+  | {tipo: 'interaccion'; clase: ClaseInteraccion; quien: Quien; con: Quien}
   // efecto de cómic pegado a la cabeza de una mascota (la sigue si se mueve)
   | {tipo: 'efecto'; efecto: 'gota' | 'vena' | 'estrellas' | 'rayos' | 'signo'; quien: Quien; texto?: string; color?: string}
   // imagen de archivo enmarcada (public/...), con crédito y licencia en el pie
@@ -104,6 +121,10 @@ export type Elemento = Base & (
   | ElementoCiudad                                                           // semaforo, coche, radio, esquiador, bola, avalancha, oscuridad, centrales, ventanas (ciudad.tsx)
   | ElementoIndiana                                                         // oficina, bell, caja, plano_calle, rodillos, centralita, pasarela (indiana.tsx)
   | ElementoPueblo                                                           // casa, decimo, vecino, casitas, niebla, ventana, nevada (pueblo.tsx)
+  // --- biblioteca genérica (biblioteca_elementos.tsx), válida para cualquier historia ---
+  //   fx (efectos) · prop (objetos y vehículos, con «lleva» para montar mascotas) · transicion · dato · linea_tiempo · mapa_pin ·
+  //   flecha · comparativa · cronometro · barras. Tabla de parámetros en references/mascotas.md
+  | ElementoBiblioteca
 ) & {capa?: 'mundo' | 'pantalla'}; // mundo = se acerca con la cámara; pantalla = fijo (por defecto según el tipo)
 
 export type DatosEpisodio = {
@@ -122,7 +143,8 @@ export type DatosEpisodio = {
   escenarios?: {t: Marca; tipo: 'roma' | 'templo' | 'muralla' | 'pueblo' | 'campo' | 'ninguno'}[]; // silueta de fondo desde t
   cola?: number;                        // fotogramas tras la última frase
   // --- cine ---
-  mundos?: {t: Marca; tipo: TipoMundo; luz?: Luz; viaje?: number; apagon?: boolean; nieve?: boolean}[]; // decorado desde t (viaje = travelling en px/s)
+  mundos?: {t: Marca; tipo: TipoMundo | MundoGenerico; luz?: Luz; viaje?: number; apagon?: boolean; nieve?: boolean}[]; // decorado desde t (viaje = travelling en px/s)
+  // genéricos (biblioteca_elementos.tsx): campo · playa · montana · casa · laboratorio · espacio · desierto · mar · urbe · arboleda
   nombres?: boolean;                    // false = sin la etiqueta con el nombre de quien habla encima del subtítulo
   bandas?: [Marca, Marca][];            // bandas negras de cine
   lento?: [Marca, Marca, number?][];    // cámara lenta del mundo (factor, por defecto 0.3): emús, partículas, ruedas

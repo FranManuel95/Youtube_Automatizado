@@ -1,0 +1,86 @@
+[
+ {
+  "i": 1,
+  "quien": "chispa",
+  "texto": "Estudio: andar, saltar, volar",
+  "ini": 0.3,
+  "fin": 3.3
+ },
+ {
+  "i": 2,
+  "quien": "topo",
+  "texto": "Campo: coche con mascotas montadas",
+  "ini": 3.9,
+  "fin": 6.9
+ },
+ {
+  "i": 3,
+  "quien": "bit",
+  "texto": "Playa: nadar, barco y salpicaduras",
+  "ini": 7.5,
+  "fin": 10.5
+ },
+ {
+  "i": 4,
+  "quien": "chispa",
+  "texto": "Montaña: trepar con nieve",
+  "ini": 11.1,
+  "fin": 14.1
+ },
+ {
+  "i": 5,
+  "quien": "topo",
+  "texto": "Casa: sofá, tele y abrazo",
+  "ini": 14.7,
+  "fin": 17.7
+ },
+ {
+  "i": 6,
+  "quien": "bit",
+  "texto": "Laboratorio: explosión y temblor",
+  "ini": 18.3,
+  "fin": 21.3
+ },
+ {
+  "i": 7,
+  "quien": "chispa",
+  "texto": "Espacio: cohete y brillos",
+  "ini": 21.9,
+  "fin": 24.9
+ },
+ {
+  "i": 8,
+  "quien": "topo",
+  "texto": "Ciudad de noche: lluvia y choca esos cinco",
+  "ini": 25.5,
+  "fin": 28.5
+ },
+ {
+  "i": 9,
+  "quien": "bit",
+  "texto": "Bosque: mapa con chincheta y flecha",
+  "ini": 29.1,
+  "fin": 32.1
+ },
+ {
+  "i": 10,
+  "quien": "chispa",
+  "texto": "Desierto: globo y comparativa",
+  "ini": 32.7,
+  "fin": 35.7
+ },
+ {
+  "i": 11,
+  "quien": "topo",
+  "texto": "Mar: barco, barras y línea de tiempo",
+  "ini": 36.3,
+  "fin": 39.3
+ },
+ {
+  "i": 12,
+  "quien": "bit",
+  "texto": "Estudio: cronómetro y confeti",
+  "ini": 39.9,
+  "fin": 42.9
+ }
+]

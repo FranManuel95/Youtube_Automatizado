@@ -1,0 +1,660 @@
+{
+ "titulo": "Demo de la biblioteca (no publicable)",
+ "voz": "biblioteca-demo/voz.wav",
+ "nombres": false,
+ "cola": 30,
+ "reparto": {
+  "chispa": {
+   "x": 230,
+   "aparece": "1-30",
+   "movimientos": [
+    {
+     "t": "1+5",
+     "x": 420,
+     "accion": "anda",
+     "dur": 40
+    },
+    {
+     "t": "3",
+     "x": 300,
+     "accion": "corre",
+     "dur": 30
+    },
+    {
+     "t": "4",
+     "x": 250,
+     "accion": "anda",
+     "dur": 30
+    },
+    {
+     "t": "7",
+     "x": 300,
+     "accion": "anda",
+     "dur": 30
+    }
+   ]
+  },
+  "topo": {
+   "x": 540,
+   "aparece": "1-30",
+   "movimientos": [
+    {
+     "t": "1+40",
+     "x": 640,
+     "accion": "salta",
+     "dur": 24,
+     "alto": 260
+    },
+    {
+     "t": "3",
+     "x": 580,
+     "y": 0,
+     "accion": "nada",
+     "dur": 60
+    },
+    {
+     "t": "4",
+     "x": 540,
+     "y": 380,
+     "accion": "trepa",
+     "dur": 70
+    },
+    {
+     "t": "5-2",
+     "x": 540,
+     "y": 0,
+     "brusco": true
+    },
+    {
+     "t": "9",
+     "x": 540,
+     "accion": "gatea",
+     "dur": 40
+    },
+    {
+     "t": "12",
+     "x": 540,
+     "brusco": true
+    }
+   ]
+  },
+  "bit": {
+   "x": 850,
+   "aparece": "1-30",
+   "espejo": true,
+   "movimientos": [
+    {
+     "t": "1+20",
+     "x": 850,
+     "y": 300,
+     "accion": "vuela",
+     "dur": 40
+    },
+    {
+     "t": "2",
+     "x": 880,
+     "y": 0,
+     "accion": "cae",
+     "dur": 20
+    },
+    {
+     "t": "12",
+     "x": 850,
+     "brusco": true
+    }
+   ]
+  }
+ },
+ "acciones": {
+  "chispa": [
+   {
+    "t": "5",
+    "accion": "sienta"
+   },
+   {
+    "t": "6",
+    "accion": "asustado"
+   },
+   {
+    "t": "9",
+    "accion": "prismaticos"
+   },
+   {
+    "t": "10",
+    "accion": "explica"
+   },
+   {
+    "t": "12",
+    "accion": "celebra"
+   }
+  ],
+  "topo": [
+   {
+    "t": "6",
+    "accion": "facepalm"
+   },
+   {
+    "t": "8",
+    "accion": "lupa"
+   },
+   {
+    "t": "12",
+    "accion": "aplaude"
+   }
+  ],
+  "bit": [
+   {
+    "t": "5",
+    "accion": "duerme"
+   },
+   {
+    "t": "7",
+    "accion": "mapa"
+   },
+   {
+    "t": "9",
+    "accion": "explica"
+   },
+   {
+    "t": "12",
+    "accion": "celebra"
+   }
+  ]
+ },
+ "elementos": [
+  {
+   "tipo": "fx",
+   "fx": "polvo",
+   "x": 760,
+   "desde": "1+40",
+   "hasta": "1+70"
+  },
+  {
+   "tipo": "transicion",
+   "clase": "barrido",
+   "desde": "2-10",
+   "hasta": "2+8"
+  },
+  {
+   "tipo": "prop",
+   "prop": "coche",
+   "x": -300,
+   "esc": 1.2,
+   "desde": "2-2",
+   "hasta": "3-2",
+   "lleva": [
+    {
+     "quien": "chispa",
+     "dx": -130
+    },
+    {
+     "quien": "topo",
+     "dx": 130
+    }
+   ],
+   "movimientos": [
+    {
+     "t": "2-2",
+     "x": 540,
+     "dur": 45
+    }
+   ]
+  },
+  {
+   "tipo": "prop",
+   "prop": "vaca",
+   "x": 900,
+   "esc": 0.7,
+   "desde": "2",
+   "hasta": "3-2"
+  },
+  {
+   "tipo": "fx",
+   "fx": "polvo",
+   "x": 300,
+   "desde": "2+30",
+   "hasta": "2+60"
+  },
+  {
+   "tipo": "transicion",
+   "clase": "iris",
+   "desde": "3-10",
+   "hasta": "3+8"
+  },
+  {
+   "tipo": "prop",
+   "prop": "barco",
+   "x": 850,
+   "esc": 0.6,
+   "y": 1350,
+   "desde": "3-2",
+   "hasta": "4-2"
+  },
+  {
+   "tipo": "fx",
+   "fx": "salpicadura",
+   "x": 540,
+   "desde": "3+10",
+   "hasta": "3+40"
+  },
+  {
+   "tipo": "gag",
+   "gag": "vapor",
+   "quien": "chispa",
+   "desde": "3+40"
+  },
+  {
+   "tipo": "transicion",
+   "clase": "zoom",
+   "desde": "4-10",
+   "hasta": "4+8"
+  },
+  {
+   "tipo": "prop",
+   "prop": "escalera",
+   "x": 540,
+   "esc": 0.8,
+   "desde": "4-2",
+   "hasta": "5-2"
+  },
+  {
+   "tipo": "fx",
+   "fx": "nieve",
+   "desde": "4-2",
+   "hasta": "5-2"
+  },
+  {
+   "tipo": "transicion",
+   "clase": "papel",
+   "desde": "5-10",
+   "hasta": "5+8"
+  },
+  {
+   "tipo": "prop",
+   "prop": "sofa",
+   "x": 300,
+   "esc": 0.7,
+   "desde": "5-2",
+   "hasta": "6-2"
+  },
+  {
+   "tipo": "prop",
+   "prop": "tele",
+   "x": 860,
+   "esc": 0.6,
+   "desde": "5-2",
+   "hasta": "6-2"
+  },
+  {
+   "tipo": "interaccion",
+   "clase": "abrazo",
+   "quien": "topo",
+   "con": "chispa",
+   "desde": "5+30",
+   "hasta": "5+95"
+  },
+  {
+   "tipo": "transicion",
+   "clase": "glitch",
+   "desde": "6-10",
+   "hasta": "6+8"
+  },
+  {
+   "tipo": "fx",
+   "fx": "explosion",
+   "x": 800,
+   "y": 1250,
+   "desde": "6+20",
+   "hasta": "6+55"
+  },
+  {
+   "tipo": "fx",
+   "fx": "temblor",
+   "fuerza": 1.6,
+   "desde": "6+20"
+  },
+  {
+   "tipo": "fx",
+   "fx": "humo",
+   "x": 800,
+   "y": 1350,
+   "desde": "6+40",
+   "hasta": "7-2"
+  },
+  {
+   "tipo": "gag",
+   "gag": "pantallazo_azul",
+   "quien": "bit",
+   "desde": "6+30"
+  },
+  {
+   "tipo": "prop",
+   "prop": "bombilla",
+   "x": 250,
+   "y": 1100,
+   "esc": 0.5,
+   "desde": "6-2",
+   "hasta": "7-2"
+  },
+  {
+   "tipo": "transicion",
+   "clase": "barrido",
+   "desde": "7-10",
+   "hasta": "7+8"
+  },
+  {
+   "tipo": "prop",
+   "prop": "cohete",
+   "x": 860,
+   "esc": 0.7,
+   "desde": "7-2",
+   "hasta": "8-2",
+   "movimientos": [
+    {
+     "t": "7+40",
+     "x": 860,
+     "y": -300,
+     "dur": 50
+    }
+   ]
+  },
+  {
+   "tipo": "fx",
+   "fx": "brillos",
+   "x": 540,
+   "y": 700,
+   "desde": "7",
+   "hasta": "8-2"
+  },
+  {
+   "tipo": "transicion",
+   "clase": "iris",
+   "desde": "8-10",
+   "hasta": "8+8"
+  },
+  {
+   "tipo": "fx",
+   "fx": "lluvia",
+   "desde": "8-2",
+   "hasta": "9-2"
+  },
+  {
+   "tipo": "interaccion",
+   "clase": "choca",
+   "quien": "chispa",
+   "con": "bit",
+   "desde": "8+10",
+   "hasta": "8+60"
+  },
+  {
+   "tipo": "dato",
+   "valor": "9,5",
+   "etiqueta": "EJEMPLO DE CIFRA",
+   "y": 520,
+   "desde": "8+40",
+   "hasta": "9-2"
+  },
+  {
+   "tipo": "transicion",
+   "clase": "papel",
+   "desde": "9-10",
+   "hasta": "9+8"
+  },
+  {
+   "tipo": "mapa_pin",
+   "lugar": "AQUÍ PASÓ",
+   "sub": "mapa ilustrativo",
+   "px": 0.5,
+   "py": 0.55,
+   "y": 420,
+   "desde": "9",
+   "hasta": "10-2"
+  },
+  {
+   "tipo": "flecha",
+   "x": 200,
+   "y": 1000,
+   "a_x": 470,
+   "a_y": 1250,
+   "texto": "¡TOPO!",
+   "desde": "9+40",
+   "hasta": "10-2"
+  },
+  {
+   "tipo": "transicion",
+   "clase": "zoom",
+   "desde": "10-10",
+   "hasta": "10+8"
+  },
+  {
+   "tipo": "prop",
+   "prop": "globo",
+   "x": 540,
+   "esc": 0.7,
+   "desde": "10-2",
+   "hasta": "11-2",
+   "lleva": [
+    {
+     "quien": "topo",
+     "dx": 0
+    }
+   ],
+   "movimientos": [
+    {
+     "t": "10+10",
+     "x": 600,
+     "y": 1250,
+     "dur": 60
+    }
+   ]
+  },
+  {
+   "tipo": "comparativa",
+   "objeto": "autobus",
+   "n": 3,
+   "etiqueta": "= 3 AUTOBUSES",
+   "y": 480,
+   "desde": "10+20",
+   "hasta": "11-2"
+  },
+  {
+   "tipo": "transicion",
+   "clase": "glitch",
+   "desde": "11-10",
+   "hasta": "11+8"
+  },
+  {
+   "tipo": "prop",
+   "prop": "barco",
+   "x": 540,
+   "esc": 0.9,
+   "y": 1450,
+   "desde": "11-2",
+   "hasta": "12-2",
+   "lleva": [
+    {
+     "quien": "chispa",
+     "dx": -200
+    },
+    {
+     "quien": "topo",
+     "dx": 0
+    },
+    {
+     "quien": "bit",
+     "dx": 200
+    }
+   ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "EJEMPLO",
+   "datos": [
+    {
+     "etiqueta": "A",
+     "valor": 3
+    },
+    {
+     "etiqueta": "B",
+     "valor": 7
+    },
+    {
+     "etiqueta": "C",
+     "valor": 5
+    }
+   ],
+   "y": 520,
+   "desde": "11",
+   "hasta": "11+55"
+  },
+  {
+   "tipo": "linea_tiempo",
+   "hitos": [
+    {
+     "t": "11+60",
+     "anio": "1900"
+    },
+    {
+     "t": "11+70",
+     "anio": "1950"
+    },
+    {
+     "t": "11+80",
+     "anio": "2000"
+    }
+   ],
+   "y": 520,
+   "desde": "11+56",
+   "hasta": "12-2"
+  },
+  {
+   "tipo": "transicion",
+   "clase": "barrido",
+   "desde": "12-10",
+   "hasta": "12+8"
+  },
+  {
+   "tipo": "cronometro",
+   "segundos": 60,
+   "etiqueta": "¡FIN!",
+   "y": 520,
+   "desde": "12",
+   "hasta": "12+60"
+  },
+  {
+   "tipo": "fx",
+   "fx": "confeti",
+   "desde": "12+40"
+  }
+ ],
+ "mundos": [
+  {
+   "t": "1-30",
+   "tipo": "estudio"
+  },
+  {
+   "t": "2",
+   "tipo": "campo",
+   "viaje": 250
+  },
+  {
+   "t": "3",
+   "tipo": "playa"
+  },
+  {
+   "t": "4",
+   "tipo": "montana"
+  },
+  {
+   "t": "5",
+   "tipo": "casa"
+  },
+  {
+   "t": "6",
+   "tipo": "laboratorio"
+  },
+  {
+   "t": "7",
+   "tipo": "espacio"
+  },
+  {
+   "t": "8",
+   "tipo": "urbe",
+   "luz": "noche"
+  },
+  {
+   "t": "9",
+   "tipo": "arboleda"
+  },
+  {
+   "t": "10",
+   "tipo": "desierto",
+   "luz": "atardecer"
+  },
+  {
+   "t": "11",
+   "tipo": "mar"
+  },
+  {
+   "t": "12",
+   "tipo": "estudio"
+  }
+ ],
+ "planos": [
+  {
+   "t": "1-30",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "4",
+   "zoom": 1.2,
+   "x": 540,
+   "y": 1300,
+   "corte": true,
+   "a": {
+    "y": 1000,
+    "dur": 70
+   }
+  },
+  {
+   "t": "5",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "8",
+   "zoom": 1.6,
+   "quien": "chispa",
+   "latigo": true
+  },
+  {
+   "t": "8+60",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "10",
+   "zoom": 1,
+   "corte": true,
+   "a": {
+    "zoom": 1.3,
+    "x": 600,
+    "y": 1100,
+    "dur": 90
+   }
+  },
+  {
+   "t": "11",
+   "zoom": 1,
+   "corte": true
+  }
+ ],
+ "sonido": {
+  "musica_vol": 0.5,
+  "archivos": [],
+  "musica": {
+   "estilo": "aventura"
+  }
+ }
+}

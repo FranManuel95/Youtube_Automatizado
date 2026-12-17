@@ -29,6 +29,7 @@ import soundfile as sf
 sys.path.insert(0, str(Path(__file__).parent))
 import sonido_short as S  # noqa: E402
 import musica_sintetica as MS  # noqa: E402
+import sonido_biblioteca as BIB  # noqa: E402
 
 SR, seg, env, filtro, ruido, poner = S.SR, S.seg, S.env, S.filtro, S.ruido, S.poner
 RAIZ = Path(__file__).resolve().parents[1]
@@ -328,6 +329,8 @@ def glitch(dur: float = 1.2) -> np.ndarray:  # error digital: ráfagas cuadradas
 
 def sonido_gag(gag: str, dur: float) -> list[tuple[np.ndarray, float]]:
     """Lista de (sonido, retraso en s) para un gag de la biblioteca."""
+    if gag in BIB.GAGS:
+        return BIB.sonido_gag(gag, dur, sys.modules[__name__])
     if gag == "tortita":
         return [(golpe_sordo(), 0), (0.9 * muelle_boing(0.8), dur - 0.55)]
     if gag == "carbonizado":
@@ -381,7 +384,7 @@ def sonido_gag(gag: str, dur: float) -> list[tuple[np.ndarray, float]]:
 # duración por defecto (fotogramas) de cada gag: igual que DUR_GAG en src/short/gags.tsx
 DUR_GAG = {"tortita": 34, "carbonizado": 70, "congelado": 70, "chicle": 50, "disparado": 56, "flan": 40, "globo": 56, "alma": 54,
            "sin_casco": 64, "incrustado": 90, "mandibula": 40, "escondido": 60, "abollado": 60, "hundido": 70, "vuela_paraguas": 80,
-           "enredado": 70, "pegado": 56, "error404": 46, "antena_chispas": 40, "erizada": 40, "ojos_tapados": 54}
+           "enredado": 70, "pegado": 56, "error404": 46, "antena_chispas": 40, "erizada": 40, "ojos_tapados": 54, **BIB.GAGS}
 
 
 def leer_audio(ruta: Path) -> np.ndarray:
@@ -441,6 +444,7 @@ def main() -> None:
         for m in p.get("movimientos", []):
             if m.get("brusco"):
                 poner(efx, 0.3 * filtro(ruido(seg(0.35)), "bandpass", [300, 2500], 2) * env(seg(0.35), 0.01, 0.25, 3), T(m["t"]))
+    BIB.sonidos_biblioteca(datos, T, efx, sys.modules[__name__])  # movimiento, interacciones, elementos genéricos
     for pl in datos.get("planos", []):
         if pl.get("corte") and T(pl["t"]) > 0.1:
             poner(efx, 0.25 * latigazo(), T(pl["t"]) - 0.03)
