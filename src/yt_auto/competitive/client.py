@@ -15,6 +15,7 @@ Cuota YouTube Data API v3:
 from __future__ import annotations
 
 from datetime import datetime
+from pathlib import Path
 from typing import Any, Self
 
 import httpx
@@ -371,3 +372,31 @@ def _iso8601_duration_to_seconds(duration: str) -> int:
         return 0
     h, mm, s = (int(x) if x else 0 for x in m.groups())
     return h * 3600 + mm * 60 + s
+
+
+class _TransporteOAuth(httpx.HTTPTransport):
+    """Quita la cabecera de clave y firma cada petición con el token OAuth del canal."""
+
+    def __init__(self, creds: Any) -> None:
+        super().__init__()
+        self._creds = creds
+
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        from google.auth.transport.requests import Request
+
+        if not self._creds.valid:
+            self._creds.refresh(Request())
+        request.headers.pop("X-Goog-Api-Key", None)
+        request.headers["Authorization"] = f"Bearer {self._creds.token}"
+        return super().handle_request(request)
+
+
+def cliente_datos(api_key: str, token: Path) -> YouTubeDataClient:  # pragma: no cover - red
+    """Con clave en .env la usa; si no, y existe `token.json`, usa el OAuth del canal
+    (la clave del proxy del entorno puede no ser válida); si no, la del proxy."""
+    if api_key or not token.exists():
+        return YouTubeDataClient(api_key or PROXY_KEY)
+    from google.oauth2.credentials import Credentials
+
+    creds = Credentials.from_authorized_user_file(str(token))
+    return YouTubeDataClient(PROXY_KEY, transport=_TransporteOAuth(creds))
