@@ -35,7 +35,7 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 - **Shorts 11 (apagón) y 12 (Filomena): hechos, SIN SUBIR** (`short11_final.mp4` 54,4 s y `short12_final.mp4`
   53,6 s, auditoría OK). Decorado nuevo `ciudad` (apagón/nevada) en `animacion/src/mascotas/ciudad.tsx`.
 - **Shorts 13 (meteorito de Cheliábinsk) y 14 (iglesia de Sau): hechos, SIN SUBIR** (`short13_final.mp4` 50,6 s y
-  `short14_final.mp4` 53,7 s, auditoría OK). Decorado nuevo `pantano` + `iglesia` (`animacion/src/mascotas/sau.tsx`).
+  `short14_final.mp4` 53,7 s, auditoría OK). Decorado nuevo `pantano` + `iglesia` (`animacion/src/mascotas/sau.tsx`). 13/14 v2: el suceso se ve (`escenas.tsx`).
 - **Shorts 15 (terremoto de Valdivia), 16 (Skylab en Esperance) y 17 (edificio de Indiana Bell movido): hechos, SIN SUBIR**
   (`short15_final.mp4` 46,7 s, `short16_final.mp4` 47,3 s, `short17_final.mp4` 43,1 s; auditoría apta; portadas en
   `output/portadas/portada_1{5,6,7}_*.png`; paquetes en `episodios/short-1X-*/publicacion.md`). Piezas en
@@ -52,6 +52,9 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
   retención a 3 s/50 %/final, subs y tráfico por vídeo; Analytics tarda 1-3 días). Token con permiso de lectura
   autorizado en el canal «Bip, Ya Pasó» (`yt-auto publish autorizar` muestra el canal; ojo: no elegir el personal).
 - Canal **verificado por teléfono** (miniaturas personalizadas disponibles). Aun así, el 17-dic la API dio `uploadLimitExceeded` (límite diario): reintento programado a las 23:00 UTC.
+- **Medios en git (por petición del usuario, 17-dic):** `short08…14_final.mp4` en la raíz y las voces ElevenLabs
+  (`animacion/public/short-08…14/voz.wav` + `frases/*.mp3`) están versionados (añadidos con `git add -f`), para que otra
+  sesión pueda re-renderizar o subir sin regenerar voces. Secretos (`client_secret.json`, `token.json`) siguen fuera.
 - Cuenta nueva configurada: entorno «Youtube_Automatizado» (red), plugin ElevenLabs (voces OK), OAuth YouTube.
 
 ## Pendiente del usuario

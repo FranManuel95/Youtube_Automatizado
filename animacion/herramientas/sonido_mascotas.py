@@ -646,6 +646,44 @@ def main() -> None:
             poner(efx, 0.4 * latigazo(), T(e["gira"]))
         elif tipo == "canguro":
             poner(efx, 0.2 * galope(e.get("dur", 70) / 30), t0)
+        elif tipo == "destello":
+            poner(efx, 0.35 * barrido(1800, 300, 0.5, 0.25), t0)
+        elif tipo == "estela_humo":
+            poner(efx, 0.15 * siseo(min(2.0, e.get("dur", 30) / 30 + 0.5)), t0)
+        elif tipo == "onda":
+            poner(efx, 0.75 * trueno(1.8), t0)
+            poner(efx, 0.5 * retumbo(1.2), t0 + 0.05)
+        elif tipo == "fachada" and e.get("rompe"):
+            for k in range(6):
+                poner(efx, 0.2 * tintineo(), T(e["rompe"]) + k * 0.04)
+        elif tipo == "comparacion":
+            poner(efx, 0.4 * pop(), t0)
+        elif tipo == "aula":
+            poner(efx, 0.35 * pop(), t0)
+            poner(efx, 0.35 * latigazo(), T(e["agacha"]))
+            if e.get("rompe"):
+                poner(efx, 0.5 * golpe_sordo(), T(e["rompe"]))
+                for k in range(6):
+                    poner(efx, 0.22 * tintineo(), T(e["rompe"]) + 0.03 + k * 0.05)
+        elif tipo == "casas":
+            for k in range(e.get("n", 7)):
+                poner(efx, 0.12 * pop(), t0 + k * 0.1)
+        elif tipo == "nivel":
+            poner(efx, 0.35 * pop(), t0)
+            poner(efx, 0.25 * barrido(900, 150, e.get("dur", 50) / 30, 0.6), t0 + 8 / 30)
+            poner(efx, 0.4 * bonk(), t0 + (8 + e.get("dur", 50)) / 30)
+        elif tipo == "aguacero":
+            fin = T(e["hasta"]) if e.get("hasta") else t0 + 3
+            poner(efx, 0.25 * siseo(max(0.8, fin - t0)), t0)
+            poner(efx, 0.35 * trueno(1.5), t0 + 0.3)
+        elif tipo == "grifo":
+            fin = T(e["cierra"]) if e.get("cierra") else (T(e["hasta"]) if e.get("hasta") else t0 + 3)
+            k = 0
+            while t0 + 0.4 + k * 0.4 < fin:
+                poner(efx, 0.18 * plic(), t0 + 0.4 + k * 0.4)
+                k += 1
+            if e.get("cierra"):
+                poner(efx, 0.5 * bonk(), T(e["cierra"]))
         elif tipo == "sedal" and e.get("picada"):
             poner(efx, 0.4 * plic(), T(e["picada"]))
         elif tipo in ("oficina", "bell", "pasarela"):  # Short 17: estructura que se desliza (crujido + chirrido de rodillos)

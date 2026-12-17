@@ -32,7 +32,7 @@ export type ElementoCiudad =
   | {tipo: 'oscuridad'; nivel?: number; vuelve?: Marca}
   | {tipo: 'centrales'; n?: number; y?: number; dur?: number}
   | {tipo: 'ventanas'; filas?: number; cols?: number; y?: number; dur?: number; etiqueta?: string}
-  | {tipo: 'bola_fuego'; de: [number, number]; a: [number, number]; dur?: number; estalla?: boolean}
+  | {tipo: 'bola_fuego'; de: [number, number]; a: [number, number]; dur?: number; estalla?: boolean; esc?: number}
   | {tipo: 'cristales'; x?: number; y?: number; n?: number};
 
 export const TIPOS_CIUDAD = new Set(['semaforo', 'coche', 'radio', 'esquiador', 'bola', 'avalancha', 'oscuridad', 'centrales', 'ventanas', 'bola_fuego', 'cristales']);
@@ -308,7 +308,7 @@ export const PiezaCiudad: React.FC<{e: ElementoCiudad; f: number; en: number; fi
               </radialGradient>
             </defs>
             {(!e.estalla || tras < 0) && (
-              <g transform={`translate(${x} ${y}) rotate(${ang})`}>
+              <g transform={`translate(${x} ${y}) rotate(${ang}) scale(${e.esc ?? 1})`}>
                 <path d={`M 0 -46 Q ${-largo * 0.5} -60 ${-largo} 0 Q ${-largo * 0.5} 60 0 46 Z`} fill="url(#estela)" />
                 <circle r={120 + Math.sin(f) * 8} fill="url(#nucleo)" />
                 <circle r={78} fill="#FF9A3C" stroke={TINTA} strokeWidth={5} opacity={0.9} />
@@ -316,7 +316,7 @@ export const PiezaCiudad: React.FC<{e: ElementoCiudad; f: number; en: number; fi
               </g>
             )}
             {e.estalla && tras >= 0 && (
-              <path d={`M ${x1} ${y1} L ${x1 - (x1 - x0)} ${y1 - (y1 - y0)}`} stroke="#E6E1D8" strokeWidth={60 * Math.max(0, 1 - tras / 60)} strokeLinecap="round" opacity={0.7} />
+              <path d={`M ${x1} ${y1} L ${x1 - (x1 - x0)} ${y1 - (y1 - y0)}`} stroke="#E6E1D8" strokeWidth={60 * (e.esc ?? 1) * Math.max(0, 1 - tras / 60)} strokeLinecap="round" opacity={0.7} />
             )}
           </svg>
           {fl > 0 && <AbsoluteFill style={{background: '#FFFBEA', opacity: fl}} />}
