@@ -1,0 +1,265 @@
+"""Sonido de CINE (gratis, sintetizado) para el motor de cine de episodio.json. Lo llama sonido_mascotas.py al final.
+
+- ambientes por capas y por lugar, con fundido entre lugares y J-cut (el sonido del sitio nuevo entra «j» fotogramas
+  ANTES del corte de imagen):  "sonido": {"ambientes": [{"t": "3", "lugar": "selva", "j": 12, "nivel": 1}]}
+  lugares: estudio · selva · lluvia · tormenta · avion · cielo · rio · campamento
+- relampagos (clave de cine) → trueno con el retraso de la distancia; pausas → silencio de música y ambiente y GOLPE grave
+  al final («pausa dramática»: el oído se vacía antes del impacto)
+- reverberación por espacio (según el mundo activo): estudio seca, selva húmeda media, cielo abierto sin reflexiones
+- sonidos de las piezas de cine (selva.tsx): asiento que cae, avión, rayo en el ala, avión partido, giro de sámara,
+  inventario, gusanos, gasolina, agua a la cintura, cartel de ruta
+"""
+from __future__ import annotations
+
+from typing import Callable
+
+import numpy as np
+from scipy import signal
+
+import sonido_short as S
+
+SR, seg, env, filtro, ruido, poner = S.SR, S.seg, S.env, S.filtro, S.ruido, S.poner
+rng = np.random.default_rng(18)
+
+
+def _lazo(x: np.ndarray, dur: float) -> np.ndarray:
+    n = seg(dur)
+    return np.tile(x, n // len(x) + 1)[:n]
+
+
+# ---------- capas de ambiente (cada una de 4 s, se repite en bucle sin costura gracias al fundido cruzado) ----------
+def _lluvia(n: int, fuerte: float = 0.5) -> np.ndarray:
+    base = filtro(ruido(n), "bandpass", [700, 9000]) * 0.5
+    gotas = np.zeros(n)
+    for t in rng.uniform(0, n - 400, int(n / SR * (60 + 140 * fuerte))):
+        k = int(t)
+        g = rng.uniform(0.2, 1) * np.exp(-np.arange(300) / 40) * np.sin(np.arange(300) * rng.uniform(0.3, 0.9))
+        gotas[k:k + 300] += g
+    return base * (0.5 + 0.5 * fuerte) + 0.25 * filtro(gotas, "highpass", 1500)
+
+
+def _insectos(n: int) -> np.ndarray:
+    t = np.arange(n) / SR
+    chi = np.sin(2 * np.pi * 4300 * t) * (0.5 + 0.5 * np.sin(2 * np.pi * 37 * t)) ** 6 * (0.6 + 0.4 * np.sin(2 * np.pi * 0.3 * t))
+    gri = np.sin(2 * np.pi * 6100 * t) * (np.sin(2 * np.pi * 9 * t) > 0.6) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.17 * t + 1))
+    return 0.12 * chi + 0.06 * gri
+
+
+def _pajaros(n: int) -> np.ndarray:
+    out = np.zeros(n)
+    for t in np.arange(0.4, n / SR - 0.5, 1.3):
+        k, m = seg(t + rng.uniform(0, 0.6)), seg(0.18)
+        tt = np.arange(m) / SR
+        f = 2600 + 900 * np.sin(2 * np.pi * rng.uniform(6, 14) * tt)
+        out[k:k + m] += np.sin(2 * np.pi * np.cumsum(f) / SR) * env(m, 0.01, 0.12) * rng.uniform(0.3, 0.8)
+    return 0.12 * out
+
+
+def _rio(n: int) -> np.ndarray:
+    x = filtro(ruido(n, "marron"), "lowpass", 900) + 0.4 * filtro(ruido(n), "bandpass", [400, 2500])
+    t = np.arange(n) / SR
+    return 0.5 * x * (0.8 + 0.2 * np.sin(2 * np.pi * 0.23 * t))
+
+
+def _motor_helice(n: int) -> np.ndarray:
+    t = np.arange(n) / SR
+    zumb = sum(np.sin(2 * np.pi * f * t) / k for k, f in enumerate([72, 144, 216, 288], 1))
+    pala = 0.5 + 0.5 * np.sin(2 * np.pi * 18 * t)
+    return 0.35 * zumb * (0.7 + 0.3 * pala) + 0.25 * filtro(ruido(n, "marron"), "lowpass", 400)
+
+
+def _viento(n: int) -> np.ndarray:
+    t = np.arange(n) / SR
+    return filtro(ruido(n), "bandpass", [250, 1400]) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.21 * t) ** 2)
+
+
+def _sala(n: int) -> np.ndarray:
+    return 0.08 * filtro(ruido(n, "marron"), "lowpass", 220)
+
+
+def ambiente(lugar: str, dur: float) -> np.ndarray:
+    n = seg(4.0)
+    capas: dict[str, Callable[[], np.ndarray]] = {
+        "estudio": lambda: _sala(n),
+        "selva": lambda: 0.55 * _lluvia(n, 0.3) + _insectos(n) + _pajaros(n) + 0.18 * _rio(n),
+        "lluvia": lambda: _lluvia(n, 0.8) + 0.5 * _insectos(n),
+        "tormenta": lambda: _lluvia(n, 1.0) + 0.4 * _viento(n),
+        "avion": lambda: _motor_helice(n) + 0.5 * _viento(n),
+        "cielo": lambda: 0.9 * _viento(n) + 0.3 * _lluvia(n, 0.4),
+        "rio": lambda: _rio(n) + 0.5 * _insectos(n) + 0.4 * _pajaros(n),
+        "campamento": lambda: 0.3 * _rio(n) + _pajaros(n) + 0.6 * _insectos(n),
+    }
+    x = capas.get(lugar, capas["estudio"])()
+    x = x / (np.max(np.abs(x)) + 1e-9)
+    f = seg(0.5)  # bucle sin costura: fundido cruzado del final con el principio
+    x[:f] = x[:f] * np.linspace(0, 1, f) + x[-f:] * np.linspace(1, 0, f)
+    return _lazo(x[:-f], dur)
+
+
+def pista_ambientes(marcas: list[dict], T: Callable[[str], float], dur: float) -> np.ndarray:
+    pista = np.zeros(seg(dur))
+    ms = sorted(({**m, "ini": max(0.0, T(m["t"]) - m.get("j", 0) / 30)} for m in marcas), key=lambda m: m["ini"])
+    for k, m in enumerate(ms):
+        fin = ms[k + 1]["ini"] if k + 1 < len(ms) else dur
+        if m["lugar"] == "silencio":
+            continue
+        a, b = seg(m["ini"]), min(len(pista), seg(fin + 0.4))
+        x = ambiente(m["lugar"], (b - a) / SR + 0.01)[: b - a]
+        g = np.ones(b - a)
+        fa, fb = min(seg(0.25), len(g) // 3), min(seg(0.4), len(g) // 3)
+        g[:fa] = np.linspace(0, 1, fa)
+        g[-fb:] = np.linspace(1, 0, fb)
+        pista[a:b] += 0.16 * m.get("nivel", 1.0) * x * g
+    return pista
+
+
+# ---------- sonidos puntuales ----------
+def golpe_grave() -> np.ndarray:  # el BUM de cine tras el silencio: sub + cuerpo + cola
+    n = seg(2.2)
+    t = np.arange(n) / SR
+    sub = np.sin(2 * np.pi * np.cumsum(38 + 50 * np.exp(-t / 0.08)) / SR) * env(n, 0.002, 1.6, 3)
+    cuerpo = filtro(ruido(n, "marron"), "lowpass", 300) * env(n, 0.001, 0.5, 5)
+    return 0.9 * sub + 0.5 * cuerpo
+
+
+def fiuuu(dur: float = 1.4) -> np.ndarray:  # caída: silbido que baja
+    n = seg(dur)
+    t = np.arange(n) / SR
+    f = 1600 * np.exp(-t / (dur * 0.6)) + 300
+    return 0.6 * np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.05, dur * 0.8, 2) + 0.25 * filtro(ruido(n), "bandpass", [500, 2500]) * env(n, 0.2, dur, 2)
+
+
+def giro_samara(dur: float = 1.5) -> np.ndarray:  # zumbido que «aletea» como una sámara (o un asiento girando)
+    n = seg(dur)
+    t = np.arange(n) / SR
+    return filtro(ruido(n), "bandpass", [300, 1800]) * (0.5 + 0.5 * np.sin(2 * np.pi * 7 * t)) ** 2 * env(n, 0.1, dur, 1.5)
+
+
+def blip(fr: float = 880) -> np.ndarray:
+    n = seg(0.14)
+    t = np.arange(n) / SR
+    return 0.5 * np.sign(np.sin(2 * np.pi * (fr + 600 * t / 0.14) * t)) * env(n, 0.002, 0.1)
+
+
+def chillido() -> np.ndarray:  # gusanito asustado
+    n = seg(0.22)
+    t = np.arange(n) / SR
+    return 0.3 * np.sin(2 * np.pi * np.cumsum(1700 + 900 * np.sin(2 * np.pi * 18 * t)) / SR) * env(n, 0.005, 0.18)
+
+
+def vertido(dur: float = 1.2) -> np.ndarray:  # gasolina que cae a chorro
+    n = seg(dur)
+    t = np.arange(n) / SR
+    return filtro(ruido(n), "bandpass", [900, 4500]) * env(n, 0.05, dur, 1.5) * (0.7 + 0.3 * np.sin(2 * np.pi * 11 * t))
+
+
+def metal(dur: float = 1.2) -> np.ndarray:  # chapa que se rasga
+    n = seg(dur)
+    t = np.arange(n) / SR
+    x = sum(np.sin(2 * np.pi * f * t) for f in (310, 477, 829, 1290)) * env(n, 0.002, dur, 3)
+    return 0.4 * x + 0.6 * filtro(ruido(n), "bandpass", [1200, 6000]) * env(n, 0.001, 0.4, 4)
+
+
+def chapoteo() -> np.ndarray:
+    n = seg(0.5)
+    return filtro(ruido(n), "bandpass", [300, 2500]) * env(n, 0.005, 0.35, 3)
+
+
+def piezas_cine(datos: dict, T: Callable[[str], float], efx: np.ndarray, fx: dict[str, Callable[..., np.ndarray]]) -> None:
+    for e in datos.get("elementos", []):
+        tipo, t0 = e["tipo"], T(e["desde"])
+        if tipo == "asiento_avion" and e.get("cae"):
+            tc = T(e["cae"])
+            poner(efx, 0.5 * fiuuu(0.6), max(0, tc - 0.1))
+            poner(efx, 0.8 * fx["golpe_sordo"](), tc + 0.35)
+            poner(efx, 0.35 * fx["bonk"](), tc + 0.6)
+        elif tipo == "avion_lansa":
+            d = e.get("dur", 60) / 30
+            m = _motor_helice(seg(d + 1)) * env(seg(d + 1), 0.4, d + 1, 1.2)
+            poner(efx, 0.35 * m / (np.max(np.abs(m)) + 1e-9), t0)
+            if e.get("rayo"):
+                poner(efx, 0.9 * fx["trueno"](2.0), T(e["rayo"]))
+            if e.get("parte"):
+                poner(efx, 0.7 * metal(1.4), T(e["parte"]))
+                poner(efx, 0.4 * fiuuu(1.8), T(e["parte"]) + 0.3)
+        elif tipo in ("semilla_arce", "asiento_giro"):
+            poner(efx, 0.4 * giro_samara(min(2.5, e.get("dur", 45) / 30)), t0)
+            if tipo == "asiento_giro":
+                poner(efx, 0.35 * fiuuu(1.6), t0)
+        elif tipo == "copas_brocoli" and e.get("morph"):
+            poner(efx, 0.35 * fx["pop"](), T(e["morph"]))
+            if e.get("vuelve"):
+                poner(efx, 0.3 * fx["pop"](), T(e["vuelve"]))
+        elif tipo == "inventario":
+            for k, it in enumerate(e.get("items", [])):
+                poner(efx, 0.3 * blip(700 + 120 * k), T(it["t"]))
+                if it.get("tacha"):
+                    poner(efx, 0.3 * blip(240), T(it["t"]) + 8 / 30)
+        elif tipo == "gusanos":
+            th = T(e["huyen"]) if e.get("huyen") else t0
+            for k in range(e.get("n", 6)):
+                poner(efx, chillido(), th + k * 0.07)
+        elif tipo == "bidon" and e.get("vierte"):
+            poner(efx, 0.35 * vertido(1.3), T(e["vierte"]) + 0.25)
+        elif tipo == "agua_frente":
+            for k in range(3):
+                poner(efx, 0.3 * chapoteo(), t0 + 0.2 + k * 0.45)
+        elif tipo == "cartel_ruta":
+            for k, p in enumerate(e.get("pasos", [])):
+                poner(efx, 0.35 * fx["pop"](), T(p["t"]) if p.get("t") else t0 + k * 12 / 30)
+
+
+# ---------- reverberación por espacio ----------
+_REVERB = {"estudio": (0.35, 0.12), "selva": (1.3, 0.28), "selva_amazonica": (1.3, 0.28), "cielo_tormenta": (0.0, 0.0),
+           "cielo": (0.0, 0.0)}
+
+
+def reverb_por_espacio(efx: np.ndarray, mundos: list[tuple[float, str]]) -> np.ndarray:
+    if not mundos:
+        return efx
+    out = efx.copy()
+    for k, (t, tipo) in enumerate(mundos):
+        cola, mez = _REVERB.get(tipo, (0.6, 0.15))
+        if mez <= 0:
+            continue
+        a = seg(t)
+        b = seg(mundos[k + 1][0]) if k + 1 < len(mundos) else len(efx)
+        n = seg(cola)
+        ir = ruido(n) * np.exp(-np.arange(n) / (n / 6))
+        ir = filtro(ir, "lowpass", 4500)
+        seco = np.zeros_like(efx)
+        seco[a:b] = efx[a:b]
+        mojado = signal.fftconvolve(seco, ir)[: len(efx)]
+        out += mez * mojado / (np.max(np.abs(ir)) * np.sqrt(n) / 8 + 1e-9)
+    return out
+
+
+def cine(datos: dict, T: Callable[[str], float], dur: float, efx: np.ndarray, mus: np.ndarray,
+         fx: dict[str, Callable[..., np.ndarray]]) -> tuple[np.ndarray, np.ndarray]:
+    """Añade el sonido de cine si el episodio usa sus claves; si no, devuelve las pistas tal cual."""
+    son = datos.get("sonido", {})
+    usa = any(datos.get(k) for k in ("tomas", "relampagos", "pausas", "atmosfera")) or son.get("ambientes")
+    if not usa:
+        return efx, mus
+    piezas_cine(datos, T, efx, fx)
+    for m in datos.get("relampagos", []):
+        t = T(m)
+        poner(efx, 0.7 * fx["latigazo"](), t)
+        poner(efx, 0.8 * fx["trueno"](2.4), t + rng.uniform(0.25, 0.6))
+    mundos = sorted((T(m["t"]), m["tipo"]) for m in datos.get("mundos", []))
+    efx = reverb_por_espacio(efx, mundos)
+    amb = pista_ambientes(son.get("ambientes", []), T, dur)
+    # pausas dramáticas: música y ambiente se vacían; al final, golpe grave
+    tt = np.arange(len(efx)) / SR
+    g = np.ones(len(efx))
+    for p in datos.get("pausas", []):
+        a = T(p["t"])
+        b = a + min(24, p.get("dur", 18)) / 30
+        g = np.minimum(g, np.clip(np.maximum((a - tt) / 0.12, (tt - b) / 0.08), 0.05, 1))
+        if p.get("golpe", True):
+            poner(efx, 0.85 * golpe_grave(), b)
+    n = min(len(efx), len(mus))
+    mus = mus.copy()
+    mus[:n] *= g[:n]
+    efx = efx + amb[: len(efx)] * g[: len(amb)] if len(amb) >= len(efx) else efx + np.pad(amb, (0, len(efx) - len(amb))) * g
+    return efx, mus

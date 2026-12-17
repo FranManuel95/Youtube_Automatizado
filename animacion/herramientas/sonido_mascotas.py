@@ -31,6 +31,7 @@ import sonido_short as S  # noqa: E402
 import musica_sintetica as MS  # noqa: E402
 import sonido_biblioteca as BIB  # noqa: E402
 import sonido_vestuario as VEST  # noqa: E402
+import sonido_cine as CINE  # noqa: E402
 
 SR, seg, env, filtro, ruido, poner = S.SR, S.seg, S.env, S.filtro, S.ruido, S.poner
 RAIZ = Path(__file__).resolve().parents[1]
@@ -795,6 +796,9 @@ def main() -> None:
                 marcas += [(T(a), "tension", 0.5), (T(b), base, 1.0)]
             secs = sorted(marcas)
         mus = son.get("musica_vol", 0.6) * automatizar(MS.componer(dur, secs, cfg.get("tempo")), dur, silencio, noches)
+    # cine (sonido_cine.py): ambientes por capas con J-cut, truenos de relámpago, pausa + golpe grave, reverb por espacio
+    efx, mus = CINE.cine(datos, T, dur, efx, mus, {"trueno": trueno, "golpe_sordo": golpe_sordo, "bonk": bonk, "pop": pop,
+                                                   "latigazo": latigazo})
     salida.mkdir(parents=True, exist_ok=True)
     sf.write(salida / "musica.wav", np.stack([mus, mus], 1).astype(np.float32), SR)
     sf.write(salida / "efectos.wav", np.stack([efx, efx], 1).astype(np.float32), SR)

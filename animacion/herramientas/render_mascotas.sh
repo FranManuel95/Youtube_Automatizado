@@ -26,6 +26,10 @@ NAV=$(node -e "import('./herramientas/navegador.mjs').then(m=>process.stdout.wri
 if [ -z "${SIN_AUDITAR_GAGS:-}" ]; then
   python3 "$RAIZ/.claude/skills/short-animado-pro/scripts/auditar_gags.py" "$EP" || { echo "Corrige la repetición (o SIN_AUDITAR_GAGS=1)"; exit 1; }
 fi
+# planificación de cámara (solo episodios con «tomas»): ≥ 4 tamaños, ≥ 1 detalle, ≤ 4 s de plano teatral; SIN_AUDITAR_CINE=1 la salta
+if [ -z "${SIN_AUDITAR_CINE:-}" ]; then
+  python3 "$RAIZ/.claude/skills/short-animado-pro/scripts/auditar_cine.py" "$EP" || { echo "Corrige la planificación (o SIN_AUDITAR_CINE=1)"; exit 1; }
+fi
 $PY herramientas/sonido_mascotas.py "$EP" "$TMP/son"
 # bundle solo con los recursos de ESTE episodio (copiar los de todos tardaba ~40 s; así ~4 s): enlaces a lo común
 # (lottie, personajes…) y a public/$EP; se excluyen las demás carpetas de episodio (las que tienen voz.wav o episodio.json)
