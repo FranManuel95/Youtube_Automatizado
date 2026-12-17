@@ -14,9 +14,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-# Subir vídeos + leer (solo lectura) la lista de vídeos y las estadísticas del canal.
+# Subir vídeos, leer la lista y las estadísticas del canal y, con youtube.force-ssl (pedido por el
+# usuario el 17-dic), comentar como el canal; luego pidió acceso completo. Fijar: solo en Studio.
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube.force-ssl",
+    "https://www.googleapis.com/auth/youtube",  # gestión completa (listas, metadatos, borrar…)
+    "https://www.googleapis.com/auth/yt-analytics-monetary.readonly",  # ingresos (YPP)
     "https://www.googleapis.com/auth/youtube.readonly",
     "https://www.googleapis.com/auth/yt-analytics.readonly",
 ]
@@ -123,6 +127,30 @@ def subir(video: Path, cuerpo: dict[str, Any], creds: Any) -> str:  # pragma: no
         estado, resp = req.next_chunk()
         if estado:
             print(f"  subido {int(estado.progress() * 100)} %")
+    return str(resp["id"])
+
+
+def poner_portada(video_id: str, imagen: Path, creds: Any) -> None:  # pragma: no cover - red
+    """Sube la portada (JPG/PNG ≤ 2 MB) con `thumbnails.set`; vale el permiso youtube.upload."""
+    from googleapiclient.discovery import build  # type: ignore[import-untyped]
+    from googleapiclient.http import MediaFileUpload  # type: ignore[import-untyped]
+
+    if imagen.stat().st_size > 2 * 1024 * 1024:
+        raise ValueError(f"{imagen.name} pesa más de 2 MB (límite de YouTube): pásala a JPG")
+    tipo = "image/png" if imagen.suffix.lower() == ".png" else "image/jpeg"
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    media = MediaFileUpload(str(imagen), mimetype=tipo)
+    yt.thumbnails().set(videoId=video_id, media_body=media).execute()
+
+
+def comentar(video_id: str, texto: str, creds: Any) -> str:  # pragma: no cover - red
+    """Publica un comentario de primer nivel como el canal autorizado. Devuelve su ID."""
+    from googleapiclient.discovery import build  # type: ignore[import-untyped]
+
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    cuerpo = {"snippet": {"videoId": video_id,
+                          "topLevelComment": {"snippet": {"textOriginal": texto}}}}
+    resp = yt.commentThreads().insert(part="snippet", body=cuerpo).execute()
     return str(resp["id"])
 
 

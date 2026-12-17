@@ -73,7 +73,7 @@ ep = {
         ("8+18", 1.3), ("8+61", 0.9), ("8+101", 1.0), ("8+140", 1.2), ("9+60", 0.9), ("9+100", 1.2), ("10+10", 1.4),
         ("10+80", 1.5), ("11+40", 0.9), ("11+79", 1.3), ("11+106", 1.5)]],
     "noche": [],
-    "cola": 30,
+    "cola": 84,
     "mundos": [
         {"t": "1-30", "tipo": "estudio"},
         {"t": "3-2", "tipo": "estepa", "luz": "dia"},
@@ -182,7 +182,9 @@ ep = {
         {"tipo": "zzz", "desde": "11+48", "x": 900, "y": 1170, "color": "#1FD1A5"},
         {"tipo": "ventana", "desde": "11+60", "x": 540, "y": 400, "esc": 0.8, "abre": "11+79"},
         {"tipo": "sello", "desde": "11+106", "texto": "¡CORRE!", "y": 720},
-        {"tipo": "rotulo", "desde": "11+112", "texto": "¿La próxima? Síguenos", "y": 140, "size": 64, "fondo": "#FFE75A"},
+        # Prueba de interacción (17-dic): pregunta para comentar en vez de «Síguenos»
+        {"tipo": "rotulo", "desde": "11>-2", "texto": "¿Y TÚ, QUÉ HABRÍAS HECHO?", "y": 170, "size": 60, "fondo": "#FFE75A"},
+        {"tipo": "rotulo", "desde": "11>+14", "texto": "¡CUÉNTANOS ABAJO!", "y": 290, "size": 54, "rot": -3},
     ],
 }
 

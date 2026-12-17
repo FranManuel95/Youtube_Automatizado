@@ -1,5 +1,7 @@
 # Paquete de publicación · Short 12 «¿Y si tu ciudad amanece enterrada en nieve? Ya pasó»
 
+> **v2 (17-dic-2026, plantilla de retención): `short12_final.mp4`, 43,7 s** (la anterior queda como `short12_v1.mp4`). Gancho en el fotograma 0: nieva en el estudio, un alud tapa a Topo (solo asoma la mano) y «50 cm · ¿EN TU CALLE?». Línea 2 recortada a «Bip. Ya pasó.» y portal al momento. Bucle abierto: «ESPERA… ¡Y LUEGO, HIELO!». Frases quitadas (sin regenerar voces): «¡Medio metro! ¿Como en la montaña?», «¿Y la gente qué hizo?» y el esquí por la Gran Vía. Piezas nuevas: `muneco_nieve`. Biblioteca: Topo conduce un coche hasta quedar atrapado (`prop` con `lleva`), resbala sobre el hielo, abrazo, tarjeta «+100 AÑOS · PROBABLE RÉCORD · AEMET». Gags: hundido* ×2 (la nieve), congelado* (la helada, Bit), tortita (al resbalar), erizada, error404. **Duda: confirma «−12 °C en Getafe» en AEMET.** Portada nueva: `output/portadas/portada_12_*.png` (sin subtítulos). **Hay que volver a subirlo: lo que haya en YouTube es la v1.**
+
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 

@@ -20,8 +20,8 @@ const fuente = {fontFamily: 'Inter'} as const;
 export type ElementoHipo =
   // y = línea del agua (agua: true) o pies (en tierra); profundidad = cuánto se hunde (px a escala 1; 290 = solo ojitos, 0 = entero)
   | {tipo: 'hipopotamo'; x: number; y?: number; esc?: number; espejo?: boolean; agua?: boolean;
-      profundidad?: {t: Marca; p: number}[]; boca?: Marca[]; corre?: boolean; movimientos?: {t: Marca; x: number; y?: number}[];
-      delante?: boolean; salpica?: Marca}
+      profundidad?: {t: Marca; p: number}[]; boca?: Marca[]; corre?: boolean; movimientos?: {t: Marca; x: number; y?: number; dur?: number; espejo?: boolean}[];
+      delante?: boolean; salpica?: Marca; absorbe?: {t: Marca; x: number; y: number}}
   | {tipo: 'manada'; n: number; de_x: number; a_x: number; y?: number; prof?: number; esc?: number; dur?: number; semilla?: number}
   | {tipo: 'verja'; x: number; y?: number; esc?: number; texto: string; abre?: Marca}
   | {tipo: 'sedal'; x0: number; y0: number; x1: number; y1: number; picada?: Marca}
@@ -130,57 +130,109 @@ export const Rio: React.FC<{luz: string; scroll: number; cx: number; f: number; 
 };
 
 // --- hipopótamo (origen = suelo bajo el centro del cuerpo; mira a la derecha) ---
-const PIEL = '#9C88AC', PANZA = '#C4B0CE', HOCICO = '#D7A6BA', BOCA = '#E0607E';
-export const Hipo: React.FC<{boca: number; orejas: number; corre: number; parpadeo: boolean}> = ({boca, orejas, corre, parpadeo}) => {
-  const pata = (x: number, k: number) => {
-    const a = corre ? Math.sin(corre * 0.9 + k * Math.PI) * 18 : 0;
-    return <rect key={k} x={x - 30} y={-95} width={60} height={95} rx={18} fill={PIEL} stroke={TINTA} strokeWidth={6}
-      transform={`rotate(${a} ${x} -95)`} />;
-  };
+// v2: barril con volumen, trote a 4 patas con levantamiento, respiración, cabeza que cabecea, orejas y cola vivas,
+// ojos con párpado y ceño, bocaza con bisagra (colmillos, lengua y babas)
+const PIEL = '#8F7FAD', SOMBRA = '#6F6191', PANZA = '#C3B4D3', HOCICO = '#E2A7BE', HOCICO2 = '#C9879F', BOCA = '#B8325A', LENGUA = '#F08AA6';
+export const Hipo: React.FC<{boca: number; orejas: number; corre: number; parpadeo: boolean; f?: number; enfado?: boolean}> = ({boca, orejas, corre, parpadeo, f = 0, enfado}) => {
   const o = boca;
+  const r = Math.sin(f / 18);                                  // respiración
+  const ceno = enfado ?? (corre !== 0 || o > 0.2);
+  const pata = (x: number, k: number, lejos: boolean) => {
+    const fase = corre * 0.9 + k * Math.PI;
+    const a = corre ? Math.sin(fase) * 18 : 0;
+    const sube = corre ? Math.max(0, Math.cos(fase)) * -22 : 0;
+    const col = lejos ? SOMBRA : PIEL;
+    return (
+      <g key={`${x}${k}`} transform={`translate(0 ${sube}) rotate(${a} ${x} -150)`}>
+        <path d={`M ${x - 34} -120 L ${x - 32} -14 Q ${x - 32} 0 ${x - 18} 0 L ${x + 18} 0 Q ${x + 32} 0 ${x + 32} -14 L ${x + 34} -120 Z`}
+          fill={col} stroke={TINTA} strokeWidth={6} strokeLinejoin="round" />
+        {[-16, 0, 16].map((d) => <path key={d} d={`M ${x + d - 7} -2 q 7 -14 14 0`} fill="#EDE3D6" stroke={TINTA} strokeWidth={3} />)}
+      </g>);
+  };
+  const cabeceo = corre ? Math.sin(corre * 1.8) * 4 : r * 1.5;
   return (
     <g>
-      {pata(-150, 1)}{pata(70, 0)}
-      {/* cola */}
-      <path d="M -255 -190 q -40 10 -42 40" stroke={TINTA} strokeWidth={8} fill="none" strokeLinecap="round" />
-      {/* cuerpo */}
-      <ellipse cx={-40} cy={-185} rx={232} ry={140} fill={PIEL} stroke={TINTA} strokeWidth={7} />
-      <ellipse cx={-30} cy={-120} rx={170} ry={60} fill={PANZA} opacity={0.8} />
-      {pata(-90, 0)}{pata(130, 1)}
-      {/* boca abierta (interior) */}
-      {o > 0.02 && (
-        <g>
-          <ellipse cx={262} cy={-175} rx={125} ry={20 + 95 * o} fill={BOCA} stroke={TINTA} strokeWidth={6} />
-          <ellipse cx={262} cy={-160 + 40 * o} rx={70} ry={18 + 25 * o} fill="#C0405E" />
-          {[205, 320].map((x) => (
-            <path key={x} d={`M ${x} ${-175 + 80 * o} l 14 ${-40 * o - 10} l 14 ${40 * o + 10} Z`} fill="#FFFFFF" stroke={TINTA} strokeWidth={4} />
-          ))}
-        </g>
-      )}
-      {/* mandíbula inferior */}
-      <g transform={`rotate(${o * 34} 160 -150)`}>
-        <ellipse cx={262} cy={-140} rx={118} ry={44} fill={HOCICO} stroke={TINTA} strokeWidth={6} />
+      {/* patas del lado lejano */}
+      {pata(-165, 0, true)}{pata(95, 1, true)}
+      {/* cola con borla */}
+      <g transform={`rotate(${Math.sin(f / 5) * 25} -262 -225)`}>
+        <path d="M -262 -225 q -34 6 -40 44" stroke={TINTA} strokeWidth={9} fill="none" strokeLinecap="round" />
+        <path d="M -306 -186 l -10 22 l 14 -6 l 6 16 l 6 -20 Z" fill={SOMBRA} stroke={TINTA} strokeWidth={3} />
       </g>
-      {/* cabeza + hocico superior */}
-      <g transform={`rotate(${-o * 26} 150 -190)`}>
-        <ellipse cx={165} cy={-238} rx={108} ry={88} fill={PIEL} stroke={TINTA} strokeWidth={7} />
-        <ellipse cx={258} cy={-190} rx={124} ry={72} fill={HOCICO} stroke={TINTA} strokeWidth={7} />
-        <ellipse cx={292} cy={-226} rx={13} ry={9} fill={TINTA} />
-        <ellipse cx={332} cy={-214} rx={13} ry={9} fill={TINTA} />
-        {o < 0.1 && <path d="M 200 -168 q 60 26 140 4" stroke={TINTA} strokeWidth={5} fill="none" strokeLinecap="round" />}
-        {/* orejas */}
-        {[[112, -312], [146, -326]].map(([x, y], k) => (
-          <ellipse key={k} cx={x} cy={y} rx={15} ry={24} fill={PIEL} stroke={TINTA} strokeWidth={5}
-            transform={`rotate(${-20 + Math.sin(orejas + k) * 22} ${x} ${y + 18})`} />
-        ))}
-        {/* ojitos saltones */}
-        {[[150, -300], [202, -306]].map(([x, y], k) => (
-          <g key={k}>
-            <circle cx={x} cy={y} r={27} fill="#FFFFFF" stroke={TINTA} strokeWidth={5} />
-            {parpadeo ? <path d={`M ${x - 20} ${y} L ${x + 20} ${y}`} stroke={TINTA} strokeWidth={6} />
-              : <circle cx={x + 8} cy={y + 3} r={11} fill={TINTA} />}
-          </g>
-        ))}
+      {/* cuerpo-barril */}
+      <g transform={`translate(0 -60) scale(1 ${1 + r * 0.02}) translate(0 60)`}>
+        <path d="M -272 -172 C -280 -300 -130 -350 30 -336 C 160 -326 214 -274 214 -200 C 214 -120 150 -62 20 -60 C -130 -58 -266 -74 -272 -172 Z"
+          fill={PIEL} stroke={TINTA} strokeWidth={7} />
+        <path d="M -250 -150 C -220 -90 -100 -76 30 -80 C 120 -82 170 -110 190 -140 C 160 -96 90 -74 10 -72 C -120 -70 -230 -90 -250 -150 Z" fill={SOMBRA} opacity={0.55} />
+        <path d="M -210 -110 C -150 -82 60 -80 150 -110 C 100 -96 -100 -92 -210 -110 Z" fill={PANZA} opacity={0.9} />
+        <path d="M -200 -280 C -120 -322 0 -326 90 -306" stroke="#FFFFFF" strokeWidth={14} fill="none" strokeLinecap="round" opacity={0.35} />
+        {[0, 1, 2].map((k) => <path key={k} d={`M ${150 + k * 16} ${-300 + k * 6} q -14 40 0 80`} stroke={SOMBRA} strokeWidth={5} fill="none" strokeLinecap="round" />)}
+        {[[-180, -240], [-60, -280], [-120, -200]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r={7} fill={SOMBRA} opacity={0.6} />)}
+      </g>
+      {/* patas del lado cercano */}
+      {pata(-115, 1, false)}{pata(145, 0, false)}
+      {/* cabeza: bisagra en (175, -190) */}
+      <g transform={`rotate(${cabeceo} 175 -190)`}>
+        {/* interior de la boca: sigue el giro de las dos mandíbulas */}
+        {o > 0.02 && (() => {
+          const gira = (px: number, py: number, cx: number, cy: number, g: number) => {
+            const r = (g * Math.PI) / 180, dx = px - cx, dy = py - cy;
+            return [cx + dx * Math.cos(r) - dy * Math.sin(r), cy + dx * Math.sin(r) + dy * Math.cos(r)];
+          };
+          const [ux, uy] = gira(392, -186, 175, -190, -o * 30), [um, un] = gira(290, -176, 175, -190, -o * 30);
+          const [lx, ly] = gira(392, -150, 175, -168, o * 34), [lm, ln] = gira(290, -146, 175, -168, o * 34);
+          return (
+            <g>
+              <path d={`M 182 -182 L ${um} ${un} Q ${ux + 6} ${uy} ${ux} ${uy + 8} Q ${(ux + lx) / 2 + 20} ${(uy + ly) / 2} ${lx} ${ly - 6} L ${lm} ${ln} Z`}
+                fill={BOCA} stroke={TINTA} strokeWidth={6} strokeLinejoin="round" />
+              <path d={`M 200 -172 Q ${(lm + lx) / 2} ${(ln + ly) / 2 - 30} ${lx - 20} ${ly - 18}`} stroke={LENGUA} strokeWidth={26 + 10 * o} fill="none" strokeLinecap="round" />
+            </g>);
+        })()}
+        {/* mandíbula inferior con colmillos */}
+        <g transform={`rotate(${o * 34} 175 -168)`}>
+          {o > 0.05 && [250, 352].map((x, k) => (
+            <path key={x} d={`M ${x - 18} -150 L ${x - 2} ${-150 - (k ? 70 : 84) * Math.min(1, o * 1.6)} L ${x + 16} -150 Z`} fill="#FFFDF4" stroke={TINTA} strokeWidth={4} strokeLinejoin="round" />
+          ))}
+          <path d="M 170 -175 C 210 -125 300 -105 360 -112 C 400 -116 412 -140 400 -160 C 330 -150 240 -158 170 -175 Z" fill={HOCICO} stroke={TINTA} strokeWidth={6} strokeLinejoin="round" />
+          {o > 0.4 && [300, 340].map((x, k) => {
+            const tt = (f * 2 + k * 17) % 30;
+            return <ellipse key={x} cx={x} cy={-112 + tt * 2.5} rx={6} ry={10} fill="#E6FAFF" stroke={TINTA} strokeWidth={3} opacity={1 - tt / 30} />;
+          })}
+        </g>
+        {/* cabeza y hocico superior */}
+        <g transform={`rotate(${-o * 30} 175 -190)`}>
+          <ellipse cx={168} cy={-262} rx={108} ry={98} fill={PIEL} stroke={TINTA} strokeWidth={7} />
+          <path d="M 190 -290 C 240 -320 380 -318 405 -262 C 420 -222 402 -180 360 -170 C 300 -160 230 -168 182 -188 Z" fill={HOCICO} stroke={TINTA} strokeWidth={7} strokeLinejoin="round" />
+          <path d="M 200 -200 C 260 -184 330 -182 380 -192" stroke={HOCICO2} strokeWidth={6} fill="none" strokeLinecap="round" />
+          {o > 0.05 && [262, 340].map((x) => <path key={x} d={`M ${x - 10} -176 l 10 ${18 * Math.min(1, o * 2)} l 10 ${-18 * Math.min(1, o * 2)} Z`} fill="#FFFDF4" stroke={TINTA} strokeWidth={3} />)}
+          {o < 0.1 && <path d="M 196 -186 q 90 26 190 -4" stroke={TINTA} strokeWidth={5} fill="none" strokeLinecap="round" />}
+          {/* fosas nasales en relieve (se abren al respirar/resoplar) */}
+          {[[338, -300], [380, -288]].map(([x, y], k) => (
+            <g key={k}>
+              <ellipse cx={x} cy={y} rx={24} ry={16} fill={HOCICO} stroke={TINTA} strokeWidth={5} />
+              <ellipse cx={x + 2} cy={y + 1} rx={7 + (corre ? 3 + Math.abs(Math.sin(corre * 1.8)) * 4 : 1 + r)} ry={5 + (corre ? 2 : 0)} fill="#4A2A3A" />
+            </g>))}
+          <circle cx={236} cy={-224} r={20} fill="#F29BB5" opacity={0.6} />
+          {/* orejas */}
+          {[[110, -340], [148, -352]].map(([x, y], k) => (
+            <g key={k} transform={`rotate(${-18 + Math.sin(orejas * 1.3 + k * 2) * 26 + (corre ? -30 : 0)} ${x} ${y + 18})`}>
+              <ellipse cx={x} cy={y} rx={17} ry={26} fill={PIEL} stroke={TINTA} strokeWidth={5} />
+              <ellipse cx={x} cy={y + 2} rx={8} ry={15} fill={HOCICO2} />
+            </g>))}
+          {/* ojos sobre bultos, con párpado y ceño */}
+          {[[166, -330], [218, -336]].map(([x, y], k) => (
+            <g key={k}>
+              <ellipse cx={x} cy={y + 8} rx={34} ry={30} fill={PIEL} stroke={TINTA} strokeWidth={5} />
+              <circle cx={x} cy={y} r={22} fill="#FFFFFF" stroke={TINTA} strokeWidth={5} />
+              {parpadeo ? <path d={`M ${x - 18} ${y} q 18 10 36 0`} stroke={TINTA} strokeWidth={6} fill="none" strokeLinecap="round" />
+                : <>
+                  <circle cx={x + 7} cy={y + 2} r={10} fill={TINTA} />
+                  <circle cx={x + 10} cy={y - 2} r={3.5} fill="#FFFFFF" />
+                  <path d={`M ${x - 22} ${y - 6} A 22 22 0 0 1 ${x + 22} ${y - 6} Z`} fill={PIEL} stroke={TINTA} strokeWidth={4} opacity={ceno ? 0 : 0.9} />
+                </>}
+              {ceno && <path d={`M ${x - 24} ${y - 30 + (k ? 8 : -4)} L ${x + 24} ${y - 20 + (k ? -6 : 8)}`} stroke={TINTA} strokeWidth={9} strokeLinecap="round" />}
+            </g>))}
+        </g>
       </g>
     </g>
   );
@@ -227,11 +279,19 @@ export const PiezaHipo: React.FC<{e: ElementoHipo; f: number; en: number; fin: n
     case 'hipopotamo': {
       const esc = e.esc ?? 1;
       let x = e.x, y = e.y ?? (e.agua ? orilla - 20 : c.suelo);
+      let espejo = e.espejo ?? false;
       for (const m of e.movimientos ?? []) {
         const t0 = c.R(m.t);
         if (f < t0) break;
-        const s = spring({frame: f - t0, fps: FPS, config: {damping: 16, stiffness: 90}});
+        if (m.espejo !== undefined) espejo = m.espejo;
+        const s = m.dur ? interpolate(f - t0, [0, m.dur], [0, 1], cl) : spring({frame: f - t0, fps: FPS, config: {damping: 16, stiffness: 90}});
         x += (m.x - x) * s; if (m.y !== undefined) y += (m.y - y) * s;
+      }
+      let gira = 0, encoge = 1;
+      if (e.absorbe) {
+        const a = interpolate(f - c.R(e.absorbe.t), [0, 12], [0, 1], cl);
+        if (a >= 1) return null;
+        x += (e.absorbe.x - x) * a; y += (e.absorbe.y + 150 * esc - y) * a; gira = a * 540; encoge = 1 - a;
       }
       const pasos = (e.profundidad ?? []).map((p) => ({f0: c.R(p.t), v: p.p})).sort((a, b) => a.f0 - b.f0);
       const prof = e.agua ? valorEn(pasos, f, pasos[0]?.v ?? 290) : 0;
@@ -245,15 +305,20 @@ export const PiezaHipo: React.FC<{e: ElementoHipo; f: number; en: number; fin: n
       const bote = e.corre ? Math.abs(Math.sin(tm * 0.45)) * -14 : Math.sin(f / 22) * 4;
       const parpadeo = f % 97 < 4;
       const id = `hc${Math.round(e.x)}${en}`;
-      const tr = `translate(${x} ${y + (prof + bote) * esc}) scale(${(e.espejo ? -1 : 1) * esc} ${esc})`;
+      const tr = `translate(${x} ${y + (prof + bote) * esc - 180 * esc}) rotate(${gira}) scale(${encoge}) translate(0 ${180 * esc}) scale(${(espejo ? -1 : 1) * esc} ${esc})`;
       return (
         <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={lienzo}>
           {e.agua && <defs><clipPath id={id}><rect x={-3000} y={-3000} width={7000} height={3000 + y} /></clipPath></defs>}
           <g clipPath={e.agua ? `url(#${id})` : undefined}>
-            <g transform={tr}><Hipo boca={boca} orejas={f / 4} corre={corre} parpadeo={parpadeo} /></g>
+            {!e.agua && <ellipse cx={x} cy={y + 4} rx={230 * esc * encoge} ry={24 * esc * encoge} fill={TINTA} opacity={0.18} />}
+            {!e.agua && e.corre && Array.from({length: 4}, (_, k) => {
+              const tt = ((f + k * 6) % 24) / 24, bx = x + (espejo ? 1 : -1) * (200 + tt * 160) * esc;
+              return <circle key={k} cx={bx} cy={y - 20 - tt * 40} r={(18 + tt * 30) * esc} fill="#E9DCC6" stroke={TINTA} strokeWidth={3} opacity={(1 - tt) * 0.9 * encoge} />;
+            })}
+            <g transform={tr}><Hipo boca={boca} orejas={f / 4} corre={corre} parpadeo={parpadeo} f={f} /></g>
           </g>
-          {e.agua && <Onda x={x + (e.espejo ? -120 : 120) * esc} y={y} ancho={260 * esc} f={f} />}
-          {e.salpica && <Salpicon x={x + (e.espejo ? -120 : 120) * esc} y={y} f={f} en={c.R(e.salpica)} esc={esc} />}
+          {e.agua && <Onda x={x + (espejo ? -120 : 120) * esc} y={y} ancho={260 * esc} f={f} />}
+          {e.salpica && <Salpicon x={x + (espejo ? -120 : 120) * esc} y={y} f={f} en={c.R(e.salpica)} esc={esc} />}
         </svg>);
     }
     case 'manada': {
@@ -277,7 +342,7 @@ export const PiezaHipo: React.FC<{e: ElementoHipo; f: number; en: number; fin: n
                 <defs><clipPath id={id}><rect x={-3000} y={-3000} width={7000} height={3000 + h.y} /></clipPath></defs>
                 <g clipPath={`url(#${id})`}>
                   <g transform={`translate(${h.x} ${h.y + p * h.esc}) scale(${(h.espejo ? -1 : 1) * h.esc} ${h.esc})`}>
-                    <Hipo boca={0} orejas={f / 4 + h.k} corre={0} parpadeo={(f + h.k * 11) % 89 < 4} />
+                    <Hipo boca={0} orejas={f / 4 + h.k} corre={0} parpadeo={(f + h.k * 11) % 89 < 4} f={f + h.k * 9} enfado={false} />
                   </g>
                 </g>
                 <ellipse cx={h.x + (h.espejo ? -150 : 150) * h.esc} cy={h.y} rx={170 * h.esc} ry={22 * h.esc} fill="none" stroke="#E6FAFF" strokeWidth={4} opacity={0.8} />

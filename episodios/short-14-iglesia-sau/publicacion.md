@@ -1,5 +1,7 @@
 # Paquete de publicación · Short 14 «¿Y si se seca el pantano y sale una iglesia del agua? Ya pasó»
 
+> **v2 (17-dic-2026, plantilla de retención): `short14_final.mp4`, 42,7 s** (la anterior queda como `short14_v1.mp4`). Gancho en el fotograma 0: un campanario brota del suelo del estudio bajo Topo, que queda mareado, y «< 7 % · ¿Y SALE UNA IGLESIA?». Línea 2 recortada a «Bip. Ya pasó.» y portal al momento. Bucle abierto: «ESPERA… ¡Y DESAPARECE!». Frases quitadas (sin regenerar voces): «¿Y cómo acaba una iglesia dentro de un pantano?», «¿Y la gente qué hizo?» y el atasco de las carreteras. Biblioteca: Chispa se va con su caja como los vecinos (anda + `carga`), Topo anda por el barro y se hunde, `hombros` al subir el agua, mapa de Sant Romà, tarjeta «2025», transición iris y salpicadura. Gags: hundido* (el barro), escondido* («se me moja el casco»), mareo, erizada. **Dudas: «menos del 7 %» en abril de 2023 y «en 2025 el agua la tapó otra vez» (confírmalo en la ACA).** Portada nueva: `output/portadas/portada_14_*.png` (sin subtítulos). **Hay que volver a subirlo: lo que haya en YouTube es la v1.**
+
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 

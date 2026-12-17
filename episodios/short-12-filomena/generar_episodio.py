@@ -1,6 +1,11 @@
-"""Genera animacion/public/short-12/episodio.json (Short 12, Filomena en Madrid).
+"""Genera animacion/public/short-12/episodio.json (Short 12, la nevada de Filomena, Madrid, enero de 2021).
 
-Estructura (regla 10 de CLAUDE.md): gancho en el estudio (alud de nieve) → portal → Madrid nevado → portal → estudio.
+v2 (dic-2026, plantilla de retención + gags + biblioteca): fotograma 0 lleno (nieva en el estudio, alud encima,
+Topo hundido hasta el cuello, cifra «50 cm · ¿EN TU CALLE?»); «Bip. Ya pasó.» y portal; cartela «MADRID · ENERO DE
+2021»; bucle abierto «ESPERA… ¡Y LUEGO, HIELO!»; Topo conduce un coche de la biblioteca hasta quedar atrapado;
+la helada congela a Bit; Topo resbala y queda hecho una tortita. Guion recortado (quitar_frase.py 5 9 10:
+«¡Medio metro! ¿Como en la montaña?», «¿Y la gente qué hizo?» y el esquí por la Gran Vía) → 43,2 s de voz.
+Estructura (regla 10): gancho en el estudio → portal → ciudad nevada → portal → estudio (vuelve el alud).
 Uso: python episodios/short-12-filomena/generar_episodio.py animacion/public/short-12/episodio.json
 """
 import json
@@ -32,45 +37,54 @@ def onom(desde, hasta, texto, x, y, size=120, color="#FFE75A", rot=-5):
     return d
 
 
+def gag(g, quien, desde, hasta=None, propio=False, **kw):
+    d = {"tipo": "gag", "gag": g, "quien": quien, "desde": desde, **kw}
+    if hasta:
+        d["hasta"] = hasta
+    if propio:
+        d["propio"] = True
+    return d
+
+
 ep = {
     "titulo": "¿Y si tu ciudad amanece enterrada en nieve? Ya pasó",
     "voz": "short-12/voz.wav",
     "nombres": False,
     "reparto": {
         "chispa": {"x": 540, "aparece": "1-30",
-                   "movimientos": mov(("3-10", 220), ("7", 360), ("8", 120), ("9", 220), ("10", 220), ("13", 220), ("14+2", 540))},
+                   "movimientos": mov(("3-2", 220), ("6", 200), ("9", 260), ("11+16", 540))},
         "topo": {"x": 260, "aparece": "1-30",
-                 "movimientos": mov(("3-10", 540), ("7", 600), ("8", 300), ("9", 540), ("13+13", 640), ("13+30", 820), ("14+2", 260))},
+                 "movimientos": mov(("3-2", 540), ("6", 560), ("8", 540))
+                 + [{"t": "10", "x": 760, "accion": "resbala", "dur": 26}] + mov(("11+16", 260))},
         "bit": {"x": 840, "aparece": "1-30", "espejo": True,
-                "movimientos": mov(("3-10", 860), ("7", 980), ("8", 480), ("9", 860), ("13", 960), ("14+2", 840))},
+                "movimientos": mov(("3-2", 860), ("4", 760), ("6", 960), ("8", 860), ("10", 980), ("11+16", 840))},
     },
     "golpe_cada_turno": 0.6,
     "golpes": [{"t": t, "fuerza": f} for t, f in [
-        ("1-12", 1.0), ("1-2", 1.5), ("1+77", 0.9), ("2+35", 0.8), ("3+43", 0.8), ("4+57", 1.4), ("5+20", 0.9),
-        ("6+31", 1.0), ("7+24", 0.8), ("8+43", 1.1), ("8+92", 1.2), ("9", 0.8), ("10", 1.0), ("10+60", 1.2),
-        ("10+75", 1.0), ("11+73", 0.8), ("12+15", 1.2), ("12+132", 1.0), ("13+13", 1.5), ("14+74", 1.0), ("14+105", 1.5)]],
+        ("1-30", 1.4), ("1+40", 0.9), ("1+80", 1.0), ("2", 0.9), ("2>", 0.9), ("3+28", 0.8), ("3+50", 1.0), ("4", 0.9),
+        ("4+21", 1.0), ("4+60", 1.3), ("5", 0.9), ("5+40", 1.1), ("5+93", 1.0), ("6+5", 1.0), ("6+40", 0.9),
+        ("7", 1.0), ("7+40", 1.4), ("7+90", 0.9), ("7+124", 1.1), ("8", 0.9), ("8+74", 1.0), ("9", 1.2),
+        ("9+43", 0.9), ("9+70", 1.4), ("9+115", 0.9), ("9+150", 1.0), ("10+14", 1.0), ("10+30", 1.5), ("11+16", 1.0),
+        ("11+38", 0.9), ("11+61", 1.0), ("11+96", 1.0), ("11+108", 1.5)]],
     "noche": [],
-    "cola": 19,
+    "cola": 30,
     "mundos": [
         {"t": "1-30", "tipo": "estudio"},
-        {"t": "3-10", "tipo": "ciudad", "luz": "dia", "nieve": True},
-        {"t": "14+2", "tipo": "estudio"},
+        {"t": "3-2", "tipo": "ciudad", "luz": "dia", "nieve": True},
+        {"t": "11+16", "tipo": "estudio"},
     ],
     "planos": [
-        plano("1-30", 1.0), plano("1+56", 1.6, quien="chispa"), plano("1+90", 1.0),
-        plano("2", 1.7, quien="bit"), plano("2+35", 1.0),
-        plano("3-10", 1.0), plano("3+43", 1.8, quien="topo"), plano("3+100", 1.0),
-        plano("4", 1.6, quien="bit"), plano("4+57", 1.0),
-        plano("5", 1.95, quien="chispa"),
-        plano("6", 1.6, quien="bit"), plano("6+31", 1.0),
-        plano("7", 1.8, quien="topo"),
-        plano("8", 1.0), plano("8+43", 1.3, x=780, y=1250), plano("8+92", 1.0),
-        plano("9", 1.95, quien="chispa"),
-        plano("10", 1.0), plano("10+51", 1.3, x=540, y=1150), plano("10+75", 1.0),
-        plano("11", 1.8, quien="topo"), plano("11+73", 1.0),
-        plano("12", 1.6, quien="bit"), plano("12+15", 1.0), plano("12+132", 1.3, x=540, y=1250),
-        plano("13", 1.0), plano("13+13", 1.5, quien="topo"), plano("13+40", 1.0),
-        plano("14+2", 1.0), plano("14+74", 1.5, quien="chispa"), plano("14+100", 1.0),
+        plano("1-30", 1.0), plano("1+40", 1.7, quien="topo"), plano("1+80", 1.0),
+        plano("2", 1.7, quien="bit"),
+        plano("3-2", 1.0), plano("3+28", 1.8, quien="topo"), plano("3+100", 1.0),
+        plano("4", 1.6, quien="bit"), plano("4+60", 1.0),
+        plano("5", 1.6, quien="bit"), plano("5+40", 1.0),
+        plano("6", 1.0), plano("6+40", 1.5, quien="topo"),
+        plano("7", 1.0), plano("7+40", 1.6, x=560, y=1150), plano("7+90", 1.0),
+        plano("8", 1.8, quien="topo"), plano("8+74", 1.0),
+        plano("9", 1.6, quien="bit"), plano("9+43", 1.0), plano("9+70", 1.6, quien="bit"), plano("9+115", 1.0),
+        plano("10", 1.0), plano("10+30", 1.6, quien="topo"),
+        plano("11+16", 1.0), plano("11+38", 1.5, quien="chispa"), plano("11+61", 1.0), plano("11+80", 1.4, quien="topo"), plano("11+96", 1.0, latigo=True),
     ],
     "bandas": [],
     "sonido": {
@@ -79,70 +93,73 @@ ep = {
         "archivos": [],
         "musica": {"estilo": "comedia", "secciones": [
             {"t": t, "estilo": e, "nivel": n} for t, e, n in [
-                ("1-30", "epica", 0.7), ("1+77", "comedia", 0.5), ("2+93", "misterio", 0.4), ("3-10", "aventura", 0.5),
-                ("4+57", "epica", 0.75), ("5", "comedia", 0.5), ("7", "comedia", 0.5), ("8", "tension", 0.6),
-                ("9", "comedia", 0.4), ("10", "aventura", 0.65), ("11", "comedia", 0.45), ("12", "misterio", 0.5),
-                ("13", "comedia", 0.6), ("14+2", "comedia", 0.5), ("14+100", "epica", 0.8)]]},
+                ("1-30", "misterio", 0.6), ("2", "comedia", 0.5), ("3-2", "aventura", 0.5), ("4+60", "epica", 0.7),
+                ("5", "misterio", 0.5), ("6", "comedia", 0.5), ("7+40", "tension", 0.6), ("8", "comedia", 0.45),
+                ("9", "tension", 0.6), ("10", "comedia", 0.5), ("11+16", "comedia", 0.5), ("11+108", "epica", 0.9)]]},
     },
     "acciones": {
-        "chispa": acc(("1-30", "sorpresa"), ("1-2", "salta"), ("1+40", "triste"), ("2", "reposo", [1, 0]), ("2+35", "sorpresa"),
-                      ("3", "reposo", [1, 0]), ("3+70", "piensa"), ("4", "reposo", [1, 0]), ("4+57", "sorpresa"),
-                      ("5", "salta"), ("6", "reposo", [1, 0]), ("6+31", "sorpresa"), ("7", "piensa"), ("8", "reposo", [1, 0]),
-                      ("8+43", "sorpresa"), ("9", "piensa"), ("10", "rie"), ("10+51", "salta"), ("11", "reposo", [1, 0]),
-                      ("12", "reposo", [1, 0]), ("12+15", "sorpresa"), ("13", "sorpresa"), ("13+30", "rie"),
-                      ("14+2", "presenta"), ("14+74", "salta"), ("14+105", "sorpresa")),
-        "topo": acc(("1-30", "sorpresa"), ("1-2", "golpeado"), ("1+60", "triste"), ("2", "reposo", [1, 0]),
-                    ("3", "rie"), ("3+100", "orgulloso"), ("4", "reposo", [1, 0]), ("4+57", "golpeado"), ("5", "reposo", [1, 0]),
-                    ("6+31", "sorpresa"), ("7", "orgulloso"), ("7+24", "corre"), ("8", "reposo", [1, 0]), ("8+51", "golpeado"),
-                    ("9", "reposo", [1, 0]), ("10", "sorpresa"), ("10+64", "golpeado"), ("11", "bosteza"), ("11+73", "orgulloso"),
-                    ("12", "reposo", [1, 0]), ("12+15", "sorpresa"), ("13", "orgulloso"), ("13+13", "golpeado"),
-                    ("13+45", "triste"), ("14+2", "reposo", [1, 0]), ("14+105", "golpeado")),
-        "bit": acc(("1-30", "sorpresa"), ("1-2", "golpeado"), ("1+70", "piensa"), ("2", "presenta"), ("2+93", "senala", [-1, -0.3]),
-                   ("3", "reposo", [-1, 0]), ("4", "presenta"), ("4+57", "levanta"), ("5", "reposo", [-1, 0]),
-                   ("6", "presenta"), ("7", "reposo", [-1, 0]), ("8", "presenta"), ("8+92", "senala", [-1, -0.3]),
-                   ("9", "reposo", [-1, 0]), ("10", "presenta"), ("10+51", "rie"), ("11", "reposo", [-1, 0]),
-                   ("12", "presenta"), ("12+15", "levanta"), ("13", "rie"), ("14+2", "reposo", [-1, 0]), ("14+105", "golpeado")),
+        "chispa": acc(("1-30", "sorpresa"), ("1+50", "rie"), ("2", "sorpresa"), ("3", "reposo", [1, 0]),
+                      ("3+28", "rie"), ("4", "reposo", [1, 0]), ("4+60", "sorpresa"), ("5", "piensa"),
+                      ("6", "reposo", [1, 0]), ("7+40", "sorpresa"), ("8", "reposo", [1, 0]), ("8+74", "cruza"),
+                      ("9", "reposo", [1, 0]), ("9+70", "sorpresa"), ("10", "reposo", [1, 0]), ("10+30", "facepalm"),
+                      ("11+16", "presenta"), ("11+61", "celebra"), ("11+96", "senala", [1, 0.2]), ("11+108", "sorpresa")),
+        "topo": acc(("1-30", "sorpresa"), ("2", "reposo", [1, 0]), ("3", "rie"), ("3+60", "orgulloso"),
+                    ("4", "reposo", [1, 0]), ("4+60", "sorpresa"), ("5", "reposo", [1, 0]), ("6", "orgulloso"),
+                    ("7", "reposo", [1, 0]), ("7+90", "llora"), ("8", "orgulloso"), ("8+74", "explica"),
+                    ("9", "reposo", [1, 0]), ("9+43", "sorpresa"), ("10", "sorpresa"), ("11+16", "reposo", [1, 0]),
+                    ("11+108", "sorpresa")),
+        "bit": acc(("1-30", "sorpresa"), ("1+40", "piensa"), ("2", "presenta"), ("3", "reposo", [-1, 0]), ("4", "presenta"),
+                   ("4+60", "levanta"), ("5", "presenta"), ("6", "reposo", [-1, 0]), ("7", "presenta"),
+                   ("7+124", "senala", [-1, -0.3]), ("8", "reposo", [-1, 0]), ("9", "presenta"), ("10", "reposo", [-1, 0]),
+                   ("11+16", "reposo", [-1, 0]), ("11+108", "sorpresa")),
     },
     "elementos": [
-        # 1-2 · gancho en el estudio: ¡alud de nieve encima de las mascotas!
+        # 1-2 · fotograma 0 lleno: nieva en el estudio, alud encima y Topo hundido hasta el cuello
         {"tipo": "nevada", "desde": "1-30", "hasta": "2>-6", "n": 80},
-        {"tipo": "avalancha", "desde": "1-12", "hasta": "2>-6", "alto": 230, "dur": 14},
-        onom("1-30", "1+24", "¡PLOF!", 540, 560, 150, color="#FFFFFF", rot=-6),
-        {"tipo": "efecto", "desde": "1+40", "hasta": "2", "efecto": "gota", "quien": "topo"},
-        {"tipo": "sello", "desde": "2+35", "hasta": "2+93", "texto": "¡YA PASÓ!", "y": 560},
-        {"tipo": "portal", "desde": "2+93", "hasta": "3+25", "x": 540, "y": 620, "r": 220, "absorbe": "2>-6", "escupe": "3-10"},
-        # 3 · Madrid, enero de 2021
-        {"tipo": "nevada", "desde": "3-10", "hasta": "12", "n": 60},
-        {"tipo": "cartela", "desde": "3-10", "hasta": "3+90", "texto": "MADRID", "sub": "ENERO DE 2021", "y": 250},
-        # 4 · Filomena: hasta 50 cm
-        {"tipo": "rotulo", "desde": "4+15", "hasta": "4+55", "texto": "BORRASCA FILOMENA", "y": 330, "size": 90},
-        {"tipo": "cifra", "desde": "4+57", "hasta": "5", "texto": "50 cm", "sub": "HASTA MEDIO METRO DE NIEVE", "y": 330, "size": 220},
-        # 6 · la mayor en más de cien años
-        {"tipo": "cartela", "desde": "6+31", "hasta": "7", "texto": "LA MAYOR EN +100 AÑOS", "sub": "MUY PROBABLEMENTE · AEMET", "y": 300},
-        # 7-8 · el coche… atrapado; Barajas cerrado
-        {"tipo": "coche", "desde": "7", "hasta": "8+43", "x": 880, "esc": 0.8, "color": "#E5484D"},
-        {"tipo": "coche", "desde": "8+43", "hasta": "9", "x": 920, "esc": 0.8, "color": "#E5484D", "enterrado": True},
-        {"tipo": "coche", "desde": "8+47", "hasta": "9", "x": 680, "esc": 0.6, "color": "#5B8DEF", "enterrado": True, "espejo": True},
-        onom("8+43", "8+80", "¡ATASCADOS!", 540, 620, 100, color="#FFFFFF", rot=-4),
-        {"tipo": "cartel", "desde": "8+92", "hasta": "9", "texto": "AEROPUERTO CERRADO", "x": 540, "y": 620, "rot": -3},
-        # 10 · esquí por la Gran Vía y bolas de nieve
-        {"tipo": "esquiador", "desde": "10", "hasta": "10+60", "de_x": -200, "a_x": 1300, "dur": 56},
-        {"tipo": "cartela", "desde": "10+2", "hasta": "10+48", "texto": "GRAN VÍA", "sub": "ESQUIANDO EN EL CENTRO", "y": 280},
-        {"tipo": "bola", "desde": "10+51", "de": [980, 700], "a": [300, 1150], "dur": 14},
-        onom("10+65", "10+85", "¡PLAF!", 300, 1000, 90, color="#FFFFFF", rot=-8),
-        {"tipo": "bola", "desde": "10+64", "de": [100, 700], "a": [860, 1150], "dur": 14},
-        onom("10+78", "11", "¡PLAF!", 820, 980, 90, color="#FFFFFF", rot=6),
-        # 12 · la helada: −12 °C en Getafe; hielo durante días
-        {"tipo": "termometro", "desde": "12+15", "hasta": "12+128", "x": 540, "y": 520, "de": 0.7, "a": 0.08, "dur": 50, "etiqueta": "−12 °C · GETAFE"},
-        {"tipo": "rotulo", "desde": "12+132", "hasta": "13", "texto": "HIELO DURANTE DÍAS", "y": 330, "size": 90},
-        # 13 · ¡que me resbalo!
-        onom("13+13", "13>-6", "¡UAAAH!", 700, 700, 120, color="#BFE8FF", rot=8),
-        # 14 · vuelta al estudio: … ¡deja el coche en casa! y otro alud (bucle)
-        {"tipo": "portal", "desde": "13>-12", "hasta": "14+30", "x": 540, "y": 620, "r": 220, "absorbe": "13>-6", "escupe": "14+2"},
-        {"tipo": "nevada", "desde": "14+2", "n": 60},
-        {"tipo": "coche", "desde": "14+90", "hasta": "14+105", "x": 880, "esc": 0.7, "color": "#E5484D"},
-        {"tipo": "avalancha", "desde": "14+105", "alto": 230, "dur": 14},
-        onom("14+113", None, "¡PLOF!", 540, 560, 150, color="#FFFFFF", rot=-6),
+        {"tipo": "avalancha", "desde": "1-30", "hasta": "2>-6", "alto": 130, "dur": 10},
+        {"tipo": "cifra", "desde": "1-30", "hasta": "1+70", "texto": "50 cm", "sub": "¿EN TU CALLE?", "y": 330, "size": 220,
+         "delante": True},
+        gag("hundido", "topo", "1-30", "1+60", propio=True),
+        onom("1-30", "1+20", "¡PLOF!", 760, 760, 130, color="#FFFFFF", rot=-6),
+        gag("erizada", "chispa", "1+70", "2+10"),
+        {"tipo": "sello", "desde": "2", "hasta": "3-2", "texto": "¡YA PASÓ!", "y": 250},
+        {"tipo": "portal", "desde": "2+2", "hasta": "3+8", "x": 540, "y": 640, "r": 220, "absorbe": "2>", "escupe": "3-2"},
+        # 3 · Madrid, enero de 2021 · bucle abierto
+        {"tipo": "nevada", "desde": "3-2", "hasta": "11", "n": 60},
+        {"tipo": "cartela", "desde": "3+2", "hasta": "3+48", "texto": "MADRID", "sub": "ENERO DE 2021", "y": 250},
+        {"tipo": "rotulo", "desde": "3+50", "hasta": "4", "texto": "ESPERA… ¡Y LUEGO, HIELO!", "y": 300, "size": 72,
+         "fondo": "#FFE75A"},
+        # 4 · Filomena: hasta 50 cm en la capital
+        {"tipo": "rotulo", "desde": "4+21", "hasta": "4+58", "texto": "BORRASCA FILOMENA", "y": 330, "size": 90},
+        {"tipo": "cifra", "desde": "4+60", "hasta": "5", "texto": "50 cm", "sub": "HASTA MEDIO METRO EN LA CAPITAL", "y": 330, "size": 220},
+        {"tipo": "muneco_nieve", "desde": "4", "hasta": "6", "x": 990, "esc": 0.8, "cae": "5+93"},
+        # 5 · la mayor nevada en más de cien años (muy probablemente, AEMET)
+        {"tipo": "dato", "desde": "5+30", "hasta": "6", "valor": "+100 AÑOS", "etiqueta": "PROBABLE RÉCORD · AEMET", "y": 330},
+        # 6-7 · Topo va al trabajo en coche… y se queda atrapado; Barajas cierra
+        {"tipo": "prop", "prop": "coche", "x": -260, "esc": 1.1, "desde": "6+2", "hasta": "7+40",
+         "lleva": [{"quien": "topo", "dx": 60}], "movimientos": [{"t": "6+4", "x": 560, "dur": 40}]},
+        {"tipo": "fx", "fx": "salpicadura", "x": 560, "color": "#FFFFFF", "desde": "7+40", "hasta": "7+60"},
+        {"tipo": "coche", "desde": "7+40", "hasta": "8", "x": 760, "esc": 0.8, "color": "#E5484D", "enterrado": True},
+        gag("hundido", "topo", "7+42", "7+90", propio=True),
+        onom("7+40", "7+70", "¡ATASCADO!", 540, 520, 100, color="#FFFFFF", rot=-4),
+        {"tipo": "cartel", "desde": "7+124", "hasta": "8", "texto": "BARAJAS CERRADO", "x": 540, "y": 620, "rot": -3},
+        # 9 · la helada: −12 °C en Getafe; Bit se congela; hielo durante días
+        gag("error404", "bit", "9", "9+40"),
+        {"tipo": "termometro", "desde": "9+43", "hasta": "9+115", "x": 540, "y": 520, "de": 0.7, "a": 0.08, "dur": 40, "etiqueta": "−12 °C · GETAFE"},
+        gag("congelado", "bit", "9+70", "9+140", propio=True),
+        {"tipo": "rotulo", "desde": "9+150", "hasta": "10", "texto": "HIELO DURANTE DÍAS", "y": 330, "size": 90},
+        {"tipo": "interaccion", "clase": "abrazo", "quien": "chispa", "con": "topo", "desde": "9+150", "hasta": "10"},
+        # 10 · ¡que me resbalo!: Topo patina… y tortita
+        onom("10+4", "10+28", "¡UAAAH!", 700, 700, 120, color="#BFE8FF", rot=8),
+        gag("tortita", "topo", "10+30", "11+4"),
+        onom("10+30", "10+52", "¡PLAF!", 600, 1300, 110, color="#FFFFFF", rot=-6),
+        # 11 · vuelta al estudio: esquís sí, coche no… y otro alud (bucle con el inicio)
+        {"tipo": "portal", "desde": "10>-6", "hasta": "11+40", "x": 540, "y": 620, "r": 220, "absorbe": "11+4", "escupe": "11+16"},
+        {"tipo": "nevada", "desde": "11+16", "n": 60},
+        {"tipo": "prop", "prop": "coche", "x": 880, "esc": 0.8, "desde": "11+96", "hasta": "11+110"},
+        {"tipo": "avalancha", "desde": "11+108", "alto": 200, "dur": 12},
+        onom("11+110", None, "¡PLOF!", 540, 560, 150, color="#FFFFFF", rot=-6),
+        {"tipo": "rotulo", "desde": "11+112", "texto": "¿La próxima? Síguenos", "y": 140, "size": 64, "fondo": "#FFE75A"},
     ],
 }
 

@@ -711,6 +711,9 @@ def publish_upload(
     titulo: str | None = typer.Option(None, "--titulo", help="Sustituye al título #1 del A/B"),
     prueba: bool = typer.Option(False, "--prueba", help="Subida de prueba: título [PRUEBA]"),
     idioma: str = typer.Option("es", "--idioma"),
+    portada: Path | None = typer.Option(
+        None, "--portada", help="Imagen de portada (JPG/PNG ≤ 2 MB) que se pone tras subir"
+    ),
 ) -> None:
     """Sube un vídeo a YouTube SIEMPRE en PRIVADO (en tu PC; la 1.ª vez abre el navegador).
 
@@ -723,11 +726,14 @@ def publish_upload(
         credenciales,
         cuerpo_video,
         leer_publicacion,
+        poner_portada,
         subir,
     )
 
     if not video.exists():
         raise typer.BadParameter(f"No existe {video}")
+    if portada and not portada.exists():
+        raise typer.BadParameter(f"No existe {portada}")
     if episodio:
         pub = ROOT_DIR / "episodios" / episodio / "publicacion.md"
         meta = leer_publicacion(pub.read_text(encoding="utf-8"))
@@ -750,6 +756,12 @@ def publish_upload(
     console.print(f"Subiendo [bold]{video.name}[/bold] en PRIVADO: «{meta.titulo}»")
     vid = subir(video, cuerpo, creds)
     console.print(f"[green]Subido[/green] -> https://studio.youtube.com/video/{vid}/edit")
+    if portada:
+        try:
+            poner_portada(vid, portada, creds)
+            console.print(f"  Portada puesta: {portada.name}")
+        except Exception as exc:  # la subida ya está hecha: solo avisar
+            console.print(f"[yellow]  No se pudo poner la portada ({exc}). Ponla en Studio.[/yellow]")
     console.print(
         "  Está en PRIVADO. Revísalo en Studio (contenido sintético ya marcado) y publícalo tú."
     )
@@ -784,6 +796,21 @@ def publish_autorizar(
         nombre = canal[0]["snippet"]["title"] if canal else "(sin canal)"
         console.print(f"[green]Autorizado[/green] -> {r} · canal: [bold]{nombre}[/bold]")
         console.print("  Comprueba que es el canal correcto antes de subir nada.")
+
+
+@publish_app.command("comentar")
+def publish_comentar(
+    video_id: str = typer.Argument(..., help="ID del vídeo (p. ej. 2MOjiR_OYOc)"),
+    texto: str = typer.Argument(..., help="Texto del comentario"),
+) -> None:
+    """Publica un comentario como el canal (luego fíjalo tú en Studio: la API no puede)."""
+    from yt_auto.config import get_settings
+    from yt_auto.publishing.uploader import comentar, credenciales
+
+    s = get_settings()
+    creds = credenciales(ROOT_DIR / s.youtube_client_secrets_file, ROOT_DIR / s.youtube_token_file)
+    cid = comentar(video_id, texto, creds)
+    console.print(f"[green]Comentado[/green] ({cid}). Fíjalo en Studio → Comentarios → ⋮ → Fijar.")
 
 
 @publish_app.command("list")
