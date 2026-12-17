@@ -3,10 +3,11 @@
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
-Archivo: `short17_final.mp4` (raíz del repo, fuera de git; 43,1 s; auditoría OK: −14,3 LUFS, pico −3,4 dBTP,
-47 cortes, mayor hueco sin corte 2,9 s). **Sin subir.**
-Estructura (regla 10): la oficina del estudio se desliza y se inclina con las mascotas dentro desde el fotograma 0
-(«¡CRRRK!», el teléfono suena) → portal → Indianápolis, 1930 (el edificio sobre rodillos chafa la oficina de
+Archivo: `short17_final.mp4` (raíz del repo, fuera de git; v2 con la plantilla de retención: 38,6 s; auditoría OK: −14,2 LUFS, pico −3,4 dBTP,
+44 cortes, mayor hueco 2,6 s; la v1 de 43,1 s queda como `short17_v1.mp4`). **Sin subir.**
+Estructura (regla 10): en el fotograma 0 la oficina del estudio ya está inclinada con las mascotas dentro bajo el
+cartel «11.000 t · ¿CON GENTE DENTRO?» («¡CRRRK!», el teléfono suena) → Bit solo dice «Bip. Ya pasó.» y el portal
+se los traga → cartela INDIANÁPOLIS · EE. UU. 1930 al llegar + bucle abierto «ESPERA… CON 600 PERSONAS DENTRO» (s 6,5) → Indianápolis, 1930 (el edificio sobre rodillos chafa la oficina de
 cartón de Topo, vista desde arriba con el giro de 90°, rodillos y gatos, edificio en sección con la gente
 trabajando, centralita, persecución de la puerta, pasarela) → portal → estudio: por la ventana la calle ha
 cambiado, todo vuelve a deslizarse y corren (bucle con el inicio) + «¿La próxima? Síguenos».
@@ -23,8 +24,8 @@ cambiado, todo vuelve a deslizarse y corren (bucle con el inicio) + «¿La próx
 
 ## 2. Portada
 
-Propuesta: segundo **0,5** (estudio inclinado con «¡CRRRK!») → `output/portadas/portada_17_edificio.png`, o
-segundo **14** («11.000 TONELADAS» y el edificio chafando la caja).
+Propuesta: `output/portadas/portada_17_edificio.png` (segundo ≈ 24: «600 PERSONAS TRABAJANDO DENTRO» con el
+edificio en sección y las mascotas), o segundo ≈ 9,5 («11.000 TONELADAS» y el edificio chafando la caja).
 
 ## 3. Descripción
 
