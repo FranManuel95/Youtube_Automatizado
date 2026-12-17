@@ -43,6 +43,11 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 - **Shorts 15-17 rehechos con la plantilla de retención** (f0 lleno, «Bip. Ya pasó.», bucle abierto, golpe cada
   ≤ 3 s): `short15_final.mp4` 42,7 s, `short16_final.mp4` 43,2 s, `short17_final.mp4` 38,6 s (las v1 como
   `short1X_v1.mp4`). Sin gastar créditos (`recortar_frase.py`). Plantilla en el «Listón de calidad». **Sin subir.**
+- **Biblioteca de gags + anti-repetición (17-dic):** 21 reacciones nuevas con sonido propio (`animacion/src/short/gags.tsx`,
+  `{"tipo": "gag", …}`; muestra `output/gags_muestra.png`; tabla en `references/mascotas.md`) y auditor
+  `scripts/auditar_gags.py` (lo lanza `render_mascotas.sh`: máx. 2 por reacción, ≥ 2 gags propios, nada sobreusado).
+  **Shorts 15-17 v3 rehechos con gags** (0 «golpeado»): `short1X_final.mp4` (42,7 / 43,2 / 38,6 s, auditorías aptas);
+  las v2 quedan como `short1X_v2.mp4`. **Sin subir.**
 - **Estadísticas sin ir a Studio:** `yt-auto analytics canal [--dias 28]` (contadores en vivo + Analytics: % visto,
   retención a 3 s/50 %/final, subs y tráfico por vídeo; Analytics tarda 1-3 días). Token con permiso de lectura
   autorizado en el canal «Bip, Ya Pasó» (`yt-auto publish autorizar` muestra el canal; ojo: no elegir el personal).
@@ -58,7 +63,7 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 
 ## Siguiente paso propuesto
 **Retención real (17-dic):** volcán v2 70 % se quedó / 68 % visto; rayo v2 63 %/56 %; melaza 52 %/48 %; emús 50 %/37 % (59 s). Gancho en el estudio + ≤47 s funciona → ver `lecciones.md`. Publicar espaciado (3/día con horas entre medias).
-Revisar las v2 de los Shorts 15-17 (dudas: el 17 dura 38,6 s; destello del portal; multa a «NASA» vs «EE. UU.» en el 16) y dar permiso de subida por vídeo.
+Revisar las v3 de los Shorts 15-17 (gags nuevos; dudas previas: el 17 dura 38,6 s; destello del portal; multa a «NASA» vs «EE. UU.» en el 16) y dar permiso de subida por vídeo.
 Revisar el 09 en Studio; subir el 10 cuando se libere el límite (ya tiene tu permiso). Decidir la voz del Short 07 (≈ 340 créditos).
 Siguiente tanda: mismo esquema (regla 10) y temas «cercanos al espectador».
 
