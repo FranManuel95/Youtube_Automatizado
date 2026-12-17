@@ -43,7 +43,8 @@ Chispa, Topo y Bit, hechos por código (Remotion) con voces ElevenLabs y sonido 
   Informe de competencia: `output/canales/informe_competencia_20261217.md`.
 - OAuth (17-dic) con acceso completo: youtube, force-ssl, upload, readonly, analytics e ingresos. Comandos nuevos:
   `publish upload … --portada IMG` (pone la portada) y `publish comentar ID "texto"` (fijar solo en Studio: la API no puede).
-  Short 08 y 10 ya PÚBLICOS (los publicó el usuario); comentario puesto en el 10 (falta fijarlo).
+  Short 08 y 10 ya PÚBLICOS (los publicó el usuario). Comentario-pregunta del canal puesto en los 6 públicos
+  (04, 05, 06, 07, 08, 10) el 17-dic; falta fijarlos en Studio.
 - Shorts 01-17 producidos. Públicos: 04 emús `yCTIZS-sh9Q`, 05 v2 volcán `KMjz4Pb4HjM`, 06 melaza `zNkkTwdpuIs`,
   07 rayo v2 (ID en Studio). El usuario **borró** 08 (hipopótamos) y 09 (lotería) para rehacerlos.
 - **Biblioteca de animación** (17-dic): 11 locomociones articuladas sin patinar, 25 poses, 8 interacciones, 33 gags,
