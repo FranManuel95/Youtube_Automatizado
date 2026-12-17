@@ -902,7 +902,12 @@ def analytics_canal(
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
 
-    from yt_auto.analytics.canal import consultar, informe
+    from yt_auto.analytics.canal import (
+        consultar,
+        consultar_contadores,
+        contadores_texto,
+        informe,
+    )
     from yt_auto.config import get_settings
 
     s = get_settings()
@@ -922,6 +927,9 @@ def analytics_canal(
     desde = hasta - dt.timedelta(days=dias - 1)
     videos = consultar(creds, desde.isoformat(), hasta.isoformat(), retencion=not sin_retencion)
     md = informe(videos, desde.isoformat(), hasta.isoformat())
+    md = contadores_texto(consultar_contadores(creds)) + "\n" + md
+    if not videos:
+        md += "\n(Analytics aún vacío: YouTube tarda 1-3 días en procesar los datos detallados.)\n"
     out = ROOT_DIR / "output" / "analytics"
     out.mkdir(parents=True, exist_ok=True)
     ruta = out / f"canal_{hasta.isoformat()}.md"

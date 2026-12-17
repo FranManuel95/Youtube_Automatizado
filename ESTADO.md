@@ -40,6 +40,9 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
   (`short15_final.mp4` 46,7 s, `short16_final.mp4` 47,3 s, `short17_final.mp4` 43,1 s; auditoría apta; portadas en
   `output/portadas/portada_1{5,6,7}_*.png`; paquetes en `episodios/short-1X-*/publicacion.md`). Piezas en
   `animacion/src/mascotas/{valdivia,skylab,indiana}.tsx`. Voces ≈1.122 créditos.
+- **Estadísticas sin ir a Studio:** `yt-auto analytics canal [--dias 28]` (contadores en vivo + Analytics: % visto,
+  retención a 3 s/50 %/final, subs y tráfico por vídeo; Analytics tarda 1-3 días). Token con permiso de lectura
+  autorizado en el canal «Bip, Ya Pasó» (`yt-auto publish autorizar` muestra el canal; ojo: no elegir el personal).
 - Cuenta nueva configurada: entorno «Youtube_Automatizado» (red), plugin ElevenLabs (voces OK), OAuth YouTube.
 
 ## Pendiente del usuario

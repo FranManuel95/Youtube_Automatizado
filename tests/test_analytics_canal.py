@@ -28,3 +28,14 @@ def test_informe_ordena_y_suma():
     assert "**30 vistas**" in md and "**3 suscriptores" in md
     assert md.index("Volcán") < md.index("Emús")
     assert "SHORTS: 10" in md
+
+
+def test_contadores_texto():
+    from yt_auto.analytics.canal import contadores_texto
+
+    it = [{"snippet": {"title": "A", "publishedAt": "2026-12-16T1"},
+           "status": {"privacyStatus": "public"}, "statistics": {"viewCount": "5"}},
+          {"snippet": {"title": "B", "publishedAt": "2026-12-16T1"},
+           "status": {"privacyStatus": "private"}, "statistics": {"viewCount": "9"}}]
+    t = contadores_texto(it)
+    assert t.index("| B |") < t.index("| A |")

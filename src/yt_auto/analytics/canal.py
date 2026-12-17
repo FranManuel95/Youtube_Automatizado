@@ -191,3 +191,35 @@ def consultar(  # pragma: no cover - red
         )
         v.trafico = {f["insightTrafficSourceType"]: int(f["views"]) for f in filas(t)}
     return videos
+
+
+def contadores_texto(items: list[dict[str, Any]]) -> str:
+    """Tabla con los contadores en vivo (Data API: vistas, likes, comentarios, estado)."""
+    lineas = [
+        "## Contadores en vivo (al minuto)",
+        "",
+        "| Vídeo | Estado | Vistas | Likes | Comentarios | Publicado |",
+        "|---|---|---:|---:|---:|---|",
+    ]
+    for x in sorted(items, key=lambda i: -int(i["statistics"].get("viewCount", 0))):
+        st = x["statistics"]
+        lineas.append(
+            f"| {x['snippet']['title'][:48]} | {x['status']['privacyStatus']} "
+            f"| {st.get('viewCount', 0)} | {st.get('likeCount', 0)} "
+            f"| {st.get('commentCount', 0)} | {x['snippet']['publishedAt'][:10]} |"
+        )
+    return "\n".join(lineas) + "\n"
+
+
+def consultar_contadores(creds: Any) -> list[dict[str, Any]]:  # pragma: no cover - red
+    from googleapiclient.discovery import build  # type: ignore[import-untyped]
+
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    ch = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]
+    up = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    it = yt.playlistItems().list(part="contentDetails", playlistId=up, maxResults=50).execute()
+    ids = ",".join(i["contentDetails"]["videoId"] for i in it.get("items", []))
+    if not ids:
+        return []
+    res = yt.videos().list(part="snippet,statistics,status", id=ids).execute()
+    return list(res.get("items", []))
