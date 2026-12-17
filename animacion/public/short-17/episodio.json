@@ -39,22 +39,7 @@
     },
     {
      "t": "6+30",
-     "x": 700,
-     "brusco": true
-    },
-    {
-     "t": "6+48",
      "x": 330,
-     "brusco": true
-    },
-    {
-     "t": "6+66",
-     "x": 700,
-     "brusco": true
-    },
-    {
-     "t": "6+84",
-     "x": 300,
      "brusco": true
     },
     {
@@ -84,12 +69,12 @@
     },
     {
      "t": "10+52",
-     "x": 720,
+     "x": 880,
      "brusco": true
     },
     {
      "t": "11",
-     "x": 470,
+     "x": 640,
      "brusco": true
     },
     {
@@ -110,6 +95,11 @@
     {
      "t": "12+92",
      "x": 1300,
+     "brusco": true
+    },
+    {
+     "t": "6+94",
+     "x": 300,
      "brusco": true
     }
    ]
@@ -631,7 +621,7 @@
    },
    {
     "t": "5+70",
-    "accion": "sorpresa"
+    "accion": "reposo"
    },
    {
     "t": "6",
@@ -705,15 +695,11 @@
   "topo": [
    {
     "t": "1-30",
-    "accion": "golpeado"
+    "accion": "sorpresa"
    },
    {
     "t": "1+28",
     "accion": "sorpresa"
-   },
-   {
-    "t": "1+56",
-    "accion": "golpeado"
    },
    {
     "t": "2",
@@ -744,10 +730,6 @@
     ]
    },
    {
-    "t": "4+48",
-    "accion": "golpeado"
-   },
-   {
     "t": "4+80",
     "accion": "triste"
    },
@@ -758,18 +740,6 @@
      1,
      0
     ]
-   },
-   {
-    "t": "6+30",
-    "accion": "golpeado"
-   },
-   {
-    "t": "6+66",
-    "accion": "golpeado"
-   },
-   {
-    "t": "6+95",
-    "accion": "sorpresa"
    },
    {
     "t": "7",
@@ -806,10 +776,6 @@
    {
     "t": "10+5",
     "accion": "corre"
-   },
-   {
-    "t": "10+52",
-    "accion": "golpeado"
    },
    {
     "t": "11",
@@ -1098,13 +1064,6 @@
    "rot": -6
   },
   {
-   "tipo": "efecto",
-   "desde": "4+50",
-   "hasta": "5",
-   "efecto": "estrellas",
-   "quien": "topo"
-  },
-  {
    "tipo": "rotulo",
    "desde": "4",
    "hasta": "4+38",
@@ -1229,13 +1188,6 @@
    "rot": 8
   },
   {
-   "tipo": "efecto",
-   "desde": "10+54",
-   "hasta": "11",
-   "efecto": "estrellas",
-   "quien": "topo"
-  },
-  {
    "tipo": "bell",
    "desde": "11",
    "hasta": "12-4",
@@ -1337,6 +1289,64 @@
    "size": 84,
    "fondo": "#1B1530",
    "color": "#FFE75A"
+  },
+  {
+   "tipo": "gag",
+   "gag": "flan",
+   "quien": "topo",
+   "desde": "1-30",
+   "hasta": "1+26"
+  },
+  {
+   "tipo": "gag",
+   "gag": "sin_casco",
+   "quien": "topo",
+   "desde": "1+56",
+   "hasta": "2+24"
+  },
+  {
+   "tipo": "gag",
+   "gag": "tortita",
+   "quien": "topo",
+   "desde": "4+48",
+   "hasta": "4+82"
+  },
+  {
+   "tipo": "gag",
+   "gag": "antena_chispas",
+   "quien": "chispa",
+   "desde": "5+70",
+   "hasta": "5+105"
+  },
+  {
+   "tipo": "gag",
+   "gag": "pegado",
+   "quien": "topo",
+   "desde": "6+32",
+   "hasta": "6+92",
+   "propio": true
+  },
+  {
+   "tipo": "gag",
+   "gag": "error404",
+   "quien": "bit",
+   "desde": "8",
+   "hasta": "8+32"
+  },
+  {
+   "tipo": "gag",
+   "gag": "enredado",
+   "quien": "topo",
+   "desde": "9+10",
+   "hasta": "9+85",
+   "propio": true
+  },
+  {
+   "tipo": "gag",
+   "gag": "alma",
+   "quien": "topo",
+   "desde": "10+52",
+   "hasta": "11+36"
   }
  ]
 }

@@ -166,7 +166,7 @@ export const Muneco: React.FC<{
     // pequeño rebote al cambiar de acción
     sq = 0.1 * Math.exp(-a / 5) * Math.cos(a * 0.7);
   }
-  if (M) { alto += M.alto - (M.hundir ?? 0); dx += M.dx; }
+  if (M) { alto += M.alto - (M.hundir ?? 0); dx += M.dx * escala; } // dx del gag en unidades del personaje
   // vida en reposo: respiración y balanceo
   const resp = 0.012 * Math.sin((g / fps) * Math.PI * 1.1);
   const balanceo = 1.6 * Math.sin((g / fps) * Math.PI * 0.6);
