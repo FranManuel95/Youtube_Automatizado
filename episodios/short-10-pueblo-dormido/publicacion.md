@@ -1,4 +1,4 @@
-> **SUBIDO en PRIVADO el 17-dic: `2MOjiR_OYOc`** (versión de prueba, 44,6 s), con descripción, etiquetas y portada nueva `portada_10_pueblo_dormido_v2.png` puestas por API. Falta: fijar el comentario y hacerlo público (lo hace el usuario).
+> **SUBIDO en PRIVADO el 17-dic: `2MOjiR_OYOc`** (versión de prueba, 44,6 s), con descripción, etiquetas y portada nueva `portada_10_pueblo_dormido_v2.png` puestas por API. Público. Comentario publicado por API (falta fijarlo en Studio).
 
 > **PRUEBA de mejoras de la competencia (17-dic, solo en este Short):** título con «tú» y MAYÚSCULAS en la palabra
 > clave, pregunta final para comentar (cartel «¿Y TÚ, QUÉ HABRÍAS HECHO? ¡CUÉNTANOS ABAJO!» en vez de «Síguenos»;
