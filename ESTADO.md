@@ -15,13 +15,14 @@ Chispa, Topo y Bit, hechos por código (Remotion) con voces ElevenLabs y sonido 
    radar, `_compliance/human_review.jsonl`). Se añadieron con `git add -f` (siguen en `.gitignore`): para versionar
    uno nuevo, `git add -f RUTA`. Las versiones viejas (`*_v1/_v2`) NO se subieron. Secretos jamás (`token.json`,
    `client_secret.json`, `output/_oauth_estado.json`).
-2. **Rehechos con plantilla de retención + biblioteca (no subidos):** 08 hipopótamos 44,6 s · 09 lotería 44,4 s ·
-   10 Kalachi 42,8 s · 11 apagón 42,5 s (08 y 09 sin locomoción nueva; 10 y 11 sí). **12 Filomena, 13 Cheliábinsk y
-   14 Sau: EN CURSO** en la rama `claude/rehacer-08-14` (lo estaba haciendo un agente de la sesión anterior). Al
-   empezar: `git fetch origin claude/rehacer-08-14` y mira su log; si están los commits «Short 12/13/14 v2», fusiónala
-   (`git merge origin/claude/rehacer-08-14`) — ojo: los mp4 nuevos NO van en esa rama (solo los JSON): re-renderiza
-   con `bash animacion/herramientas/render_mascotas.sh short-1X short1X_final.mp4` y `git add -f`. Si faltan,
-   hazlos tú siguiendo el punto 5. Los `short12/13/14_final.mp4` que hay ahora en git son las versiones VIEJAS (50-54 s).
+2. **Rehechos con plantilla de retención + biblioteca, TODOS HECHOS (no subidos):** 08 hipopótamos 44,6 s · 09 lotería
+   44,4 s · 10 Kalachi 42,8 s · 11 apagón 42,5 s · 12 Filomena 43,7 s · 13 Cheliábinsk 44,4 s · 14 Sau 42,7 s
+   (`short08…14_final.mp4` en git; auditoría técnica y de gags aptas; 10-14 usan locomoción, interacciones e
+   infografías de la biblioteca). Portadas nuevas sin subtítulos: `output/portadas/portada_08…14_*.png`. Recursos
+   nuevos: `animacion/src/mascotas/recursos.tsx` (vuela, bombo, billetes, cava, ovejas, enchufe, linterna,
+   muneco_nieve, atasco, con sonido en `sonido_mascotas.py`); herramienta `herramientas/quitar_frase.py` (quita frases
+   sin regenerar voces; guarda `frases_v1.json`). Qué se cortó y las dudas de datos: nota «v2» al inicio de cada
+   `episodios/short-XX-*/publicacion.md`. Las v1 locales (`short0X_v1.mp4`) no están en git.
 3. **Subidas programadas en la SESIÓN ANTERIOR** (18-dic, privado, con permiso del usuario «Subir 15 16 y 17»):
    15 a las 13:00, 16 a las 18:00, 17 a las 21:30 (hora de España). Disparan en aquella sesión, no en esta.
    **No subas 15-17 desde aquí** sin confirmar con el usuario que esas no se ejecutaron (evitar duplicados; IDs de
@@ -46,19 +47,19 @@ Chispa, Topo y Bit, hechos por código (Remotion) con voces ElevenLabs y sonido 
 - Retención real (17-dic): volcán v2 70 % se quedó / 68 % visto; rayo v2 63/56; melaza 52/48; emús 50/37 (59 s).
 
 ## Pendiente
-- **Agente/sesión:** terminar 12-14 (punto 2); portadas de 08-14 (objeto del suceso + cifra grande + mascotas
-  reaccionando) en `output/portadas/`; mejoras de render propuestas y sin aplicar aún (borrador a media resolución
+- **Agente/sesión:** mejoras de render propuestas y sin aplicar aún (borrador a media resolución
   `--scale=0.5`, quitar la segunda codificación de `render_mascotas.sh` muxeando con `-c:v copy`, perfilar efectos
   lentos, un render a la vez: la máquina tiene 4 núcleos).
 - **Usuario:** revisar 08-11 (y luego 12-14) y dar permiso de subida por vídeo; poner portadas a mano (no por API);
   borrar duplicados `Lf2cN8Kx1Lc`, `qSNkVb_S1lo`, `OKF-PNU3J38` (versiones viejas); registrar revisiones humanas
   (`yt-auto publish review …`, nunca sin que lo confirme); fijar comentarios.
 - Dudas abiertas: 16 multa «a la NASA» vs «a EE. UU.»; 17 frase 2 suena «Vid»; destello blanco del portal; 17 dura 38,6 s;
-  09 confirmar 58268 / 400.000 € en loteriasyapuestas.es.
+  09 confirmar 58268 / 400.000 € en loteriasyapuestas.es;
+  12 «−12 °C en Getafe» (AEMET); 13 «del tamaño de un autobús» (~18-20 m); 14 «< 7 %» (abr-2023) y «tapada otra vez en 2025» (ACA).
 - En 1-3 días: `yt-auto analytics canal` para validar la plantilla con curvas reales.
 
 ## Siguiente paso propuesto
-Cerrar 12-14 → enseñar al usuario los mp4 (SendUserFile) → subir espaciado solo con su permiso → medir retención →
+Enseñar al usuario los mp4 (SendUserFile) → subir espaciado solo con su permiso → medir retención →
 siguiente tanda con temas «cercanos al espectador» usando la biblioteca (trayecto en vehículo, una interacción,
 1-2 infografías con cifras verificadas).
 
