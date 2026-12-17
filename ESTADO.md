@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión, máx. ~40 líneas)
 
-Última actualización: 2026-12-16 (noche)
+Última actualización: 2026-12-17
 
 ## Qué es esto en una frase
 Canal de YouTube faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»** con tres mascotas (Chispa, Topo, Bit),
@@ -36,6 +36,9 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
   53,6 s, auditoría OK). Decorado nuevo `ciudad` (apagón/nevada) en `animacion/src/mascotas/ciudad.tsx`.
 - **Shorts 13 (meteorito de Cheliábinsk) y 14 (iglesia de Sau): hechos, SIN SUBIR** (`short13_final.mp4` 50,6 s y
   `short14_final.mp4` 53,7 s, auditoría OK). v2 rehecha: el suceso se ve (piezas nuevas en `animacion/src/mascotas/escenas.tsx`).
+- **Medios en git (por petición del usuario, 17-dic):** `short08…14_final.mp4` en la raíz y las voces ElevenLabs
+  (`animacion/public/short-08…14/voz.wav` + `frases/*.mp3`) están versionados (añadidos con `git add -f`), para que otra
+  sesión pueda re-renderizar o subir sin regenerar voces. Secretos (`client_secret.json`, `token.json`) siguen fuera.
 - Cuenta nueva configurada: entorno «Youtube_Automatizado» (red), plugin ElevenLabs (voces OK), OAuth YouTube.
 
 ## Pendiente del usuario
