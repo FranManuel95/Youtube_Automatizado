@@ -1,0 +1,30 @@
+from yt_auto.analytics.canal import VideoStats, duracion_iso, filas, informe, punto_retencion
+
+
+def test_filas_convierte_cabeceras():
+    r = {"columnHeaders": [{"name": "video"}, {"name": "views"}], "rows": [["abc", 10]]}
+    assert filas(r) == [{"video": "abc", "views": 10}]
+    assert filas({}) == []
+
+
+def test_duracion_iso():
+    assert duracion_iso("PT47S") == 47.0
+    assert duracion_iso("PT1M2S") == 62.0
+    assert duracion_iso("") == 0.0
+
+
+def test_punto_retencion_interpola():
+    curva = [(0.0, 1.0), (0.5, 0.6), (1.0, 0.2)]
+    assert punto_retencion(curva, 0.25) == 0.8
+    assert punto_retencion(curva, 2.0) == 0.2
+    assert punto_retencion([], 0.5) is None
+
+
+def test_informe_ordena_y_suma():
+    a = VideoStats("a", titulo="Emús", vistas=10, subs=1, duracion_s=30,
+                   retencion=[(0.0, 1.0), (1.0, 0.5)], trafico={"SHORTS": 10})
+    b = VideoStats("b", titulo="Volcán", vistas=20, subs=2)
+    md = informe([a, b], "2026-12-01", "2026-12-16")
+    assert "**30 vistas**" in md and "**3 suscriptores" in md
+    assert md.index("Volcán") < md.index("Emús")
+    assert "SHORTS: 10" in md
