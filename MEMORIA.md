@@ -1,0 +1,95 @@
+# MEMORIA del canal — lo aprendido y decidido (léela tras `ESTADO.md`)
+
+`ESTADO.md` dice **qué toca hacer ahora**. Este archivo guarda **por qué**: lo que se ha hablado, descubierto y decidido con el usuario.
+Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aquí en una línea con la fecha.
+
+## 1. Preferencias del usuario (fijas)
+- Trabajar **en segundo plano**, sin preguntar lo obvio. Responder en español.
+- **Subidas:**
+  - Solo con su OK para ESE vídeo.
+  - Antes se le enseña el mp4 aquí (SendUserFile).
+  - Suben en privado y marcadas como contenido sintético.
+- **Si pide «súbelo ya», se sube ya**, sin programar. El 17-dic dijo «no programes, súbelo ya».
+- **Quiere que el agente lo haga todo:** título, descripción, portada (identificativa y llamativa) y comentario. Por eso pidió acceso OAuth completo el 17-dic.
+- **Lo único que la API no puede hacer** y le toca a él en Studio: fijar comentarios, pantallas finales, publicaciones de comunidad y vincular Shorts.
+- **Al cerrar una sesión:** todo se sube a `main` (pidiéndolo él) para que otra cuenta siga sin gastar contexto.
+- **Coste:** ElevenLabs y otros servicios de pago siempre con el coste por delante y su OK.
+
+## 2. Cómo va nuestro canal (datos reales)
+- **17-dic, ~21 h:** cada Short se estanca en unas **1.000-1.300 vistas** (04: 1.286 · 05: 1.197 · 07: 1.109 · 06: 1.075 · 08: ~1.080).
+- **«Me gusta» por vista:** 0,6-1,4 %. La competencia está en 3-6,5 %.
+- **Short 10** (prueba con pregunta final, título en MAYÚSCULAS y portada compuesta):
+  - **2,6 % de «me gusta» por vista**, el mejor del canal;
+  - 241 vistas en su primera hora.
+
+  **Hacia el 24-dic:** comparar con 11-14.
+- **Retención:** YouTube Analytics tarda 1-2 días; el 17-dic aún no había datos. Hay que revisar «vistos vs deslizados».
+- **Qué se deduce:** el muro de unas 1.000 vistas es la prueba inicial que YouTube hace a cada Short. Para pasarla hacen falta más interacción, más constancia y mejores títulos.
+
+## 3. Competencia: canales establecidos (17-dic) → [informe](output/canales/informe_competencia_20261217.md)
+- **Canales analizados:** El Calacas (678 k), Empty M (CO, 6,7 vídeos/día), KyzenDatos (PE, nostalgia «¿Te acuerdas cuando…?»), LOKIRO (mascotas fijas), Efecto Infinito (HN, monigotes, 30-45 s), Con Razón, Duda Infinita (MX, «TACOS a los VIKINGOS»).
+- **Lo que se repite:**
+  - Publican cada día.
+  - Duran 60-110 s.
+  - Título con fórmula fija en 2.ª persona y 2-3 palabras en MAYÚSCULAS.
+  - Nostalgia latinoamericana.
+  - «David contra Goliat».
+  - Series por partes.
+  - Personajes fijos.
+  - 3-6,5 % de «me gusta» por vista.
+- **Público mayoritario:** México, Colombia y Perú. Conviene buscar temas latinoamericanos.
+
+## 4. Canales nuevos con pocos suscriptores y muchas vistas (17-dic) → [informe](output/canales/informe_canales_nuevos_20261217.md)
+- **Weird Little Facts** (50 días, 82 M vistas al mes): historias de ingenio con la fórmula **«Hizo X raro… y pasó Y 🏹»**. Varios vídeos superan los 10 M.
+- **Te Fuiste de Paso** (35 días): consejos en 2.ª persona, del tipo «¿quién paga?» o «el idioma secreto de…».
+- **¿Qué pasaría si…? MX** (45 días): mediana de 2 M con humor cotidiano, del tipo «¿Y si tu madre…?».
+- **Pobre Paco** (44 días): personaje fijo y supervivencia, con «Si te pasa X, haz esto 😱».
+- **Canales diminutos con un éxito:**
+  - PelodeRana3D: «Apuntó 50 pisos más arriba… y acertó», 220 k.
+  - Atlanza: Constantinopla, 468 k.
+  - DatHistorico: Napoleón, 1,4 M.
+- **Conclusiones:**
+  - El título que funciona cuenta una **paradoja de acción concreta**: «… y …», 1-2 palabras en MAYÚSCULAS y un emoji al final.
+  - Funcionan **ingenio y supervivencia** de alguien concreto.
+  - El formato madura en 4-6 semanas de constancia.
+
+## 5. Temas que tratan los canales que funcionan (y cuáles nos sirven)
+- **Sí nos sirven:**
+  - ingenio;
+  - hazañas reales;
+  - supervivencia y «qué hacer si…»;
+  - «¿quién paga?»;
+  - humor familiar o nostalgia;
+  - «¿Sabías que?» histórico.
+- **Descartados:** salud (riesgo de desinformación) y famosos (derechos e imagen).
+
+## 6. Decisiones tomadas
+- **Retitular los Shorts ya subidos:** no penaliza, pero **no se hace**. La fórmula nueva de título se aplica solo a los próximos (11 en adelante).
+- **Pregunta final** «¿Y TÚ, QUÉ HABRÍAS HECHO?» y comentario-pregunta del canal: en todos los Shorts nuevos, si el 10 confirma la mejora.
+- **Hashtags:** `#yapaso #quepasariasi #curiosidades #datoscuriosos #historiasreales` y uno del tema.
+- **Portada:**
+  - fotograma del momento clave, sin subtítulos;
+  - texto Inter Black amarillo `#FFE75A` con borde `#1B1531`;
+  - una línea con «LUGAR · YA PASÓ»;
+  - se pone por API con `--portada`.
+- **Pendiente de probar:**
+  - 1 Short al día a una hora fija;
+  - una prueba de 55-75 s;
+  - una serie en 2 partes.
+
+## 7. Próxima tanda: ingenio y supervivencia → [ideas verificadas](output/canales/ideas_ingenio_supervivencia_20261217.md)
+- **Orden propuesto:** Koepcke (Perú 1971) → buzón del Apolo 13 → los 33 de Atacama → edificio de Indiana Bell que giró → Okene (burbuja de aire) → Alvarenga (náufrago).
+- **Reserva:** Citigroup Center, la elevación de Chicago, la Torre de Pisa.
+- **El 17-dic quedó esperando a que el usuario elija** con cuál empezar. Cada ficha marca con ⚠️ las cifras que no hay que decir.
+
+## 8. Lecciones técnicas que costaron caro
+- **OAuth:** `token.json` no está en git y se pierde en cada sesión. El enlace de autorización sale partido en varias líneas y hay que unirlo. El usuario debe elegir el canal de marca.
+- **`uploadLimitExceeded`:** unas 3 subidas al día. Esperar y reintentar.
+- **La clave de la Data API del entorno no es válida.** `competitive` usa el token OAuth (`cliente_datos` en `competitive/client.py`).
+- **No se puede comentar en vídeos privados.**
+- **Remotion:**
+  - `npx remotion still` falla; usar `hoja_contactos.mjs`;
+  - las carpetas temporales de episodio tienen que ser copias, no enlaces simbólicos;
+  - las teselas tienen 24 px de cabecera.
+- **Rótulos:** con `size` 70 o más, los rótulos largos tocan el borde. Usar 60.
+- **Hipopótamo (Short 08):** el usuario lo vio «feo» y pidió más animación y que en el gancho huyeran de él. Además, la pregunta «¿y qué hicieron?» debe verse en pantalla.
