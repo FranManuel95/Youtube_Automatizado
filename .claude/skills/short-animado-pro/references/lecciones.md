@@ -285,3 +285,16 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
   Sonido: `trueno`, `chisporroteo`, `fuego`.
 - Montaje de viñetas: filas arriba (y 190-750) y abajo (y 1065-1625) dejan libre la franja de subtítulos.
 - El detector de cortes no siempre cuenta un cambio de zoom suave: en tramos de estudio, cortes cada ≤ 1 s.
+
+## Datos reales de retención (Ask Studio, 17-dic-2026, primeras horas)
+
+| Short | Duración | Se quedaron viendo | % medio visto | Estructura |
+|---|---:|---:|---:|---|
+| 05 v2 volcán | ~45 s | **69,9 %** | **67,9 %** | gags + persecución + cifras gigantes |
+| 07 v2 rayo | 42 s | 63,3 % | 56,1 % | el suceso irrumpe en el estudio en el fotograma 0 |
+| 06 melaza | ~45 s | 51,7 % | 47,7 % | arranque antiguo |
+| 04 emús | 59 s | 50,0 % | 36,7 % | arranque antiguo, casi 1 min |
+
+Conclusiones: (1) el gancho en el estudio desde el fotograma 0 + acción física sube ~15-20 puntos el «se quedaron
+viendo»; (2) a partir de ~50 s el % visto cae en picado: objetivo 40-47 s; (3) publicar con horas de separación,
+no dos a la vez (compiten por la misma audiencia de prueba).

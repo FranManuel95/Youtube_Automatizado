@@ -54,6 +54,7 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 - Guardar la clave de YouTube Data API como secreto de red (host `www.googleapis.com`, cabecera `X-Goog-Api-Key`).
 
 ## Siguiente paso propuesto
+**Retención real (17-dic):** volcán v2 70 % se quedó / 68 % visto; rayo v2 63 %/56 %; melaza 52 %/48 %; emús 50 %/37 % (59 s). Gancho en el estudio + ≤47 s funciona → ver `lecciones.md`. Publicar espaciado (3/día con horas entre medias).
 Revisar los Shorts 15-17 (dudas en el informe: pronunciaciones, destello de 1 fotograma en el portal del 15, multa a «NASA» vs «EE. UU.» en el 16) y dar permiso de subida por vídeo.
 Revisar el 09 en Studio; subir el 10 cuando se libere el límite (ya tiene tu permiso). Decidir la voz del Short 07 (≈ 340 créditos).
 Siguiente tanda: mismo esquema (regla 10) y temas «cercanos al espectador».
