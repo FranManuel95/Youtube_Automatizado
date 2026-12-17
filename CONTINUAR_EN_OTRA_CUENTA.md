@@ -29,6 +29,15 @@ Lo que vive en git viaja solo (código, guiones, `ESTADO.md`, lecciones). Lo que
 - **Portada** (`output/portadas/portada_NN_tema.png`, fotograma del propio vídeo): el objeto del suceso (volcán, ola,
   nube de rayos, emús, edificio) + la cifra grande + las mascotas reaccionando; nunca el estudio vacío, el portal
   ni un primer plano sin contexto. Referencias aprobadas: 05 volcán, 06 melaza, 07 rayo.
-- Auditoría: ≤ 60 s, −14 ± 1,5 LUFS, pico ≤ −1 dBTP, ningún hueco sin cambio fuerte > 3,5 s.
+- **Plantilla de retención (dic-2026, obligatoria):**
+  1. **Fotograma 0 lleno**: el suceso ya está ocurriendo en el estudio (marcas negativas `"1-30"`) y la pregunta o
+     cifra grande ya está en pantalla (`cifra` «7 RAYOS · ¿A LA MISMA PERSONA?»). Nada de fondo vacío ni mascotas entrando.
+  2. **Sin tramo muerto**: Bit solo dice «Bip. Ya pasó.» y el portal se los traga al acabar (`absorbe: "2>"`);
+     lugar y año en `cartela` al llegar. Para aprovechar una voz ya generada: `animacion/herramientas/recortar_frase.py`.
+  3. **Bucle abierto** hacia el s 7-9: `rotulo` sin voz que adelanta lo más loco («ESPERA… LLEGÓ HASTA JAPÓN»).
+  4. **Un golpe cada 6-8 s** (cifra gigante, gag sobre Topo o cambio de plano); nunca dos explicaciones de Bit
+     seguidas en plano fijo.
+  5. **40-45 s**, cierre en bucle con «¡CORRE!» y «¿La próxima? Síguenos».
+- Auditoría: ≤ 60 s, −14 ± 1,5 LUFS, pico ≤ −1 dBTP, ningún hueco sin cambio fuerte > 3,0 s.
 - **No subir nada a YouTube sin permiso explícito del usuario para ese vídeo concreto.**
 - Datos verificados con fuente primaria (skill `fact-check-datos`); revisión humana registrada antes de publicar.

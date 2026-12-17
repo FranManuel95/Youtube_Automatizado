@@ -40,6 +40,9 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
   (`short15_final.mp4` 46,7 s, `short16_final.mp4` 47,3 s, `short17_final.mp4` 43,1 s; auditoría apta; portadas en
   `output/portadas/portada_1{5,6,7}_*.png`; paquetes en `episodios/short-1X-*/publicacion.md`). Piezas en
   `animacion/src/mascotas/{valdivia,skylab,indiana}.tsx`. Voces ≈1.122 créditos.
+- **Shorts 15-17 rehechos con la plantilla de retención** (f0 lleno, «Bip. Ya pasó.», bucle abierto, golpe cada
+  ≤ 3 s): `short15_final.mp4` 42,7 s, `short16_final.mp4` 43,2 s, `short17_final.mp4` 38,6 s (las v1 como
+  `short1X_v1.mp4`). Sin gastar créditos (`recortar_frase.py`). Plantilla en el «Listón de calidad». **Sin subir.**
 - **Estadísticas sin ir a Studio:** `yt-auto analytics canal [--dias 28]` (contadores en vivo + Analytics: % visto,
   retención a 3 s/50 %/final, subs y tráfico por vídeo; Analytics tarda 1-3 días). Token con permiso de lectura
   autorizado en el canal «Bip, Ya Pasó» (`yt-auto publish autorizar` muestra el canal; ojo: no elegir el personal).
@@ -55,7 +58,7 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 
 ## Siguiente paso propuesto
 **Retención real (17-dic):** volcán v2 70 % se quedó / 68 % visto; rayo v2 63 %/56 %; melaza 52 %/48 %; emús 50 %/37 % (59 s). Gancho en el estudio + ≤47 s funciona → ver `lecciones.md`. Publicar espaciado (3/día con horas entre medias).
-Revisar los Shorts 15-17 (dudas en el informe: pronunciaciones, destello de 1 fotograma en el portal del 15, multa a «NASA» vs «EE. UU.» en el 16) y dar permiso de subida por vídeo.
+Revisar las v2 de los Shorts 15-17 (dudas: el 17 dura 38,6 s; destello del portal; multa a «NASA» vs «EE. UU.» en el 16) y dar permiso de subida por vídeo.
 Revisar el 09 en Studio; subir el 10 cuando se libere el límite (ya tiene tu permiso). Decidir la voz del Short 07 (≈ 340 créditos).
 Siguiente tanda: mismo esquema (regla 10) y temas «cercanos al espectador».
 

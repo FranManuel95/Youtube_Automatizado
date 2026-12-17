@@ -76,6 +76,7 @@ $PY_VOZ animacion/herramientas/voces_elevenlabs.py short-04          # estimaci�
 $PY_VOZ animacion/herramientas/voces_elevenlabs.py short-04 --si     # tras el OK del usuario
 # 4) diálogo: une frases, quita silencios, tiempos por palabra (Whisper) y boca de cada mascota
 $PY_VOZ animacion/herramientas/armar_dialogo.py short-04 --tempo 1.07
+#    (¿sobra el final de una frase ya generada? recortarla gratis antes: recortar_frase.py short-04 02 --hasta pasó)
 # 5) escena: rellenar animacion/public/short-04/episodio.json (elementos, acciones, golpes, planos de cámara;
 #    «modo cine» para viajes: mundos/portal/emús/camión/bandas/cámara lenta/trajes → mascotas.md § Modo cine;
 #    música: sintetizada gratis por secciones (sonido.musica) → mascotas.md § Música; solo sonido: remezclar_mascotas.sh;

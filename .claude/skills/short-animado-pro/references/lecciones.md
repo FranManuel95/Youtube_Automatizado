@@ -298,3 +298,18 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
 Conclusiones: (1) el gancho en el estudio desde el fotograma 0 + acción física sube ~15-20 puntos el «se quedaron
 viendo»; (2) a partir de ~50 s el % visto cae en picado: objetivo 40-47 s; (3) publicar con horas de separación,
 no dos a la vez (compiten por la misma audiencia de prueba).
+
+## Plantilla de retención (aplicada a 15, 16 y 17 · dic-2026)
+
+1. **Fotograma 0 lleno**: suceso en marcha en el estudio + pregunta/cifra grande (`cifra` desde `"1-30"`, `sub`
+   ≤ ~20 caracteres: «EL MÁS FUERTE JAMÁS MEDIDO» se sale por los lados). Si algo cae, arranca su caída antes de 0
+   para que en f0 se vea en el aire y no detrás del cartel (caída cuadrática: a los 10/14 ya va por la mitad).
+2. **«Bip. Ya pasó.» y portal**: sello «¡YA PASÓ!» arriba (`y` 250) y portal debajo (`y` 640) para que no se tapen;
+   `absorbe: "2>"`, `escupe` y cambio de mundo en `"3-2"` (la absorción dura 14 fotogramas; con 0,6 s de pausa
+   cabe justo); `cartela` desde `"3+6"`, cuando el portal ya se cerró (`hasta: "3+8"`). Sin zoom a Bit en la frase 2.
+   Ahorro: 3,5-4,5 s por Short. `recortar_frase.py EP 02 --hasta pasó` recorta la voz vieja sin gastar créditos.
+3. **Bucle abierto** `rotulo` (`y` 300, fondo amarillo) entre `"3+66"` y `"4"` (s ~7), sin voz; vigilar que no lo
+   tape un `bocadillo` con la cámara en primer plano.
+4. **Golpes**: el detector de cortes (umbral 0,22) no ve un zoom 1,0→1,3 ni zooms sobre fondos oscuros (noche):
+   ahí usar zoom ≥ 2 a una mascota de color vivo (Chispa) o alternar sujeto. La auditoría ya avisa > 3,0 s.
+5. **Duración**: 15 → 42,7 s, 16 → 43,2 s; el 17 se queda en 38,6 s (no se rellenó con pausas: sería tramo muerto).
