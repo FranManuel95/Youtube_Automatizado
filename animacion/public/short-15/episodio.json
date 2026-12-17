@@ -628,6 +628,12 @@
    "t": "12+70",
    "zoom": 1.0,
    "corte": true
+  },
+  {
+   "t": "4+14",
+   "zoom": 1.8,
+   "quien": "bit",
+   "corte": true
   }
  ],
  "bandas": [],
@@ -754,7 +760,7 @@
    },
    {
     "t": "5",
-    "accion": "sorpresa"
+    "accion": "reposo"
    },
    {
     "t": "5+40",
@@ -820,15 +826,11 @@
   "topo": [
    {
     "t": "1-30",
-    "accion": "golpeado"
+    "accion": "sorpresa"
    },
    {
     "t": "1+40",
     "accion": "sorpresa"
-   },
-   {
-    "t": "1+70",
-    "accion": "golpeado"
    },
    {
     "t": "2",
@@ -848,11 +850,7 @@
    },
    {
     "t": "4",
-    "accion": "golpeado"
-   },
-   {
-    "t": "4+50",
-    "accion": "golpeado"
+    "accion": "sorpresa"
    },
    {
     "t": "4+95",
@@ -885,10 +883,6 @@
      -1,
      0
     ]
-   },
-   {
-    "t": "8+50",
-    "accion": "golpeado"
    },
    {
     "t": "9",
@@ -925,10 +919,6 @@
      1,
      0
     ]
-   },
-   {
-    "t": "12+40",
-    "accion": "golpeado"
    },
    {
     "t": "12+50",
@@ -970,7 +960,7 @@
    },
    {
     "t": "4",
-    "accion": "presenta"
+    "accion": "reposo"
    },
    {
     "t": "4+72",
@@ -1305,6 +1295,64 @@
    "y": 300,
    "size": 76,
    "fondo": "#FFE75A"
+  },
+  {
+   "tipo": "gag",
+   "gag": "hundido",
+   "quien": "topo",
+   "desde": "1-4",
+   "hasta": "1+62",
+   "propio": true
+  },
+  {
+   "tipo": "gag",
+   "gag": "flan",
+   "quien": "topo",
+   "desde": "1+66",
+   "hasta": "2+10"
+  },
+  {
+   "tipo": "gag",
+   "gag": "error404",
+   "quien": "bit",
+   "desde": "4",
+   "hasta": "4+36"
+  },
+  {
+   "tipo": "gag",
+   "gag": "abollado",
+   "quien": "topo",
+   "desde": "4+48",
+   "hasta": "4+94",
+   "propio": true
+  },
+  {
+   "tipo": "gag",
+   "gag": "erizada",
+   "quien": "chispa",
+   "desde": "5",
+   "hasta": "5+40"
+  },
+  {
+   "tipo": "gag",
+   "gag": "flan",
+   "quien": "topo",
+   "desde": "6+10",
+   "hasta": "6+50"
+  },
+  {
+   "tipo": "gag",
+   "gag": "mandibula",
+   "quien": "topo",
+   "desde": "8+50",
+   "hasta": "8+92"
+  },
+  {
+   "tipo": "gag",
+   "gag": "sin_casco",
+   "quien": "topo",
+   "desde": "12+40",
+   "hasta": "12+100"
   }
  ]
 }
