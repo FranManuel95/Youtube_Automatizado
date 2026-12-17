@@ -71,6 +71,11 @@ historial de la rama `claude/jolly-davinci-82vjmv` (transporte httpx con `Author
 - **Voces sin créditos:** `herramientas/armar_dialogo.py EP --tempo T`, `quitar_frase.py`, `recortar_frase.py`.
 - **Medios en git:** van con `git add -f RUTA`. Secretos jamás: `token.json`, `client_secret.json`, `output/_oauth_estado.json`.
 
+## Vestuario y estados (17-dic, rama `claude/vestuario`, ya fusionada)
+Trajes completos (22), accesorios de mano (14), estados que crecen (11), pantallas de Bit (9), luz (oscuro con haces reales,
+alarma, selva, agua) y estudio vestido (6 temas), todo declarativo en `episodio.json`. Guía: `mascotas.md` §Vestuario.
+Muestras: `output/vestuario_muestra.png` y `output/vestuario_demo.mp4` (demo sin voz, NO publicar). Pensado para 18-20.
+
 ## Plantilla obligatoria de cada Short
 Detalle en `.claude/skills/short-animado-pro/references/lecciones.md`.
 - Fotograma 0 lleno, en el ESTUDIO, con el suceso y una tarjeta de cifra o pregunta.

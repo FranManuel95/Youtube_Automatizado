@@ -287,3 +287,49 @@ Límites: no hay vista de perfil real (`espalda` es de espaldas; el giro es un a
 oculta las piernas; las celdas de interacción del catálogo son aproximadas; `pantallazo_azul`/`escaneo`/`descargando`
 solo para Bit (el auditor lo vigila). El auditor `auditar_gags.py` también limita a 2 por vídeo las reacciones
 nuevas (`asustado`, `llora`, `facepalm`, `encoge`), cada `interaccion` y los golpes `fx` (explosion/impacto/rayo/temblor).
+
+## § Vestuario: trajes, estados, pantallas de Bit, luz y estudio vestido (dic-2026)
+Código: `src/short/vestuario.tsx` (dibujo) · `src/mascotas/vestuario_episodio.tsx` (resolución + luz + estudio) · sonidos en
+`herramientas/sonido_vestuario.py`. Muestra: `node herramientas/hoja_contactos.mjs VestuarioMuestra "70" out.png 0.5 1` ·
+demo: `public/vestuario-demo` (`SIN_AUDITAR_GAGS=1 bash herramientas/render_mascotas.sh vestuario-demo out.mp4`).
+**Retrocompatible:** sin estas claves el episodio sale idéntico al píxel (comprobado con 04, 11 y 15).
+La marca `"0"` (y `"0-14"`, `"0+5"`) es ya válida: fotograma 0 del vídeo.
+
+- **Trajes completos** (`traje`): astronauta · minero (casco con lámpara) · explorador (salacot, chaleco, mochila) · chubasquero ·
+  buzo · piloto · azafata · bombero · medico · cientifico · cocinero · granjero · invierno (gorro y bufanda) · playa · policia ·
+  detective · pirata · rey · obrero · deportista · superheroe · mago. Siguen siendo válidos los sombreros antiguos (general,
+  soldado, salacot, gorra, paja, guardabosques) y `"ninguno"`. Capas: espalda (detrás), cuerpo (ropa recortada a la silueta y
+  SIEMPRE por debajo de la boca), cabeza (sustituye al casco de Topo), frente (escafandra, máscara, gafas). Tiñen mangas,
+  perneras, guantes y zapatos. Al cambiar de traje sale una nube «¡puf!» (14 f) y suena la cremallera (`poof:false` la quita).
+- **Mano** (`mano` = derecha, `manoI` = izquierda, `null` suelta): linterna · mapa · brujula · cinta (americana) · calcetin ·
+  walkie · cuerda · paraguas · baston · lupa · llave · antorcha · bandera · nota. Giran con el brazo: combínalo con la pose
+  (`senala` apunta la linterna, `levanta` alza paraguas/bandera/antorcha, `presenta` enseña mapa/nota).
+- **Estados** (0-1, combinables): barro · tiznado · mojado (gotas que caen + goteo) · roto (rotos en la ropa) · cansado (ojeras,
+  párpado a media asta, se desinfla) · barba (de días) · hojas (en la cabeza) · despeinado · sudor · frio (vaho y tiritona) ·
+  quemado (por el sol). En `vestuario[].estado` cambian de golpe; en `estados` se funden en `dur` fotogramas (30 por defecto).
+- **Pantallas de Bit** (`pantallas`, sustituyen los ojos; la boca sigue hablando; con espejo se lee bien): gps (`texto`) ·
+  brujula (`valor` = rumbo) · radar (`texto`) · co2 (`valor` %; ≥70 parpadea en rojo) · dias (`valor`, cuenta hasta él) ·
+  senal (`valor` 0-4 barras) · fenix (cápsula que sube por el pozo) · texto · bateria (se gasta). `dur` = lo que tarda la animación;
+  `hasta` la quita; `"modo":"ninguno"` vuelve a los ojos.
+- **Luz** (`luz`, lista u objeto; `hasta`, `fundido`, `nivel`):
+  `oscuro` = velo negro en el mundo con haces REALES desde la linterna (sigue al brazo) y la lámpara del casco (`lampara:true`,
+  `apunta` = grados hacia abajo) + antorcha; `ver` (0.28) = cuánto se ve a las mascotas fuera del haz · `alarma` = pulso rojo y
+  baliza (suena la sirena) · `selva` = haces filtrados, motas y sombra de hojas · `agua` = azul, cáusticas y burbujas.
+  Valen en cualquier decorado (estudio incluido).
+- **Estudio vestido** (`estudio`: `{t, hasta?, tema}`): selva (lianas) · nave (paneles y ojo de buey) · mina (vigas, bombilla,
+  raíles) · mar · nieve · desierto. Es un marco sobre el fondo de color: el estudio se sigue reconociendo (regla 10, fotograma 0).
+
+```json
+"estudio": [{"t": "0", "tema": "mina"}],
+"vestuario": [
+  {"t": "0", "quien": "topo", "traje": "minero", "estado": {"tiznado": 0.2}, "mano": "linterna"},
+  {"t": "2+20", "quien": "chispa", "traje": "explorador", "mano": "mapa"},
+  {"t": "3+20", "quien": "topo", "lampara": true}
+],
+"estados": [{"t": "9", "quien": "topo", "tiznado": 0.8, "barba": 0.6, "dur": 240}],
+"pantallas": [{"t": "5", "modo": "co2", "valor": 85}, {"t": "8", "modo": "dias", "valor": 17}],
+"luz": [{"t": "3+45", "hasta": "8", "tipo": "oscuro"}, {"t": "5+30", "hasta": "6", "tipo": "alarma"}]
+```
+Límites: los haces se calculan en el plano (no hay sombras proyectadas por objetos); la oscuridad tapa también las piezas del
+mundo dibujadas antes de las mascotas (las de `delante` y los grafismos de pantalla quedan encima); la pantalla de Bit oculta sus
+ojos, así que sus gags de ojos (p. ej. `error404`) no se ven mientras haya pantalla.
