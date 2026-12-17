@@ -471,6 +471,32 @@ def main() -> None:
             poner(efx, 0.35 * oleada(min(3.0, e.get("dur", 60) / 30)), t0)
         elif tipo == "pez":
             poner(efx, 0.15 * plic(), t0 + 0.4)
+        # piezas de skylab.tsx (Short 16)
+        elif tipo == "chatarra" and not e.get("quieta"):
+            d = e.get("dur", 14) / 30
+            poner(efx, 0.3 * barrido(1800, 420, max(0.3, d), d), t0)
+            poner(efx, 0.7 * golpe_sordo(), t0 + d)
+            poner(efx, 0.35 * bonk(), t0 + d + 0.02)
+            if e.get("humo", True):
+                poner(efx, 0.2 * siseo(1.2), t0 + d + 0.15)
+        elif tipo == "estacion":
+            if e.get("arde"):
+                poner(efx, 0.3 * siseo(min(4.0, e.get("dur", 120) / 30)), t0)
+            if e.get("rompe"):
+                poner(efx, 0.7 * trueno(1.6), T(e["rompe"]))
+        elif tipo == "lluvia":
+            n = e.get("n", 9)
+            for k in range(n):
+                poner(efx, 0.3 * golpe_sordo(), t0 + (e.get("dur", 90) * k / n + 18) / 30)
+        elif tipo == "multa":
+            poner(efx, 0.35 * pop(), t0)
+            if e.get("pagado"):
+                poner(efx, 0.5 * golpe_sordo(), T(e["pagado"]))
+                poner(efx, 0.45 * timbre(), T(e["pagado"]) + 0.1)
+        elif tipo == "paraguas" and e.get("gira"):
+            poner(efx, 0.4 * latigazo(), T(e["gira"]))
+        elif tipo == "canguro":
+            poner(efx, 0.2 * galope(e.get("dur", 70) / 30), t0)
         elif tipo == "sedal" and e.get("picada"):
             poner(efx, 0.4 * plic(), T(e["picada"]))
         elif tipo == "silueta" and e.get("pose") == "corre":
