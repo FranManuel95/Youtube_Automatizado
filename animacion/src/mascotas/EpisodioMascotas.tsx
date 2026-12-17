@@ -35,7 +35,7 @@ import {Interaccion, ajustes, estadoMov} from './movimiento';
 import {EfectoInteraccion} from './biblioteca';
 import {EscenarioGenerico, FX_PANTALLA, MUNDO_BIB, MUNDOS_GENERICOS, PiezaBiblioteca, TIPOS_BIB, montadoEn} from './biblioteca_elementos';
 import type {ElementoBiblioteca, MundoGenerico} from './biblioteca_elementos';
-import {Alarma, EstudioVestido, FuenteLuz, LuzAgua, LuzSelva, Oscuridad, TemaEstudio, VestEp, lucesDe, opLuz, vestuarioDe} from './vestuario_episodio';
+import {Alarma, EstudioVestido, FuenteLuz, LuzAgua, LuzSelva, OscuridadFocos, TemaEstudio, VestEp, lucesDe, opLuz, vestuarioDe} from './vestuario_episodio';
 
 // tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
 const MUNDO = new Set(['interaccion', 'cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU, ...MUNDO_VALDIVIA, ...MUNDO_SKYLAB, ...MUNDO_INDIANA, ...MUNDO_ESCENA, ...MUNDO_RECURSOS, ...MUNDO_BIB]);
@@ -342,14 +342,8 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
   const fuentes: FuenteLuz[] = [];
   const mascotasLuz: {x: number; y: number; r: number}[] = [];
   if (oscuro) for (const [q] of reparto) {
-    const V = vest[q], p = pos(q), e = p.esc, dir = espejoEn(q, f) ? -1 : 1;
+    const p = pos(q), e = p.esc;
     mascotasLuz.push({x: p.x, y: p.cab + 120 * e, r: 330 * e});
-    const ap = V?.apunta ?? 12;
-    const ang = (a: number) => (dir > 0 ? a : 180 - a);
-    const yMano = suelo - altoDe(q) - 110 * e;
-    if (V?.mano === 'linterna' || V?.manoI === 'linterna') fuentes.push({x: p.x + dir * 330 * e, y: yMano, ang: ang(ap), largo: 1250 * e, abre: 19, tipo: 'linterna'});
-    if (V?.mano === 'antorcha' || V?.manoI === 'antorcha') fuentes.push({x: p.x + dir * 300 * e, y: yMano - 90 * e, ang: ang(-90), largo: 10, abre: 1, tipo: 'antorcha'});
-    if (V?.lampara) fuentes.push({x: p.x + dir * 20 * e, y: p.cab - 132 * e, ang: ang(V.apunta ?? 18), largo: 1350 * e, abre: 16, tipo: 'lampara'});
   }
   const temas = (datos.estudio ?? []).map((x) => ({tema: x.tema, f0: R(String(x.t)), f1: x.hasta ? R(String(x.hasta)) : Infinity}))
     .filter((x) => x.tema !== 'ninguno' && f >= x.f0 && f < x.f1);
@@ -415,7 +409,9 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
           })}
           {visibles.filter((x) => x.mundo && delante(x)).map((x) => pinta(x))}
           {visibles.filter((x) => x.mundo && (x.e.tipo === 'bandada' || (x.e.tipo === 'prop' && x.e.lleva?.length))).map((x) => pinta(x, 'cerca'))}
-          {oscuro && <Oscuridad f={f} op={oscuro.op} nivel={oscuro.x.nivel} ver={oscuro.x.ver} fuentes={fuentes} mascotas={mascotasLuz} />}
+          {oscuro && <OscuridadFocos f={f} op={oscuro.op} nivel={oscuro.x.nivel} ver={oscuro.x.ver} ids={reparto.map(([q]) => `ep${q}`)}
+            escala={Object.fromEntries(reparto.map(([q]) => [`ep${q}`, escDe(q)]))} apunta={Object.fromEntries(reparto.map(([q]) => [`ep${q}`, vest[q]?.apunta]))}
+            mascotas={mascotasLuz} extra={fuentes} />}
         </AbsoluteFill>
         {luces.map(({x, op}, k) => (x.tipo === 'alarma' ? <Alarma key={k} f={f} op={op} nivel={x.nivel} />
           : x.tipo === 'selva' ? <LuzSelva key={k} f={f} op={op} nivel={x.nivel} /> : x.tipo === 'agua' ? <LuzAgua key={k} f={f} op={op} nivel={x.nivel} /> : null))}

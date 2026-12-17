@@ -9,7 +9,7 @@ import {bocaDe} from './PresentadorPoses';
 import {CapaGag, GagActivo, colorear, modGag} from './gags';
 import {AccionNueva, Ciclo, LOCO, POSES_NUEVAS, ZANCADA, ciclo as cicloLoco, cuerpoAccion, mezclaCiclo} from './locomocion';
 import {UtileriaAccion} from './utileria';
-import {Accesorio, EstadosCuerpo, EstadosFuera, NubeCambio, Ojeras, PantallaBit, TRAJES, VestActivo, esTrajeCompleto, vestirDiseno} from './vestuario';
+import {Accesorio, FOCOS, Foco, EstadosCuerpo, EstadosFuera, NubeCambio, Ojeras, PantallaBit, TRAJES, VestActivo, esTrajeCompleto, vestirDiseno} from './vestuario';
 
 export type Accion = 'reposo' | 'entra' | 'saluda' | 'senala' | 'presenta' | 'levanta' | 'piensa' | 'sorpresa' | 'salta' | 'corre' | 'sale'
   | 'empuja' | 'golpeado' | 'rie' | 'bosteza' | 'orgulloso' | 'enfada' | 'triste' | AccionNueva;
@@ -124,7 +124,8 @@ export const Muneco: React.FC<{
 }> = ({diseno: D0, acciones = [], envolvente = [], desde = 0, x = 540, y = 1700, escala = 1, espejo = false, id = 'm', visemas, traje: traje0, gag,
   loco, extra, vestuario: V}) => {
   // congelado: el tiempo del personaje se para (acciones, respiración, boca)
-  const f = useCurrentFrame() - (gag?.gag === 'congelado' && gag.a < gag.dur - 8 ? Math.max(0, gag.a - 3) : 0);
+  const fReal = useCurrentFrame();
+  const f = fReal - (gag?.gag === 'congelado' && gag.a < gag.dur - 8 ? Math.max(0, gag.a - 3) : 0);
   const M = gag ? modGag(gag) : undefined;
   const D = vestirDiseno(colorear(D0, M), V);
   // vestuario: un traje completo (vestuario.tsx) o un sombrero antiguo; sin «vestuario» todo queda como antes
@@ -267,6 +268,34 @@ export const Muneco: React.FC<{
   const angMano = (h: [number, number], m: [number, number]) => (Math.atan2(m[1] - h[1], m[0] - h[0]) * 180) / Math.PI;
 
   const cuerpo = cuerpoPath(D.forma);
+  // focos (linterna, antorcha, lámpara del casco) en coordenadas del lienzo, para la oscuridad del episodio
+  if (V) {
+    const rot = ((pc.incl + tambaleo + (corre || enLoco ? 0 : balanceo) + (M?.incl ?? 0) + (capaMov?.incl ?? 0) + (extra?.incl ?? 0)) * Math.PI) / 180;
+    const es = (espejo ? -1 : 1) * escala, X = x + dx, Y = y - (alto + rebote) * escala;
+    const vec = (px: number, py: number): [number, number] => {
+      const ax = px * sx, ay = py * sy;
+      return [(ax * Math.cos(rot) - ay * Math.sin(rot)) * es, (ax * Math.sin(rot) + ay * Math.cos(rot)) * escala];
+    };
+    const pto = (px: number, py: number): [number, number] => { const [a, b] = vec(px, py); return [X + a, Y + b]; };
+    const focos: Foco[] = [];
+    const deMano = (tipo: string | undefined, h: [number, number], m: [number, number]) => {
+      if (tipo !== 'linterna' && tipo !== 'antorcha') return;
+      const an = Math.atan2(m[1] - h[1], m[0] - h[0]);
+      const tip = tipo === 'linterna' ? 132 : 130;
+      const [px, py] = pto(m[0] + Math.cos(an) * tip, m[1] + Math.sin(an) * tip - (tipo === 'antorcha' ? 60 : 0));
+      const [vx, vy] = vec(Math.cos(an), Math.sin(an));
+      focos.push({x: px, y: py, ang: (Math.atan2(vy, vx) * 180) / Math.PI, tipo});
+    };
+    deMano(V.mano, hombroD, manoD);
+    deMano(V.manoI, hombroI, manoI);
+    const lam = defT?.lampara ?? (D.casco && !conTraje ? [0, -520] as [number, number] : undefined);
+    if (V.lampara && lam) {
+      const [px, py] = pto(lam[0], lam[1]);
+      const [vx, vy] = vec(Math.cos(0.3), Math.sin(0.3));
+      focos.push({x: px, y: py, ang: (Math.atan2(vy, vx) * 180) / Math.PI, tipo: 'lampara'});
+    }
+    FOCOS.set(id, {f: fReal, focos});
+  }
   const puntaAntena = defT ? -(defT.antena ?? (defT.cabeza || defT.sombrero ? -650 : -610)) : traje ? 650 : 610;
   const ctxT = {g, forma: D.forma, id, color: D.color};
   const pantalla = D.forma === 'robot' && V?.pantalla ? V.pantalla : undefined;
@@ -341,7 +370,7 @@ export const Muneco: React.FC<{
           )}
           {/* ojos */}
           {!deEspaldas && <>
-          {pantalla && <PantallaBit p={pantalla} g={g} />}
+          {pantalla && <g transform={espejo ? 'scale(-1 1)' : undefined}><PantallaBit p={pantalla} g={g} /></g>}
           {!pantalla && [-1, 1].map((s) => (
             <g key={s}>
               {pc.ojosT === 1 || pc.ojosT === 2 ? (

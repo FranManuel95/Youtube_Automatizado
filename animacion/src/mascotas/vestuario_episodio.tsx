@@ -3,7 +3,7 @@
 import React from 'react';
 import {AbsoluteFill, interpolate} from 'remotion';
 import type {AccesorioMano, Estados, ModoPantalla, VestActivo} from '../short/vestuario';
-import {esTrajeCompleto} from '../short/vestuario';
+import {FOCOS, esTrajeCompleto} from '../short/vestuario';
 import type {DatosEpisodio, MarcaLuz, MarcaVestuario, Quien} from './tipos';
 
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -110,6 +110,23 @@ export const Oscuridad: React.FC<{f: number; op: number; nivel?: number; ver?: n
       </g>
     </svg>
   );
+};
+
+// Oscuridad que toma los focos que las mascotas apuntaron al pintarse en este fotograma (FOCOS de short/vestuario.tsx)
+export const OscuridadFocos: React.FC<{f: number; op: number; nivel?: number; ver?: number; ids: string[]; escala: Record<string, number>;
+  apunta?: Record<string, number | undefined>; mascotas: {x: number; y: number; r: number}[]; extra?: FuenteLuz[]}> = ({f, op, nivel, ver, ids, escala, apunta = {}, mascotas, extra = []}) => {
+  const fuentes: FuenteLuz[] = [...extra];
+  for (const id of ids) {
+    const r = FOCOS.get(id);
+    if (!r || r.f !== f) continue;
+    const e = escala[id] ?? 1;
+    for (const x of r.focos) {
+      const giro = apunta[id] !== undefined && x.tipo === 'lampara' ? (Math.cos((x.ang * Math.PI) / 180) >= 0 ? 1 : -1) * (apunta[id]! - 17) : 0;
+      fuentes.push(x.tipo === 'antorcha' ? {x: x.x, y: x.y, ang: -90, largo: 10, abre: 1, tipo: 'antorcha'}
+        : {x: x.x, y: x.y, ang: x.ang + giro, largo: (x.tipo === 'linterna' ? 1250 : 1350) * e, abre: x.tipo === 'linterna' ? 19 : 16, tipo: x.tipo});
+    }
+  }
+  return <Oscuridad f={f} op={op} nivel={nivel} ver={ver} fuentes={fuentes} mascotas={mascotas} />;
 };
 
 // Alarma roja (pantalla): pulso cada segundo, con viñeta y franja de baliza

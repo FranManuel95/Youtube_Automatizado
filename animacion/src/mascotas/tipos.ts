@@ -168,7 +168,7 @@ export type MarcaVestuario = {
   t: Marca; quien: Quien; traje?: string; mano?: string | null; manoI?: string | null;
   estado?: EstadosEp;      // estados de golpe (sin fundido) en esa marca
   lampara?: boolean;       // enciende/apaga la lámpara del casco (minero, o el casco de Topo); proyecta luz si hay «luz: oscuro»
-  apunta?: number;         // grados del haz de la linterna (0 = al frente, + hacia abajo; por defecto 12)
+  apunta?: number;         // grados del haz de la lámpara del casco (0 = al frente, + hacia abajo; 17 por defecto). La linterna sigue al brazo
   poof?: boolean;          // nube de cambio (por defecto sí cuando cambia el traje)
 };
 export type MarcaEstado = {t: Marca; quien: Quien; dur?: number} & EstadosEp;

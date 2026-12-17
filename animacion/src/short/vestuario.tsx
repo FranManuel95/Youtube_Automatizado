@@ -43,6 +43,10 @@ export type VestActivo = {
   pantalla?: PantallaActiva;
 };
 
+// focos de luz en coordenadas del lienzo: Muneco los apunta al pintarse (mismo fotograma) y la oscuridad del episodio los lee
+export type Foco = {x: number; y: number; ang: number; tipo: 'linterna' | 'lampara' | 'antorcha'};
+export const FOCOS = new Map<string, {f: number; focos: Foco[]}>();
+
 type Ctx = {g: number; forma: Diseno['forma']; id: string; color: string};
 type Capa = (c: Ctx) => React.ReactNode;
 export type DefTraje = {
