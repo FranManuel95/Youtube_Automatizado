@@ -1249,8 +1249,8 @@ def competitive_radar(
     import re as _re
     from datetime import datetime as _dt
 
-    from yt_auto.competitive import YouTubeAPIError, YouTubeDataClient
-    from yt_auto.competitive.client import PROXY_KEY
+    from yt_auto.competitive import YouTubeAPIError
+    from yt_auto.competitive.client import PROXY_KEY, cliente_datos
     from yt_auto.competitive.radar import csv_canales, csv_virales, html_panel, radar, resumen
 
     s = get_settings()
@@ -1258,7 +1258,8 @@ def competitive_radar(
         s.youtube_api_key or PROXY_KEY
     )  # sin clave en .env → la pone el proxy del entorno (secreto de red)
     try:
-        with YouTubeDataClient(clave) as client:
+        token = ROOT_DIR / s.youtube_token_file
+        with cliente_datos(clave if s.youtube_api_key else "", token) as client:
             inf = radar(
                 client,
                 consultas,
@@ -1315,14 +1316,14 @@ def competitive_canal(
     import re as _re
     from datetime import datetime as _dt
 
-    from yt_auto.competitive import YouTubeAPIError, YouTubeDataClient
+    from yt_auto.competitive import YouTubeAPIError
     from yt_auto.competitive.canal import analizar_canal, csv_videos, html_canales, resumen
-    from yt_auto.competitive.client import PROXY_KEY
+    from yt_auto.competitive.client import cliente_datos
 
     s = get_settings()
     informes = []
     try:
-        with YouTubeDataClient(s.youtube_api_key or PROXY_KEY) as client:
+        with cliente_datos(s.youtube_api_key, ROOT_DIR / s.youtube_token_file) as client:
             for ref in canales:
                 informes.append(analizar_canal(client, ref, max_videos=max_videos, rpm=rpm))
     except YouTubeAPIError as exc:
