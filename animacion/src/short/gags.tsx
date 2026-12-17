@@ -30,7 +30,21 @@ export type Gag =
   | 'antena_chispas' // la antena echa chispas (también Chispa)
   // Chispa
   | 'erizada'        // se eriza entera (pinchos alrededor del cuerpo)
-  | 'ojos_tapados';  // se tapa los ojos y mira entre los dedos
+  | 'ojos_tapados'   // se tapa los ojos y mira entre los dedos
+  // --- ampliación (cualquiera salvo los marcados) ---
+  | 'corazones'      // ojos de corazón que laten y corazoncitos que suben (enamorado)
+  | 'bombilla'       // ¡idea!: se enciende una bombilla sobre la cabeza y levanta el dedo
+  | 'derretida'      // se derrite en un charco y vuelve a formarse
+  | 'mareo'          // mareado: ojos en espiral, pajaritos/estrellas girando, se bambolea en círculo
+  | 'vapor'          // furia: se pone rojo y le sale vapor a chorro por la cabeza (silbato de olla)
+  | 'revolcon'       // se tira al suelo muerto de risa y rueda
+  | 'ojos_estrella'  // deslumbrado: ojos de estrella brillantes con destellos
+  | 'sonrojo'        // vergüenza: mejillas rojas que brillan, se encoge y se balancea
+  // --- Bit (pantalla) ---
+  | 'pantallazo_azul' // pantalla azul «:(» con porcentaje; se queda colgado
+  | 'cortocircuito'   // chispas por todo el cuerpo, humo y tornillos que saltan
+  | 'escaneo'         // rayo láser que barre hacia delante («ESCANEANDO…»)
+  | 'descargando';    // barra de progreso en la pantalla hasta «¡LISTO!»
 
 export type GagActivo = {gag: Gag; a: number; dur: number; objeto?: string};
 
@@ -39,7 +53,11 @@ export const DUR_GAG: Record<Gag, number> = {
   tortita: 34, carbonizado: 70, congelado: 70, chicle: 50, disparado: 56, flan: 40, globo: 56, alma: 54, sin_casco: 64,
   incrustado: 90, mandibula: 40, escondido: 60, abollado: 60, hundido: 70, vuela_paraguas: 80, enredado: 70, pegado: 56,
   error404: 46, antena_chispas: 40, erizada: 40, ojos_tapados: 54,
+  corazones: 60, bombilla: 50, derretida: 70, mareo: 60, vapor: 54, revolcon: 70, ojos_estrella: 50, sonrojo: 54,
+  pantallazo_azul: 70, cortocircuito: 56, escaneo: 60, descargando: 76,
 };
+// gags que solo tienen sentido en Bit (dibujan en su pantalla)
+export const SOLO_BIT = new Set<Gag>(['pantallazo_azul', 'escaneo', 'descargando']);
 
 type P2 = [number, number];
 export type PoseGag = Partial<{mi: P2; md: P2; dedoI: number; dedoD: number; incl: number; cejas: number; cejaD: number; ojos: number;
@@ -221,6 +239,66 @@ export const modGag = (G: GagActivo): ModGag => {
       const asoma = interpolate(a, [dur * 0.4, dur * 0.48, dur * 0.8, dur * 0.88], [0, 1, 1, 0], cl);
       m.pose = {mi: [86, -112], md: [-86, -112 + 58 * asoma], cejas: -14, bocaO: 0.25, mira: [0.3, 0.1]};
       m.sx = 1 + 0.015 * Math.sin(a * 2.4); m.incl = -3;
+      break;
+    }
+    case 'corazones':
+      m.incl = 6 * Math.sin(a * 0.18) * k; m.alto = 12 * Math.abs(Math.sin(a * 0.18)) * k;
+      m.sx = 1 + 0.03 * Math.max(0, Math.sin(a * 0.6)); m.sy = m.sx;
+      m.pose = {mi: [140, -110], md: [-140, -110], bocaO: 0.25, cejas: -14, ojosT: 1};
+      break;
+    case 'bombilla':
+      if (a < 8) m.alto = 60 * Math.sin((a / 8) * Math.PI);
+      m.pose = {md: [30, -250], dedoD: 1, cejas: -20, ojos: 1.2, bocaO: 0.6, mira: [0.2, -1]};
+      break;
+    case 'derretida': {
+      const baja = dur * 0.35, sube = dur - 14;
+      const t = a < baja ? (a / baja) ** 1.5 : a < sube ? 1 : Math.max(0, 1 - (a - sube) / 9);
+      m.sy = 1 - 0.78 * t; m.sx = 1 + 0.55 * t;
+      if (a >= sube + 9) { const o = muelle(a - sube - 9, 3.5, 1); m.sy = 1 - 0.25 * o; m.sx = 1 + 0.25 * o; }
+      m.pose = {ojos: 1.1, cejas: -12, cejaD: 10, bocaO: 0.35, mi: [-140, 120], md: [140, 120], mira: [0, 0.6]};
+      break;
+    }
+    case 'mareo':
+      m.incl = 14 * Math.sin(a * 0.35) * k; m.dx = 30 * Math.cos(a * 0.35) * k;
+      m.pose = {ojosT: 3, bocaO: 0.45, cejas: -10, mi: [-150, 40], md: [150, 40]};
+      break;
+    case 'vapor':
+      m.mezcla = 0.75 * interpolate(a, [0, 6, dur - 8, dur], [0, 1, 1, 0], cl);
+      m.colores = {color: '#E8393A', sombra: '#B8262A', extremidades: '#E8393A', orejas: '#E8393A', nariz: '#B8262A'};
+      m.dx = (rnd(a) - 0.5) * 10 * k; m.sy = 1 + 0.04 * k;
+      m.pose = {cejas: 30, ojos: 0.88, bocaO: 0.35, mi: [-70, 60], md: [70, 60], mira: [0.2, 0.1]};
+      break;
+    case 'revolcon': {
+      const t = interpolate(a, [0, 8, dur - 10, dur], [0, 1, 1, 0], cl);
+      m.incl = (82 + 16 * Math.sin(a * 0.5)) * t; m.alto = 8 * Math.abs(Math.sin(a * 0.5)) * t;
+      m.pose = {ojosT: 1, bocaO: 1, cejas: -14, mi: [60, 120], md: [-60, 120]};
+      break;
+    }
+    case 'ojos_estrella':
+      if (a < 6) m.alto = 50 * Math.sin((a / 6) * Math.PI);
+      m.pose = {ojos: 1.2, bocaO: 0.8, cejas: -24, mi: [-90, -40], md: [90, -40]};
+      break;
+    case 'sonrojo':
+      m.sy = 1 - 0.05 * k; m.incl = 7 * Math.sin(a * 0.25) * k;
+      m.pose = {mi: [100, -90], md: [-100, -90], ojosT: 1, bocaO: 0.1, cejas: -10, mira: [0.6, 0.5]};
+      break;
+    case 'pantallazo_azul':
+      m.pose = {mi: [-25, 195], md: [25, 195], bocaO: 0, incl: 4};
+      m.sy = 1 - 0.06 * k;
+      break;
+    case 'cortocircuito':
+      m.dx = (rnd(a * 3) - 0.5) * 26 * k; m.incl = (rnd(a * 5) - 0.5) * 14 * k;
+      if (a % 7 < 2) m.alto = 30 * k;
+      m.pose = {ojosT: 3, bocaO: 0.7, mi: [-150 + 60 * rnd(a), -150], md: [150 - 60 * rnd(a + 3), -180]};
+      m.mezcla = 0.35 * k; m.colores = NEGRO_CARBON;
+      break;
+    case 'escaneo':
+      m.pose = {mi: [-40, 170], md: [40, 170], incl: 2, bocaO: 0};
+      break;
+    case 'descargando': {
+      const fin = dur - 14;
+      if (a > fin && a < fin + 10) m.alto = 70 * Math.sin(((a - fin) / 10) * Math.PI);
+      m.pose = a > fin ? {mi: [-110, -200], md: [110, -200], bocaO: 0.6} : {mi: [-30, 185], md: [30, 185], bocaO: 0};
       break;
     }
   }
@@ -501,6 +579,137 @@ export const CapaGag: React.FC<{capa: 'detras' | 'cuerpo' | 'suelo'; G: GagActiv
     case 'antena_chispas':
       if (a > dur - 4) return null;
       return <Chispazos a={a} x={Math.sin(g / 6) * 35} y={traje ? -655 : -615} n={6} largo={130} />;
+    case 'corazones': {
+      const lat = 1 + 0.18 * Math.max(0, Math.sin(a * 0.6));
+      const corazon = (x: number, y: number, r: number, c = '#FF3B6B') => (
+        <path transform={`translate(${x} ${y}) scale(${r / 50})`} d="M 0 18 C -60 -20 -40 -70 0 -40 C 40 -70 60 -20 0 18 Z" fill={c} stroke={TINTA} strokeWidth={7} />);
+      return (
+        <g>
+          {[-64, 64].map((x) => <g key={x}>{corazon(x, -362, 70 * lat)}</g>)}
+          {[0, 1, 2, 3].map((j) => { const t = ((a + j * 14) % 56) / 56; return <g key={j} opacity={1 - t}>{corazon(-160 + j * 110 + 30 * Math.sin(t * 7), -540 - t * 260, 26 + 10 * t, '#FF7A9C')}</g>; })}
+        </g>);
+    }
+    case 'bombilla': {
+      const on = a > 6;
+      const y0 = traje ? -800 : casco ? -760 : -720;
+      const s = interpolate(a, [0, 5, 7], [0, 1.2, 1], cl);
+      return (
+        <g transform={`translate(0 ${y0}) scale(${s})`}>
+          {on && <circle r={120 + 10 * Math.sin(a * 0.8)} fill="#FFF3A0" opacity={0.45} />}
+          {on && Array.from({length: 8}, (_, i) => { const ang = (i / 8) * Math.PI * 2; return (
+            <path key={i} d={`M ${Math.cos(ang) * 95} ${Math.sin(ang) * 95 - 10} L ${Math.cos(ang) * 140} ${Math.sin(ang) * 140 - 10}`} stroke="#FFC21A" strokeWidth={12} strokeLinecap="round" />); })}
+          <path d="M -50 0 C -95 -40 -80 -120 0 -125 C 80 -120 95 -40 50 0 Z" fill={on ? '#FFE14D' : '#E8E8E8'} stroke={TINTA} strokeWidth={L} />
+          <rect x={-38} y={-4} width={76} height={42} rx={8} fill="#9AA6B8" stroke={TINTA} strokeWidth={7} />
+          <path d="M -38 14 L 38 14 M -38 28 L 38 28" stroke={TINTA} strokeWidth={4} />
+          <path d="M -20 -10 L -10 -60 L 10 -40 L 20 -70" stroke={TINTA} strokeWidth={6} fill="none" />
+        </g>);
+    }
+    case 'derretida': {
+      const baja = dur * 0.35, sube = dur - 14;
+      const op = a < sube ? 1 : Math.max(0, 1 - (a - sube) / 6);
+      return (
+        <g opacity={op}>
+          {[-120, -40, 50, 130].map((x, i) => { const l = Math.min(1, a / baja) * (60 + 40 * rnd(i)); return (
+            <path key={x} d={`M ${x - 18} -130 Q ${x - 14} ${-130 + l} ${x} ${-110 + l} Q ${x + 14} ${-130 + l} ${x + 18} -130 Z`} fill={color} stroke={TINTA} strokeWidth={5} />); })}
+        </g>);
+    }
+    case 'mareo': return (
+      <g>
+        {Array.from({length: 4}, (_, i) => {
+          const ang = a * 0.25 + (i / 4) * Math.PI * 2, x = 190 * Math.cos(ang), y = (casco ? -600 : -560) + 40 * Math.sin(ang);
+          return i % 2 ? (
+            <path key={i} transform={`translate(${x} ${y}) scale(1.6)`} fill="#FFD23F" stroke={TINTA} strokeWidth={3}
+              d="M 0 -14 L 4 -4 L 14 -4 L 6 3 L 9 13 L 0 7 L -9 13 L -6 3 L -14 -4 L -4 -4 Z" />
+          ) : (
+            <g key={i} transform={`translate(${x} ${y})`}>
+              <ellipse rx={22} ry={16} fill="#7CC6F0" stroke={TINTA} strokeWidth={5} />
+              <path d={`M -6 -8 Q -20 ${-30 + 10 * Math.sin(a)} -34 -12`} stroke={TINTA} strokeWidth={5} fill="#7CC6F0" />
+              <path d="M 20 0 l 14 -4 l -12 8" fill="#FFB020" stroke={TINTA} strokeWidth={3} />
+            </g>);
+        })}
+      </g>);
+    case 'vapor': {
+      const op = interpolate(a, [0, 5, dur - 6, dur], [0, 1, 1, 0], cl);
+      const chorro = (x: number, dir: number) => Array.from({length: 5}, (_, i) => {
+        const t = ((a * 1.6 + i * 9) % 45) / 45;
+        return <circle key={i} cx={x + dir * (30 + 200 * t)} cy={-520 - 160 * t} r={22 + 40 * t} fill="#F4F4F4" stroke="#C9C9D0" strokeWidth={4} opacity={0.9 * (1 - t)} />;
+      });
+      return <g opacity={op}>{chorro(-110, -1)}{chorro(110, 1)}</g>;
+    }
+    case 'revolcon': return (
+      <g>
+        {[-1, 1].map((s) => <path key={s} d={`M ${s * 100} -350 q ${s * 30} 20 ${s * 10} 60`} stroke="#6FC3E8" strokeWidth={14} fill="none" strokeLinecap="round" />)}
+        <text x={0} y={-640} fontSize={80} fontWeight={900} fill="#fff" stroke={TINTA} strokeWidth={8} paintOrder="stroke" textAnchor="middle"
+          fontFamily="sans-serif" transform={`scale(${flip} 1) rotate(${-80})`}>¡JA JA!</text>
+      </g>);
+    case 'ojos_estrella': return (
+      <g>
+        {[-64, 64].map((x, i) => (
+          <path key={x} transform={`translate(${x} -372) scale(${3.6 + 0.4 * Math.sin(a * 0.7 + i)}) rotate(${a * 3})`} fill="#FFE14D" stroke={TINTA} strokeWidth={2.4}
+            d="M 0 -14 L 4 -4 L 14 -4 L 6 3 L 9 13 L 0 7 L -9 13 L -6 3 L -14 -4 L -4 -4 Z" />))}
+        {Array.from({length: 6}, (_, i) => { const t = ((a + i * 8) % 30) / 30, ang = i; return (
+          <path key={i} transform={`translate(${Math.cos(ang) * (220 + 60 * t)} ${-380 + Math.sin(ang) * (200 + 60 * t)}) scale(${1.4 * (1 - t)})`} fill="#fff"
+            d="M 0 -20 Q 3 -3 20 0 Q 3 3 0 20 Q -3 3 -20 0 Q -3 -3 0 -20 Z" />); })}
+      </g>);
+    case 'sonrojo': {
+      const r = 1 + 0.12 * Math.sin(a * 0.5);
+      return (
+        <g>
+          {[-1, 1].map((s) => <ellipse key={s} cx={s * 118} cy={-292} rx={58 * r} ry={32 * r} fill="#FF3B6B" opacity={0.75} />)}
+          {[-1, 1].map((s) => <path key={`l${s}`} d={`M ${s * 95} -300 l ${s * 20} -20 M ${s * 125} -300 l ${s * 20} -20 M ${s * 155} -300 l ${s * 20} -20`} stroke="#B8262A" strokeWidth={5} />)}
+        </g>);
+    }
+    case 'pantallazo_azul': {
+      const pct = Math.min(100, Math.floor((a / dur) * 140));
+      return (
+        <g>
+          <rect x={-128} y={-472} width={256} height={180} rx={40} fill="#1464C8" stroke={TINTA} strokeWidth={4} />
+          <g transform={`scale(${flip} 1)`} fontFamily="sans-serif" fill="#fff" fontWeight={700}>
+            <text x={-100} y={-405} fontSize={64}>:(</text>
+            <text x={-100} y={-362} fontSize={18}>Tu robot se ha encontrado</text>
+            <text x={-100} y={-340} fontSize={18}>con un problema.</text>
+            <text x={-100} y={-310} fontSize={22}>{pct}% completado</text>
+          </g>
+        </g>);
+    }
+    case 'cortocircuito': return (
+      <g>
+        {a < dur - 6 && [0, 1, 2].map((i) => <Chispazos key={i} a={a + i * 13} x={(rnd(Math.floor(a / 4) + i) - 0.5) * 300} y={-150 - rnd(Math.floor(a / 4) * 3 + i) * 320} n={4} largo={80} />)}
+        <Humo a={a} x={0} y={-520} n={4} color="#4A4446" />
+        {Array.from({length: 4}, (_, i) => { const t0 = i * 8, t = (a - t0) / 22; if (t < 0 || t > 1) return null; const vx = (i % 2 ? 1 : -1) * (160 + 60 * i);
+          return <g key={i} transform={`translate(${vx * t} ${-380 - 420 * t + 700 * t * t}) rotate(${a * 30})`}>
+            <rect x={-10} y={-18} width={20} height={36} rx={4} fill="#C9CED6" stroke={TINTA} strokeWidth={4} /><rect x={-16} y={-22} width={32} height={10} fill="#9AA6B8" stroke={TINTA} strokeWidth={3} /></g>; })}
+      </g>);
+    case 'escaneo': {
+      const ang = 18 * Math.sin(a * 0.15);
+      const op = interpolate(a, [0, 4, dur - 6, dur], [0, 1, 1, 0], cl);
+      return (
+        <g opacity={op}>
+          <g transform={`rotate(${ang} 90 -382)`}>
+            <path d="M 90 -382 L 900 -560 L 900 -200 Z" fill="#3DFF8A" opacity={0.22} />
+            <path d="M 90 -382 L 900 -380" stroke="#3DFF8A" strokeWidth={6} opacity={0.9} />
+          </g>
+          <rect x={-128} y={-472} width={256} height={180} rx={40} fill="#062A16" stroke={TINTA} strokeWidth={4} />
+          {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={-110} y={-455 + ((a * 6 + i * 34) % 160)} width={220} height={4} fill="#3DFF8A" opacity={0.5} />)}
+          <g transform={`scale(${flip} 1)`}><text x={0} y={-370} fontSize={30} fontFamily="monospace" fontWeight={900} fill="#3DFF8A" textAnchor="middle">
+            {'ESCANEANDO' + '.'.repeat(Math.floor(a / 6) % 4)}</text></g>
+        </g>);
+    }
+    case 'descargando': {
+      const fin = dur - 14, p = Math.min(1, (a / fin) ** 0.8);
+      return (
+        <g>
+          <rect x={-128} y={-472} width={256} height={180} rx={40} fill="#0E2A3A" stroke={TINTA} strokeWidth={4} />
+          <g transform={`scale(${flip} 1)`} fontFamily="monospace" fontWeight={900} textAnchor="middle">
+            {a <= fin ? <>
+              <text x={0} y={-410} fontSize={26} fill="#7CF5C8">DESCARGANDO</text>
+              <rect x={-100} y={-388} width={200} height={34} rx={8} fill="#062030" stroke="#7CF5C8" strokeWidth={4} />
+              <rect x={-96} y={-384} width={192 * p} height={26} rx={6} fill="#7CF5C8" />
+              <text x={0} y={-318} fontSize={28} fill="#fff">{Math.round(p * 100)}%</text>
+            </> : <text x={0} y={-360} fontSize={44} fill="#FFD23F">¡LISTO!</text>}
+          </g>
+        </g>);
+    }
     default: return null;
   }
   // --- suelo ---
@@ -591,6 +800,11 @@ export const CapaGag: React.FC<{capa: 'detras' | 'cuerpo' | 'suelo'; G: GagActiv
           {a < 8 && <g opacity={1 - a / 8}>{[-300, -200, -100].map((y, i) => (
             <path key={y} d={`M ${x - lado * 40} ${y} l ${-lado * (50 + i * 15)} ${-20 + i * 20}`} stroke={TINTA} strokeWidth={10} strokeLinecap="round" />))}</g>}
         </g>);
+    }
+    case 'derretida': {
+      const baja = dur * 0.35, sube = dur - 14;
+      const t = a < baja ? (a / baja) ** 1.5 : a < sube ? 1 : Math.max(0, 1 - (a - sube) / 9);
+      return <ellipse cx={0} cy={4} rx={160 + 140 * t} ry={18 + 16 * t} fill={color} stroke={TINTA} strokeWidth={7} opacity={Math.min(1, t * 3)} />;
     }
     default: return null;
   }

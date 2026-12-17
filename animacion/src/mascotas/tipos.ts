@@ -3,6 +3,7 @@
 import type {Accion, Traje} from '../short/Muneco';
 import type {Gag} from '../short/gags';
 import type {Luz, TipoMundo} from './cine';
+import type {ClaseInteraccion} from './movimiento';
 import type {ElementoVolcan2} from './volcan2';
 import type {ElementoRayo} from './rayo';
 import type {ElementoHipo} from './hipo';
@@ -29,7 +30,10 @@ export type Personaje = {
   espejo?: boolean;     // mirar a la izquierda (útil para el de la derecha)
   espejos?: {t: Marca; espejo: boolean}[]; // cambios de orientación desde t (p. ej. para huir corriendo)
   color?: string;       // color de fondo cuando habla
-  movimientos?: {t: Marca; x: number; brusco?: boolean}[]; // desplazamientos (brusco = empujón: muelle rápido con rebote)
+  // desplazamientos. Sin «accion»: muelle de siempre (brusco = empujón). Con «accion» (anda · corre · gatea · nada · vuela ·
+  // trepa · resbala · arrastrado · salta · cae): se desplaza con ese ciclo y los pies siguen la distancia (no patinan).
+  // y = altura final sobre el suelo en px · dur = fotogramas · alto = altura del arco de «salta» · gira: false = no se vuelve
+  movimientos?: {t: Marca; x: number; y?: number; brusco?: boolean; accion?: string; dur?: number; alto?: number; gira?: boolean; objeto?: string}[];
   trajes?: {t: Marca; traje: Traje | 'ninguno'}[];          // vestuario desde t (sombrero de general, salacot, gorra…)
 };
 
@@ -37,7 +41,9 @@ export type Personaje = {
 // corte = cambio seco (cuenta como cambio visual fuerte); si no, la cámara viaja con un muelle.
 export type Plano = {t: Marca; zoom: number; quien?: Quien; x?: number; y?: number; corte?: boolean; latigo?: boolean}; // latigo = barrido con desenfoque
 
-export type MarcaAccionEp = {t: Marca; accion: Accion; mira?: [number, number]};
+// acción de una mascota desde t. objeto: lo que lleva en la mano (come → muslo|manzana|pizza|helado|bocata ·
+// carga → caja|roca|saco|cofre|sandia). Lista completa de acciones: src/short/locomocion.ts y references/mascotas.md
+export type MarcaAccionEp = {t: Marca; accion: Accion; mira?: [number, number]; objeto?: string};
 
 type Base = {desde: Marca; hasta?: Marca}; // hasta por defecto: inicio de la frase siguiente a «desde»
 
@@ -62,6 +68,12 @@ export type Elemento = Base & (
   //         mandibula · escondido* · abollado* · hundido · vuela_paraguas · enredado · pegado      (* necesitan casco)
   //   Bit: error404 · antena_chispas      Chispa: erizada · ojos_tapados · antena_chispas
   | {tipo: 'gag'; gag: Gag; quien: Quien; objeto?: string; propio?: boolean}
+  //   ampliación: corazones · bombilla · derretida · mareo · vapor · revolcon · ojos_estrella · sonrojo (cualquiera) ·
+  //   pantallazo_azul · cortocircuito · escaneo · descargando (Bit)
+  // interacción entre dos mascotas (src/mascotas/movimiento.ts): se acercan, actúan y vuelven a su sitio al acabar
+  //   choca (choque de manos) · abrazo · empujon (quien empuja a con) · carga (quien levanta a con) · hombros (con se sube a
+  //   hombros de quien) · pelea (nube de pelea cómica) · esconde (con se esconde detrás de quien) · tira_mano (quien arrastra a con)
+  | {tipo: 'interaccion'; clase: ClaseInteraccion; quien: Quien; con: Quien}
   // efecto de cómic pegado a la cabeza de una mascota (la sigue si se mueve)
   | {tipo: 'efecto'; efecto: 'gota' | 'vena' | 'estrellas' | 'rayos' | 'signo'; quien: Quien; texto?: string; color?: string}
   // imagen de archivo enmarcada (public/...), con crédito y licencia en el pie

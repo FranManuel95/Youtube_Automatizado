@@ -27,10 +27,12 @@ import {MUNDO_INDIANA, PiezaIndiana, TIPOS_INDIANA} from './indiana';
 import type {ElementoIndiana} from './indiana';
 import type {ElementoPueblo} from './pueblo';
 import type {ElementoVolcan2} from './volcan2';
+import {Interaccion, ajustes, estadoMov} from './movimiento';
+import {EfectoInteraccion} from './biblioteca';
 
 // tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
-const MUNDO = new Set(['cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU, ...MUNDO_VALDIVIA, ...MUNDO_SKYLAB, ...MUNDO_INDIANA]);
-const DELANTE = new Set(['efecto', 'camion', 'ametralladora', 'chamusca']); // se pintan delante de las mascotas
+const MUNDO = new Set(['interaccion', 'cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU, ...MUNDO_VALDIVIA, ...MUNDO_SKYLAB, ...MUNDO_INDIANA]);
+const DELANTE = new Set(['efecto', 'camion', 'ametralladora', 'chamusca', 'interaccion']); // se pintan delante de las mascotas
 type Pos = {x: number; cab: number; esc: number};
 
 const COLOR_FONDO: Record<Quien, string> = {chispa: '#FFD23F', topo: '#FF9F43', bit: '#1FD1A5'};
@@ -102,6 +104,7 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}>
     case 'cartel': return <Cartel t={e.texto} x={e.x} y={e.y} f={f} en={en} rot={e.rot} cae={e.cae ? R(e.cae) : undefined} />;
     case 'bocadillo': return <Bocadillo t={e.texto} x={pos(e.quien).x} y={e.y ?? 870} f={f} en={en} color={e.color} />;
     case 'gag': return null; // lo dibuja la propia mascota (Muneco)
+    case 'interaccion': return <EfectoInteraccion clase={e.clase} a={pos(e.quien)} b={pos(e.con)} f={f} en={en} fin={fin} />;
     case 'efecto': { const p = pos(e.quien); return <Efecto tipo={e.efecto} f={f} en={en} x={p.x} cab={p.cab} esc={p.esc} texto={e.texto} color={e.color} />; }
     case 'cuadro': return <Cuadro src={e.src} credito={e.credito} f={f} en={en} x={e.x ?? 540} y={e.y} ancho={e.ancho} alto={e.alto}
       rot={e.rot} marco={e.marco} titulo={e.titulo} />;
@@ -184,19 +187,48 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
     const antes = k > 0 && L[k - 1].quien === q ? 1 : 0, ahora = l.quien === q ? 1 : 0;
     return esc.base + esc.crece * (antes + (ahora - antes) * tEsc);
   };
-  const xDe = (q: Quien) => {
+  // desplazamientos (movimiento.ts): muelle de siempre o locomoción con «accion»; luego, interacciones entre mascotas
+  const sprR = (fr: number, brusco?: boolean) => spring({frame: fr, fps, config: brusco ? {damping: 9, stiffness: 260} : {damping: 16, stiffness: 90}});
+  const movDe = (q: Quien, fr: number) => {
     const p = datos.reparto[q];
-    if (!p) return 540;
-    let x = p.x;
-    for (const m of p.movimientos ?? []) {
-      const t0 = R(m.t);
-      if (f < t0) break;
-      const s = spring({frame: f - t0, fps, config: m.brusco ? {damping: 9, stiffness: 260} : {damping: 16, stiffness: 90}});
-      x = x + (m.x - x) * s;
-    }
-    return x;
+    return p ? estadoMov(p.x, p.movimientos ?? [], R, fr, sprR) : {x: 540, y: 0, extra: {}, loco: undefined, mira: undefined};
   };
-  const pos = (q: Quien): Pos => { const e = escDe(q); return {x: xDe(q), cab: suelo - 380 * e, esc: e}; };
+  const espejoBase = (q: Quien, fr: number) => {
+    const p = datos.reparto[q];
+    return !!(p?.espejos ?? []).reduce((v, m) => (fr >= R(m.t) ? m.espejo : v), p?.espejo);
+  };
+  const ints: Interaccion[] = datos.elementos.flatMap((e) => (e.tipo === 'interaccion'
+    ? [{clase: e.clase, quien: e.quien, con: e.con, en: R(e.desde), fin: e.hasta ? R(e.hasta) : finPorDefecto(e.desde, lineas, durationInFrames)}] : []));
+  const ajusteEn = (fr: number) => (ints.length ? ajustes(ints, fr, (q) => {
+    const m = movDe(q as Quien, fr);
+    return {x: m.x, esc: escDe(q as Quien), mira: m.mira ?? espejoBase(q as Quien, fr)};
+  }) : {});
+  const AJ = ajusteEn(f);
+  const espejoEn = (q: Quien, fr: number, aj = fr === f ? AJ : ajusteEn(fr)) => aj[q]?.espejo ?? movDe(q, fr).mira ?? espejoBase(q, fr);
+  // giro: al darse la vuelta por un desplazamiento o una interacción, el cuerpo se estrecha y se abre (6 fotogramas)
+  const giroDe = (q: Quien) => {
+    if (!ints.length && !(datos.reparto[q]?.movimientos ?? []).some((m) => m.accion)) return 1;
+    const e0 = espejoEn(q, f);
+    for (let k = 1; k <= 6; k++) {
+      if (espejoEn(q, f - k) !== e0) return espejoBase(q, f - k) !== espejoBase(q, f) ? 1 : 0.25 + 0.75 * ((k - 1) / 6) ** 0.7;
+    }
+    return 1;
+  };
+  const xDe = (q: Quien) => AJ[q]?.x ?? movDe(q, f).x;
+  const altoDe = (q: Quien) => movDe(q, f).y + (AJ[q]?.alto ?? 0);
+  const pos = (q: Quien): Pos => { const e = escDe(q); return {x: xDe(q), cab: suelo - altoDe(q) - 380 * e, esc: e}; };
+  // acciones que imponen las interacciones (se insertan como marcas, con vuelta a la declarada al acabar)
+  const marcasInteraccion = (q: Quien) => ints.flatMap((it) => {
+    if (it.quien !== q && it.con !== q) return [];
+    for (let fr = it.en; fr <= it.en + 10; fr++) {
+      const ac = ajusteEn(fr)[q]?.accion;
+      if (ac) {
+        const decl = [...(datos.acciones[q] ?? [])].map((a) => ({...a, f0: R(a.t)})).filter((a) => a.f0 <= it.fin).sort((a, b) => a.f0 - b.f0).pop();
+        return [{f: fr, accion: ac}, {f: it.fin, accion: decl?.accion ?? ('reposo' as const)}];
+      }
+    }
+    return [];
+  });
 
   // cámara: planos (zoom y encuadre) + golpes declarados + golpe suave en cada cambio de turno
   const golpes = (datos.golpes ?? []).map((g) => ({f: R(g.t), fuerza: g.fuerza ?? 1}));
@@ -303,13 +335,14 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
             </AbsoluteFill>
           ))}
           {visibles.filter((x) => x.mundo && !delante(x)).map((x) => pinta(x, x.e.tipo === 'bandada' ? 'lejos' : undefined))}
-          {reparto.map(([q, p]) => {
+          {[...reparto].sort((a, b) => (AJ[a[0]]?.z ?? 0) - (AJ[b[0]]?.z ?? 0)).map(([q, p]) => {
+            if (AJ[q]?.oculto) return null;
             const primera = L.find((x) => x.quien === q);
             const aparece = p.aparece ? R(p.aparece) : (primera ? primera.f0 - 8 : 0);
             if (f < aparece) return null;
             const acciones: MarcaAccion[] = [{f: aparece, accion: 'entra'},
               ...sucesos.filter((s) => s.tipo === 'escupe' && s.f > aparece).map((s) => ({f: s.f, accion: 'entra' as const})),
-              ...(datos.acciones[q] ?? []).map((a) => ({f: R(a.t), accion: a.accion, mira: a.mira}))];
+              ...(datos.acciones[q] ?? []).map((a) => ({f: R(a.t), accion: a.accion, mira: a.mira, objeto: a.objeto})), ...marcasInteraccion(q)];
             const habla = l.quien === q && f <= l.f1 + 6;
             const x = xDe(q), e = escDe(q);
             let tr = '';
@@ -321,9 +354,15 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
               tr = `translate(${x}px, ${cy}px) ${tr} translate(${-x}px, ${-cy}px)`;
             }
             const bote = enCamion ? botesCamion(tm(f)) : 0;
+            const mv = movDe(q, f), aj = AJ[q];
+            const alto = altoDe(q), giro = giroDe(q);
+            const extra = alto || giro !== 1 || aj?.extra || Object.keys(mv.extra).length
+              ? {...mv.extra, alto, sx: giro * (aj?.extra?.sx ?? 1), incl: (mv.extra.incl ?? 0) + (aj?.extra?.incl ?? 0),
+                sq: (mv.extra.sq ?? 0) + (aj?.extra?.sq ?? 0), dx: (mv.extra.dx ?? 0) + (aj?.extra?.dx ?? 0)} : undefined;
             const m = (
               <Muneco key={q} diseno={DISENOS[q]} id={`ep${q}`} acciones={acciones} envolvente={envolventes[q] ?? []} visemas={visemas?.[q]}
-                x={x} y={suelo + (habla ? 20 : 0) + bote} escala={e} espejo={(p.espejos ?? []).reduce((v, m) => (f >= R(m.t) ? m.espejo : v), p.espejo)} traje={trajeDe(q)} gag={gagDe(q)} />
+                x={x} y={suelo + (habla ? 20 : 0) + bote} escala={e} espejo={espejoEn(q, f)} traje={trajeDe(q)} gag={gagDe(q)}
+                loco={aj?.accion ? undefined : mv.loco} extra={extra} />
             );
             return tr ? <AbsoluteFill key={q} style={{transformOrigin: '0 0', transform: tr}}>{m}</AbsoluteFill> : m;
           })}
