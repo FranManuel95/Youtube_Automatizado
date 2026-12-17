@@ -1,5 +1,7 @@
 # Paquete de publicación · Short 13 «¿Y si una bola de fuego cruza el cielo de tu ciudad? Ya pasó»
 
+> **v2 (17-dic-2026, plantilla de retención): `short13_final.mp4`, 44,4 s** (la anterior queda como `short13_v1.mp4`). Gancho en el fotograma 0: una bola de fuego cruza el estudio, Chispa se tapa los ojos y «1.500 HERIDOS · ¿POR UNA LUZ EN EL CIELO?». Línea 2 recortada a «Bip. Ya pasó.» y portal al momento. Bucle abierto: «ESPERA… ¡LOS CRISTALES!». Frases quitadas (sin regenerar voces): «¿Y la gente?» y «¿Y qué les pasó?». Biblioteca: Topo corre a la ventana, Chispa se lo lleva en brazos (`carga`), temblor con la onda, tarjetas «+20 km» y «44 ALUMNOS · ¡NI UN RASGUÑO!». Gags: disparado* (la onda expansiva), pegado* (la ventana), ojos tapados, ojos de estrella, globo. **Duda: «del tamaño de un autobús» (unos 18-20 m de diámetro: un autobús largo se queda corto; quizá «de un edificio de 6 plantas»).** Portada nueva: `output/portadas/portada_13_*.png` (sin subtítulos). **Hay que volver a subirlo: lo que haya en YouTube es la v1.**
+
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
