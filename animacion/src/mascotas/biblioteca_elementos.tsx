@@ -950,7 +950,7 @@ export const PiezaBiblioteca: React.FC<{e: ElementoBiblioteca; f: number; en: nu
     case 'transicion': return <Transicion clase={e.clase} t={t} dur={e.dur ?? 16} color={e.color} x={e.x} y={e.y} />;
     case 'dato': return svg(<Dato valor={e.valor} etiqueta={e.etiqueta} y={e.y ?? 560} t={t} color={e.color} rot={e.rot} />);
     case 'linea_tiempo': return svg(<LineaTiempo hitos={e.hitos.map((h) => ({f: c.R(h.t), anio: h.anio, texto: h.texto}))} y={e.y ?? 560} f={f} en={en} />);
-    case 'mapa_pin': return svg(<MapaPin lugar={e.lugar} sub={e.sub} px={e.px ?? 0.5} py={e.py ?? 0.5} y={e.y ?? 560} t={t} />);
+    case 'mapa_pin': return svg(<MapaPin lugar={e.lugar} sub={e.sub} px={e.px ?? 0.5} py={e.py ?? 0.5} y={e.y ?? 440} t={t} />);
     case 'flecha': return svg(<Flecha x={e.x} y={e.y} ax={e.a_x} ay={e.a_y} t={t} texto={e.texto} color={e.color} />);
     case 'comparativa': return svg(<Comparativa objeto={e.objeto} n={e.n} etiqueta={e.etiqueta} y={e.y ?? 560} t={t} color={e.color} />);
     case 'cronometro': return svg(<Cronometro t={t} segundos={e.segundos} etiqueta={e.etiqueta} x={e.x ?? 540} y={e.y ?? 520} atras={e.cuenta_atras} />);
