@@ -1,3 +1,5 @@
+> **SUBIDO en PRIVADO el 17-dic: `2MOjiR_OYOc`** (versión de prueba, 44,6 s).
+
 > **PRUEBA de mejoras de la competencia (17-dic, solo en este Short):** título con «tú» y MAYÚSCULAS en la palabra
 > clave, pregunta final para comentar (cartel «¿Y TÚ, QUÉ HABRÍAS HECHO? ¡CUÉNTANOS ABAJO!» en vez de «Síguenos»;
 > vídeo 44,6 s), hashtags del nicho y comentario fijado. Comparar con 11-14 (sin cambios) a los 7 días.
