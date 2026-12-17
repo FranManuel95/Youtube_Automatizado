@@ -265,19 +265,57 @@ hay) → causa → regla → dónde quedó aplicada. Las que se repiten se promu
 
 ## Short 07 · Roy Sullivan, 7 rayos (dic-2026)
 
-- **Gancho en frío: el suceso en el fotograma 0.** Dato real del canal: en el primer Short publicado solo el 50 % se
-  quedó (el fotograma 0 era Chispa sobre el fondo amarillo del estudio, sin el suceso). Desde el 07, la frase 1 NO va
-  en el estudio: arranca ya en el decorado del episodio con la imagen más fuerte (rayo sobre Topo, pelo de punta, humo
-  y cifra gigante «7 RAYOS»), cámara en movimiento y destello en los primeros 0,3 s. El estudio y el portal pasan a la
-  frase 2. El primer fotograma tiene que entenderse sin sonido.
+- **Estructura fija: estudio → portal → historia → portal → estudio. El gancho irrumpe EN el estudio; nunca abrir
+  en el lugar de la historia.** (v1 del 07 abría en el bosque de la tormenta, luego pasaba al estudio y volvía a
+  teletransportarse: incoherente, el usuario la rechazó.) Dato real del canal: en el primer Short publicado solo el
+  50 % se quedó (fotograma 0 = Chispa quieta sobre el fondo amarillo). Solución v2: frase 1 en el estudio de color,
+  pero el suceso entra en él desde el fotograma 0 (pieza `nube` de tormenta que irrumpe y le cae el rayo a Topo: pelo
+  de punta, humo, cifra gigante «7 RAYOS», temblor de cámara). Frase 2: Bit «Bip. Ya pasó… Abriendo portal» → portal
+  → historia; cierre por el portal de vuelta al estudio. Sirve para cualquier tema («el hipopótamo entra en el
+  estudio intentando comérselos»). El primer fotograma tiene que entenderse sin sonido.
 - Truco técnico: para que el fotograma 0 ya esté «en marcha», las marcas pueden ser negativas: `aparece: "1-30"`
   (la caída de las mascotas ya terminó), impacto del rayo en `"1-7"` (rayo visible + destello que parpadea) y
   `cifra` desde `"1-10"` (si empieza justo en 0 su golpe de escala la deja cortada o invisible). `poner()` recorta los
   sonidos que empiezan antes del vídeo. Ojo: 0,15 s × 30 = 4,5 → Python redondea a 4 y JS a 5.
-- Piezas nuevas en `animacion/src/mascotas/rayo.tsx`: mundo `bosque` (tormenta con lluvia y relámpagos lejanos),
+- Piezas nuevas en `animacion/src/mascotas/rayo.tsx`: `nube` (tormenta que irrumpe con lluvia y `destellos` en las
+  marcas de los rayos; `capa: "mundo"`), mundo `bosque` (tormenta con lluvia y relámpagos lejanos),
   `rayo` (impactos sobre `quien` o en x/y, destello, `delante`), `rascacielos`, `torre_vigia` (`fuego`), `silueta`
   (corre/pesca), `vineta` (montaje de cómic con impacto en una parte del cuerpo) y `chamusca` (pelo de punta, hollín,
   humo; dale `hasta` antes de un `sale`, porque no sigue a la mascota cuando se va). Traje `guardabosques`.
   Sonido: `trueno`, `chisporroteo`, `fuego`.
 - Montaje de viñetas: filas arriba (y 190-750) y abajo (y 1065-1625) dejan libre la franja de subtítulos.
 - El detector de cortes no siempre cuenta un cambio de zoom suave: en tramos de estudio, cortes cada ≤ 1 s.
+
+## Datos reales de retención (Ask Studio, 17-dic-2026, primeras horas)
+
+| Short | Duración | Se quedaron viendo | % medio visto | Estructura |
+|---|---:|---:|---:|---|
+| 05 v2 volcán | ~45 s | **69,9 %** | **67,9 %** | gags + persecución + cifras gigantes |
+| 07 v2 rayo | 42 s | 63,3 % | 56,1 % | el suceso irrumpe en el estudio en el fotograma 0 |
+| 06 melaza | ~45 s | 51,7 % | 47,7 % | arranque antiguo |
+| 04 emús | 59 s | 50,0 % | 36,7 % | arranque antiguo, casi 1 min |
+
+Conclusiones: (1) el gancho en el estudio desde el fotograma 0 + acción física sube ~15-20 puntos el «se quedaron
+viendo»; (2) a partir de ~50 s el % visto cae en picado: objetivo 40-47 s; (3) publicar con horas de separación,
+no dos a la vez (compiten por la misma audiencia de prueba).
+
+## Plantilla de retención (aplicada a 15, 16 y 17 · dic-2026)
+
+1. **Fotograma 0 lleno**: suceso en marcha en el estudio + pregunta/cifra grande (`cifra` desde `"1-30"`, `sub`
+   ≤ ~20 caracteres: «EL MÁS FUERTE JAMÁS MEDIDO» se sale por los lados). Si algo cae, arranca su caída antes de 0
+   para que en f0 se vea en el aire y no detrás del cartel (caída cuadrática: a los 10/14 ya va por la mitad).
+2. **«Bip. Ya pasó.» y portal**: sello «¡YA PASÓ!» arriba (`y` 250) y portal debajo (`y` 640) para que no se tapen;
+   `absorbe: "2>"`, `escupe` y cambio de mundo en `"3-2"` (la absorción dura 14 fotogramas; con 0,6 s de pausa
+   cabe justo); `cartela` desde `"3+6"`, cuando el portal ya se cerró (`hasta: "3+8"`). Sin zoom a Bit en la frase 2.
+   Ahorro: 3,5-4,5 s por Short. `recortar_frase.py EP 02 --hasta pasó` recorta la voz vieja sin gastar créditos.
+3. **Bucle abierto** `rotulo` (`y` 300, fondo amarillo) entre `"3+66"` y `"4"` (s ~7), sin voz; vigilar que no lo
+   tape un `bocadillo` con la cámara en primer plano.
+4. **Golpes**: el detector de cortes (umbral 0,22) no ve un zoom 1,0→1,3 ni zooms sobre fondos oscuros (noche):
+   ahí usar zoom ≥ 2 a una mascota de color vivo (Chispa) o alternar sujeto. La auditoría ya avisa > 3,0 s.
+5. **Duración**: 15 → 42,7 s, 16 → 43,2 s; el 17 se queda en 38,6 s (no se rellenó con pausas: sería tramo muerto).
+
+## Anti-repetición (dic-2026)
+El usuario detectó que Topo reaccionaba siempre igual (`golpeado` ≈ 6 veces por vídeo, con `estrellas`/`gota`): eso
+huele a plantilla (riesgo de «contenido inauténtico») y aburre. Regla: biblioteca de gags (`src/short/gags.tsx`, 21 gags
+con sonido propio), máx. 2 usos por reacción/efecto/gag y vídeo, ≥ 2 gags `"propio": true` ligados a la historia, nada
+sobreusado en los últimos 5 episodios. `auditar_gags.py` lo comprueba antes del render.

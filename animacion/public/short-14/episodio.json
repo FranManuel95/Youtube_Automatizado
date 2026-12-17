@@ -1325,7 +1325,7 @@
    "cada": 45
   },
   {
-   "tipo": "lluvia",
+   "tipo": "aguacero",
    "desde": "12+14",
    "hasta": "13+40",
    "n": 100,

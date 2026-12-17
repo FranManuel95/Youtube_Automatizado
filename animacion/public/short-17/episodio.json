@@ -1,0 +1,1352 @@
+{
+ "titulo": "¿Y si tu oficina se mueve contigo dentro? Ya pasó",
+ "voz": "short-17/voz.wav",
+ "nombres": false,
+ "reparto": {
+  "topo": {
+   "x": 300,
+   "aparece": "1-30",
+   "movimientos": [
+    {
+     "t": "1+28",
+     "x": 380,
+     "brusco": true
+    },
+    {
+     "t": "1+56",
+     "x": 240,
+     "brusco": true
+    },
+    {
+     "t": "2+20",
+     "x": 330,
+     "brusco": true
+    },
+    {
+     "t": "2>-2",
+     "x": 300,
+     "brusco": true
+    },
+    {
+     "t": "3-2",
+     "x": 300,
+     "brusco": true
+    },
+    {
+     "t": "4+40",
+     "x": 160,
+     "brusco": true
+    },
+    {
+     "t": "6+30",
+     "x": 330,
+     "brusco": true
+    },
+    {
+     "t": "7+10",
+     "x": 560,
+     "brusco": false
+    },
+    {
+     "t": "7+50",
+     "x": 900,
+     "brusco": false
+    },
+    {
+     "t": "8",
+     "x": 260,
+     "brusco": true
+    },
+    {
+     "t": "10+5",
+     "x": 520,
+     "brusco": true
+    },
+    {
+     "t": "10+30",
+     "x": 760,
+     "brusco": true
+    },
+    {
+     "t": "10+52",
+     "x": 880,
+     "brusco": true
+    },
+    {
+     "t": "11",
+     "x": 640,
+     "brusco": true
+    },
+    {
+     "t": "11+40",
+     "x": 720,
+     "brusco": true
+    },
+    {
+     "t": "11+62",
+     "x": 680,
+     "brusco": true
+    },
+    {
+     "t": "12-4",
+     "x": 300,
+     "brusco": true
+    },
+    {
+     "t": "12+92",
+     "x": 1300,
+     "brusco": true
+    },
+    {
+     "t": "6+94",
+     "x": 300,
+     "brusco": true
+    }
+   ]
+  },
+  "chispa": {
+   "x": 560,
+   "aparece": "1-30",
+   "movimientos": [
+    {
+     "t": "1+28",
+     "x": 640,
+     "brusco": true
+    },
+    {
+     "t": "1+56",
+     "x": 500,
+     "brusco": true
+    },
+    {
+     "t": "2+20",
+     "x": 590,
+     "brusco": true
+    },
+    {
+     "t": "2>-2",
+     "x": 560,
+     "brusco": true
+    },
+    {
+     "t": "3-2",
+     "x": 560,
+     "brusco": true
+    },
+    {
+     "t": "4+40",
+     "x": 600,
+     "brusco": true
+    },
+    {
+     "t": "10",
+     "x": 150,
+     "brusco": false
+    },
+    {
+     "t": "11",
+     "x": 180,
+     "brusco": false
+    },
+    {
+     "t": "12-4",
+     "x": 560,
+     "brusco": true
+    },
+    {
+     "t": "12+90",
+     "x": 1350,
+     "brusco": true
+    }
+   ]
+  },
+  "bit": {
+   "x": 840,
+   "aparece": "1-30",
+   "espejo": true,
+   "movimientos": [
+    {
+     "t": "1+28",
+     "x": 920,
+     "brusco": true
+    },
+    {
+     "t": "1+56",
+     "x": 780,
+     "brusco": true
+    },
+    {
+     "t": "2+20",
+     "x": 870,
+     "brusco": true
+    },
+    {
+     "t": "2>-2",
+     "x": 840,
+     "brusco": true
+    },
+    {
+     "t": "3-2",
+     "x": 860,
+     "brusco": true
+    },
+    {
+     "t": "4+40",
+     "x": 900,
+     "brusco": true
+    },
+    {
+     "t": "10",
+     "x": 340,
+     "brusco": false
+    },
+    {
+     "t": "11",
+     "x": 360,
+     "brusco": false
+    },
+    {
+     "t": "12-4",
+     "x": 840,
+     "brusco": true
+    },
+    {
+     "t": "12+88",
+     "x": 1400,
+     "brusco": true
+    }
+   ],
+   "espejos": [
+    {
+     "t": "11",
+     "espejo": false
+    },
+    {
+     "t": "12-4",
+     "espejo": true
+    },
+    {
+     "t": "12+86",
+     "espejo": false
+    }
+   ]
+  }
+ },
+ "golpe_cada_turno": 0.6,
+ "golpes": [
+  {
+   "t": "1-4",
+   "fuerza": 1.5
+  },
+  {
+   "t": "1+28",
+   "fuerza": 1.1
+  },
+  {
+   "t": "1+56",
+   "fuerza": 1.2
+  },
+  {
+   "t": "2+20",
+   "fuerza": 0.8
+  },
+  {
+   "t": "2>",
+   "fuerza": 0.9
+  },
+  {
+   "t": "4+48",
+   "fuerza": 1.5
+  },
+  {
+   "t": "4+70",
+   "fuerza": 0.9
+  },
+  {
+   "t": "5+40",
+   "fuerza": 0.6
+  },
+  {
+   "t": "6+30",
+   "fuerza": 0.7
+  },
+  {
+   "t": "6+66",
+   "fuerza": 0.7
+  },
+  {
+   "t": "8+5",
+   "fuerza": 1.0
+  },
+  {
+   "t": "8+22",
+   "fuerza": 0.8
+  },
+  {
+   "t": "9+10",
+   "fuerza": 0.7
+  },
+  {
+   "t": "10+52",
+   "fuerza": 1.4
+  },
+  {
+   "t": "11+60",
+   "fuerza": 0.9
+  },
+  {
+   "t": "12+70",
+   "fuerza": 1.3
+  },
+  {
+   "t": "12+85",
+   "fuerza": 1.2
+  }
+ ],
+ "noche": [],
+ "cola": 40,
+ "mundos": [
+  {
+   "t": "1-30",
+   "tipo": "estudio"
+  },
+  {
+   "t": "3-2",
+   "tipo": "ciudad",
+   "luz": "dia"
+  },
+  {
+   "t": "12-4",
+   "tipo": "estudio"
+  }
+ ],
+ "planos": [
+  {
+   "t": "1-30",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "1+30",
+   "zoom": 1.7,
+   "corte": true,
+   "quien": "chispa"
+  },
+  {
+   "t": "1+58",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "3-2",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "3+4",
+   "zoom": 1.3,
+   "corte": true,
+   "x": 540,
+   "y": 1250
+  },
+  {
+   "t": "3+25",
+   "zoom": 1.8,
+   "corte": true,
+   "quien": "topo"
+  },
+  {
+   "t": "3+62",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "4",
+   "zoom": 1.7,
+   "corte": true,
+   "x": 900,
+   "y": 700
+  },
+  {
+   "t": "4+38",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "4+72",
+   "zoom": 1.5,
+   "corte": true,
+   "quien": "topo"
+  },
+  {
+   "t": "5",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "5+70",
+   "zoom": 1.7,
+   "corte": true,
+   "quien": "chispa"
+  },
+  {
+   "t": "6",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "6+60",
+   "zoom": 1.15,
+   "corte": true,
+   "x": 540,
+   "y": 1300
+  },
+  {
+   "t": "6+95",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "7",
+   "zoom": 1.8,
+   "corte": true,
+   "quien": "topo"
+  },
+  {
+   "t": "7+48",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "8",
+   "zoom": 1.6,
+   "corte": true,
+   "quien": "bit"
+  },
+  {
+   "t": "8+20",
+   "zoom": 1.25,
+   "corte": true,
+   "x": 540,
+   "y": 900
+  },
+  {
+   "t": "8+70",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "9",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "9+55",
+   "zoom": 1.6,
+   "corte": true,
+   "quien": "bit"
+  },
+  {
+   "t": "10",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "10+30",
+   "zoom": 1.5,
+   "corte": true,
+   "quien": "topo"
+  },
+  {
+   "t": "10+52",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "11",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "11+38",
+   "zoom": 1.6,
+   "corte": true,
+   "quien": "topo"
+  },
+  {
+   "t": "12-4",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "12+40",
+   "zoom": 1.8,
+   "corte": true,
+   "quien": "topo"
+  },
+  {
+   "t": "12+68",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "12+100",
+   "zoom": 1.0,
+   "corte": true,
+   "x": 540,
+   "y": 900
+  }
+ ],
+ "bandas": [],
+ "sonido": {
+  "bips": [
+   "2"
+  ],
+  "musica_vol": 0.6,
+  "archivos": [],
+  "musica": {
+   "estilo": "comedia",
+   "secciones": [
+    {
+     "t": "1-30",
+     "estilo": "tension",
+     "nivel": 0.6
+    },
+    {
+     "t": "2",
+     "estilo": "comedia",
+     "nivel": 0.5
+    },
+    {
+     "t": "3-2",
+     "estilo": "aventura",
+     "nivel": 0.5
+    },
+    {
+     "t": "4+40",
+     "estilo": "epica",
+     "nivel": 0.7
+    },
+    {
+     "t": "5",
+     "estilo": "misterio",
+     "nivel": 0.5
+    },
+    {
+     "t": "7",
+     "estilo": "comedia",
+     "nivel": 0.5
+    },
+    {
+     "t": "8+20",
+     "estilo": "aventura",
+     "nivel": 0.55
+    },
+    {
+     "t": "10",
+     "estilo": "tension",
+     "nivel": 0.6
+    },
+    {
+     "t": "11",
+     "estilo": "comedia",
+     "nivel": 0.45
+    },
+    {
+     "t": "12-4",
+     "estilo": "misterio",
+     "nivel": 0.45
+    },
+    {
+     "t": "12+70",
+     "estilo": "epica",
+     "nivel": 0.8
+    }
+   ]
+  }
+ },
+ "acciones": {
+  "chispa": [
+   {
+    "t": "1-30",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "1+30",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "2",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "2+10",
+    "accion": "salta"
+   },
+   {
+    "t": "3",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "3+60",
+    "accion": "rie"
+   },
+   {
+    "t": "4",
+    "accion": "reposo",
+    "mira": [
+     1,
+     -0.4
+    ]
+   },
+   {
+    "t": "4+48",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "5",
+    "accion": "senala",
+    "mira": [
+     0,
+     -1
+    ]
+   },
+   {
+    "t": "5+70",
+    "accion": "reposo"
+   },
+   {
+    "t": "6",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "7",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "8+20",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "9",
+    "accion": "piensa"
+   },
+   {
+    "t": "10",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "10+52",
+    "accion": "rie"
+   },
+   {
+    "t": "11",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "11+20",
+    "accion": "saluda"
+   },
+   {
+    "t": "12-4",
+    "accion": "presenta"
+   },
+   {
+    "t": "12+40",
+    "accion": "senala",
+    "mira": [
+     1,
+     -0.3
+    ]
+   },
+   {
+    "t": "12+70",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "12+90",
+    "accion": "corre"
+   }
+  ],
+  "topo": [
+   {
+    "t": "1-30",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "1+28",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "2",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "2>-2",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "3",
+    "accion": "rie"
+   },
+   {
+    "t": "3+60",
+    "accion": "orgulloso"
+   },
+   {
+    "t": "4",
+    "accion": "reposo",
+    "mira": [
+     1,
+     -0.5
+    ]
+   },
+   {
+    "t": "4+80",
+    "accion": "triste"
+   },
+   {
+    "t": "5",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "7",
+    "accion": "orgulloso"
+   },
+   {
+    "t": "7+10",
+    "accion": "saluda"
+   },
+   {
+    "t": "8",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "8+40",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "9",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "10",
+    "accion": "piensa"
+   },
+   {
+    "t": "10+5",
+    "accion": "corre"
+   },
+   {
+    "t": "11",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "11+35",
+    "accion": "corre"
+   },
+   {
+    "t": "11+60",
+    "accion": "triste"
+   },
+   {
+    "t": "12-4",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "12+40",
+    "accion": "reposo",
+    "mira": [
+     1,
+     -0.2
+    ]
+   },
+   {
+    "t": "12+60",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "12+92",
+    "accion": "corre"
+   }
+  ],
+  "bit": [
+   {
+    "t": "1-30",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "1+40",
+    "accion": "piensa"
+   },
+   {
+    "t": "2",
+    "accion": "presenta"
+   },
+   {
+    "t": "2>-2",
+    "accion": "senala",
+    "mira": [
+     -1,
+     -0.3
+    ]
+   },
+   {
+    "t": "3",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "4",
+    "accion": "presenta"
+   },
+   {
+    "t": "4+40",
+    "accion": "levanta"
+   },
+   {
+    "t": "5",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "6",
+    "accion": "presenta"
+   },
+   {
+    "t": "7",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "8",
+    "accion": "presenta"
+   },
+   {
+    "t": "8+40",
+    "accion": "senala",
+    "mira": [
+     -1,
+     -0.4
+    ]
+   },
+   {
+    "t": "9",
+    "accion": "presenta"
+   },
+   {
+    "t": "10",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "11",
+    "accion": "presenta"
+   },
+   {
+    "t": "11+25",
+    "accion": "saluda"
+   },
+   {
+    "t": "12-4",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "12+70",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "12+88",
+    "accion": "corre"
+   }
+  ]
+ },
+ "elementos": [
+  {
+   "tipo": "oficina",
+   "desde": "1-30",
+   "hasta": "3-2",
+   "pasos": [
+    {
+     "t": "1-30",
+     "x": -120,
+     "rot": -6
+    },
+    {
+     "t": "1+28",
+     "x": 90,
+     "rot": 5
+    },
+    {
+     "t": "1+56",
+     "x": -80,
+     "rot": -9
+    },
+    {
+     "t": "2+20",
+     "x": 30,
+     "rot": 4
+    },
+    {
+     "t": "2>-2",
+     "x": -40,
+     "rot": -3
+    }
+   ]
+  },
+  {
+   "tipo": "cifra",
+   "desde": "1-30",
+   "hasta": "1+40",
+   "texto": "11.000 t",
+   "sub": "¿CON GENTE DENTRO?",
+   "y": 300,
+   "size": 200
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "1+42",
+   "hasta": "1+60",
+   "texto": "¡CRRRK!",
+   "x": 540,
+   "y": 520,
+   "size": 150,
+   "color": "#FFE75A",
+   "rot": -8
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "1+56",
+   "hasta": "1+80",
+   "texto": "¡RIIING!",
+   "x": 300,
+   "y": 760,
+   "size": 90,
+   "color": "#FFFFFF",
+   "rot": 6
+  },
+  {
+   "tipo": "sello",
+   "desde": "2",
+   "hasta": "3-2",
+   "texto": "¡YA PASÓ!",
+   "y": 250
+  },
+  {
+   "tipo": "portal",
+   "desde": "2+2",
+   "hasta": "3+8",
+   "x": 540,
+   "y": 640,
+   "r": 220,
+   "absorbe": "2>",
+   "escupe": "3-2"
+  },
+  {
+   "tipo": "cartela",
+   "desde": "3+6",
+   "hasta": "3+64",
+   "texto": "INDIANÁPOLIS · EE. UU.",
+   "sub": "1930",
+   "y": 250
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "3+66",
+   "hasta": "4",
+   "texto": "ESPERA… CON 600 PERSONAS DENTRO",
+   "y": 300,
+   "size": 72,
+   "fondo": "#FFE75A"
+  },
+  {
+   "tipo": "caja",
+   "desde": "3",
+   "hasta": "5",
+   "x": 470,
+   "aplasta": "4+48"
+  },
+  {
+   "tipo": "bocadillo",
+   "desde": "3+64",
+   "hasta": "4",
+   "texto": "¡MI OFICINA!",
+   "quien": "topo"
+  },
+  {
+   "tipo": "bell",
+   "desde": "3+60",
+   "hasta": "5",
+   "x": 900,
+   "esc": 1.3,
+   "rodillos": true,
+   "lento": false,
+   "pasos": [
+    {
+     "t": "4+36",
+     "x": 540
+    }
+   ]
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "4+48",
+   "hasta": "4+70",
+   "texto": "¡CRUNCH!",
+   "x": 380,
+   "y": 1150,
+   "size": 120,
+   "color": "#FFE75A",
+   "rot": -6
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "4",
+   "hasta": "4+38",
+   "texto": "8 PISOS",
+   "y": 300,
+   "size": 120
+  },
+  {
+   "tipo": "cifra",
+   "desde": "4+38",
+   "hasta": "5",
+   "texto": "11.000",
+   "sub": "TONELADAS",
+   "y": 330,
+   "size": 230
+  },
+  {
+   "tipo": "plano_calle",
+   "desde": "5",
+   "hasta": "6",
+   "y": 620,
+   "dur": 105
+  },
+  {
+   "tipo": "rodillos",
+   "desde": "6",
+   "hasta": "6+95",
+   "y": 600
+  },
+  {
+   "tipo": "mes",
+   "desde": "6+95",
+   "hasta": "7",
+   "titulo": "UN MES",
+   "dias": 30,
+   "tachar": [
+    1,
+    30
+   ],
+   "tacha_desde": "6+98",
+   "y": 520
+  },
+  {
+   "tipo": "bocadillo",
+   "desde": "7+10",
+   "hasta": "8",
+   "texto": "¡A CASA!",
+   "quien": "topo"
+  },
+  {
+   "tipo": "sello",
+   "desde": "8",
+   "hasta": "8+20",
+   "texto": "¡ERROR!",
+   "y": 420,
+   "rot": -8
+  },
+  {
+   "tipo": "bell",
+   "desde": "8",
+   "hasta": "9",
+   "x": 560,
+   "esc": 1.3,
+   "seccion": "8+18",
+   "pasos": [
+    {
+     "t": "8+18",
+     "x": 600
+    }
+   ]
+  },
+  {
+   "tipo": "contador",
+   "desde": "8+22",
+   "hasta": "9",
+   "hasta_valor": 600,
+   "etiqueta": "PERSONAS TRABAJANDO DENTRO",
+   "y": 300,
+   "dur": 45
+  },
+  {
+   "tipo": "centralita",
+   "desde": "9",
+   "hasta": "10",
+   "y": 600
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "9+15",
+   "hasta": "9+40",
+   "texto": "¡RIIING!",
+   "x": 780,
+   "y": 300,
+   "size": 100,
+   "color": "#FFE75A",
+   "rot": 8
+  },
+  {
+   "tipo": "bell",
+   "desde": "10",
+   "hasta": "11",
+   "x": 640,
+   "esc": 1.3,
+   "rodillos": true,
+   "lento": false,
+   "pasos": [
+    {
+     "t": "10+5",
+     "x": 900
+    }
+   ]
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "10+52",
+   "hasta": "11",
+   "texto": "¡PLAF!",
+   "x": 760,
+   "y": 1050,
+   "size": 130,
+   "color": "#FFE75A",
+   "rot": 8
+  },
+  {
+   "tipo": "bell",
+   "desde": "11",
+   "hasta": "12-4",
+   "x": 860,
+   "esc": 1.3,
+   "rodillos": true,
+   "pasos": [
+    {
+     "t": "11+10",
+     "x": 1000
+    }
+   ]
+  },
+  {
+   "tipo": "pasarela",
+   "desde": "11",
+   "hasta": "12-4",
+   "x": 700,
+   "y": 1395,
+   "ancho": 300,
+   "pasos": [
+    {
+     "t": "11+10",
+     "x": 840
+    }
+   ]
+  },
+  {
+   "tipo": "efecto",
+   "desde": "11+62",
+   "hasta": "12-4",
+   "efecto": "gota",
+   "quien": "topo"
+  },
+  {
+   "tipo": "portal",
+   "desde": "11+40",
+   "hasta": "12+30",
+   "x": 540,
+   "y": 640,
+   "r": 220,
+   "absorbe": "11>-4",
+   "escupe": "12-4"
+  },
+  {
+   "tipo": "oficina",
+   "desde": "12-4",
+   "cambia": "12+50",
+   "pasos": [
+    {
+     "t": "12+70",
+     "x": -130,
+     "rot": -7
+    },
+    {
+     "t": "12+88",
+     "x": 110,
+     "rot": 6
+    },
+    {
+     "t": "12+106",
+     "x": -90,
+     "rot": -8
+    }
+   ]
+  },
+  {
+   "tipo": "efecto",
+   "desde": "12+56",
+   "hasta": "12+70",
+   "efecto": "signo",
+   "quien": "topo",
+   "texto": "?"
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "12+70",
+   "hasta": "12+92",
+   "texto": "¡CRRRK!",
+   "x": 540,
+   "y": 520,
+   "size": 150,
+   "color": "#FFE75A",
+   "rot": -8
+  },
+  {
+   "tipo": "sello",
+   "desde": "12+85",
+   "hasta": "12>+8",
+   "texto": "¡CORRE!",
+   "y": 560,
+   "size": 150
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "12>+8",
+   "texto": "¿La próxima? Síguenos",
+   "y": 700,
+   "size": 84,
+   "fondo": "#1B1530",
+   "color": "#FFE75A"
+  },
+  {
+   "tipo": "gag",
+   "gag": "flan",
+   "quien": "topo",
+   "desde": "1-30",
+   "hasta": "1+26"
+  },
+  {
+   "tipo": "gag",
+   "gag": "sin_casco",
+   "quien": "topo",
+   "desde": "1+56",
+   "hasta": "2+24"
+  },
+  {
+   "tipo": "gag",
+   "gag": "tortita",
+   "quien": "topo",
+   "desde": "4+48",
+   "hasta": "4+82"
+  },
+  {
+   "tipo": "gag",
+   "gag": "antena_chispas",
+   "quien": "chispa",
+   "desde": "5+70",
+   "hasta": "5+105"
+  },
+  {
+   "tipo": "gag",
+   "gag": "pegado",
+   "quien": "topo",
+   "desde": "6+32",
+   "hasta": "6+92",
+   "propio": true
+  },
+  {
+   "tipo": "gag",
+   "gag": "error404",
+   "quien": "bit",
+   "desde": "8",
+   "hasta": "8+32"
+  },
+  {
+   "tipo": "gag",
+   "gag": "enredado",
+   "quien": "topo",
+   "desde": "9+10",
+   "hasta": "9+85",
+   "propio": true
+  },
+  {
+   "tipo": "gag",
+   "gag": "alma",
+   "quien": "topo",
+   "desde": "10+52",
+   "hasta": "11+36"
+  }
+ ]
+}

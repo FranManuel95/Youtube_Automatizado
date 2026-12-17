@@ -20,8 +20,29 @@ Lo que vive en git viaja solo (código, guiones, `ESTADO.md`, lecciones). Lo que
 ## Listón de calidad (no bajar de aquí)
 - Referencias: **Short 04** (emús), **Short 05 v2** (volcán) y **Short 07** (rayo). Lecciones en
   `.claude/skills/short-animado-pro/references/lecciones.md`.
-- **Apertura en frío**: el suceso en el fotograma 0, entendible sin sonido; estudio y portal en la frase 2.
+- **Estructura fija** (como los Shorts 01-04): empieza en el **estudio de fondo de color** → portal → la historia →
+  portal de vuelta al estudio. Nunca empezar en el lugar de la historia (es incongruente).
+- **Gancho**: el suceso **irrumpe en el estudio** desde el fotograma 0 (un rayo cae en el estudio sobre Topo, un
+  hipopótamo entra intentando comérselos…), entendible sin sonido, con cifra grande.
 - Las tres mascotas desde la frase 1; nada de mascotas en fila mirando (> 3 s); gags físicos sobre Topo;
   persecución/carrera; primeros planos; cifras grandes con golpe; cierre en bucle con «¡CORRE!».
-- Auditoría: ≤ 60 s, −14 ± 1,5 LUFS, pico ≤ −1 dBTP, ningún hueco sin cambio fuerte > 3,5 s.
+- **Portada** (`output/portadas/portada_NN_tema.png`, fotograma del propio vídeo): el objeto del suceso (volcán, ola,
+  nube de rayos, emús, edificio) + la cifra grande + las mascotas reaccionando; nunca el estudio vacío, el portal
+  ni un primer plano sin contexto. Referencias aprobadas: 05 volcán, 06 melaza, 07 rayo.
+- **Plantilla de retención (dic-2026, obligatoria):**
+  1. **Fotograma 0 lleno**: el suceso ya está ocurriendo en el estudio (marcas negativas `"1-30"`) y la pregunta o
+     cifra grande ya está en pantalla (`cifra` «7 RAYOS · ¿A LA MISMA PERSONA?»). Nada de fondo vacío ni mascotas entrando.
+  2. **Sin tramo muerto**: Bit solo dice «Bip. Ya pasó.» y el portal se los traga al acabar (`absorbe: "2>"`);
+     lugar y año en `cartela` al llegar. Para aprovechar una voz ya generada: `animacion/herramientas/recortar_frase.py`.
+  3. **Bucle abierto** hacia el s 7-9: `rotulo` sin voz que adelanta lo más loco («ESPERA… LLEGÓ HASTA JAPÓN»).
+  4. **Un golpe cada 6-8 s** (cifra gigante, gag sobre Topo o cambio de plano); nunca dos explicaciones de Bit
+     seguidas en plano fijo.
+  5. **40-45 s**, cierre en bucle con «¡CORRE!» y «¿La próxima? Síguenos».
+- **Anti-repetición (dic-2026, obligatoria):** reacciones de la **biblioteca de gags** (`{"tipo": "gag", …}`, tabla en
+  `references/mascotas.md`, muestra en `output/gags_muestra.png`) en vez de `golpeado` + `estrellas` siempre. Por vídeo:
+  ninguna reacción/efecto/gag > 2 veces, **≥ 2 gags exclusivos de la historia** (`"propio": true`) y nada sobreusado
+  (≥ 3 de los 5 episodios anteriores). Chispa y Bit con reacciones propias (`erizada`, `ojos_tapados`, `error404`,
+  `antena_chispas`). Lo vigila `scripts/auditar_gags.py` (lo lanza `render_mascotas.sh`).
+- Auditoría: ≤ 60 s, −14 ± 1,5 LUFS, pico ≤ −1 dBTP, ningún hueco sin cambio fuerte > 3,0 s.
+- **No subir nada a YouTube sin permiso explícito del usuario para ese vídeo concreto.**
 - Datos verificados con fuente primaria (skill `fact-check-datos`); revisión humana registrada antes de publicar.

@@ -7,7 +7,7 @@
 //   aula        · viñeta de un aula: pizarra, ventana que revienta (rompe) y alumnos que se meten bajo las mesas (agacha)
 //   casas       · caserío de piedra con tejas alrededor de la iglesia (mundo)
 //   nivel       · medidor del embalse: el agua baja (o sube) de «de» a «a» por ciento
-//   lluvia      · nubarrones que entran y lluvia en diagonal
+//   aguacero    · nubarrones que entran y lluvia en diagonal
 //   grifo       · grifo enorme que gotea; cierra = la llave gira y deja de gotear
 // Todo vectorial y determinista.
 import React from 'react';
@@ -30,10 +30,10 @@ export type ElementoEscena =
   | {tipo: 'aula'; y?: number; agacha: Marca; rompe?: Marca; pizarra?: string}
   | {tipo: 'casas'; x: number; y?: number; esc?: number; n?: number; ancho?: number}
   | {tipo: 'nivel'; x?: number; y?: number; de: number; a: number; dur?: number; texto?: string; etiqueta?: string}
-  | {tipo: 'lluvia'; n?: number; oscuro?: number}
+  | {tipo: 'aguacero'; n?: number; oscuro?: number}
   | {tipo: 'grifo'; x?: number; y?: number; esc?: number; cierra?: Marca};
 
-export const TIPOS_ESCENA = new Set(['destello', 'estela_humo', 'onda', 'fachada', 'comparacion', 'aula', 'casas', 'nivel', 'lluvia', 'grifo']);
+export const TIPOS_ESCENA = new Set(['destello', 'estela_humo', 'onda', 'fachada', 'comparacion', 'aula', 'casas', 'nivel', 'aguacero', 'grifo']);
 export const MUNDO_ESCENA = new Set(['estela_humo', 'fachada', 'casas']);
 
 export type CtxEscena = {R: (m: string) => number; suelo: number};
@@ -287,7 +287,7 @@ export const PiezaEscena: React.FC<{e: ElementoEscena; f: number; en: number; fi
         </svg>
       );
     }
-    case 'lluvia': {
+    case 'aguacero': {
       const n = e.n ?? 90, oscuro = e.oscuro ?? 0.25;
       const o = interpolate(t, [0, 15], [0, 1], cl) * interpolate(f, [fin - 12, fin], [1, 0], cl);
       return (

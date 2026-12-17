@@ -76,11 +76,14 @@ $PY_VOZ animacion/herramientas/voces_elevenlabs.py short-04          # estimaci�
 $PY_VOZ animacion/herramientas/voces_elevenlabs.py short-04 --si     # tras el OK del usuario
 # 4) diálogo: une frases, quita silencios, tiempos por palabra (Whisper) y boca de cada mascota
 $PY_VOZ animacion/herramientas/armar_dialogo.py short-04 --tempo 1.07
+#    (¿sobra el final de una frase ya generada? recortarla gratis antes: recortar_frase.py short-04 02 --hasta pasó)
 # 5) escena: rellenar animacion/public/short-04/episodio.json (elementos, acciones, golpes, planos de cámara;
 #    «modo cine» para viajes: mundos/portal/emús/camión/bandas/cámara lenta/trajes → mascotas.md § Modo cine;
 #    música: sintetizada gratis por secciones (sonido.musica) → mascotas.md § Música; solo sonido: remezclar_mascotas.sh;
 #    gags: empuja/golpeado/rie/bosteza/orgulloso/enfada/triste + efectos; cuadros de archivo de Wikimedia con licencia
 #    comprobada; escenarios de fondo; opcional: efectos y música de ElevenLabs en sonido.archivos/musica_archivo)
+#    biblioteca (andar/saltar/nadar…, poses, interacciones, fx, props y vehículos montables, decorados genéricos,
+#    transiciones, infografías, paneo/dolly) → mascotas.md § Biblioteca; hojas output/biblioteca_{personajes,elementos}.png
 cd animacion && npx tsc --noEmit
 # 6) revisión rápida con fotogramas sueltos (mirar la imagen antes de seguir)
 node herramientas/hoja_contactos.mjs Mascotas "60,300,600,900,1200,1500" ../hoja.jpg 0.33 6 '{"episodio":"short-04"}'

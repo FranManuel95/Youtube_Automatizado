@@ -23,6 +23,8 @@ import envPrueba from '../public/prueba-topo/envolvente.json';
 import {KitDemo} from './demo/KitDemo';
 import {Casting} from './demo/Casting';
 import {EpisodioMascotas, metadatosMascotas} from './mascotas/EpisodioMascotas';
+import {GagsMuestra} from './mascotas/GagsMuestra';
+import {CAT_COLS, CAT_W, Catalogo, CatalogoElementos, CatalogoPersonajes, ELE_COLS, ELE_W, ITEMS_PERSONAJES, altoHoja, altoHojaElementos, durCatalogo} from './mascotas/Catalogo';
 import {AvatarCanal, BannerCanal, MARCA_DEFECTO} from './canal/Marca';
 import {PresentadorPoses, RigPoses} from './short/PresentadorPoses';
 import rigProfesor from '../public/personajes/profesor/rig_poses.json';
@@ -101,6 +103,10 @@ export const Root: React.FC = () => (
     {/* plantilla de episodios con mascotas: --props='{"episodio":"short-04"}' (lee public/<episodio>/episodio.json) */}
     <Composition id="Mascotas" component={EpisodioMascotas} calculateMetadata={metadatosMascotas}
       defaultProps={{episodio: 'short-03'}} durationInFrames={300} fps={30} width={1080} height={1920} />
+    <Composition id="GagsMuestra" component={GagsMuestra} durationInFrames={150} fps={30} width={3024} height={1800} />
+    <Composition id="Catalogo" component={Catalogo} durationInFrames={durCatalogo()} fps={30} width={1080} height={1920} />
+    <Composition id="CatalogoPersonajes" component={CatalogoPersonajes} durationInFrames={120} fps={30} width={CAT_COLS * CAT_W} height={altoHoja(ITEMS_PERSONAJES.length)} />
+    <Composition id="CatalogoElementos" component={CatalogoElementos} durationInFrames={120} fps={30} width={ELE_COLS * ELE_W} height={altoHojaElementos()} />
     <Composition id="KitDemo" component={KitDemo} durationInFrames={360} fps={30} width={1080} height={1920} />
     <Composition id="PruebaPoses" component={PruebaPoses} durationInFrames={210} fps={30} width={1080} height={1920} />
     {/* imagen del canal: node herramientas/marca_canal.mjs */}

@@ -14,7 +14,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+# Subir vídeos + leer (solo lectura) la lista de vídeos y las estadísticas del canal.
+SCOPES = [
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/yt-analytics.readonly",
+]
 CATEGORIA_EDUCACION = "27"
 MAX_TITULO = 100
 MAX_ETIQUETAS_CHARS = 450  # YouTube admite 500; margen por comillas/comas

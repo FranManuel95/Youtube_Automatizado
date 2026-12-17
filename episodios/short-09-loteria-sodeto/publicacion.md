@@ -1,5 +1,7 @@
 # Paquete de publicación · Short 09 «¿Y si a todos tus vecinos les toca la lotería menos a ti? Ya pasó»
 
+> **v2 (17-dic-2026, plantilla de retención): `short09_final.mp4`, 44,4 s** (la anterior queda como `short09_v1.mp4`). Gancho en el fotograma 0: fiesta en el estudio con el bombo girando, lluvia de décimos y «720 M€ · ¿A TODOS MENOS A TI?»; a Chispa se le sale el alma. Línea 2 recortada a «Bip. Ya pasó.» y portal al momento. Bucle abierto: «ESPERA… MENOS UNA CASA». Frases quitadas (sin regenerar voces): «¿Y cuánto les tocó?», «¿Y ahora qué hace cada Navidad?» y el epílogo «Desde entonces, se la llevan a casa…». Piezas nuevas: `bombo`, `billetes`, `cava`, `vuela` (bola del 5 gigante). Gags: tortita* (la bola), disparado* (el corcho del cava), alma, globo, antena con chispas. **Sigue pendiente que confirmes 58268 / 400.000 € en loteriasyapuestas.es.** Portada nueva: `output/portadas/portada_09_*.png` (sin subtítulos). **Hay que volver a subirlo: lo que haya en YouTube es la v1.**
+
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 

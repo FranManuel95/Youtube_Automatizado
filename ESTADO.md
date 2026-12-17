@@ -1,64 +1,71 @@
-# ESTADO — léeme primero (actualizar al final de cada sesión, máx. ~40 líneas)
+# ESTADO — léeme primero (actualizar al final de cada sesión)
 
-Última actualización: 2026-12-17
+Última actualización: 2026-12-17 (tarde) · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (todo fusionado aquí).
 
 ## Qué es esto en una frase
-Canal de YouTube faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»** con tres mascotas (Chispa, Topo, Bit),
-hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados gratis. El usuario revisa y sube.
+Canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»** («Bip, Ya Pasó», `UCL5598Kg1yVfNBPoufQJrPQ`) con
+Chispa, Topo y Bit, hechos por código (Remotion) con voces ElevenLabs y sonido sintetizado. El usuario revisa y decide;
+**nada se sube a YouTube sin su permiso explícito para ESE vídeo**.
 
-## Hecho
-- **Canal creado** (dic-2026): «Bip, Ya Pasó» · https://www.youtube.com/channel/UCL5598Kg1yVfNBPoufQJrPQ
-  (identificador recomendado `@BipYaPaso`, sin tilde). Branding en `output/canal/` (no en git; regenerar con
-  `node animacion/herramientas/marca_canal.mjs`). No creado para niños; subidas en Privado por defecto.
-- **Short 07 (Roy Sullivan, 7 rayos) producido y subido en PRIVADO** (`qSNkVb_S1lo`); estrena la «apertura en frío» (el suceso en el fotograma 0). Pendiente de tu revisión: `episodios/short-07-rayo/publicacion.md`.
-- Shorts 01-06 producidos. **04, 05 v2 y 06 PÚBLICOS** (04 `yCTIZS-sh9Q`, 05 v2 `KMjz4Pb4HjM`, 06 `zNkkTwdpuIs`); 07 `qSNkVb_S1lo` en privado;
-  paquetes en `episodios/short-0X-*/publicacion.md`); pendientes de tu revisión antes de hacerlos públicos. Referencias: **Short 03** (diálogo de mascotas) y **Short 04** (modo cine: viajes,
-  decorados, persecuciones) → `episodios/short-0X-*/` y `animacion/public/short-0X/episodio.json`.
-- Subida: `yt-auto publish upload VIDEO --episodio short-0X-…` (siempre privado, contenido sintético marcado). En la nube:
-  `uploader.autorizar_sin_navegador` (enlace → dirección localhost de vuelta); `client_secret.json`/`token.json` fuera de git.
-- Motor de mascotas, modo cine (piezas: `milpa`, `volcan`, `torre`, `jinete`, `edificio`, `northend`, `tanque`, `ola`, `elevado`, `termometro`, `bomba`), música sintetizada (`musica_sintetica.py`), auditor, versión inglés, retención.
-- Investigación de nichos gratis: `yt-auto competitive radar` (virales de canales pequeños + canales nuevos) y
-  `yt-auto competitive canal` (radiografía de un canal). Hallazgo dic-2026: lo que más rinde es lo **cercano al
-  espectador** (su casa, su cuerpo, su día a día), en **series/plantillas** de 35-55 s y con mucho volumen
-  (referentes: MapaVerso, Por Dentro De Todo).
+## TRASPASO A OTRA SESIÓN (17-dic, tarde) — leer entero
+1. **Medios en git (excepción a la regla 2, pedida por el usuario):** vídeos finales en la raíz (`short02_stfrancis_v2_3d`,
+   `short03_diez_dias_v3`, `short03_ten_days_en`, `short04_guerra_emus`, `short05_paricutin_v2`, `short06_melaza`,
+   `short07_rayo_v2`, `short08…17_final.mp4`), TODAS las voces (`animacion/public/<ep>/voz.wav` + `frases/*.mp3`,
+   incluida la del 07), sonidos, archivo y `output/` útil (portadas, branding del canal, hojas de la biblioteca, demo,
+   radar, `_compliance/human_review.jsonl`). Se añadieron con `git add -f` (siguen en `.gitignore`): para versionar
+   uno nuevo, `git add -f RUTA`. Las versiones viejas (`*_v1/_v2`) NO se subieron. Secretos jamás (`token.json`,
+   `client_secret.json`, `output/_oauth_estado.json`).
+2. **Rehechos con plantilla de retención + biblioteca (no subidos):** 08 hipopótamos 44,6 s · 09 lotería 44,4 s ·
+   10 Kalachi 42,8 s · 11 apagón 42,5 s (08 y 09 sin locomoción nueva; 10 y 11 sí). **12 Filomena, 13 Cheliábinsk y
+   14 Sau: EN CURSO** en la rama `claude/rehacer-08-14` (lo estaba haciendo un agente de la sesión anterior). Al
+   empezar: `git fetch origin claude/rehacer-08-14` y mira su log; si están los commits «Short 12/13/14 v2», fusiónala
+   (`git merge origin/claude/rehacer-08-14`) — ojo: los mp4 nuevos NO van en esa rama (solo los JSON): re-renderiza
+   con `bash animacion/herramientas/render_mascotas.sh short-1X short1X_final.mp4` y `git add -f`. Si faltan,
+   hazlos tú siguiendo el punto 5. Los `short12/13/14_final.mp4` que hay ahora en git son las versiones VIEJAS (50-54 s).
+3. **Subidas programadas en la SESIÓN ANTERIOR** (18-dic, privado, con permiso del usuario «Subir 15 16 y 17»):
+   15 a las 13:00, 16 a las 18:00, 17 a las 21:30 (hora de España). Disparan en aquella sesión, no en esta.
+   **No subas 15-17 desde aquí** sin confirmar con el usuario que esas no se ejecutaron (evitar duplicados; IDs de
+   tarea `trig_016YA4aQAVGobQGnhFwL4zhH`, `trig_017nyHPb8wNo4dRGp5yrmXjj`, `trig_011FUuMy3y81ZncfRjfv2262`).
+   El 17-dic la API devolvía `uploadLimitExceeded` (límite diario, por las muchas subidas del 16): máx. ~3/día espaciadas.
+4. **OAuth YouTube en la nueva sesión:** el usuario sube `client_secret.json` a la raíz; luego `yt-auto publish
+   autorizar` → enlace → elegir el canal de marca **«Bip, Ya Pasó»** (NO el personal) → pegar la URL localhost de vuelta
+   con `--respuesta`. El comando imprime el canal autorizado: compruébalo. Host `youtubeanalytics.googleapis.com` en la red.
+5. **Plantilla obligatoria de cada Short** (detalle en `CONTINUAR_EN_OTRA_CUENTA.md` «Listón» y
+   `.claude/skills/short-animado-pro/references/lecciones.md`): f0 lleno en el ESTUDIO con el suceso + tarjeta de
+   cifra/pregunta · frase 2 = «Bip. Ya pasó.» (`herramientas/recortar_frase.py`, sin créditos) y portal inmediato ·
+   tarjeta «ESPERA…» a los 7-9 s · golpe cada 6-8 s, hueco sin cambio fuerte ≤ 3 s · 40-45 s · vuelta al estudio
+   (regla 10) · ≥ 2 gags propios (`"propio": true`), máx. 2 por reacción (`scripts/auditar_gags.py`, lo lanza el render).
 
-- **Short 08 (hipopótamos de Colombia) aprobado por ti y subido en PRIVADO: `L2Kq_usCPh0`** (estructura de los
-  primeros + mordisco nuevo). Borra en Studio la versión vieja `OKF-PNU3J38`. **No se sube nada sin tu permiso.**
-  Paquete: `episodios/short-08-hipopotamos/publicacion.md`. Piezas nuevas: mundo `rio`, `hipopotamo`, `manada`,
-  `verja`, `sedal`, `bicho`; sonido de portal sintetizado (ya no depende de `short-04/sonido/portal.mp3`).
-- **Shorts 09 (lotería de Sodeto) y 10 (pueblo dormido de Kalachi): hechos.** 09 subido en PRIVADO (`OUlloleuxUI`); 10 sin subir: YouTube devolvió `uploadLimitExceeded` (límite diario del canal) → reintentar mañana con tu permiso o súbelo a mano.
-  `short09_final.mp4` (53,9 s, auditoría OK) y `short10_final.mp4` (58,6 s, auditoría OK) en la raíz; paquetes en `publicacion.md`.
-  Decorados nuevos `pueblo`/`estepa` (`animacion/src/mascotas/pueblo.tsx`). El 09 necesita que confirmes a mano
-  58268 / 400.000 € en loteriasyapuestas.es.
-- **Short 07:** `episodio.json` ya reestructurado (estudio → portal → bosque), pero falta `voz.wav` en esta cuenta:
-  regenerarla cuesta ≈ 340 créditos (pendiente de tu OK) o súbeme una copia.
-- **Shorts 11 (apagón) y 12 (Filomena): hechos, SIN SUBIR** (`short11_final.mp4` 54,4 s y `short12_final.mp4`
-  53,6 s, auditoría OK). Decorado nuevo `ciudad` (apagón/nevada) en `animacion/src/mascotas/ciudad.tsx`.
-- **Shorts 13 (meteorito de Cheliábinsk) y 14 (iglesia de Sau): hechos, SIN SUBIR** (`short13_final.mp4` 50,6 s y
-  `short14_final.mp4` 53,7 s, auditoría OK). v2 rehecha: el suceso se ve (piezas nuevas en `animacion/src/mascotas/escenas.tsx`).
-- **Medios en git (por petición del usuario, 17-dic):** `short08…14_final.mp4` en la raíz y las voces ElevenLabs
-  (`animacion/public/short-08…14/voz.wav` + `frases/*.mp3`) están versionados (añadidos con `git add -f`), para que otra
-  sesión pueda re-renderizar o subir sin regenerar voces. Secretos (`client_secret.json`, `token.json`) siguen fuera.
-- Cuenta nueva configurada: entorno «Youtube_Automatizado» (red), plugin ElevenLabs (voces OK), OAuth YouTube.
+## Hecho (resumen)
+- Shorts 01-17 producidos. Públicos: 04 emús `yCTIZS-sh9Q`, 05 v2 volcán `KMjz4Pb4HjM`, 06 melaza `zNkkTwdpuIs`,
+  07 rayo v2 (ID en Studio). El usuario **borró** 08 (hipopótamos) y 09 (lotería) para rehacerlos.
+- **Biblioteca de animación** (17-dic): 11 locomociones articuladas sin patinar, 25 poses, 8 interacciones, 33 gags,
+  17 efectos, 41 props (vehículos con `lleva`), 10 fondos con luz, 5 transiciones, 7 infografías, cámara. Guía:
+  `references/mascotas.md` §«Biblioteca»; hojas `output/biblioteca_*.png`, `output/gags_muestra.png`, demo `output/biblioteca_demo.mp4`.
+- Estadísticas sin Studio: `yt-auto analytics canal [--dias 28]` (escribe `output/analytics/canal_<fecha>.md`).
+- Retención real (17-dic): volcán v2 70 % se quedó / 68 % visto; rayo v2 63/56; melaza 52/48; emús 50/37 (59 s).
 
-## Pendiente del usuario
-- Short 07: revisar (escuchar «veintitrés», «Bah», «Récord Guinness»), registrar revisión y hacerlo público.
-- Short 04: público; falta registrar su revisión humana (`yt-auto publish review short-04-guerra-emus ...`).
-- Shorts 05 v2 y 06 revisados y públicos. Primer dato: 50 % se quedó viendo → desde el 07, gancho en frío (suceso en el fotograma 0).
-- Si la subida por API queda «Bloqueado (privado)», subir el mp4 a mano (la app de Google no está auditada).
-- Guardar la clave de YouTube Data API como secreto de red (host `www.googleapis.com`, cabecera `X-Goog-Api-Key`).
+## Pendiente
+- **Agente/sesión:** terminar 12-14 (punto 2); portadas de 08-14 (objeto del suceso + cifra grande + mascotas
+  reaccionando) en `output/portadas/`; mejoras de render propuestas y sin aplicar aún (borrador a media resolución
+  `--scale=0.5`, quitar la segunda codificación de `render_mascotas.sh` muxeando con `-c:v copy`, perfilar efectos
+  lentos, un render a la vez: la máquina tiene 4 núcleos).
+- **Usuario:** revisar 08-11 (y luego 12-14) y dar permiso de subida por vídeo; poner portadas a mano (no por API);
+  borrar duplicados `Lf2cN8Kx1Lc`, `qSNkVb_S1lo`, `OKF-PNU3J38` (versiones viejas); registrar revisiones humanas
+  (`yt-auto publish review …`, nunca sin que lo confirme); fijar comentarios.
+- Dudas abiertas: 16 multa «a la NASA» vs «a EE. UU.»; 17 frase 2 suena «Vid»; destello blanco del portal; 17 dura 38,6 s;
+  09 confirmar 58268 / 400.000 € en loteriasyapuestas.es.
+- En 1-3 días: `yt-auto analytics canal` para validar la plantilla con curvas reales.
 
 ## Siguiente paso propuesto
-Revisar el 09 en Studio; subir el 10 cuando se libere el límite (ya tiene tu permiso). Decidir la voz del Short 07 (≈ 340 créditos).
-Siguiente tanda: mismo esquema (regla 10) y temas «cercanos al espectador».
-
-## Otra cuenta / listón de calidad
-Ver `CONTINUAR_EN_OTRA_CUENTA.md` (qué reponer: entorno, ElevenLabs, OAuth) y su «Listón de calidad».
+Cerrar 12-14 → enseñar al usuario los mp4 (SendUserFile) → subir espaciado solo con su permiso → medir retención →
+siguiente tanda con temas «cercanos al espectador» usando la biblioteca (trayecto en vehículo, una interacción,
+1-2 infografías con cifras verificadas).
 
 ## Cómo trabajar sin gastar tokens
-- El entorno se instala solo al abrir la sesión (`.claude/hooks/session-start.sh`); `PY_VOZ` ya está definido.
-- Lee **solo** la sección de `AGENTS.md` que toque a la tarea y, si hay skill, su `SKILL.md`.
-- **No leas** salvo que haga falta: `docs/`, los `.docx` de la raíz, `research_notes/`, `reports/`, `src/` entero,
-  `animacion/src/` entero (para el JSON de episodios basta `animacion/src/mascotas/tipos.ts`).
-- Para datos (radar, canal, auditor) lee el **resumen impreso**, no los HTML/CSV.
-- Al terminar: commit + push en la rama de trabajo y actualizar este archivo (Hecho / Pendiente / Siguiente paso).
+- El entorno se instala solo (`.claude/hooks/session-start.sh`); `PY_VOZ` ya está definido.
+- Lee solo la sección de `AGENTS.md` que toque y el `SKILL.md` de `short-animado-pro`. No leas `docs/`, `.docx`,
+  `research_notes/`, `reports/` ni `animacion/src/` entero (para JSON de episodios basta `tipos.ts` + `mascotas.md`).
+- ElevenLabs: decir el coste antes y esperar OK (voces: chispa `JXKC6g96nvqwJJ4ZfeLH`, topo `zfAnVqMiY4hPF30s4KLM`,
+  bit `UHXz0uB51wGSSDX9prQb`, modelo `eleven_v3`).
+- Al terminar: commit + push en la rama de trabajo y actualizar este archivo.

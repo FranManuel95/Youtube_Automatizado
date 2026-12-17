@@ -1,5 +1,7 @@
 # Paquete de publicación · Short 08 «¿Y si asoma un hipopótamo en tu río? Ya pasó»
 
+> **v2 (17-dic-2026, plantilla de retención): `short08_final.mp4`, 44,6 s** (la anterior queda como `short08_v1.mp4`). Gancho en el fotograma 0: el hipopótamo muerde en el estudio, «3 TONELADAS · ¿EN TU RÍO?» y Topo escondido en el casco. Línea 2 recortada a «Bip. Ya pasó.» y portal al momento. Bucle abierto: «ESPERA… HOY SON 260». Frases quitadas (sin regenerar voces): «hierba/manatí» y «¿Y qué hace Colombia con tantos?». Gags: escondido* ×2, tortita* (el hipopótamo se le sienta encima), disparado, mandíbula, error404, erizada, ojos tapados; el salacot se lo traga el hipopótamo (pieza nueva `vuela`). Portada nueva: `output/portadas/portada_08_*.png` (sin subtítulos). **Hay que volver a subirlo: lo que haya en YouTube es la v1.**
+
 > Borrador preparado por el agente. **Nada se publica sin tu revisión**: se sube en PRIVADO; tú revisas, eliges
 > título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 

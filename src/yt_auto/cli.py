@@ -755,6 +755,37 @@ def publish_upload(
     )
 
 
+@publish_app.command("autorizar")
+def publish_autorizar(
+    respuesta: str | None = typer.Option(
+        None, "--respuesta", help="Dirección http://localhost/?code=… a la que te mandó Google"
+    ),
+) -> None:
+    """OAuth sin navegador (nube): 1.º muestra el enlace; 2.º canjea la dirección de vuelta."""
+    from yt_auto.config import get_settings
+    from yt_auto.publishing.uploader import autorizar_sin_navegador
+
+    s = get_settings()
+    estado = ROOT_DIR / "output" / "_oauth_estado.json"
+    estado.parent.mkdir(parents=True, exist_ok=True)
+    r = autorizar_sin_navegador(
+        ROOT_DIR / s.youtube_client_secrets_file, ROOT_DIR / s.youtube_token_file, estado, respuesta
+    )
+    if respuesta is None:
+        console.print("Abre este enlace en tu navegador, acepta y copia la dirección final:")
+        console.print(r)
+    else:
+        from google.oauth2.credentials import Credentials
+        from googleapiclient.discovery import build  # type: ignore[import-untyped]
+
+        yt = build("youtube", "v3", credentials=Credentials.from_authorized_user_file(r),
+                   cache_discovery=False)
+        canal = yt.channels().list(part="snippet", mine=True).execute().get("items", [])
+        nombre = canal[0]["snippet"]["title"] if canal else "(sin canal)"
+        console.print(f"[green]Autorizado[/green] -> {r} · canal: [bold]{nombre}[/bold]")
+        console.print("  Comprueba que es el canal correcto antes de subir nada.")
+
+
 @publish_app.command("list")
 def publish_list() -> None:
     """Lista planes de publicación guardados."""
@@ -858,6 +889,53 @@ def analytics_retention(
     console.print(f"  Leaks detectados: {len(leaks)}")
     for l in leaks[:5]:
         console.print(f"    [yellow]{l.start_sec}-{l.end_sec}s[/yellow] drop {l.drop_pct:.1f}%")
+
+
+@analytics_app.command("canal")
+def analytics_canal(
+    dias: int = typer.Option(28, "--dias", help="Ventana en días hasta ayer"),
+    sin_retencion: bool = typer.Option(False, "--sin-retencion", help="Más rápido: sin curvas"),
+) -> None:
+    """Estadísticas de TUS vídeos (YouTube Analytics, solo lectura) -> output/analytics/."""
+    import datetime as dt
+
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+
+    from yt_auto.analytics.canal import (
+        consultar,
+        consultar_contadores,
+        contadores_texto,
+        informe,
+    )
+    from yt_auto.config import get_settings
+
+    s = get_settings()
+    token = ROOT_DIR / s.youtube_token_file
+    falta = "Autoriza (una vez) con `yt-auto publish autorizar` y vuelve a intentarlo."
+    if not token.exists():
+        console.print(f"[red]No hay {token.name}.[/red] {falta}")
+        raise typer.Exit(1)
+    creds = Credentials.from_authorized_user_file(str(token))
+    if not {"https://www.googleapis.com/auth/yt-analytics.readonly"} <= set(creds.scopes or []):
+        console.print(f"[yellow]El permiso actual solo sirve para subir.[/yellow] {falta}")
+        raise typer.Exit(1)
+    if not creds.valid:
+        creds.refresh(Request())
+        token.write_text(creds.to_json(), encoding="utf-8")
+    hasta = dt.date.today() - dt.timedelta(days=1)
+    desde = hasta - dt.timedelta(days=dias - 1)
+    videos = consultar(creds, desde.isoformat(), hasta.isoformat(), retencion=not sin_retencion)
+    md = informe(videos, desde.isoformat(), hasta.isoformat())
+    md = contadores_texto(consultar_contadores(creds)) + "\n" + md
+    if not videos:
+        md += "\n(Analytics aún vacío: YouTube tarda 1-3 días en procesar los datos detallados.)\n"
+    out = ROOT_DIR / "output" / "analytics"
+    out.mkdir(parents=True, exist_ok=True)
+    ruta = out / f"canal_{hasta.isoformat()}.md"
+    ruta.write_text(md, encoding="utf-8")
+    console.print(md)
+    console.print(f"[green]Guardado[/green] -> {ruta.relative_to(ROOT_DIR)}")
 
 
 @analytics_app.command("list")

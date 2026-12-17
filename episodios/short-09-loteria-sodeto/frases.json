@@ -1,16 +1,57 @@
 [
- [0.15, "chispa", "¿Y si a todos tus vecinos les toca la lotería… menos a ti?"],
- [0.05, "bit", "Biip. Ya pasó. Sodeto, Huesca, dos mil once. Abriendo portal."],
- [0.8, "topo", "[proudly] Bah. El Gordo cae en las ciudades. En un pueblo pequeño, jamás."],
- [0.03, "bit", "Error. El Gordo de dos mil once se vendió entero en Grañén, un pueblo de Los Monegros."],
- [0.05, "chispa", "[gasps] ¡Y en Sodeto, las amas de casa lo vendieron puerta a puerta!"],
- [0.05, "topo", "[laughing] Bah. Le tocaría a dos o tres con suerte."],
- [0.03, "bit", "Error. Setenta casas en el pueblo. Compraron todas… menos una."],
- [0.3, "chispa", "¿Y cuánto les tocó?"],
- [0.03, "bit", "Cada cinco euros jugados, cien mil. Y el número repartió setecientos veinte millones."],
- [0.05, "topo", "[screaming] ¡Setecientos veinte millones! ¿Y el de la casa que no compró? Estaría llorando."],
- [0.03, "bit", "Error. Era Costis, un cineasta griego. Nadie pasó a vendérsela… y él grabó la fiesta con su cámara."],
- [0.3, "chispa", "¿Y ahora qué hace cada Navidad?"],
- [0.03, "bit", "Desde entonces, se la llevan a casa. Esa puerta ya no se la salta nadie."],
- [0.3, "chispa", "Así que si tus vecinos pasan vendiendo lotería… ¡corre a abrir!"]
+ [
+  0.15,
+  "chispa",
+  "¿Y si a todos tus vecinos les toca la lotería… menos a ti?"
+ ],
+ [
+  0.05,
+  "bit",
+  "Bip. Ya pasó."
+ ],
+ [
+  0.35,
+  "topo",
+  "[proudly] Bah. El Gordo cae en las ciudades. En un pueblo pequeño, jamás."
+ ],
+ [
+  0.03,
+  "bit",
+  "Error. El Gordo de dos mil once se vendió entero en Grañén, un pueblo de Los Monegros."
+ ],
+ [
+  0.05,
+  "chispa",
+  "[gasps] ¡Y en Sodeto, las amas de casa lo vendieron puerta a puerta!"
+ ],
+ [
+  0.05,
+  "topo",
+  "[laughing] Bah. Le tocaría a dos o tres con suerte."
+ ],
+ [
+  0.03,
+  "bit",
+  "Error. Setenta casas en el pueblo. Compraron todas… menos una."
+ ],
+ [
+  0.03,
+  "bit",
+  "Cada cinco euros jugados, cien mil. Y el número repartió setecientos veinte millones."
+ ],
+ [
+  0.05,
+  "topo",
+  "[screaming] ¡Setecientos veinte millones! ¿Y el de la casa que no compró? Estaría llorando."
+ ],
+ [
+  0.03,
+  "bit",
+  "Error. Era Costis, un cineasta griego. Nadie pasó a vendérsela… y él grabó la fiesta con su cámara."
+ ],
+ [
+  0.15,
+  "chispa",
+  "Así que si tus vecinos pasan vendiendo lotería… ¡corre a abrir!"
+ ]
 ]

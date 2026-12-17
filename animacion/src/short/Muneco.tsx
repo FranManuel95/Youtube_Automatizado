@@ -6,10 +6,18 @@
 import React from 'react';
 import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {bocaDe} from './PresentadorPoses';
+import {CapaGag, GagActivo, colorear, modGag} from './gags';
+import {AccionNueva, Ciclo, LOCO, POSES_NUEVAS, ZANCADA, ciclo as cicloLoco, cuerpoAccion, mezclaCiclo} from './locomocion';
+import {UtileriaAccion} from './utileria';
 
 export type Accion = 'reposo' | 'entra' | 'saluda' | 'senala' | 'presenta' | 'levanta' | 'piensa' | 'sorpresa' | 'salta' | 'corre' | 'sale'
-  | 'empuja' | 'golpeado' | 'rie' | 'bosteza' | 'orgulloso' | 'enfada' | 'triste';
-export type MarcaAccion = {f: number; accion: Accion; mira?: [number, number]};
+  | 'empuja' | 'golpeado' | 'rie' | 'bosteza' | 'orgulloso' | 'enfada' | 'triste' | AccionNueva;
+export type MarcaAccion = {f: number; accion: Accion; mira?: [number, number]; objeto?: string};
+// locomoción guiada por un desplazamiento del episodio: a = fotogramas desde que empezó, resto = los que faltan,
+// paso = distancia recorrida en px de pantalla (la fase del ciclo sale de aquí: los pies no patinan)
+export type Loco = {accion: string; a: number; resto: number; paso?: number; objeto?: string};
+// empujones extra del motor (saltos con arco, interacciones, giro): alto/dx en px de pantalla, incl en grados, sx multiplicador
+export type Extra = {alto?: number; sq?: number; incl?: number; dx?: number; sx?: number};
 // vestuario para episodios «de viaje»: se dibuja sobre la cabeza y sustituye al casco del diseño
 export type Traje = 'general' | 'soldado' | 'salacot' | 'gorra' | 'paja' | 'guardabosques';
 export type Diseno = {
@@ -27,7 +35,7 @@ type Pose = {
 };
 const P = (p: Partial<Pose>): Pose => ({mi: [-45, 165], md: [45, 165], dedoI: 0, dedoD: 0, incl: 0, cejas: 0, cejaD: 0, ojos: 1,
   bocaO: 0, mira: [0, 0], ojosT: 0, ...p});
-const POSES: Record<Accion, Pose> = {
+const POSES_BASE = {
   reposo: P({}),
   entra: P({mi: [-120, -120], md: [120, -120], cejas: -14, ojos: 1.15, bocaO: 0.6}),
   saluda: P({md: [95, -185], mi: [-50, 150], cejas: -8, mira: [0.2, 0]}),
@@ -47,6 +55,11 @@ const POSES: Record<Accion, Pose> = {
   enfada: P({mi: [-70, 60], md: [70, 60], incl: 5, cejas: 24, ojos: 0.92, mira: [0.4, 0.15]}),
   triste: P({mi: [-25, 195], md: [25, 195], incl: 3, cejas: -10, cejaD: 14, ojos: 0.95, mira: [0, 0.9]}),
 };
+const POSES = {...POSES_BASE, ...Object.fromEntries(Object.entries(POSES_NUEVAS).map(([k, v]) => [k, P(v)]))} as Record<Accion, Pose>;
+// velocidad angular del ciclo cuando la acción va con el reloj (sin desplazamiento): radianes por fotograma
+const RITMO: Record<string, number> = {anda: 0.21, corre: 0.544, gatea: 0.26, nada: 0.2, vuela: 0.15, trepa: 0.2, resbala: 0.3,
+  cae: 0.3, brinco: 0.2, arrastrado: 0.3};
+const suave = (t: number) => { const u = Math.min(1, Math.max(0, t)); return u * u * (3 - 2 * u); };
 const mezcla = (a: Pose, b: Pose, t: number): Pose => {
   const m = (x: number, y: number) => x + (y - x) * t;
   return {mi: [m(a.mi[0], b.mi[0]), m(a.mi[1], b.mi[1])], md: [m(a.md[0], b.md[0]), m(a.md[1], b.md[1])],
@@ -103,22 +116,30 @@ export const Muneco: React.FC<{
   espejo?: boolean; id?: string;
   visemas?: string; // una letra por fotograma: A E I O U M F C o espacio (ver armar_dialogo.py)
   traje?: Traje;
-}> = ({diseno: D, acciones = [], envolvente = [], desde = 0, x = 540, y = 1700, escala = 1, espejo = false, id = 'm', visemas, traje}) => {
-  const f = useCurrentFrame();
+  gag?: GagActivo; // gag de reacción en curso (gags.tsx)
+  loco?: Loco;     // locomoción guiada por un desplazamiento (locomocion.ts)
+  extra?: Extra;
+}> = ({diseno: D0, acciones = [], envolvente = [], desde = 0, x = 540, y = 1700, escala = 1, espejo = false, id = 'm', visemas, traje, gag,
+  loco, extra}) => {
+  // congelado: el tiempo del personaje se para (acciones, respiración, boca)
+  const f = useCurrentFrame() - (gag?.gag === 'congelado' && gag.a < gag.dur - 8 ? Math.max(0, gag.a - 3) : 0);
+  const M = gag ? modGag(gag) : undefined;
+  const D = colorear(D0, M);
   const {fps} = useVideoConfig();
   const g = desde + f;
   const marcas = [...acciones].sort((a, b) => a.f - b.f);
   let i = -1;
   marcas.forEach((m, k) => { if (m.f <= f) i = k; });
-  const actual = i >= 0 ? marcas[i] : {f: 0, accion: 'reposo' as Accion};
+  const actual: MarcaAccion = i >= 0 ? marcas[i] : {f: 0, accion: 'reposo'};
   const previa = i > 0 ? marcas[i - 1].accion : 'reposo';
   const a = f - actual.f; // fotogramas dentro de la acción
   // transición con muelle (con rebasamiento: da vida) y manos que llegan un poco después que el cuerpo
   const tCuerpo = spring({frame: a, fps, config: {damping: 11, stiffness: 170}});
   const tManos = spring({frame: a - 2, fps, config: {damping: 9, stiffness: 120}});
   const pa = POSES[previa], pb = {...POSES[actual.accion], ...(actual.mira ? {mira: actual.mira} : {})};
-  const pc = mezcla(pa, pb, tCuerpo);
-  const pm = mezcla(pa, pb, tManos);
+  let pc = mezcla(pa, pb, tCuerpo);
+  let pm = mezcla(pa, pb, tManos);
+  if (M?.pose) { pc = mezcla(pc, {...pc, ...M.pose}, M.k); pm = mezcla(pm, {...pm, ...M.pose}, M.k); }
 
   // --- saltos, caídas y aplastamientos ---
   let alto = 0; // altura sobre el suelo
@@ -160,18 +181,41 @@ export const Muneco: React.FC<{
     // pequeño rebote al cambiar de acción
     sq = 0.1 * Math.exp(-a / 5) * Math.cos(a * 0.7);
   }
+  if (M) { alto += M.alto - (M.hundir ?? 0); dx += M.dx * escala; } // dx del gag en unidades del personaje
+  // --- biblioteca de movimiento (locomocion.ts): cuerpo de la acción + ciclo de locomoción ---
+  const aPrev = i > 0 ? actual.f - marcas[i - 1].f : 0;
+  const cA = cuerpoAccion(previa, aPrev, g), cB = cuerpoAccion(acc, a, g);
+  const locoAcc = loco?.accion ?? (LOCO.has(acc) && acc !== 'corre' ? acc : undefined);
+  const aLoco = loco ? loco.a : a;
+  const phi = loco?.paso !== undefined ? (2 * Math.PI * loco.paso) / ((ZANCADA[loco.accion] ?? 260) * escala) : g * (RITMO[locoAcc ?? ''] ?? 0.2);
+  const cL = locoAcc ? cicloLoco(locoAcc, phi, aLoco, g) : undefined;
+  const pLoco = LOCO.has(previa) && previa !== 'corre' && !loco ? cicloLoco(previa, g * (RITMO[previa] ?? 0.2), aPrev, g) : undefined;
+  let capaMov: Ciclo | undefined;
+  const tB = suave(a / 7);
+  const manosPose: [[number, number], [number, number]] = [[-150 + pm.mi[0], -262 + pm.mi[1]], [150 + pm.md[0], -262 + pm.md[1]]];
+  if (cA || cB || pLoco) capaMov = mezclaCiclo(cA ?? (tB < 1 ? pLoco : undefined), cB, tB, manosPose, manosPose);
+  if (cL) {
+    const w = loco ? suave(Math.min(loco.a, loco.resto) / 5) : tB;
+    const conPose = !!loco && acc !== 'reposo' && acc !== 'entra' && !LOCO.has(acc); // anda mientras explica: brazos de la pose
+    const base = capaMov ?? {};
+    const destino: Ciclo = conPose ? {...cL, manoI: base.manoI ?? manosPose[0], manoD: base.manoD ?? manosPose[1]} : cL;
+    capaMov = mezclaCiclo(base, destino, w, manosPose, manosPose);
+  }
+  if (capaMov) { alto += capaMov.alto ?? 0; sq += capaMov.sq ?? 0; dx += (capaMov.dx ?? 0) * escala; }
+  if (extra) { alto += (extra.alto ?? 0) / escala; sq += extra.sq ?? 0; dx += extra.dx ?? 0; }
   // vida en reposo: respiración y balanceo
   const resp = 0.012 * Math.sin((g / fps) * Math.PI * 1.1);
   const balanceo = 1.6 * Math.sin((g / fps) * Math.PI * 0.6);
   const corre = acc === 'corre' || (acc === 'sale' && a > 6);
   const fase = (g / fps) * Math.PI * 2 * 2.6;
+  const enLoco = !!cL;
   const rebote = corre ? Math.abs(Math.sin(fase)) * 22 : 0;
-  const sx = 1 + sq + resp * 0.5, sy = 1 - sq * 0.9 - resp;
+  const sx = (1 + sq + resp * 0.5) * (M?.sx ?? 1) * (extra?.sx ?? 1), sy = (1 - sq * 0.9 - resp) * (M?.sy ?? 1);
   const tambaleo = acc === 'golpeado' ? 11 * Math.exp(-a / 14) * Math.sin(a * 0.8) : acc === 'rie' ? 3 * Math.sin(a * 1.1) : 0;
 
   // --- ojos, parpadeo, mirada ---
   const ciclo = (g + (id.charCodeAt(0) % 7) * 13) % 96;
-  const parpado = ciclo < 4 ? Math.sin((ciclo / 4) * Math.PI) : 0;
+  const parpado = ciclo < 4 && gag?.gag !== 'congelado' ? Math.sin((ciclo / 4) * Math.PI) : 0;
   const miraX = pc.mira[0] * 17 + Math.sin(g / 37) * 3, miraY = pc.mira[1] * 14;
   // --- boca ---
   const habla = envolvente.length > 0 && (envolvente[g] ?? 0) > 0.12;
@@ -202,6 +246,14 @@ export const Muneco: React.FC<{
     pieI = [-50 + 75 * Math.sin(fase), -Math.max(0, Math.cos(fase)) * 70];
     pieD = [50 - 75 * Math.sin(fase), -Math.max(0, -Math.cos(fase)) * 70];
   } else if (alto > 20) { pieI = [-cadera + 10, 30]; pieD = [cadera - 10, 30]; } // piernas colgando en el aire
+  if (capaMov) {
+    if (capaMov.pieI) pieI = capaMov.pieI;
+    if (capaMov.pieD) pieD = capaMov.pieD;
+    if (capaMov.manoI) manoI = capaMov.manoI;
+    if (capaMov.manoD) manoD = capaMov.manoD;
+  }
+  const deEspaldas = !!capaMov?.brazosDetras;
+  const utilLoco = !!locoAcc && ['vuela', 'nada', 'trepa'].includes(locoAcc) && (acc === 'reposo' || acc === 'entra' || LOCO.has(acc));
   const angMano = (h: [number, number], m: [number, number]) => (Math.atan2(m[1] - h[1], m[0] - h[0]) * 180) / Math.PI;
 
   const cuerpo = cuerpoPath(D.forma);
@@ -212,19 +264,34 @@ export const Muneco: React.FC<{
     </g>
   ) : null;
   const clip = `cuerpo-${id}`;
+  const capa = (c: 'detras' | 'cuerpo' | 'suelo') => gag && M ? (
+    <CapaGag capa={c} G={gag} m={M} g={g} espejo={espejo} cuerpo={cuerpo} casco={D.casco} color={D.color} traje={!!traje} />) : null;
+  const hundido = (M?.hundir ?? 0) > 0;
   const ojosEsc = D.gafas || D.casco ? Math.min(pc.ojos, 1.08) : pc.ojos; // con gafas/casco no hay sitio para ojos enormes
   const ojoX = 64, ojoY = -372, ojoRx = 50 * ojosEsc, ojoRy = 60 * ojosEsc;
+  const brazos = (
+    <>
+      <Extremidad d={tubo(hombroI, manoI, -38)} color={D.extremidades} />
+      <Extremidad d={tubo(hombroD, manoD, 38)} color={D.extremidades} />
+      <Guante x={manoI[0]} y={manoI[1]} ang={angMano(hombroI, manoI)} dedo={pm.dedoI} color={D.guantes} lado={-1} />
+      <Guante x={manoD[0]} y={manoD[1]} ang={angMano(hombroD, manoD)} dedo={pm.dedoD} color={D.guantes} lado={1} />
+    </>);
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
       <defs>
         <clipPath id={clip}><path d={cuerpo} /></clipPath>
+        {hundido && <clipPath id={`suelo-${id}`}><rect x={-5000} y={-5000} width={10000} height={y + 5002} /></clipPath>}
       </defs>
       {/* sombra en el suelo (se encoge al subir) */}
-      <ellipse cx={x + dx} cy={y + 6} rx={(190 * escala) / (1 + alto / 500)} ry={26 * escala} fill="#000" opacity={0.18 / (1 + alto / 400)} />
+      {!M?.sinSombra && !M?.ocultaCuerpo && (
+        <ellipse cx={x + dx} cy={y + 6} rx={(190 * escala) / (1 + Math.max(0, alto) / 500)} ry={26 * escala} fill="#000" opacity={0.18 / (1 + Math.max(0, alto) / 400)} />)}
+      {!M?.ocultaCuerpo && <g clipPath={hundido ? `url(#suelo-${id})` : undefined}>
       <g transform={`translate(${x + dx} ${y - (alto + rebote) * escala}) scale(${(espejo ? -1 : 1) * escala} ${escala})`}>
-        <g transform={`rotate(${pc.incl + tambaleo + (corre ? 0 : balanceo)}) scale(${sx} ${sy})`}>
+        <g transform={`rotate(${pc.incl + tambaleo + (corre || enLoco ? 0 : balanceo) + (M?.incl ?? 0) + (capaMov?.incl ?? 0) + (extra?.incl ?? 0)}) scale(${sx} ${sy})`}>
+          {capa('detras')}
           {/* piernas y zapatos */}
-          {([[-cadera, pieI], [cadera, pieD]] as [number, [number, number]][]).map(([hx, p], k) => (
+          {deEspaldas && brazos}
+          {!capaMov?.sinPiernas && ([[-cadera, pieI], [cadera, pieD]] as [number, [number, number]][]).map(([hx, p], k) => (
             <g key={k}>
               <Extremidad d={tubo([hx, -130], p, k ? -10 : 10)} color={D.extremidades} ancho={28} />
               <ellipse cx={p[0] + (k ? 22 : -22)} cy={p[1] + 2} rx={46} ry={24} fill={D.zapatos} stroke={TINTA} strokeWidth={L} />
@@ -240,12 +307,13 @@ export const Muneco: React.FC<{
           <g clipPath={`url(#${clip})`}>
             <ellipse cx={70} cy={-140} rx={260} ry={190} fill={D.sombra} />
             <ellipse cx={-95} cy={-440} rx={45} ry={26} transform="rotate(-30 -95 -440)" fill="#fff" opacity={0.55} />
-            {D.forma === 'robot' && <rect x={-125} y={-470} width={250} height={175} rx={40} fill="#0E2A3A" opacity={0.9} />}
+            {D.forma === 'robot' && !deEspaldas && <rect x={-125} y={-470} width={250} height={175} rx={40} fill="#0E2A3A" opacity={0.9} />}
+            {D.forma === 'robot' && deEspaldas && [-400, -360, -320].map((yy) => <rect key={yy} x={-90} y={yy} width={180} height={16} rx={8} fill="#B8520A" />)}
           </g>
           <path d={cuerpo} fill="none" stroke={TINTA} strokeWidth={L + 2} strokeLinejoin="round" />
           {traje && <Sombrero traje={traje} />}
           {traje && antena}
-          {D.casco && !traje && (
+          {D.casco && !traje && !M?.ocultaCasco && (
             <g>
               <path d="M -150 -440 Q -150 -560 0 -565 Q 150 -560 150 -440 Z" fill={D.casco} stroke={TINTA} strokeWidth={L} />
               <rect x={-180} y={-452} width={360} height={30} rx={15} fill={D.casco} stroke={TINTA} strokeWidth={L} />
@@ -253,6 +321,7 @@ export const Muneco: React.FC<{
             </g>
           )}
           {/* ojos */}
+          {!deEspaldas && <>
           {[-1, 1].map((s) => (
             <g key={s}>
               {pc.ojosT === 1 || pc.ojosT === 2 ? (
@@ -313,13 +382,15 @@ export const Muneco: React.FC<{
               {(D.dientes || vis === 'F' || vis === 'I') && <rect x={-22 * vw} y={-270} width={44 * vw} height={16} rx={4} fill="#fff" stroke={TINTA} strokeWidth={5} />}
             </g>
           )}
+          </>}
+          <UtileriaAccion acc={utilLoco ? locoAcc! : acc} a={a} g={g} manoI={manoI} manoD={manoD} objeto={utilLoco ? loco?.objeto ?? actual.objeto : actual.objeto} forma={D.forma} />
           {/* brazos y guantes (delante del cuerpo) */}
-          <Extremidad d={tubo(hombroI, manoI, -38)} color={D.extremidades} />
-          <Extremidad d={tubo(hombroD, manoD, 38)} color={D.extremidades} />
-          <Guante x={manoI[0]} y={manoI[1]} ang={angMano(hombroI, manoI)} dedo={pm.dedoI} color={D.guantes} lado={-1} />
-          <Guante x={manoD[0]} y={manoD[1]} ang={angMano(hombroD, manoD)} dedo={pm.dedoD} color={D.guantes} lado={1} />
+          {!deEspaldas && brazos}
+          {capa('cuerpo')}
         </g>
       </g>
+      </g>}
+      {gag && <g transform={`translate(${x} ${y}) scale(${escala})`}>{capa('suelo')}</g>}
     </svg>
   );
 };

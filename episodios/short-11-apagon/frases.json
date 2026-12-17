@@ -1,16 +1,52 @@
 [
- [0.15, "chispa", "¿Y si se va la luz… en todo el país a la vez?"],
- [0.05, "bit", "Biip. Ya pasó. España, veintiocho de abril de dos mil veinticinco. Abriendo portal."],
- [0.8, "topo", "[laughing] Bah. Se habrá fundido un plomo en algún edificio."],
- [0.03, "bit", "Error. A las doce y treinta y tres, toda la España peninsular se quedó sin luz. Y Portugal también."],
- [0.05, "chispa", "[gasps] ¿Sin semáforos, sin metro, sin nada?"],
- [0.03, "bit", "Trenes parados, semáforos apagados… y el móvil, casi sin cobertura."],
- [0.3, "topo", "[proudly] Pues fue un ciberataque. Seguro. Lo he visto en una peli."],
- [0.03, "bit", "Error. Se descartó. Hubo una cascada de subidas de tensión que fue desconectando centrales."],
- [0.05, "chispa", "¿Y la gente qué hizo?"],
- [0.03, "bit", "Sacar la radio de pilas, como antes. Y bajar a la calle a enterarse."],
- [0.3, "topo", "[yawns] Bah. Eso se arregla en cinco minutos: se vuelve a enchufar y listo."],
- [0.03, "bit", "Error. La red se enciende poco a poco. A las siete de la mañana siguiente, ya había luz en casi todo el país."],
- [0.05, "chispa", "¿Toda la noche a oscuras?"],
- [0.3, "chispa", "Así que ten en casa una radio de pilas y una linterna… ¡por si se va la luz en todo el país!"]
+ [
+  0.15,
+  "chispa",
+  "¿Y si se va la luz… en todo el país a la vez?"
+ ],
+ [
+  0.05,
+  "bit",
+  "Bip. Ya pasó."
+ ],
+ [
+  0.35,
+  "topo",
+  "[laughing] Bah. Se habrá fundido un plomo en algún edificio."
+ ],
+ [
+  0.03,
+  "bit",
+  "Error. A las doce y treinta y tres, toda la España peninsular se quedó sin luz. Y Portugal también."
+ ],
+ [
+  0.03,
+  "bit",
+  "Trenes parados, semáforos apagados… y el móvil, casi sin cobertura."
+ ],
+ [
+  0.15,
+  "topo",
+  "[proudly] Pues fue un ciberataque. Seguro. Lo he visto en una peli."
+ ],
+ [
+  0.03,
+  "bit",
+  "Error. Se descartó. Hubo una cascada de subidas de tensión que fue desconectando centrales."
+ ],
+ [
+  0.15,
+  "topo",
+  "[yawns] Bah. Eso se arregla en cinco minutos: se vuelve a enchufar y listo."
+ ],
+ [
+  0.03,
+  "bit",
+  "Error. La red se enciende poco a poco. A las siete de la mañana siguiente, ya había luz en casi todo el país."
+ ],
+ [
+  0.15,
+  "chispa",
+  "Así que ten en casa una radio de pilas y una linterna… ¡por si se va la luz en todo el país!"
+ ]
 ]

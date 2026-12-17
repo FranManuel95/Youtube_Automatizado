@@ -141,7 +141,7 @@ ep = {
         # 11 · «una iglesia en el barro»
         {"tipo": "pez", "desde": "11", "hasta": "12", "x": 600, "y": S - 330, "cada": 45},
         # 12 · vuelve a llover y en 2025 el agua la tapa otra vez
-        {"tipo": "lluvia", "desde": "12+14", "hasta": "13+40", "n": 100, "oscuro": 0.22},
+        {"tipo": "aguacero", "desde": "12+14", "hasta": "13+40", "n": 100, "oscuro": 0.22},
         onom("12+16", "12+46", "¡PLIC, PLOC!", 540, 520, 100, color="#BFE8FF", rot=4),
         {"tipo": "rotulo", "desde": "12+48", "hasta": "12+88", "texto": "2025", "y": 330, "size": 140},
         {"tipo": "agua", "desde": "12+75", "hasta": "13>-6", "y_de": S - 200, "y_a": S - 1000, "dur": 34},

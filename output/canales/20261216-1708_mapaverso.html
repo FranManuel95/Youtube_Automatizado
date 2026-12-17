@@ -1,0 +1,18 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Análisis de canal</title>
+<style>
+:root{--bg:#fff;--tx:#1a1a1a;--mu:#666;--li:#e5e5e5;--ac:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#151515;--tx:#eee;--mu:#999;--li:#333;--ac:#ff7a6b}}
+body{background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,sans-serif;margin:0;padding:16px;max-width:1100px;margin:auto}
+h1{font-size:22px;margin:8px 0} h2{font-size:17px;margin:24px 0 6px} .m{color:var(--mu);font-size:13px;white-space:pre-line}
+pre{white-space:pre-wrap;font-size:13px;background:var(--li);padding:10px;border-radius:8px} hr{margin:40px 0;border:0;border-top:2px solid var(--li)}
+.w{overflow-x:auto} table{border-collapse:collapse;width:100%} th,td{padding:6px 8px;border-bottom:1px solid var(--li);text-align:right;vertical-align:middle}
+th{cursor:pointer;background:var(--bg);font-size:13px;white-space:nowrap} td.t{text-align:left;min-width:220px}
+img{width:110px;border-radius:6px;display:block} a{color:inherit} b{color:var(--ac)}
+</style></head><body><section><h1><a href='https://www.youtube.com/channel/UCVBWno76Oz6YYWqi8RKheAQ' target='_blank'>MapaVerso</a></h1><pre>MapaVerso: sin vídeos públicos.</pre><div class='m'></div><h2>Por mes</h2><div class='w'><table class='o'><thead><tr><th style='text-align:left'>Mes</th><th>Vídeos</th><th>Mediana vistas</th><th>Máximo</th></tr></thead><tbody><tr><td colspan='4'>—</td></tr></tbody></table></div><h2>Por duración</h2><div class='w'><table class='o'><thead><tr><th style='text-align:left'>Duración</th><th>Vídeos</th><th>Mediana vistas</th><th>Máximo</th></tr></thead><tbody><tr><td colspan='4'>—</td></tr></tbody></table></div><h2>Fórmulas de título que repite</h2><div class='w'><table class='o'><thead><tr><th style='text-align:left'>Empieza por…</th><th>Vídeos</th><th>Mediana vistas</th><th>Máximo</th></tr></thead><tbody><tr><td colspan='4'>—</td></tr></tbody></table></div><h2>Top 20</h2><div class='w'><table class='o'><thead><tr><th></th><th style='text-align:left'>Título</th><th>Vistas</th><th>Duración</th><th>Fecha</th></tr></thead><tbody><tr><td colspan='5'>—</td></tr></tbody></table></div><h2>Últimos 15</h2><div class='w'><table class='o'><thead><tr><th></th><th style='text-align:left'>Título</th><th>Vistas</th><th>Duración</th><th>Fecha</th></tr></thead><tbody><tr><td colspan='5'>—</td></tr></tbody></table></div><h2>Peores 10</h2><div class='w'><table class='o'><thead><tr><th></th><th style='text-align:left'>Título</th><th>Vistas</th><th>Duración</th><th>Fecha</th></tr></thead><tbody><tr><td colspan='5'>—</td></tr></tbody></table></div></section>
+<script>
+document.querySelectorAll('table.o').forEach(t=>t.querySelectorAll('th').forEach((th,i)=>th.onclick=()=>{
+const b=t.tBodies[0],r=[...b.rows],d=th.dataset.d=th.dataset.d==='1'?'-1':'1';
+const v=x=>{const c=x.cells[i];return c&&c.dataset.v!==undefined?+c.dataset.v:(c?c.textContent:'')};
+r.sort((a,c)=>{const p=v(a),q=v(c);return (p>q?1:p<q?-1:0)*(+d)});r.forEach(x=>b.appendChild(x))}));
+</script></body></html>

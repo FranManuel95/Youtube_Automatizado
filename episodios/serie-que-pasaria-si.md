@@ -26,12 +26,14 @@ chiste; el humor recae en Topo, nunca en las víctimas. Título: «¿Y si [X]? Y
 | 1 (Short 05) | La tierra | ¿…te sale un volcán en el huerto? | Paricutín, Michoacán (México), 1943-1952 | ✅ producido |
 | 2 (Short 08) | Animales | ¿…asoma un hipopótamo en tu río? | Los hipopótamos de la hacienda Nápoles (Colombia) que se reprodujeron en libertad | ✅ guion verificado, pendiente de aprobación |
 | 3 | Animales | ¿…un ejército pierde una guerra contra pájaros? | Guerra de los Emús (Australia, 1932) | ✅ hecho (Short 04) |
-| 4 | Tu casa | ¿…se va la luz en todo el país a la vez? | Apagón de la península ibérica, 28-abr-2025 | por verificar |
+| 4 (Short 11) | Tu casa | ¿…se va la luz en todo el país a la vez? | Apagón de la península ibérica, 28-abr-2025 | ✅ hecho (otra cuenta) |
 | 5 | El clima | ¿…nieva medio metro donde nunca nieva? | Borrasca Filomena, Madrid, enero de 2021 | por verificar |
-| 6 | La tierra | ¿…la tierra tiembla más fuerte que nunca? | Terremoto de Valdivia (Chile), 22-may-1960 | por verificar |
+| 6 (Short 15) | La tierra | ¿…la tierra tiembla más fuerte que nunca? | Terremoto de Valdivia (Chile), 22-may-1960 | ✅ guion verificado, pendiente de aprobación |
 | 7 | Descubrimientos | ¿…encuentras una ciudad en lo alto de una montaña? | Machu Picchu y 1911 (los campesinos ya la conocían) | por verificar |
 | 8 (Short 07) | Tu cuerpo | ¿…te cae un rayo… siete veces? | Roy Sullivan, guardabosques (EE. UU.), 1942-1977 | ✅ guion verificado, pendiente de aprobación |
 | 9 | Desastres raros | ¿…una ola de melaza inunda tu calle? | Gran inundación de melaza, Boston, 1919 | por verificar |
+| 10 (Short 16) | Tu casa / el cielo | ¿…te cae una estación espacial en el jardín? | Skylab cae sobre Esperance (Australia), jul-1979; el pueblo multa a la NASA con 400 $ por tirar basura | ✅ guion verificado, pendiente de aprobación |
+| 11 (Short 17) | Tu trabajo | ¿…tu oficina se mueve contigo dentro? | Edificio de Indiana Bell (Indianápolis), 1930: 11.000 t desplazadas y giradas 90° con la gente trabajando | ✅ guion verificado, pendiente de aprobación |
 
 Piezas de animación reutilizables entre episodios: portal, cartela, contador, mundos (`milpa`, `camino`,
 `outback`, `presa`), `volcan`, `torre` (campo de lava), `jinete` (silueta con bueyes), `edificio` (escala),

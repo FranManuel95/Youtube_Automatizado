@@ -8,7 +8,7 @@
 //   chamusca      · gag pegado a la cabeza de una mascota: pelo de punta, hollín, humo y chispas
 // Todo vectorial y determinista.
 import React from 'react';
-import {AbsoluteFill, interpolate} from 'remotion';
+import {AbsoluteFill, Easing, interpolate} from 'remotion';
 import {azar} from './cine';
 import {TINTA, cl} from './piezas';
 import type {Marca, Quien} from './tipos';
@@ -24,9 +24,11 @@ export type ElementoRayo =
   | {tipo: 'silueta'; pose: 'corre' | 'pesca'; de_x: number; a_x?: number; y?: number; esc?: number; dur?: number}
   | {tipo: 'vineta'; x: number; y: number; ancho: number; alto: number; rot?: number; titulo: string;
       parte: 'hombro' | 'tobillo' | 'pelo' | 'pecho' | 'pie'; impacto?: Marca}
-  | {tipo: 'chamusca'; quien: Quien; hollin?: boolean};
+  | {tipo: 'chamusca'; quien: Quien; hollin?: boolean}
+  // nube de tormenta que irrumpe (p. ej. en el estudio): entra desde arriba, llueve y parpadea con los rayos
+  | {tipo: 'nube'; x: number; y: number; esc?: number; lluvia?: boolean; destellos?: Marca[]};
 
-export const TIPOS_RAYO = new Set(['rayo', 'rascacielos', 'torre_vigia', 'silueta', 'vineta', 'chamusca']);
+export const TIPOS_RAYO = new Set(['rayo', 'rascacielos', 'torre_vigia', 'silueta', 'vineta', 'chamusca', 'nube']);
 
 type Pos = {x: number; cab: number; esc: number};
 export type CtxRayo = {R: (m: string) => number; pos: (q: Quien) => Pos; tm: (fr: number) => number; suelo: number};
@@ -383,6 +385,35 @@ export const Chamusca: React.FC<{x: number; cab: number; esc: number; f: number;
   );
 };
 
+
+// --- nube de tormenta que irrumpe en cualquier escena ---
+export const Nube: React.FC<{x: number; y: number; esc?: number; f: number; en: number; fin: number; lluvia?: boolean; destellos?: number[]}> = (
+  {x, y, esc = 1, f, en, fin, lluvia = true, destellos = []}) => {
+  const a = f - en;
+  const entra = interpolate(a, [0, 7], [-700, 0], {...cl, easing: Easing.out(Easing.back(1.4))});
+  const sale = interpolate(f, [fin - 8, fin], [0, -900], cl);
+  const vaiven = Math.sin(f / 9) * 10;
+  const luz = Math.max(0, ...destellos.map((d) => interpolate(f - d, [-1, 0, 3, 8], [0, 1, 0.4, 0], cl)));
+  const bolas: [number, number, number][] = [[-250, 30, 120], [-120, -50, 160], [60, -80, 175], [230, -20, 140], [330, 50, 100], [-20, 60, 150], [160, 70, 130]];
+  const gotas = lluvia ? Array.from({length: 36}, (_, j) => {
+    const gx = -320 + (j * 97) % 660, per = 18 + (j % 5) * 3, k = ((f + j * 7) % per) / per;
+    return <line key={j} x1={gx} y1={140 + k * 900} x2={gx - 14} y2={180 + k * 900} stroke="#7FB6FF" strokeWidth={7} strokeLinecap="round" opacity={0.75} />;
+  }) : null;
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={lienzo}>
+      <g transform={`translate(${x + vaiven} ${y + entra + sale}) scale(${esc})`}>
+        {gotas}
+        {bolas.map(([bx, by, r], j) => <circle key={`s${j}`} cx={bx} cy={by + 14} r={r + 14} fill={TINTA} />)}
+        {bolas.map(([bx, by, r], j) => <circle key={j} cx={bx} cy={by} r={r} fill={luz > 0.3 ? '#8E96B8' : '#4A4F6B'} />)}
+        {bolas.slice(1, 4).map(([bx, by, r], j) => <circle key={`b${j}`} cx={bx - r * 0.25} cy={by - r * 0.3} r={r * 0.45} fill="#FFFFFF" opacity={0.12 + luz * 0.4} />)}
+        {/* ceño de la nube: cara enfadada */}
+        <path d="M -60 10 L 10 40 M 150 10 L 80 40" stroke={TINTA} strokeWidth={16} strokeLinecap="round" />
+        <circle cx={20} cy={70} r={16} fill={TINTA} /><circle cx={80} cy={70} r={16} fill={TINTA} />
+      </g>
+    </svg>
+  );
+};
+
 // --- adaptador para EpisodioMascotas ---
 export const PiezaRayo: React.FC<{e: ElementoRayo; f: number; en: number; fin: number; c: CtxRayo}> = ({e, f, en, fin, c}) => {
   switch (e.tipo) {
@@ -397,5 +428,6 @@ export const PiezaRayo: React.FC<{e: ElementoRayo; f: number; en: number; fin: n
     case 'vineta': return <Vineta x={e.x} y={e.y} ancho={e.ancho} alto={e.alto} rot={e.rot} titulo={e.titulo} parte={e.parte} f={f} en={en} fin={fin}
       impacto={e.impacto ? c.R(e.impacto) : undefined} />;
     case 'chamusca': { const p = c.pos(e.quien); return <Chamusca x={p.x} cab={p.cab} esc={p.esc} f={f} en={en} hollin={e.hollin} />; }
+    case 'nube': return <Nube x={e.x} y={e.y} esc={e.esc} f={f} en={en} fin={fin} lluvia={e.lluvia} destellos={(e.destellos ?? []).map(c.R)} />;
   }
 };

@@ -27,7 +27,7 @@ DURACION_IDEAL = 60.0    # por encima, aviso: cada segundo extra debe ganarse su
 LUFS_OBJ, LUFS_TOL = -14.0, 1.5
 PICO_MAX = -1.0
 MAX_ESTATICO = 2.5        # s sin movimiento apreciable
-MAX_SIN_CAMBIO = 5.0      # s sin un cambio fuerte de plano/escena
+MAX_SIN_CAMBIO = 3.0      # s sin un cambio fuerte de plano/escena (plantilla de retención, dic-2026)
 MAX_SILENCIO = 0.9        # s de silencio total (con música debería ser ~0)
 MAX_ARRANQUE_VOZ = 0.6    # s hasta la primera palabra
 

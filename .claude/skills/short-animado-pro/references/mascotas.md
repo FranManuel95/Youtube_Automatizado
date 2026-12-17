@@ -84,6 +84,7 @@ Truco de la pelea: los que no hablan miran al que habla (`reposo` + `mira`).
 | `zzz` | x, y, color | sueño |
 | `lottie` | src (`lottie/x.json`), x, y, ancho, loop | animación de LottieFiles (`lottie_bajar.py`) |
 | `efecto` | efecto (`gota` · `vena` · `estrellas` · `rayos` · `signo`), quien, texto (signo: «?», «!?»), color | cómic pegado a la cabeza de la mascota (la sigue y se acerca con la cámara) |
+| `gag` | gag, quien, hasta? (por defecto la duración del gag), objeto?, propio? | gag de reacción de la biblioteca (ver «Biblioteca de gags»): deforma/colorea a la mascota y suena solo |
 | `cuadro` | src (`short-04/archivo/x.jpg`), credito, x, y, ancho, alto, rot, marco (`oro`/`papel`), titulo | imagen de archivo enmarcada con zoom lento y **crédito/licencia en el pie** |
 
 Capas: `cartel`, `bocadillo`, `zzz` y `efecto` viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en
@@ -185,6 +186,34 @@ Cada caída es una hipótesis que se anota en `lecciones.md`.
 
 - Cámara: primer plano con corte en el gancho y en cada remate; plano general con corte cuando entra el grafismo. Así no hay
   tramos de > 5 s sin cambio fuerte (el 03 v1 tenía uno de 7,7 s entre 4,4 y 12,2 s).
+- **Biblioteca de gags (dic-2026, `src/short/gags.tsx`)** — usar en vez de repetir `golpeado`/`gota`/`estrellas`.
+  Muestra visual: `output/gags_muestra.png` (composición `GagsMuestra`). Cada gag trae su sonido sintetizado (`sonido_gag`).
+  | gag | quién | qué pasa (duración por defecto) |
+  |---|---|---|
+  | `tortita` | todos | aplastado plano y recupera con «boing» (34) |
+  | `carbonizado` | todos | negro de hollín, humeando; solo parpadean los ojos (70) |
+  | `congelado` | todos | bloque de hielo, el tiempo se para; estalla al final (70) |
+  | `chicle` | todos | pegado al suelo, se estira con hebras rosas y vuelve de golpe (50) |
+  | `disparado` | todos | sale disparado fuera de plano y cae en plano (56) |
+  | `flan` | todos | tiembla como un flan (40) |
+  | `globo` | todos | se deshincha revoloteando y se rehincha (56) |
+  | `alma` | todos | el alma sale con aureola y vuelve de golpe (54) |
+  | `sin_casco` | Topo | el casco sale volando y rebota; se tapa la calva (64) |
+  | `incrustado` | todos | objeto clavado en la cabeza; `objeto`: chatarra · ladrillo · tornillo (90) |
+  | `mandibula` | todos | mandíbula al suelo y lengua desenrollada (40) |
+  | `escondido` | Topo | se mete en el casco; solo asoman los ojos (60) |
+  | `abollado` | Topo | casco abollado hundido hasta las gafas (60) |
+  | `hundido` | todos | cae por una grieta, solo asoma la mano, sale de un salto (70) |
+  | `vuela_paraguas` | todos | el paraguas se lo lleva el viento; se da la vuelta y cae (80; `objeto: izquierda`) |
+  | `enredado` | todos | enredado en cables con enchufe y auricular (70) |
+  | `pegado` | todos | aplastado contra una pared y se despega (56; `objeto: derecha`) |
+  | `error404` | Bit | pantalla «ERROR 404» con glitch y reinicio (46) |
+  | `antena_chispas` | Bit, Chispa | la antena echa chispas (40) |
+  | `erizada` | Chispa | se eriza entera, pinchos alrededor (40) |
+  | `ojos_tapados` | Chispa | se tapa los ojos y mira entre los dedos (54) |
+  Reglas (las vigila `auditar_gags.py`): ninguna reacción/efecto/gag > 2 veces por vídeo; ≥ 2 gags `"propio": true`
+  (exclusivos de la historia, p. ej. `hundido` en la grieta de Valdivia); no repetir un gag que ya está en ≥ 3 de los
+  últimos 5 episodios. Que Chispa y Bit no reaccionen igual ni a la vez que Topo.
 - Gag físico = acción + efecto + sonido: empujón (`empuja` + `movimientos` brusco + `golpeado` + `gota`), golpe del sello
   (`golpe` ≥ 1.3 + `golpeado` + `estrellas`). `sonido_mascotas.py` pone los efectos solo.
 - No pongas `bocadillo` con la misma frase que el subtítulo en un primer plano: se duplica.
@@ -198,3 +227,63 @@ Cada caída es una hipótesis que se anota en `lecciones.md`.
 - Las cifras dichas → `contador`; las negaciones/correcciones de Bit → `sello` rojo + `bocadillo` «ERROR».
 - El cierre en bucle: el último elemento repite el visual del gancho (en el 03, el taco vuelve al «JUEVES 4»).
 - Topo puede decir cosas falsas solo si Bit las corrige en pantalla en la frase siguiente.
+
+## Biblioteca de movimiento y elementos (dic-2026)
+Todo es declarativo desde `episodio.json` y retrocompatible (los episodios 03-17 se ven idénticos). Hojas de muestra:
+`output/biblioteca_personajes.png` (composición `CatalogoPersonajes`), `output/biblioteca_elementos.png`
+(`CatalogoElementos`), catálogo animado `Catalogo` en Studio y demo `output/biblioteca_demo.mp4` (episodio
+`public/biblioteca-demo`, NO publicable). Código: `src/short/locomocion.ts`, `src/short/utileria.tsx`,
+`src/mascotas/movimiento.ts`, `src/mascotas/biblioteca.tsx`, `src/mascotas/biblioteca_elementos.tsx`; sonido en
+`herramientas/sonido_biblioteca.py` (sale solo, sin configurar nada).
+
+### Movimiento real de las mascotas
+| Qué | Cómo | Valores |
+|---|---|---|
+| Desplazarse con ciclo de pasos | `reparto.X.movimientos[]` con `accion` | `anda` · `corre` · `gatea` · `nada` · `vuela` · `trepa` · `resbala` · `arrastrado` · `salta` (arco, `alto`) · `cae` (gravedad) |
+| Parámetros del trayecto | `{t, x, y?, accion, dur?, alto?, gira?, objeto?}` | `y` = altura sobre el suelo (px); los pies siguen la distancia (no patinan); se gira sola hacia donde va (`gira: false` lo evita) |
+| Poses de cuerpo | `acciones.X[] = {t, accion, objeto?}` | `agacha` · `sienta` · `tropieza` · `tira` (cuerda) · `carga` (`objeto`: caja/roca/saco/cofre/sandia) · `montado` · `espalda` |
+| Actuación | ídem | `explica` · `discute` · `llora` · `asustado` · `celebra` · `encoge` · `cruza` · `aplaude` · `facepalm` · `susurra` · `duerme` · `come` (`objeto`: muslo/manzana/pizza/helado/bocata) · `mapa` · `prismaticos` · `lupa` |
+| Interacciones | `{"tipo":"interaccion","clase":…, "quien":…, "con":…, "desde", "hasta"}` | `choca` · `abrazo` · `empujon` · `carga` · `hombros` · `pelea` · `esconde` · `tira_mano` |
+| Gags nuevos | `{"tipo":"gag",…}` | `corazones` · `bombilla` · `derretida` · `mareo` · `vapor` · `revolcon` · `ojos_estrella` · `sonrojo`; solo Bit: `pantallazo_azul` · `cortocircuito` · `escaneo` · `descargando` |
+
+Si una mascota anda mientras tiene una pose (`explica`, `mapa`…), los brazos siguen la pose y las piernas el ciclo.
+
+### Elementos genéricos (`src/mascotas/biblioteca_elementos.tsx`)
+| tipo | Campos | Valores |
+|---|---|---|
+| `fx` | `fx`, `x`, `y` (o `quien` + `dy`), `esc`, `color`, `n`, `ancho`, `fuerza`, `delante` | `humo` · `polvo` · `fuego` · `salpicadura` · `explosion` · `chispas` · `nieve`* · `lluvia`* · `viento` · `onda` · `velocidad`* · `impacto`* · `brillos` · `burbujas` · `confeti` · `rayo` · `temblor` (sacude la cámara) — *fijos en pantalla |
+| `prop` | `prop`, `x`, `y` (base; def. suelo), `esc`, `color`, `rot`, `espejo`, `texto`, `anima`, `movimientos[{t,x,y,dur}]`, `lleva[{quien,dx}]`, `delante` | vehículos `coche` `bici` `barco` `avion` `cohete` `globo` · herramientas `martillo` `llave` `pala` `escalera` · comida `pizza` `manzana` `tarta` · animales `perro` `gato` `pajaro` `vaca` `pez` · `casa` `bloque` · `arbol` `pino` `roca` `arbusto` · `mesa` `silla` `sofa` `cama` `estanteria` · `cartel` (`texto`) `farol` `movil` `portatil` `reloj_pared` `paraguas` `maleta` `libro` `bombilla` `tele` `caja` `cofre` |
+| `transicion` | `clase`, `dur` (16), `color`, `x`, `y` | `barrido` · `iris` · `zoom` · `papel` · `glitch` — tapa del todo a mitad: ponla en `"N-8"` si el mundo cambia en `"N"` |
+| `dato` | `valor`, `etiqueta`, `y`, `color`, `rot` | tarjeta de cifra grande (¡cifras verificadas!) |
+| `linea_tiempo` | `hitos[{t, anio, texto}]`, `y` | cada hito se enciende en su marca |
+| `mapa_pin` | `lugar`, `sub`, `px`, `py` (0-1), `y` | mapa ESTILIZADO, no real: para mapas reales, OSM |
+| `flecha` | `x`, `y`, `a_x`, `a_y`, `texto`, `color` | en el mundo (se acerca con la cámara) |
+| `comparativa` | `objeto`, `n`, `etiqueta`, `y` | `autobus` `persona` `coche` `campo` `piso` `elefante` `ballena` `torre` |
+| `cronometro` | `segundos`, `cuenta_atras`, `etiqueta`, `x`, `y` | corre en tiempo real |
+| `barras` | `datos[{etiqueta, valor, color}]`, `titulo`, `y` | crecen una tras otra |
+
+**Montar mascotas:** un `prop` vehículo con `lleva` coloca a esas mascotas en el asiento (acción `montado`, se mueven con
+él, la carrocería delantera las tapa) entre `desde` y `hasta`; al acabar vuelven a su acción declarada.
+
+**Decorados genéricos** (`mundos[].tipo`, con `luz` dia/atardecer/amanecer/noche y `viaje` para travelling):
+`campo` · `playa` · `montana` · `casa` · `laboratorio` · `espacio` · `desierto` · `mar` · `urbe` · `arboleda`.
+
+**Cámara** (`planos[]`): seguimiento = `quien` · whip pan = `latigo: true` · plano detalle = `zoom` 2.2-3 ·
+paneo/dolly = `a: {x?, y?, zoom?, quien?, dur?}` (tras encuadrar, viaja hasta `a` en `dur` fotogramas) · temblor =
+`golpes` o `fx: temblor`.
+
+Ejemplo (coche con dos mascotas que cruza el campo, frenazo con polvo y dato):
+```json
+{"mundos": [{"t": "3", "tipo": "campo", "viaje": 250}],
+ "elementos": [
+  {"tipo": "transicion", "clase": "barrido", "desde": "3-10", "hasta": "3+8"},
+  {"tipo": "prop", "prop": "coche", "x": -300, "esc": 1.2, "desde": "3", "hasta": "4",
+   "lleva": [{"quien": "chispa", "dx": -130}, {"quien": "topo", "dx": 130}],
+   "movimientos": [{"t": "3", "x": 540, "dur": 45}]},
+  {"tipo": "fx", "fx": "polvo", "x": 300, "desde": "3+45", "hasta": "3+75"},
+  {"tipo": "dato", "valor": "120 km/h", "etiqueta": "VELOCIDAD", "desde": "3+50"}]}
+```
+Límites: no hay vista de perfil real (`espalda` es de espaldas; el giro es un aplastamiento); `montado` sin vehículo
+oculta las piernas; las celdas de interacción del catálogo son aproximadas; `pantallazo_azul`/`escaneo`/`descargando`
+solo para Bit (el auditor lo vigila). El auditor `auditar_gags.py` también limita a 2 por vídeo las reacciones
+nuevas (`asustado`, `llora`, `facepalm`, `encoge`), cada `interaccion` y los golpes `fx` (explosion/impacto/rayo/temblor).
