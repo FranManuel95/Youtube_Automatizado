@@ -1,6 +1,7 @@
 // Formato de public/<episodio>/episodio.json para la plantilla de episodios con mascotas (Chispa, Topo, Bit).
 // Documentación y ejemplo: .claude/skills/short-animado-pro/references/mascotas.md
 import type {Accion, Traje} from '../short/Muneco';
+import type {TrajeCompleto} from '../short/vestuario';
 import type {Gag} from '../short/gags';
 import type {Luz, TipoMundo} from './cine';
 import type {ClaseInteraccion} from './movimiento';
@@ -37,7 +38,7 @@ export type Personaje = {
   // trepa · resbala · arrastrado · salta · cae): se desplaza con ese ciclo y los pies siguen la distancia (no patinan).
   // y = altura final sobre el suelo en px · dur = fotogramas · alto = altura del arco de «salta» · gira: false = no se vuelve
   movimientos?: {t: Marca; x: number; y?: number; brusco?: boolean; accion?: string; dur?: number; alto?: number; gira?: boolean; objeto?: string}[];
-  trajes?: {t: Marca; traje: Traje | 'ninguno'}[];          // vestuario desde t (sombrero de general, salacot, gorra…)
+  trajes?: {t: Marca; traje: Traje | TrajeCompleto | 'ninguno'}[];          // vestuario desde t (sombrero de general, salacot, gorra…)
 };
 
 // Plano de cámara: desde la marca t, encuadre con zoom (1 = plano general) centrado en una mascota o en (x, y).
@@ -148,7 +149,34 @@ export type DatosEpisodio = {
   nombres?: boolean;                    // false = sin la etiqueta con el nombre de quien habla encima del subtítulo
   bandas?: [Marca, Marca][];            // bandas negras de cine
   lento?: [Marca, Marca, number?][];    // cámara lenta del mundo (factor, por defecto 0.3): emús, partículas, ruedas
+  // --- vestuario, estados, pantallas de Bit, luz y estudio vestido (vestuario.tsx · vestuario_episodio.tsx · mascotas.md §Vestuario) ---
+  vestuario?: MarcaVestuario[];         // trajes completos y accesorios de mano desde t (cada marca hereda lo anterior de esa mascota)
+  estados?: MarcaEstado[];              // estados 0-1 que se funden hasta el valor nuevo en «dur» fotogramas (30 por defecto)
+  pantallas?: MarcaPantalla[];          // modo temático de la pantalla de Bit (sustituye a los ojos; la boca sigue hablando)
+  luz?: MarcaLuz[] | MarcaLuz;          // ambiente: oscuro (con conos de linternas/cascos) · alarma · selva · agua
+  estudio?: MarcaEstudio[];             // estudio «vestido» con el tema del episodio (sigue siendo el estudio de color)
 };
+
+// valores 0-1 de cada estado (ver ESTADOS en short/vestuario.tsx)
+export type EstadosEp = Partial<Record<'barro' | 'tiznado' | 'mojado' | 'roto' | 'cansado' | 'barba' | 'hojas' | 'despeinado' | 'sudor'
+  | 'frio' | 'quemado', number>>;
+// traje: astronauta · minero · explorador · chubasquero · buzo · piloto · azafata · bombero · medico · cientifico · cocinero · granjero
+//   · invierno · playa · policia · detective · pirata · rey · obrero · deportista · superheroe · mago · (sombreros antiguos) · ninguno
+// mano/manoI: linterna · mapa · brujula · cinta · calcetin · walkie · cuerda · paraguas · baston · lupa · llave · antorcha · bandera
+//   · nota · null (suelta lo que llevaba)
+export type MarcaVestuario = {
+  t: Marca; quien: Quien; traje?: string; mano?: string | null; manoI?: string | null;
+  estado?: EstadosEp;      // estados de golpe (sin fundido) en esa marca
+  lampara?: boolean;       // enciende/apaga la lámpara del casco (minero, o el casco de Topo); proyecta luz si hay «luz: oscuro»
+  apunta?: number;         // grados del haz de la linterna (0 = al frente, + hacia abajo; por defecto 12)
+  poof?: boolean;          // nube de cambio (por defecto sí cuando cambia el traje)
+};
+export type MarcaEstado = {t: Marca; quien: Quien; dur?: number} & EstadosEp;
+export type MarcaPantalla = {t: Marca; hasta?: Marca; quien?: Quien; modo: 'gps' | 'brujula' | 'radar' | 'co2' | 'dias' | 'senal'
+  | 'fenix' | 'texto' | 'bateria' | 'ninguno'; valor?: number; texto?: string; dur?: number};
+export type MarcaLuz = {t: Marca; hasta?: Marca; tipo: 'oscuro' | 'alarma' | 'selva' | 'agua'; nivel?: number; fundido?: number;
+  ver?: number}; // ver = cuánto se ve a las mascotas fuera del haz en «oscuro» (0-1, por defecto 0.28)
+export type MarcaEstudio = {t: Marca; hasta?: Marca; tema: 'selva' | 'nave' | 'mina' | 'mar' | 'nieve' | 'desierto' | 'ninguno'};
 
 export type PropsMascotas = {
   episodio: string;                     // carpeta en public/, p. ej. "short-03"
@@ -163,6 +191,7 @@ export const FPS = 30;
 export const resolver = (m: Marca, lineas: Linea[]): number => {
   const r = /^\s*(\d+)\s*(>)?\s*([+-]\s*\d+)?\s*$/.exec(String(m));
   if (!r) throw new Error(`Marca de tiempo no válida: «${m}» (usa "3", "3+20", "3>" o "3>-5")`);
+  if (Number(r[1]) === 0) return r[3] ? Number(r[3].replace(/\s/g, '')) : 0; // "0" = fotograma 0 (inicio del vídeo)
   const l = lineas[Number(r[1]) - 1];
   if (!l) throw new Error(`La marca «${m}» apunta a la frase ${r[1]}, pero solo hay ${lineas.length}`);
   const base = Math.round((r[2] ? l.fin : l.ini) * FPS);
