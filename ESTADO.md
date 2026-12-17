@@ -26,9 +26,10 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
   - portada compuesta `output/portadas/portada_10_pueblo_dormido_v2.png`.
 
   **Hacia el 24-dic:** comparar sus «me gusta» y comentarios por vista con 11-14. Si gana, aplicarlo a todos.
-- **Subidas del 18-dic** (15 Valdivia, 16 Skylab, 17 edificio): están programadas en OTRA sesión, a las 13:00, 18:00 y 21:30 (España).
-  - **No las subas** sin confirmar antes con el usuario que no se ejecutaron.
-  - IDs de esas tareas: `trig_016YA4aQAVGobQGnhFwL4zhH`, `trig_017nyHPb8wNo4dRGp5yrmXjj`, `trig_011FUuMy3y81ZncfRjfv2262`.
+- **Subidas programadas: NINGUNA.** El usuario canceló las del 18-dic (15-17) y **no quiere subidas programadas**:
+  se sube solo cuando él lo pide para ese vídeo, en ese momento. Nunca usar `send_later`/tareas para subir.
+  15 Valdivia, 16 Skylab y 17 edificio están listos (mp4 en la raíz) pero SIN SUBIR; antes, proponerle títulos con
+  paradoja («Hizo X… y pasó Y»): el `publicacion.md` aún tiene los antiguos «¿Y si…? Ya pasó».
 - **Límite de subidas:** unas 3 al día, espaciadas. Si se pasa, la API devuelve `uploadLimitExceeded`.
 
 ## Listos para subir (los mp4 están en git, en la raíz; todos pasan la auditoría)
