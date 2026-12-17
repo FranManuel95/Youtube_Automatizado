@@ -63,7 +63,7 @@ historial de la rama `claude/jolly-davinci-82vjmv` (transporte httpx con `Author
 - **Estadísticas:**
   - `yt-auto analytics canal [--dias 28]`
   - competencia: `yt-auto competitive canal <ids…>`; informe del 17-dic en `output/canales/informe_competencia_20261217.md`.
-- **Render:** desde `animacion/`, `bash herramientas/render_mascotas.sh short-XX`. Crea `shortXX_final.mp4` en la raíz y lo audita.
+- **Render:** desde `animacion/`, `bash herramientas/render_mascotas.sh short-XX`. Crea `shortXX_final.mp4` en la raíz y lo audita (~2,5 min un Short de 43 s). Para iterar: `BORRADOR=1` (540×960, ~1 min); `PERFIL=1` lista los fotogramas lentos. Un render a la vez (bloqueo automático).
 - **Fotogramas:** `npx remotion still` falla aquí. Usa:
   `node herramientas/hoja_contactos.mjs Mascotas "f1,f2" OUT.jpg escala cols '{"episodio":"short-XX"}'`
   - Para sacar fotogramas sin subtítulos: copia `public/short-XX` a una carpeta temporal y pon `subtitulos_y: 9000` en el JSON.

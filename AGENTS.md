@@ -87,8 +87,9 @@ $PY_VOZ animacion/herramientas/armar_dialogo.py short-04 --tempo 1.07
 cd animacion && npx tsc --noEmit
 # 6) revisión rápida con fotogramas sueltos (mirar la imagen antes de seguir)
 node herramientas/hoja_contactos.mjs Mascotas "60,300,600,900,1200,1500" ../hoja.jpg 0.33 6 '{"episodio":"short-04"}'
-# 7) render final (sonido + vídeo + mezcla + auditoría)
-bash herramientas/render_mascotas.sh short-04
+# 7) borrador para revisar en movimiento (540×960, ~3× más rápido) y, cuando esté bien, render final
+BORRADOR=1 bash herramientas/render_mascotas.sh short-04   # → short04_borrador.mp4
+bash herramientas/render_mascotas.sh short-04              # → short04_final.mp4 (PERFIL=1: fotogramas más lentos)
 ```
 
 Versión inglesa: `armar_dialogo.py short-04-en --idioma en` + `public/short-04-en/episodio.json` traducido (ver

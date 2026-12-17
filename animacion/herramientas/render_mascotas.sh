@@ -1,12 +1,20 @@
 #!/usr/bin/env bash
 # Render completo de un episodio con mascotas: sonido → vídeo → mezcla → auditoría.
 # Uso: herramientas/render_mascotas.sh short-04 [SALIDA.mp4]
+#   BORRADOR=1  → 540×960, x264 veryfast (~3× más rápido) para revisar; salida <ep>_borrador.mp4. El final, sin BORRADOR.
+#   PERFIL=1    → imprime los fotogramas más lentos (para localizar efectos caros).
+# Una sola codificación de vídeo (Remotion → mp4; la mezcla pega el audio con -c:v copy) y un render a la vez (flock).
 # Requisitos previos: public/<EP>/{episodio.json, voz.wav, linea_tiempo.json, envolventes.json} (armar_dialogo.py)
 set -euo pipefail
 EP=$1
 RAIZ=$(cd "$(dirname "$0")/../.." && pwd)
-OUT=${2:-$RAIZ/${EP//-/}_final.mp4}
+SUFIJO=final; [ -n "${BORRADOR:-}" ] && SUFIJO=borrador
+OUT=${2:-$RAIZ/${EP//-/}_$SUFIJO.mp4}
 TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+# un render a la vez: dos en paralelo se reparten los núcleos y ninguno acaba antes
+exec 9>/tmp/render_mascotas.lock
+flock -n 9 || { echo "Esperando a que termine otro render…"; flock 9; }
 cd "$RAIZ/animacion"
 # Python con numpy/scipy/soundfile: variable PY_VOZ, o .venv-voz del proyecto, o el del entorno en la nube, o python3
 PY=${PY_VOZ:-}
@@ -19,11 +27,23 @@ if [ -z "${SIN_AUDITAR_GAGS:-}" ]; then
   python3 "$RAIZ/.claude/skills/short-animado-pro/scripts/auditar_gags.py" "$EP" || { echo "Corrige la repetición (o SIN_AUDITAR_GAGS=1)"; exit 1; }
 fi
 $PY herramientas/sonido_mascotas.py "$EP" "$TMP/son"
-npx remotion bundle --out-dir="$TMP/bundle" >/dev/null 2>&1
+# bundle solo con los recursos de ESTE episodio (copiar los de todos tardaba ~40 s; así ~4 s): enlaces a lo común
+# (lottie, personajes…) y a public/$EP; se excluyen las demás carpetas de episodio (las que tienen voz.wav o episodio.json)
+mkdir -p "$TMP/public"
+for d in public/*; do
+  n=$(basename "$d")
+  if [ "$n" != "$EP" ] && { [ -e "$d/episodio.json" ] || [ -e "$d/voz.wav" ]; }; then continue; fi
+  ln -s "$PWD/$d" "$TMP/public/$n"
+done
+npx remotion bundle --public-dir="$TMP/public" --out-dir="$TMP/bundle" >/dev/null 2>&1
+CALIDAD="--crf=23 --x264-preset=medium"
+[ -n "${BORRADOR:-}" ] && CALIDAD="--scale=0.5 --crf=28 --x264-preset=veryfast"
+LOG=error; [ -n "${PERFIL:-}" ] && LOG=verbose
 npx remotion render "$TMP/bundle" Mascotas "$TMP/video.mp4" --props="{\"episodio\":\"$EP\"}" \
-  $NAV --concurrency=4 --crf=20 --muted --log=error
-bash herramientas/mezclar_short.sh "public/$EP/voz.wav" "$TMP/son/musica.wav" "$TMP/son/efectos.wav" "$TMP/video.mp4" "$TMP/mezcla.mp4"
-ffmpeg -loglevel error -y -i "$TMP/mezcla.mp4" -c:v libx264 -crf 23 -preset medium -c:a copy -movflags +faststart "$OUT"
+  $NAV --concurrency="$(nproc)" $CALIDAD --muted --log=$LOG > "$TMP/render.log" 2>&1 || { tail -30 "$TMP/render.log"; exit 1; }
+[ -n "${PERFIL:-}" ] && grep -A11 "Slowest frames" "$TMP/render.log" || true
+# la mezcla ya pega el audio con -c:v copy y +faststart: sin segunda codificación (ahorra ~30 s por Short)
+bash herramientas/mezclar_short.sh "public/$EP/voz.wav" "$TMP/son/musica.wav" "$TMP/son/efectos.wav" "$TMP/video.mp4" "$OUT"
 python3 "$RAIZ/.claude/skills/short-animado-pro/scripts/auditar_short.py" "$OUT" || true
-rm -rf "$TMP"
+[ -n "${BORRADOR:-}" ] && echo "(borrador: el «FALLA Formato 540x960» es esperado; para publicar, render sin BORRADOR)"
 echo "ok $OUT"
