@@ -646,6 +646,56 @@ def main() -> None:
             poner(efx, 0.4 * latigazo(), T(e["gira"]))
         elif tipo == "canguro":
             poner(efx, 0.2 * galope(e.get("dur", 70) / 30), t0)
+        # recursos.tsx (reutilizables)
+        elif tipo == "vuela":
+            d = e.get("dur", 22) / 30
+            poner(efx, 0.3 * latigazo(), t0)
+            g = e.get("golpe")
+            if g == "glup":
+                poner(efx, 0.55 * silbato(500, 160, 0.35), t0 + d - 0.05)
+                poner(efx, 0.5 * golpe_sordo(), t0 + d + 0.25)
+            elif g == "clang":
+                poner(efx, 0.5 * clang(0.8), t0 + d)
+            elif g == "pop":
+                poner(efx, 0.4 * pop(), t0 + d)
+            elif g == "chof":
+                poner(efx, 0.6 * chapuzon(0.8), t0 + d)
+            elif g == "plaf":
+                poner(efx, 0.6 * golpe_sordo(), t0 + d)
+                poner(efx, 0.25 * siseo(0.3), t0 + d)
+        elif tipo == "bombo":
+            fin = T(e["hasta"]) if e.get("hasta") else t0 + 3
+            k = 0
+            while t0 + 0.2 + k * 0.13 < min(fin, t0 + 6):
+                poner(efx, 0.08 * tintineo(), t0 + 0.2 + k * 0.13)
+                k += 1
+            if e.get("suelta"):
+                poner(efx, 0.45 * pop(), T(e["suelta"]))
+                poner(efx, 0.35 * boing(), T(e["suelta"]) + 0.6)
+        elif tipo == "billetes":
+            for k in range(10):
+                poner(efx, 0.1 * tintineo(), t0 + 0.15 + k * 0.17)
+            poner(efx, 0.18 * barrido(2400, 900, 1.6, 0.8), t0)
+        elif tipo == "cava" and e.get("descorcha"):
+            poner(efx, 0.6 * corcho(), T(e["descorcha"]))
+            poner(efx, 0.3 * siseo(1.2), T(e["descorcha"]) + 0.05)
+        elif tipo == "ovejas":
+            for k in range(e.get("n", 5)):
+                poner(efx, 0.25 * boing(), t0 + (k * e.get("cada", 22) + 12) / 30)
+        elif tipo == "enchufe" and e.get("chispa"):
+            poner(efx, 0.6 * chisporroteo(0.8), T(e["chispa"]))
+            poner(efx, 0.3 * siseo(1.0), T(e["chispa"]) + 0.3)
+        elif tipo == "linterna":
+            poner(efx, 0.35 * pop(), t0)
+        elif tipo == "muneco_nieve" and e.get("cae"):
+            poner(efx, 0.5 * golpe_sordo(), T(e["cae"]) + 0.5)
+            poner(efx, 0.25 * plic(), T(e["cae"]) + 0.6)
+        elif tipo == "atasco":
+            fin = T(e["hasta"]) if e.get("hasta") else t0 + 3
+            k = 0
+            while t0 + 0.3 + k * 0.55 < fin:
+                poner(efx, 0.18 * tono(440 + 60 * (k % 3), 0.28, a=0.005, d=0.2, arm=((1, 1), (2, 0.5), (3, 0.3))), t0 + 0.3 + k * 0.55)
+                k += 1
         elif tipo == "destello":
             poner(efx, 0.35 * barrido(1800, 300, 0.5, 0.25), t0)
         elif tipo == "estela_humo":

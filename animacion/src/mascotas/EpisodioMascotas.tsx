@@ -26,12 +26,14 @@ import type {ElementoSkylab} from './skylab';
 import {MUNDO_INDIANA, PiezaIndiana, TIPOS_INDIANA} from './indiana';
 import type {ElementoIndiana} from './indiana';
 import {MUNDO_ESCENA, PiezaEscena, TIPOS_ESCENA} from './escenas';
+import {MUNDO_RECURSOS, PiezaRecursos, TIPOS_RECURSOS} from './recursos';
+import type {ElementoRecursos} from './recursos';
 import type {ElementoEscena} from './escenas';
 import type {ElementoPueblo} from './pueblo';
 import type {ElementoVolcan2} from './volcan2';
 
 // tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
-const MUNDO = new Set(['cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU, ...MUNDO_VALDIVIA, ...MUNDO_SKYLAB, ...MUNDO_INDIANA, ...MUNDO_ESCENA]);
+const MUNDO = new Set(['cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU, ...MUNDO_VALDIVIA, ...MUNDO_SKYLAB, ...MUNDO_INDIANA, ...MUNDO_ESCENA, ...MUNDO_RECURSOS]);
 const DELANTE = new Set(['efecto', 'camion', 'ametralladora', 'chamusca']); // se pintan delante de las mascotas
 type Pos = {x: number; cab: number; esc: number};
 
@@ -129,6 +131,7 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}>
       if (TIPOS_VALDIVIA.has(e.tipo)) return <PiezaValdivia e={e as ElementoValdivia} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_SKYLAB.has(e.tipo)) return <PiezaSkylab e={e as ElementoSkylab} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_INDIANA.has(e.tipo)) return <PiezaIndiana e={e as ElementoIndiana} f={f} en={en} fin={fin} c={c} />;
+      if (TIPOS_RECURSOS.has(e.tipo)) return <PiezaRecursos e={e as ElementoRecursos} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_ESCENA.has(e.tipo)) return <PiezaEscena e={e as ElementoEscena} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_SAU.has(e.tipo)) return <PiezaSau e={e as ElementoSau} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_CIUDAD.has(e.tipo)) return <PiezaCiudad e={e as ElementoCiudad} f={f} en={en} fin={fin} c={c} />;
@@ -240,7 +243,8 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
   const ctx: Ctx = {R, datos, pos, tm, suelo};
   const pinta = (x: typeof visibles[number], filtro?: 'lejos' | 'cerca') => (
     <Pieza key={`${x.j}${filtro ?? ''}`} e={x.e} f={f} en={x.en} fin={x.fin} c={filtro ? {...ctx, filtro} : ctx} />);
-  const delante = (x: typeof visibles[number]) => DELANTE.has(x.e.tipo) || ((x.e.tipo === 'emu' || x.e.tipo === 'ola' || x.e.tipo === 'rayo' || x.e.tipo === 'hipopotamo') && !!x.e.delante);
+  const delante = (x: typeof visibles[number]) => DELANTE.has(x.e.tipo) || ((x.e.tipo === 'emu' || x.e.tipo === 'ola' || x.e.tipo === 'rayo' || x.e.tipo === 'hipopotamo') && !!x.e.delante)
+    || !!(x.e as {delante?: boolean}).delante;
   const enCamion = visibles.some((x) => x.e.tipo === 'camion');
 
   // portales: absorben a las mascotas (encogen y giran hacia el centro) y las escupen después (vuelven a caer)

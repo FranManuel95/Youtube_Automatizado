@@ -13,6 +13,7 @@ import type {ElementoValdivia} from './valdivia';
 import type {ElementoSkylab} from './skylab';
 import type {ElementoIndiana} from './indiana';
 import type {ElementoEscena} from './escenas';
+import type {ElementoRecursos} from './recursos';
 
 // Marca de tiempo relativa a las frases (1 = primera frase):
 //   "3"     inicio de la frase 3        "3+20"  20 fotogramas después     "3-6"  6 antes
@@ -97,6 +98,7 @@ export type Elemento = Base & (
   | ElementoHipo                                                             // hipopotamo, manada, verja, sedal, bicho (hipo.tsx)
   | ElementoSkylab                                                           // chatarra, agujero, estacion, lluvia, multa, paraguas, canguro (skylab.tsx)
   | ElementoEscena                                                           // destello, estela_humo, onda, fachada, comparacion, aula, casas, nivel, aguacero, grifo (escenas.tsx)
+  | ElementoRecursos                                                         // vuela, bombo, billetes, cava, ovejas, enchufe, linterna, muneco_nieve, atasco (recursos.tsx)
   | ElementoSau                                                              // iglesia, agua, pez (sau.tsx)
   | ElementoValdivia                                                         // grieta, farola, sismografo, planeta, mapa_pacifico, derrumbe (valdivia.tsx)
   | ElementoCiudad                                                           // semaforo, coche, radio, esquiador, bola, avalancha, oscuridad, centrales, ventanas (ciudad.tsx)
