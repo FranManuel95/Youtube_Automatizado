@@ -9,6 +9,7 @@ import {bocaDe} from './PresentadorPoses';
 import {CapaGag, GagActivo, colorear, modGag} from './gags';
 import {AccionNueva, Ciclo, LOCO, POSES_NUEVAS, ZANCADA, ciclo as cicloLoco, cuerpoAccion, mezclaCiclo} from './locomocion';
 import {UtileriaAccion} from './utileria';
+import {Accesorio, FOCOS, Foco, EstadosCuerpo, EstadosFuera, NubeCambio, Ojeras, PantallaBit, TRAJES, VestActivo, esTrajeCompleto, vestirDiseno} from './vestuario';
 
 export type Accion = 'reposo' | 'entra' | 'saluda' | 'senala' | 'presenta' | 'levanta' | 'piensa' | 'sorpresa' | 'salta' | 'corre' | 'sale'
   | 'empuja' | 'golpeado' | 'rie' | 'bosteza' | 'orgulloso' | 'enfada' | 'triste' | AccionNueva;
@@ -119,12 +120,20 @@ export const Muneco: React.FC<{
   gag?: GagActivo; // gag de reacción en curso (gags.tsx)
   loco?: Loco;     // locomoción guiada por un desplazamiento (locomocion.ts)
   extra?: Extra;
-}> = ({diseno: D0, acciones = [], envolvente = [], desde = 0, x = 540, y = 1700, escala = 1, espejo = false, id = 'm', visemas, traje, gag,
-  loco, extra}) => {
+  vestuario?: VestActivo; // traje completo, accesorios, estados y pantalla de Bit (vestuario.tsx)
+}> = ({diseno: D0, acciones = [], envolvente = [], desde = 0, x = 540, y = 1700, escala = 1, espejo = false, id = 'm', visemas, traje: traje0, gag,
+  loco, extra, vestuario: V}) => {
   // congelado: el tiempo del personaje se para (acciones, respiración, boca)
-  const f = useCurrentFrame() - (gag?.gag === 'congelado' && gag.a < gag.dur - 8 ? Math.max(0, gag.a - 3) : 0);
+  const fReal = useCurrentFrame();
+  const f = fReal - (gag?.gag === 'congelado' && gag.a < gag.dur - 8 ? Math.max(0, gag.a - 3) : 0);
   const M = gag ? modGag(gag) : undefined;
-  const D = colorear(D0, M);
+  const D = vestirDiseno(colorear(D0, M), V);
+  // vestuario: un traje completo (vestuario.tsx) o un sombrero antiguo; sin «vestuario» todo queda como antes
+  const defT = esTrajeCompleto(V?.traje) ? TRAJES[V!.traje as keyof typeof TRAJES] : undefined;
+  const traje: Traje | undefined = traje0 ?? (defT ? defT.sombrero : (V?.traje && V.traje !== 'ninguno' ? V.traje as Traje : undefined));
+  const conTraje = !!traje || !!defT;
+  const est = V?.estados ?? {};
+  const cansado = est.cansado ?? 0, frio = est.frio ?? 0;
   const {fps} = useVideoConfig();
   const g = desde + f;
   const marcas = [...acciones].sort((a, b) => a.f - b.f);
@@ -203,6 +212,8 @@ export const Muneco: React.FC<{
   }
   if (capaMov) { alto += capaMov.alto ?? 0; sq += capaMov.sq ?? 0; dx += (capaMov.dx ?? 0) * escala; }
   if (extra) { alto += (extra.alto ?? 0) / escala; sq += extra.sq ?? 0; dx += extra.dx ?? 0; }
+  if (cansado) sq += 0.05 * cansado;                       // se desinfla un poco
+  if (frio) dx += Math.sin(g * 2.7) * 4 * frio * escala;   // tiritona
   // vida en reposo: respiración y balanceo
   const resp = 0.012 * Math.sin((g / fps) * Math.PI * 1.1);
   const balanceo = 1.6 * Math.sin((g / fps) * Math.PI * 0.6);
@@ -215,7 +226,7 @@ export const Muneco: React.FC<{
 
   // --- ojos, parpadeo, mirada ---
   const ciclo = (g + (id.charCodeAt(0) % 7) * 13) % 96;
-  const parpado = ciclo < 4 && gag?.gag !== 'congelado' ? Math.sin((ciclo / 4) * Math.PI) : 0;
+  const parpado = Math.max(ciclo < 4 && gag?.gag !== 'congelado' ? Math.sin((ciclo / 4) * Math.PI) : 0, cansado * 0.45);
   const miraX = pc.mira[0] * 17 + Math.sin(g / 37) * 3, miraY = pc.mira[1] * 14;
   // --- boca ---
   const habla = envolvente.length > 0 && (envolvente[g] ?? 0) > 0.12;
@@ -257,15 +268,46 @@ export const Muneco: React.FC<{
   const angMano = (h: [number, number], m: [number, number]) => (Math.atan2(m[1] - h[1], m[0] - h[0]) * 180) / Math.PI;
 
   const cuerpo = cuerpoPath(D.forma);
+  // focos (linterna, antorcha, lámpara del casco) en coordenadas del lienzo, para la oscuridad del episodio
+  if (V) {
+    const rot = ((pc.incl + tambaleo + (corre || enLoco ? 0 : balanceo) + (M?.incl ?? 0) + (capaMov?.incl ?? 0) + (extra?.incl ?? 0)) * Math.PI) / 180;
+    const es = (espejo ? -1 : 1) * escala, X = x + dx, Y = y - (alto + rebote) * escala;
+    const vec = (px: number, py: number): [number, number] => {
+      const ax = px * sx, ay = py * sy;
+      return [(ax * Math.cos(rot) - ay * Math.sin(rot)) * es, (ax * Math.sin(rot) + ay * Math.cos(rot)) * escala];
+    };
+    const pto = (px: number, py: number): [number, number] => { const [a, b] = vec(px, py); return [X + a, Y + b]; };
+    const focos: Foco[] = [];
+    const deMano = (tipo: string | undefined, h: [number, number], m: [number, number]) => {
+      if (tipo !== 'linterna' && tipo !== 'antorcha') return;
+      const an = Math.atan2(m[1] - h[1], m[0] - h[0]);
+      const tip = tipo === 'linterna' ? 132 : 130;
+      const [px, py] = pto(m[0] + Math.cos(an) * tip, m[1] + Math.sin(an) * tip - (tipo === 'antorcha' ? 60 : 0));
+      const [vx, vy] = vec(Math.cos(an), Math.sin(an));
+      focos.push({x: px, y: py, ang: (Math.atan2(vy, vx) * 180) / Math.PI, tipo});
+    };
+    deMano(V.mano, hombroD, manoD);
+    deMano(V.manoI, hombroI, manoI);
+    const lam = defT?.lampara ?? (D.casco && !conTraje ? [0, -520] as [number, number] : undefined);
+    if (V.lampara && lam) {
+      const [px, py] = pto(lam[0], lam[1]);
+      const [vx, vy] = vec(Math.cos(0.3), Math.sin(0.3));
+      focos.push({x: px, y: py, ang: (Math.atan2(vy, vx) * 180) / Math.PI, tipo: 'lampara'});
+    }
+    FOCOS.set(id, {f: fReal, focos});
+  }
+  const puntaAntena = defT ? -(defT.antena ?? (defT.cabeza || defT.sombrero ? -650 : -610)) : traje ? 650 : 610;
+  const ctxT = {g, forma: D.forma, id, color: D.color};
+  const pantalla = D.forma === 'robot' && V?.pantalla ? V.pantalla : undefined;
   const antena = D.antena ? (
     <g>
-      <path d={`M 0 -500 Q ${10 + Math.sin(g / 6) * 25} -560 ${Math.sin(g / 6) * 35} -${traje ? 650 : 610}`} stroke={TINTA} strokeWidth={10} fill="none" strokeLinecap="round" />
-      <circle cx={Math.sin(g / 6) * 35} cy={traje ? -655 : -615} r={24} fill={D.antena} stroke={TINTA} strokeWidth={L} />
+      <path d={`M 0 -500 Q ${10 + Math.sin(g / 6) * 25} -560 ${Math.sin(g / 6) * 35} ${-puntaAntena}`} stroke={TINTA} strokeWidth={10} fill="none" strokeLinecap="round" />
+      <circle cx={Math.sin(g / 6) * 35} cy={-puntaAntena - 5} r={24} fill={D.antena} stroke={TINTA} strokeWidth={L} />
     </g>
   ) : null;
   const clip = `cuerpo-${id}`;
   const capa = (c: 'detras' | 'cuerpo' | 'suelo') => gag && M ? (
-    <CapaGag capa={c} G={gag} m={M} g={g} espejo={espejo} cuerpo={cuerpo} casco={D.casco} color={D.color} traje={!!traje} />) : null;
+    <CapaGag capa={c} G={gag} m={M} g={g} espejo={espejo} cuerpo={cuerpo} casco={D.casco} color={D.color} traje={conTraje} />) : null;
   const hundido = (M?.hundir ?? 0) > 0;
   const ojosEsc = D.gafas || D.casco ? Math.min(pc.ojos, 1.08) : pc.ojos; // con gafas/casco no hay sitio para ojos enormes
   const ojoX = 64, ojoY = -372, ojoRx = 50 * ojosEsc, ojoRy = 60 * ojosEsc;
@@ -289,6 +331,7 @@ export const Muneco: React.FC<{
       <g transform={`translate(${x + dx} ${y - (alto + rebote) * escala}) scale(${(espejo ? -1 : 1) * escala} ${escala})`}>
         <g transform={`rotate(${pc.incl + tambaleo + (corre || enLoco ? 0 : balanceo) + (M?.incl ?? 0) + (capaMov?.incl ?? 0) + (extra?.incl ?? 0)}) scale(${sx} ${sy})`}>
           {capa('detras')}
+          {defT?.espalda?.(ctxT)}
           {/* piernas y zapatos */}
           {deEspaldas && brazos}
           {!capaMov?.sinPiernas && ([[-cadera, pieI], [cadera, pieD]] as [number, [number, number]][]).map(([hx, p], k) => (
@@ -298,7 +341,7 @@ export const Muneco: React.FC<{
               <ellipse cx={p[0] + (k ? 30 : -30)} cy={p[1] - 6} rx={14} ry={6} fill="#fff" opacity={0.45} />
             </g>
           ))}
-{!traje && antena}
+{!conTraje && antena}
           {D.orejas && [-1, 1].map((s) => (
             <ellipse key={s} cx={s * 150} cy={-440} rx={42} ry={50} transform={`rotate(${s * 25} ${s * 150} -440)`} fill={D.orejas} stroke={TINTA} strokeWidth={L} />
           ))}
@@ -309,11 +352,16 @@ export const Muneco: React.FC<{
             <ellipse cx={-95} cy={-440} rx={45} ry={26} transform="rotate(-30 -95 -440)" fill="#fff" opacity={0.55} />
             {D.forma === 'robot' && !deEspaldas && <rect x={-125} y={-470} width={250} height={175} rx={40} fill="#0E2A3A" opacity={0.9} />}
             {D.forma === 'robot' && deEspaldas && [-400, -360, -320].map((yy) => <rect key={yy} x={-90} y={yy} width={180} height={16} rx={8} fill="#B8520A" />)}
+            {defT?.cuerpo?.(ctxT)}
+            {V?.estados && <EstadosCuerpo e={V.estados} g={g} />}
           </g>
           <path d={cuerpo} fill="none" stroke={TINTA} strokeWidth={L + 2} strokeLinejoin="round" />
           {traje && <Sombrero traje={traje} />}
-          {traje && antena}
-          {D.casco && !traje && !M?.ocultaCasco && (
+          {defT?.cabeza?.(ctxT)}
+          {conTraje && antena}
+          {V?.lampara && (defT?.lampara || (D.casco && !conTraje)) && (() => { const [lx, ly] = defT?.lampara ?? [0, -520]; return (
+            <g><circle cx={lx} cy={ly} r={70} fill="#FFF3B0" opacity={0.35} /><circle cx={lx} cy={ly} r={22} fill="#FFFBE0" /></g>); })()}
+          {D.casco && !conTraje && !M?.ocultaCasco && (
             <g>
               <path d="M -150 -440 Q -150 -560 0 -565 Q 150 -560 150 -440 Z" fill={D.casco} stroke={TINTA} strokeWidth={L} />
               <rect x={-180} y={-452} width={360} height={30} rx={15} fill={D.casco} stroke={TINTA} strokeWidth={L} />
@@ -322,7 +370,8 @@ export const Muneco: React.FC<{
           )}
           {/* ojos */}
           {!deEspaldas && <>
-          {[-1, 1].map((s) => (
+          {pantalla && <g transform={espejo ? 'scale(-1 1)' : undefined}><PantallaBit p={pantalla} g={g} /></g>}
+          {!pantalla && [-1, 1].map((s) => (
             <g key={s}>
               {pc.ojosT === 1 || pc.ojosT === 2 ? (
                 // felices (^) o cerrados (—): sin globo blanco
@@ -355,7 +404,8 @@ export const Muneco: React.FC<{
                 stroke={TINTA} strokeWidth={14} fill="none" strokeLinecap="round" />
             </g>
           ))}
-          {D.gafas && (
+          {cansado > 0 && !pantalla && <Ojeras v={cansado} />}
+          {D.gafas && !(defT?.frente && defT !== TRAJES.astronauta) && (
             <g fill="none" stroke={TINTA} strokeWidth={10}>
               <circle cx={-ojoX} cy={ojoY} r={72} />
               <circle cx={ojoX} cy={ojoY} r={72} />
@@ -383,10 +433,15 @@ export const Muneco: React.FC<{
             </g>
           )}
           </>}
+          {!deEspaldas && defT?.frente?.(ctxT)}
+          {V?.estados && <EstadosFuera e={V.estados} g={g} boca={[0, -250]} />}
           <UtileriaAccion acc={utilLoco ? locoAcc! : acc} a={a} g={g} manoI={manoI} manoD={manoD} objeto={utilLoco ? loco?.objeto ?? actual.objeto : actual.objeto} forma={D.forma} />
           {/* brazos y guantes (delante del cuerpo) */}
+          {V?.manoI && <Accesorio tipo={V.manoI} x={manoI[0]} y={manoI[1]} ang={angMano(hombroI, manoI)} g={g} lado={-1} />}
+          {V?.mano && <Accesorio tipo={V.mano} x={manoD[0]} y={manoD[1]} ang={angMano(hombroD, manoD)} g={g} lado={1} />}
           {!deEspaldas && brazos}
           {capa('cuerpo')}
+          {V?.cambio !== undefined && <NubeCambio a={V.cambio} />}
         </g>
       </g>
       </g>}
