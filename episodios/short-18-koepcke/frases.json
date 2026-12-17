@@ -1,0 +1,19 @@
+[
+  [0.0, "topo", "[shouting] ¡Que alguien me desabroche! ¿Caer de un avión a tres kilómetros… y vivir? ¡Imposible!"],
+  [0.05, "bit", "Bip. Ya pasó."],
+  [0.15, "chispa", "[curious] ¿A quién le pasó?"],
+  [0.1, "bit", "Juliane, diecisiete años. Un rayo cayó en el ala y el avión se partió en el aire."],
+  [0.1, "topo", "[proudly] Yo habría saltado a tiempo."],
+  [0.1, "bit", "Error. Ella no saltó. Lo contó así: yo no dejé el avión; el avión me dejó a mí."],
+  [0.1, "chispa", "[amazed] ¡Y cayó atada a su asiento, girando como una semilla!"],
+  [0.1, "bit", "Desde arriba, los árboles parecían brócoli. Sobrevivió. La única."],
+  [0.1, "topo", "[laughing] Pues ya está. A casita."],
+  [0.1, "bit", "Error. Sin gafas, con una sola sandalia y una bolsita de caramelos. En la selva. Lloviendo."],
+  [0.1, "chispa", "[whispers] ¿Y cómo se sale de ahí?"],
+  [0.1, "bit", "Su padre le enseñó: busca agua que corra y síguela."],
+  [0.1, "topo", "[groaning] ¿Y cuánto tuvo que andar?"],
+  [0.1, "bit", "Once días. Andando, vadeando y nadando. Del arroyo al río."],
+  [0.1, "bit", "Dio con unos trabajadores del bosque. Le echaron gasolina en una herida… para sacarle los gusanos."],
+  [0.1, "topo", "[disgusted] Puaj."],
+  [0.15, "chispa", "Si te pierdes en la selva, busca agua que corra y síguela río abajo: ahí suele haber gente."]
+]

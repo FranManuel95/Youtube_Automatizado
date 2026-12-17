@@ -1,0 +1,18 @@
+[
+  [0.0, "topo", "[panicking] ¡El suelo se hunde! ¡Bit, agárrate!"],
+  [0.05, "bit", "Bip. Ya pasó."],
+  [0.15, "chispa", "[whispers] ¿Quién se quedó abajo?"],
+  [0.1, "bit", "Treinta y tres mineros. A unos setecientos metros bajo tierra."],
+  [0.1, "topo", "[proudly] Fácil: piden una pizza."],
+  [0.1, "bit", "Error. Comían dos cucharadas de atún… cada dos días."],
+  [0.1, "chispa", "[sad] ¿Y arriba qué sabían?"],
+  [0.1, "bit", "Nada. Perforaban buscándolos. Diecisiete días sin noticias."],
+  [0.1, "topo", "[scoffs] Esos ya no salen."],
+  [0.1, "bit", "Error. La sonda número ocho subió con una nota escrita en rojo."],
+  [0.1, "chispa", "[gasps] «Estamos bien en el refugio, los 33.»"],
+  [0.1, "bit", "Para sacarlos, una cápsula de cincuenta y tres centímetros de ancho: la Fénix."],
+  [0.1, "topo", "[gulps] Yo ahí no quepo."],
+  [0.1, "bit", "Cabían justo. Subían de uno en uno: entre diez y quince minutos de viaje."],
+  [0.1, "bit", "Sesenta y nueve días después, salieron los treinta y tres."],
+  [0.15, "chispa", "¿Y tú qué habrías escrito en esa nota? Cuéntanoslo abajo."]
+]
