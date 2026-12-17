@@ -30,6 +30,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import sonido_short as S  # noqa: E402
 import musica_sintetica as MS  # noqa: E402
 import sonido_biblioteca as BIB  # noqa: E402
+import sonido_vestuario as VEST  # noqa: E402
 
 SR, seg, env, filtro, ruido, poner = S.SR, S.seg, S.env, S.filtro, S.ruido, S.poner
 RAIZ = Path(__file__).resolve().parents[1]
@@ -417,6 +418,8 @@ def main() -> None:
         r = re.match(r"^\s*(\d+)\s*(>)?\s*([+-]\s*\d+)?\s*$", str(m))
         if not r:
             raise ValueError(f"Marca no válida: {m}")
+        if int(r.group(1)) == 0:  # "0" = inicio del vídeo
+            return (int(r.group(3).replace(" ", "")) if r.group(3) else 0) / 30
         l = tl[int(r.group(1)) - 1]
         base = round((l["fin"] if r.group(2) else l["ini"]) * 30)
         return (base + (int(r.group(3).replace(" ", "")) if r.group(3) else 0)) / 30
@@ -445,6 +448,7 @@ def main() -> None:
             if m.get("brusco"):
                 poner(efx, 0.3 * filtro(ruido(seg(0.35)), "bandpass", [300, 2500], 2) * env(seg(0.35), 0.01, 0.25, 3), T(m["t"]))
     BIB.sonidos_biblioteca(datos, T, efx, sys.modules[__name__])  # movimiento, interacciones, elementos genéricos
+    VEST.sonidos_vestuario(datos, T, efx)  # cremallera, clic de linterna, pantallas de Bit, alarma (solo si hay claves de vestuario)
     for pl in datos.get("planos", []):
         if pl.get("corte") and T(pl["t"]) > 0.1:
             poner(efx, 0.25 * latigazo(), T(pl["t"]) - 0.03)

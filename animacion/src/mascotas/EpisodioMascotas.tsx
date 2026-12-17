@@ -355,7 +355,7 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
             <AbsoluteFill key={j} style={{opacity: op}}>
               {m.tipo === 'estudio'
                 ? <><Fondo color={color} noche={noche} suelo={suelo} escenarios={capasEsc} />
-                  {temas.map((x) => <EstudioVestido key={x.tema} tema={x.tema as TemaEstudio} f={f} suelo={suelo} op={interpolate(f, [x.f0, x.f0 + 8], [0, 1], cl)} />)}</>
+                  {temas.map((x) => <EstudioVestido key={x.tema} tema={x.tema as TemaEstudio} f={f} suelo={suelo} op={x.f0 <= 0 ? 1 : interpolate(f, [x.f0, x.f0 + 8], [0, 1], cl)} />)}</>
                 : m.tipo === 'valdivia'
                 ? <Valdivia luz={m.luz ?? 'dia'} scroll={scroll} cx={cam.cx} f={f} suelo={suelo} />
                 : m.tipo === 'pantano'
