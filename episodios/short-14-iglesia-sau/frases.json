@@ -1,16 +1,57 @@
 [
- [0.15, "chispa", "¿Y si se seca el pantano… y sale una iglesia del agua?"],
- [0.05, "bit", "Biip. Ya pasó. Pantano de Sau, Cataluña, dos mil veintitrés. Abriendo portal."],
- [0.8, "topo", "[laughing] Bah. Será un castillo de arena de algún turista."],
- [0.03, "bit", "Error. Es la iglesia de Sant Romà, del siglo once. Estaba bajo el agua desde mil novecientos sesenta y dos."],
- [0.05, "chispa", "[gasps] ¿Y cómo acaba una iglesia dentro de un pantano?"],
- [0.03, "bit", "Al construir la presa, el agua cubrió el pueblo entero. Los vecinos tuvieron que irse."],
- [0.3, "topo", "[proudly] Pues si se ve la iglesia, será que el pantano va a tope."],
- [0.03, "bit", "Error. Justo al revés. En abril de dos mil veintitrés estaba a menos del siete por ciento."],
- [0.05, "chispa", "¿Y la gente qué hizo?"],
- [0.03, "bit", "Ir a verla en masa. Las carreteras de acceso se colapsaron."],
- [0.3, "topo", "[yawns] Bah. Pues ahí se queda: una iglesia en el barro."],
- [0.03, "bit", "Error. Volvió a llover, y en dos mil veinticinco el agua la tapó otra vez."],
- [0.05, "topo", "[screaming] ¡Glub! ¡Que se me moja el casco!"],
- [0.3, "chispa", "Así que si un día ves salir un campanario del pantano… ¡cierra bien el grifo!"]
+ [
+  0.15,
+  "chispa",
+  "¿Y si se seca el pantano… y sale una iglesia del agua?"
+ ],
+ [
+  0.05,
+  "bit",
+  "Bip. Ya pasó."
+ ],
+ [
+  0.35,
+  "topo",
+  "[laughing] Bah. Será un castillo de arena de algún turista."
+ ],
+ [
+  0.03,
+  "bit",
+  "Error. Es la iglesia de Sant Romà, del siglo once. Estaba bajo el agua desde mil novecientos sesenta y dos."
+ ],
+ [
+  0.03,
+  "bit",
+  "Al construir la presa, el agua cubrió el pueblo entero. Los vecinos tuvieron que irse."
+ ],
+ [
+  0.15,
+  "topo",
+  "[proudly] Pues si se ve la iglesia, será que el pantano va a tope."
+ ],
+ [
+  0.03,
+  "bit",
+  "Error. Justo al revés. En abril de dos mil veintitrés estaba a menos del siete por ciento."
+ ],
+ [
+  0.15,
+  "topo",
+  "[yawns] Bah. Pues ahí se queda: una iglesia en el barro."
+ ],
+ [
+  0.03,
+  "bit",
+  "Error. Volvió a llover, y en dos mil veinticinco el agua la tapó otra vez."
+ ],
+ [
+  0.05,
+  "topo",
+  "[screaming] ¡Glub! ¡Que se me moja el casco!"
+ ],
+ [
+  0.15,
+  "chispa",
+  "Así que si un día ves salir un campanario del pantano… ¡cierra bien el grifo!"
+ ]
 ]
