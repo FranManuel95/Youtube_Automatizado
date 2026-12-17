@@ -3,7 +3,7 @@
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
-Archivo: `short13_final.mp4` (raíz del repo, fuera de git; 50,6 s; auditoría OK: −14,2 LUFS, pico −3,4 dBTP, 45 cortes). **Sin subir.**
+Archivo: `short13_final.mp4` (raíz del repo, fuera de git; v2, 50,6 s; auditoría OK sin avisos: −14,3 LUFS, pico −3,2 dBTP, 53 cortes). **Sin subir.**
 Estructura (regla 10): bola de fuego cruzando el estudio con «¡FIUUU!» en el fotograma 0 → portal → ciudad nevada
 (Cheliábinsk) → portal → estudio («¡NI UN RASGUÑO!», otra bola de fuego: bucle con el inicio).
 

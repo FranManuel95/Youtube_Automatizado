@@ -3,7 +3,7 @@
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
-Archivo: `short14_final.mp4` (raíz del repo, fuera de git; 53,7 s; auditoría OK: −14,2 LUFS, pico −3,3 dBTP, 28 cortes). **Sin subir.**
+Archivo: `short14_final.mp4` (raíz del repo, fuera de git; v2, 53,7 s; auditoría OK sin avisos: −14,3 LUFS, pico −3,3 dBTP, 30 cortes). **Sin subir.**
 Estructura (regla 10): un campanario brota del suelo del estudio con «¡BRRRUM!» en el fotograma 0 → portal →
 pantano de Sau casi vacío → portal → estudio (el campanario vuelve a asomar: bucle con el inicio).
 
