@@ -243,6 +243,17 @@ def corcho() -> np.ndarray:  # ¡POP! de cava
     return x / (np.abs(x).max() + 1e-9)
 
 
+def apagon(dur: float = 1.2) -> np.ndarray:  # ¡se va la luz!: clac de interruptor + zumbido eléctrico que cae
+    n = seg(dur)
+    t = np.arange(n) / SR
+    fr = 120 * np.exp(-t * 2.2) + 25
+    z = np.sin(2 * np.pi * np.cumsum(fr) / SR) * env(n, 0.002, 0.6 * dur, 2)
+    clac = filtro(ruido(seg(0.06)), "highpass", 1500, 2) * env(seg(0.06), 0.001, 0.02, 6)
+    x = 0.8 * z
+    x[: len(clac)] += clac
+    return x / (np.abs(x).max() + 1e-9)
+
+
 def leer_audio(ruta: Path) -> np.ndarray:
     """Cualquier formato → mono float a SR (con ffmpeg)."""
     import subprocess
@@ -419,6 +430,85 @@ def main() -> None:
             poner(efx, 0.5 * timbre(), t0)
         elif tipo == "onomatopeya" and e["texto"].upper().startswith("¡POP"):
             poner(efx, 0.6 * corcho(), t0)
+        elif tipo == "oscuridad":
+            poner(efx, 0.55 * apagon(), t0)
+            if e.get("vuelve"):
+                poner(efx, 0.3 * barrido(200, 900, 0.5, 0.2), T(e["vuelve"]))
+        elif tipo == "semaforo" and e.get("apaga"):
+            poner(efx, 0.25 * bonk(), T(e["apaga"]))
+        elif tipo == "centrales":
+            n = e.get("n", 5)
+            for k in range(n):
+                tk = t0 + (e.get("dur", 60) * k / n) / 30
+                poner(efx, 0.25 * chisporroteo(0.3), tk)
+                poner(efx, 0.3 * bonk(), tk + 0.05)
+        elif tipo == "ventanas":
+            n = e.get("filas", 6) * e.get("cols", 5)
+            for k in range(0, n, 2):
+                poner(efx, 0.08 * plic(), t0 + (8 + e.get("dur", 70) * k / n) / 30)
+        elif tipo == "radio":
+            poner(efx, 0.15 * chisporroteo(0.8), t0)
+        elif tipo == "avalancha":
+            poner(efx, 0.5 * oleada(1.0), t0)
+            poner(efx, 0.6 * golpe_sordo(), t0 + e.get("dur", 16) / 30)
+        elif tipo == "bola":
+            poner(efx, 0.3 * latigazo(), t0)
+            poner(efx, 0.45 * golpe_sordo(), t0 + e.get("dur", 16) / 30)
+        elif tipo == "esquiador":
+            poner(efx, 0.18 * siseo(e.get("dur", 70) / 30), t0)
+        elif tipo == "bola_fuego":
+            poner(efx, 0.3 * siseo(e.get("dur", 40) / 30), t0)
+            if e.get("estalla"):
+                poner(efx, 0.7 * trueno(), t0 + e.get("dur", 40) / 30)
+        elif tipo == "cristales":
+            poner(efx, 0.5 * golpe_sordo(), t0)
+            for k in range(5):
+                poner(efx, 0.25 * tintineo(), t0 + 0.03 + k * 0.05)
+        elif tipo == "iglesia" and e.get("emerge"):
+            poner(efx, 0.5 * retumbo(1.0), T(e["emerge"]))
+            poner(efx, 0.5 * chapuzon(), T(e["emerge"]) + 0.05)
+        elif tipo == "agua":
+            poner(efx, 0.35 * oleada(min(3.0, e.get("dur", 60) / 30)), t0)
+        elif tipo == "pez":
+            poner(efx, 0.15 * plic(), t0 + 0.4)
+        elif tipo == "destello":
+            poner(efx, 0.35 * barrido(1800, 300, 0.5, 0.25), t0)
+        elif tipo == "estela_humo":
+            poner(efx, 0.15 * siseo(min(2.0, e.get("dur", 30) / 30 + 0.5)), t0)
+        elif tipo == "onda":
+            poner(efx, 0.75 * trueno(1.8), t0)
+            poner(efx, 0.5 * retumbo(1.2), t0 + 0.05)
+        elif tipo == "fachada" and e.get("rompe"):
+            for k in range(6):
+                poner(efx, 0.2 * tintineo(), T(e["rompe"]) + k * 0.04)
+        elif tipo == "comparacion":
+            poner(efx, 0.4 * pop(), t0)
+        elif tipo == "aula":
+            poner(efx, 0.35 * pop(), t0)
+            poner(efx, 0.35 * latigazo(), T(e["agacha"]))
+            if e.get("rompe"):
+                poner(efx, 0.5 * golpe_sordo(), T(e["rompe"]))
+                for k in range(6):
+                    poner(efx, 0.22 * tintineo(), T(e["rompe"]) + 0.03 + k * 0.05)
+        elif tipo == "casas":
+            for k in range(e.get("n", 7)):
+                poner(efx, 0.12 * pop(), t0 + k * 0.1)
+        elif tipo == "nivel":
+            poner(efx, 0.35 * pop(), t0)
+            poner(efx, 0.25 * barrido(900, 150, e.get("dur", 50) / 30, 0.6), t0 + 8 / 30)
+            poner(efx, 0.4 * bonk(), t0 + (8 + e.get("dur", 50)) / 30)
+        elif tipo == "lluvia":
+            fin = T(e["hasta"]) if e.get("hasta") else t0 + 3
+            poner(efx, 0.25 * siseo(max(0.8, fin - t0)), t0)
+            poner(efx, 0.35 * trueno(1.5), t0 + 0.3)
+        elif tipo == "grifo":
+            fin = T(e["cierra"]) if e.get("cierra") else (T(e["hasta"]) if e.get("hasta") else t0 + 3)
+            k = 0
+            while t0 + 0.4 + k * 0.4 < fin:
+                poner(efx, 0.18 * plic(), t0 + 0.4 + k * 0.4)
+                k += 1
+            if e.get("cierra"):
+                poner(efx, 0.5 * bonk(), T(e["cierra"]))
         elif tipo == "sedal" and e.get("picada"):
             poner(efx, 0.4 * plic(), T(e["picada"]))
         elif tipo == "silueta" and e.get("pose") == "corre":

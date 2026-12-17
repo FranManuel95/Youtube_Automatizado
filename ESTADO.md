@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión, máx. ~40 líneas)
 
-Última actualización: 2026-12-16 (noche)
+Última actualización: 2026-12-17
 
 ## Qué es esto en una frase
 Canal de YouTube faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»** con tres mascotas (Chispa, Topo, Bit),
@@ -32,6 +32,13 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
   58268 / 400.000 € en loteriasyapuestas.es.
 - **Short 07:** `episodio.json` ya reestructurado (estudio → portal → bosque), pero falta `voz.wav` en esta cuenta:
   regenerarla cuesta ≈ 340 créditos (pendiente de tu OK) o súbeme una copia.
+- **Shorts 11 (apagón) y 12 (Filomena): hechos, SIN SUBIR** (`short11_final.mp4` 54,4 s y `short12_final.mp4`
+  53,6 s, auditoría OK). Decorado nuevo `ciudad` (apagón/nevada) en `animacion/src/mascotas/ciudad.tsx`.
+- **Shorts 13 (meteorito de Cheliábinsk) y 14 (iglesia de Sau): hechos, SIN SUBIR** (`short13_final.mp4` 50,6 s y
+  `short14_final.mp4` 53,7 s, auditoría OK). v2 rehecha: el suceso se ve (piezas nuevas en `animacion/src/mascotas/escenas.tsx`).
+- **Medios en git (por petición del usuario, 17-dic):** `short08…14_final.mp4` en la raíz y las voces ElevenLabs
+  (`animacion/public/short-08…14/voz.wav` + `frases/*.mp3`) están versionados (añadidos con `git add -f`), para que otra
+  sesión pueda re-renderizar o subir sin regenerar voces. Secretos (`client_secret.json`, `token.json`) siguen fuera.
 - Cuenta nueva configurada: entorno «Youtube_Automatizado» (red), plugin ElevenLabs (voces OK), OAuth YouTube.
 
 ## Pendiente del usuario
