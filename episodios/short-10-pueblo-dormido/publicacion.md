@@ -1,3 +1,10 @@
+> **PRUEBA de mejoras de la competencia (17-dic, solo en este Short):** título con «tú» y MAYÚSCULAS en la palabra
+> clave, pregunta final para comentar (cartel «¿Y TÚ, QUÉ HABRÍAS HECHO? ¡CUÉNTANOS ABAJO!» en vez de «Síguenos»;
+> vídeo 44,6 s), hashtags del nicho y comentario fijado. Comparar con 11-14 (sin cambios) a los 7 días.
+> - **Título de la prueba:** ¿Y si todo tu PUEBLO se queda DORMIDO de golpe? Ya pasó
+> - **Comentario fijado:** ¿Tú qué habrías hecho: te mudas o te quedas en Kalachi? 👇
+> - **Hashtags (final de la descripción):** #yapaso #quepasariasi #curiosidades #datoscuriosos #historiasreales #kazajistan #misterio
+
 # Paquete de publicación · Short 10 «¿Y si todo tu pueblo se queda dormido de golpe? Ya pasó»
 
 > **v2 (17-dic-2026, plantilla de retención): `short10_final.mp4`, 42,8 s** (la anterior queda como `short10_v1.mp4`). Gancho en el fotograma 0: Topo y Bit roncan mientras saltan ovejas numeradas, «+100 · ¿DORMIDOS DE GOLPE?». Línea 2 recortada a «Bip. Ya pasó.» y portal al momento. Bucle abierto: «ESPERA… ¡ERA LA MINA!». Frases quitadas (sin regenerar voces): el hechizo, las alucinaciones y las mudanzas. Piezas nuevas: `ovejas`. Biblioteca: carreras con ciclo de pasos, salto, `tira_mano` (Chispa arrastra a Topo), gráfico de barras ≈600 / +100 y polvo. Gags: alma*, chicle*, flan, globo, antena con chispas. Portada nueva: `output/portadas/portada_10_*.png` (sin subtítulos). **Hay que volver a subirlo: lo que haya en YouTube es la v1.**
@@ -50,7 +57,9 @@ familias y, con el tiempo, los casos pararon.
 ⚠️ El monóxido de carbono no huele: ante mareo o mucho sueño repentino en casa, ventila, sal y llama a emergencias.
 🎙️ Voces sintéticas (ElevenLabs) · animación por código (Remotion) · música y efectos sintetizados por código.
 
-#yapaso #quepasariasi #kazajistan #misterio #curiosidades
+¿Tú qué habrías hecho? Te leo en los comentarios 👇
+
+#yapaso #quepasariasi #curiosidades #datoscuriosos #historiasreales #kazajistan #misterio
 ```
 
 ## 4. Lista antes de hacerlo público

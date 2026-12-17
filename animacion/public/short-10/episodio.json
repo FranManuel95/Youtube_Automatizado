@@ -266,7 +266,7 @@
   }
  ],
  "noche": [],
- "cola": 30,
+ "cola": 84,
  "mundos": [
   {
    "t": "1-30",
@@ -1315,11 +1315,19 @@
   },
   {
    "tipo": "rotulo",
-   "desde": "11+112",
-   "texto": "¿La próxima? Síguenos",
-   "y": 140,
-   "size": 64,
+   "desde": "11>-2",
+   "texto": "¿Y TÚ, QUÉ HABRÍAS HECHO?",
+   "y": 170,
+   "size": 60,
    "fondo": "#FFE75A"
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "11>+14",
+   "texto": "¡CUÉNTANOS ABAJO!",
+   "y": 290,
+   "size": 54,
+   "rot": -3
   }
  ]
 }
