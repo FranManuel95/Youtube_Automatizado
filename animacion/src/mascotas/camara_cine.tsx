@@ -41,7 +41,7 @@ export type MarcaAtmosfera = {t: Marca; hasta?: Marca; niebla?: number; polvo?: 
   bokeh?: number; viento?: number; color?: string; fundido?: number};
 export type MarcaPrimerTermino = {t: Marca; hasta?: Marca; tipo: 'hojas' | 'ramas' | 'gotas'; lado?: 'izq' | 'der' | 'ambos';
   cruza?: boolean; op?: number};
-export type MarcaLuzCine = {t: Marca; dir?: number; principal?: string; ambiente?: string; rim?: string; sombra?: number; fundido?: number};
+export type MarcaLuzCine = {t: Marca; hasta?: Marca; dir?: number; principal?: string; ambiente?: string; rim?: string; sombra?: number; fundido?: number};
 export type PresetGrado = 'estudio' | 'selva' | 'tormenta' | 'amanecer' | 'noche' | 'calido' | 'frio' | 'neutro';
 export type MarcaGrado = {t: Marca; preset: PresetGrado; fundido?: number; grano?: number; vineta?: number};
 export type MarcaPausa = {t: Marca; dur?: number};
@@ -80,8 +80,9 @@ const encuadreToma = (t: TomaR, fr: number, sujeto: Sujeto, previa?: {sx: number
   const amp = t.amplitud ?? 1;
   if (ms.includes('dolly_in')) z *= 1 + 0.2 * amp * u;
   if (ms.includes('dolly_out')) z *= 1 + 0.2 * amp * (1 - u);
-  let tx = t.x ?? 540, ty = t.y ?? 960, sy = 960;
-  if (t.quien) { const p = sujeto(t.quien); tx = t.x ?? p.x; ty = p.cab; sy = t.tam === 'primer' ? 1180 : 1290; }
+  // sin «quien»: el punto (x, y) va al centro, salvo el detalle, que baja para que el subtítulo (y 880) no lo tape
+  let tx = t.x ?? 540, ty = t.y ?? 960, sy = t.tam === 'detalle' ? 1250 : 960;
+  if (t.quien) { const p = sujeto(t.quien); tx = t.x ?? p.x; ty = p.cab; sy = t.tam === 'primer' ? 1080 : 1290; }
   let sx = 540;
   const tercio = t.tercio ?? (t.quien && t.hacia ? (sujeto(t.hacia).x > sujeto(t.quien).x ? 'izq' : 'der') : 'centro');
   if (tercio === 'izq') sx = 380; else if (tercio === 'der') sx = 700;
@@ -149,9 +150,10 @@ const fundidoMarcas = <T extends {t: Marca; hasta?: Marca; fundido?: number}>(ms
   const out: {m: T; op: number}[] = [];
   const s = [...(ms ?? [])].map((m) => ({m, f0: r(m.t), f1: m.hasta ? r(m.hasta) : Infinity})).sort((a, b) => a.f0 - b.f0);
   s.forEach((x, j) => {
-    const fu = x.m.fundido ?? 12, sig = s[j + 1];
+    const fu = Math.max(0, x.m.fundido ?? 12), sig = s[j + 1];
     const fin = Math.min(x.f1, sig ? sig.f0 : Infinity);
-    const op = interpolate(f, [x.f0, x.f0 + fu], [0, 1], cl) * (fin < Infinity ? interpolate(f, [fin, fin + fu], [1, 0], cl) : 1);
+    const rampa = (a: number, b: number) => (fu === 0 ? (f >= a ? b : 1 - b) : interpolate(f, [a, a + fu], [1 - b, b], cl));
+    const op = rampa(x.f0, 1) * (fin < Infinity ? rampa(fin, 0) : 1);
     if (op > 0.001) out.push({m: x.m, op});
   });
   return out;

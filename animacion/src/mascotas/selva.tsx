@@ -301,6 +301,9 @@ export const PiezaSelva: React.FC<{e: ElementoSelva; f: number; en: number; fin:
             <ellipse cx={-56} cy={-12} rx={20} ry={14} fill="#7D7AA6" stroke={TINTA} strokeWidth={5} />
             <ellipse cx={56} cy={-12} rx={20} ry={14} fill="#7D7AA6" stroke={TINTA} strokeWidth={5} />
             <rect x={-95} y={58} width={190} height={18} fill="#5B5F6B" />
+            {/* salacot (continuidad con el vestuario de explorador) */}
+            <ellipse cx={0} cy={8} rx={74} ry={66} fill="#D9C38E" stroke={TINTA} strokeWidth={5} />
+            <circle cx={0} cy={8} r={42} fill="#E8D9A8" stroke={TINTA} strokeWidth={4} />
             {/* brazos agitándose */}
             {[-1, 1].map((sd) => <path key={sd} d={`M ${sd * 80} 40 Q ${sd * 150} ${-20 + 30 * Math.sin(a / 2 + sd)} ${sd * 190} ${-60 + 40 * Math.sin(a / 2 + sd)}`}
               stroke="#7D7AA6" strokeWidth={26} strokeLinecap="round" fill="none" />)}
@@ -370,7 +373,7 @@ export const PiezaSelva: React.FC<{e: ElementoSelva; f: number; en: number; fin:
             const ang = (k / n) * Math.PI * 1.2 + Math.PI * 0.9, d = h > 0 ? h * (12 + rnd(k) * 8) : 0;
             const x = p.x + 120 * p.esc + Math.cos(ang) * d, y = p.cab + 300 * p.esc + Math.sin(ang) * d * 0.4 + (h > 0 ? 0 : -30 * sale * rnd(k));
             const ond = Math.sin(f * 0.8 + k) * 6;
-            return <g key={k} transform={`translate(${x} ${y}) scale(${sale * p.esc / 0.62 * 0.8}) scale(${Math.cos(ang) < 0 ? -1 : 1} 1)`}>
+            return <g key={k} transform={`translate(${x} ${y}) scale(${sale * p.esc / 0.62 * 1.5}) scale(${Math.cos(ang) < 0 ? -1 : 1} 1)`}>
               <path d={`M -30 0 Q -15 ${-14 + ond} 0 0 Q 15 ${14 - ond} 30 0`} stroke="#F4A6B8" strokeWidth={20} strokeLinecap="round" fill="none" />
               <circle cx={30} cy={-4} r={4} fill={TINTA} />
               {h > 0 && h % 10 < 6 && <path d="M 10 -30 q 4 -10 8 0 q -4 6 -8 0" fill="#7FD3FF" />}
@@ -396,7 +399,9 @@ export const PiezaSelva: React.FC<{e: ElementoSelva; f: number; en: number; fin:
       return (
         <Lienzo>
           <path d={`M -100 ${y} ${Array.from({length: 13}, (_, k) => `Q ${-60 + k * 100} ${y + 14 * Math.sin(tm(f) / 9 + k)} ${k * 100} ${y}`).join(' ')} L 1200 ${y + alto} L -100 ${y + alto} Z`}
-            fill={e.color ?? '#5E7F72'} opacity={0.82} />
+            fill={e.color ?? '#4F86A0'} opacity={0.86} />
+          <path d={`M -100 ${y} ${Array.from({length: 13}, (_, k) => `Q ${-60 + k * 100} ${y + 14 * Math.sin(tm(f) / 9 + k)} ${k * 100} ${y}`).join(' ')}`}
+            fill="none" stroke="#DDF2FF" strokeWidth={10} opacity={0.8} />
           {Array.from({length: 6}, (_, k) => <path key={k} d={`M ${((k * 210 + tm(f) * 3) % 1300) - 100} ${y + 30 + (k % 3) * 40} q 40 -10 80 0`} stroke="#D9E8DF" strokeWidth={6} fill="none" opacity={0.6} />)}
         </Lienzo>);
     }

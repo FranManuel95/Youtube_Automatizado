@@ -464,7 +464,7 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
         {toma?.hombro && datos.reparto[toma.hombro] && (() => {
           const h = toma.hombro!, izq = toma.quien ? pos(toma.quien).x * cam.z - (cam.cx * cam.z - 540) >= 540 : true;
           return <AbsoluteFill style={{filter: 'brightness(0.32) saturate(0.6)'}}>
-            <Muneco diseno={DISENOS[h]} id={`hombro${h}`} acciones={[{f: 0, accion: 'reposo'}]} envolvente={[]} x={izq ? 120 : 960} y={2520}
+            <Muneco diseno={DISENOS[h]} id={`hombro${h}`} acciones={[{f: 0, accion: 'reposo'}]} envolvente={[]} x={izq ? 130 : 950} y={2330}
               escala={1.55} espejo={!izq} vestuario={vest[h]} />
           </AbsoluteFill>;
         })()}
