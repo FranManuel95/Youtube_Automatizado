@@ -8,37 +8,22 @@
    "aparece": "1-30",
    "movimientos": [
     {
-     "t": "3-10",
+     "t": "3-2",
      "x": 220,
      "brusco": true
     },
     {
-     "t": "7",
-     "x": 360,
-     "brusco": true
-    },
-    {
-     "t": "8",
-     "x": 120,
+     "t": "6",
+     "x": 200,
      "brusco": true
     },
     {
      "t": "9",
-     "x": 220,
+     "x": 260,
      "brusco": true
     },
     {
-     "t": "10",
-     "x": 220,
-     "brusco": true
-    },
-    {
-     "t": "13",
-     "x": 220,
-     "brusco": true
-    },
-    {
-     "t": "14+2",
+     "t": "11+16",
      "x": 540,
      "brusco": true
     }
@@ -49,37 +34,28 @@
    "aparece": "1-30",
    "movimientos": [
     {
-     "t": "3-10",
+     "t": "3-2",
      "x": 540,
      "brusco": true
     },
     {
-     "t": "7",
-     "x": 600,
+     "t": "6",
+     "x": 560,
      "brusco": true
     },
     {
      "t": "8",
-     "x": 300,
-     "brusco": true
-    },
-    {
-     "t": "9",
      "x": 540,
      "brusco": true
     },
     {
-     "t": "13+13",
-     "x": 640,
-     "brusco": true
+     "t": "10",
+     "x": 760,
+     "accion": "resbala",
+     "dur": 26
     },
     {
-     "t": "13+30",
-     "x": 820,
-     "brusco": true
-    },
-    {
-     "t": "14+2",
+     "t": "11+16",
      "x": 260,
      "brusco": true
     }
@@ -91,32 +67,32 @@
    "espejo": true,
    "movimientos": [
     {
-     "t": "3-10",
+     "t": "3-2",
      "x": 860,
      "brusco": true
     },
     {
-     "t": "7",
-     "x": 980,
+     "t": "4",
+     "x": 760,
      "brusco": true
     },
     {
-     "t": "8",
-     "x": 480,
-     "brusco": true
-    },
-    {
-     "t": "9",
-     "x": 860,
-     "brusco": true
-    },
-    {
-     "t": "13",
+     "t": "6",
      "x": 960,
      "brusco": true
     },
     {
-     "t": "14+2",
+     "t": "8",
+     "x": 860,
+     "brusco": true
+    },
+    {
+     "t": "10",
+     "x": 980,
+     "brusco": true
+    },
+    {
+     "t": "11+16",
      "x": 840,
      "brusco": true
     }
@@ -126,105 +102,153 @@
  "golpe_cada_turno": 0.6,
  "golpes": [
   {
-   "t": "1-12",
-   "fuerza": 1.0
-  },
-  {
-   "t": "1-2",
-   "fuerza": 1.5
-  },
-  {
-   "t": "1+77",
-   "fuerza": 0.9
-  },
-  {
-   "t": "2+35",
-   "fuerza": 0.8
-  },
-  {
-   "t": "3+43",
-   "fuerza": 0.8
-  },
-  {
-   "t": "4+57",
+   "t": "1-30",
    "fuerza": 1.4
   },
   {
-   "t": "5+20",
+   "t": "1+40",
    "fuerza": 0.9
   },
   {
-   "t": "6+31",
+   "t": "1+80",
    "fuerza": 1.0
   },
   {
-   "t": "7+24",
+   "t": "2",
+   "fuerza": 0.9
+  },
+  {
+   "t": "2>",
+   "fuerza": 0.9
+  },
+  {
+   "t": "3+28",
    "fuerza": 0.8
   },
   {
-   "t": "8+43",
+   "t": "3+50",
+   "fuerza": 1.0
+  },
+  {
+   "t": "4",
+   "fuerza": 0.9
+  },
+  {
+   "t": "4+21",
+   "fuerza": 1.0
+  },
+  {
+   "t": "4+60",
+   "fuerza": 1.3
+  },
+  {
+   "t": "5",
+   "fuerza": 0.9
+  },
+  {
+   "t": "5+40",
    "fuerza": 1.1
   },
   {
-   "t": "8+92",
-   "fuerza": 1.2
+   "t": "5+93",
+   "fuerza": 1.0
+  },
+  {
+   "t": "6+5",
+   "fuerza": 1.0
+  },
+  {
+   "t": "6+40",
+   "fuerza": 0.9
+  },
+  {
+   "t": "7",
+   "fuerza": 1.0
+  },
+  {
+   "t": "7+40",
+   "fuerza": 1.4
+  },
+  {
+   "t": "7+90",
+   "fuerza": 0.9
+  },
+  {
+   "t": "7+124",
+   "fuerza": 1.1
+  },
+  {
+   "t": "8",
+   "fuerza": 0.9
+  },
+  {
+   "t": "8+74",
+   "fuerza": 1.0
   },
   {
    "t": "9",
-   "fuerza": 0.8
-  },
-  {
-   "t": "10",
-   "fuerza": 1.0
-  },
-  {
-   "t": "10+60",
    "fuerza": 1.2
   },
   {
-   "t": "10+75",
+   "t": "9+43",
+   "fuerza": 0.9
+  },
+  {
+   "t": "9+70",
+   "fuerza": 1.4
+  },
+  {
+   "t": "9+115",
+   "fuerza": 0.9
+  },
+  {
+   "t": "9+150",
    "fuerza": 1.0
   },
   {
-   "t": "11+73",
-   "fuerza": 0.8
-  },
-  {
-   "t": "12+15",
-   "fuerza": 1.2
-  },
-  {
-   "t": "12+132",
+   "t": "10+14",
    "fuerza": 1.0
   },
   {
-   "t": "13+13",
+   "t": "10+30",
    "fuerza": 1.5
   },
   {
-   "t": "14+74",
+   "t": "11+16",
    "fuerza": 1.0
   },
   {
-   "t": "14+105",
+   "t": "11+38",
+   "fuerza": 0.9
+  },
+  {
+   "t": "11+61",
+   "fuerza": 1.0
+  },
+  {
+   "t": "11+96",
+   "fuerza": 1.0
+  },
+  {
+   "t": "11+108",
    "fuerza": 1.5
   }
  ],
  "noche": [],
- "cola": 19,
+ "cola": 30,
  "mundos": [
   {
    "t": "1-30",
    "tipo": "estudio"
   },
   {
-   "t": "3-10",
+   "t": "3-2",
    "tipo": "ciudad",
    "luz": "dia",
    "nieve": true
   },
   {
-   "t": "14+2",
+   "t": "11+16",
    "tipo": "estudio"
   }
  ],
@@ -235,13 +259,13 @@
    "corte": true
   },
   {
-   "t": "1+56",
-   "zoom": 1.6,
-   "quien": "chispa",
+   "t": "1+40",
+   "zoom": 1.7,
+   "quien": "topo",
    "corte": true
   },
   {
-   "t": "1+90",
+   "t": "1+80",
    "zoom": 1.0,
    "corte": true
   },
@@ -252,17 +276,12 @@
    "corte": true
   },
   {
-   "t": "2+35",
+   "t": "3-2",
    "zoom": 1.0,
    "corte": true
   },
   {
-   "t": "3-10",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "3+43",
+   "t": "3+28",
    "zoom": 1.8,
    "quien": "topo",
    "corte": true
@@ -279,54 +298,80 @@
    "corte": true
   },
   {
-   "t": "4+57",
+   "t": "4+60",
    "zoom": 1.0,
    "corte": true
   },
   {
    "t": "5",
-   "zoom": 1.95,
-   "quien": "chispa",
-   "corte": true
-  },
-  {
-   "t": "6",
    "zoom": 1.6,
    "quien": "bit",
    "corte": true
   },
   {
-   "t": "6+31",
+   "t": "5+40",
    "zoom": 1.0,
    "corte": true
   },
   {
+   "t": "6",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "6+40",
+   "zoom": 1.5,
+   "quien": "topo",
+   "corte": true
+  },
+  {
    "t": "7",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "7+40",
+   "zoom": 1.6,
+   "x": 560,
+   "y": 1150,
+   "corte": true
+  },
+  {
+   "t": "7+90",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "8",
    "zoom": 1.8,
    "quien": "topo",
    "corte": true
   },
   {
-   "t": "8",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "8+43",
-   "zoom": 1.3,
-   "x": 780,
-   "y": 1250,
-   "corte": true
-  },
-  {
-   "t": "8+92",
+   "t": "8+74",
    "zoom": 1.0,
    "corte": true
   },
   {
    "t": "9",
-   "zoom": 1.95,
-   "quien": "chispa",
+   "zoom": 1.6,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "9+43",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
+   "t": "9+70",
+   "zoom": 1.6,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "9+115",
+   "zoom": 1.0,
    "corte": true
   },
   {
@@ -335,77 +380,37 @@
    "corte": true
   },
   {
-   "t": "10+51",
-   "zoom": 1.3,
-   "x": 540,
-   "y": 1150,
-   "corte": true
-  },
-  {
-   "t": "10+75",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "11",
-   "zoom": 1.8,
-   "quien": "topo",
-   "corte": true
-  },
-  {
-   "t": "11+73",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "12",
+   "t": "10+30",
    "zoom": 1.6,
-   "quien": "bit",
-   "corte": true
-  },
-  {
-   "t": "12+15",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "12+132",
-   "zoom": 1.3,
-   "x": 540,
-   "y": 1250,
-   "corte": true
-  },
-  {
-   "t": "13",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "13+13",
-   "zoom": 1.5,
    "quien": "topo",
    "corte": true
   },
   {
-   "t": "13+40",
+   "t": "11+16",
    "zoom": 1.0,
    "corte": true
   },
   {
-   "t": "14+2",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "14+74",
+   "t": "11+38",
    "zoom": 1.5,
    "quien": "chispa",
    "corte": true
   },
   {
-   "t": "14+100",
+   "t": "11+61",
    "zoom": 1.0,
    "corte": true
+  },
+  {
+   "t": "11+80",
+   "zoom": 1.4,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "11+96",
+   "zoom": 1.0,
+   "latigo": true
   }
  ],
  "bandas": [],
@@ -420,78 +425,63 @@
    "secciones": [
     {
      "t": "1-30",
+     "estilo": "misterio",
+     "nivel": 0.6
+    },
+    {
+     "t": "2",
+     "estilo": "comedia",
+     "nivel": 0.5
+    },
+    {
+     "t": "3-2",
+     "estilo": "aventura",
+     "nivel": 0.5
+    },
+    {
+     "t": "4+60",
      "estilo": "epica",
      "nivel": 0.7
     },
     {
-     "t": "1+77",
-     "estilo": "comedia",
-     "nivel": 0.5
-    },
-    {
-     "t": "2+93",
-     "estilo": "misterio",
-     "nivel": 0.4
-    },
-    {
-     "t": "3-10",
-     "estilo": "aventura",
-     "nivel": 0.5
-    },
-    {
-     "t": "4+57",
-     "estilo": "epica",
-     "nivel": 0.75
-    },
-    {
      "t": "5",
+     "estilo": "misterio",
+     "nivel": 0.5
+    },
+    {
+     "t": "6",
      "estilo": "comedia",
      "nivel": 0.5
     },
     {
-     "t": "7",
-     "estilo": "comedia",
-     "nivel": 0.5
-    },
-    {
-     "t": "8",
+     "t": "7+40",
      "estilo": "tension",
      "nivel": 0.6
     },
     {
-     "t": "9",
-     "estilo": "comedia",
-     "nivel": 0.4
-    },
-    {
-     "t": "10",
-     "estilo": "aventura",
-     "nivel": 0.65
-    },
-    {
-     "t": "11",
+     "t": "8",
      "estilo": "comedia",
      "nivel": 0.45
     },
     {
-     "t": "12",
-     "estilo": "misterio",
-     "nivel": 0.5
-    },
-    {
-     "t": "13",
-     "estilo": "comedia",
+     "t": "9",
+     "estilo": "tension",
      "nivel": 0.6
     },
     {
-     "t": "14+2",
+     "t": "10",
      "estilo": "comedia",
      "nivel": 0.5
     },
     {
-     "t": "14+100",
+     "t": "11+16",
+     "estilo": "comedia",
+     "nivel": 0.5
+    },
+    {
+     "t": "11+108",
      "estilo": "epica",
-     "nivel": 0.8
+     "nivel": 0.9
     }
    ]
   }
@@ -503,23 +493,11 @@
     "accion": "sorpresa"
    },
    {
-    "t": "1-2",
-    "accion": "salta"
-   },
-   {
-    "t": "1+40",
-    "accion": "triste"
+    "t": "1+50",
+    "accion": "rie"
    },
    {
     "t": "2",
-    "accion": "reposo",
-    "mira": [
-     1,
-     0
-    ]
-   },
-   {
-    "t": "2+35",
     "accion": "sorpresa"
    },
    {
@@ -531,8 +509,8 @@
     ]
    },
    {
-    "t": "3+70",
-    "accion": "piensa"
+    "t": "3+28",
+    "accion": "rie"
    },
    {
     "t": "4",
@@ -543,12 +521,12 @@
     ]
    },
    {
-    "t": "4+57",
+    "t": "4+60",
     "accion": "sorpresa"
    },
    {
     "t": "5",
-    "accion": "salta"
+    "accion": "piensa"
    },
    {
     "t": "6",
@@ -559,12 +537,8 @@
     ]
    },
    {
-    "t": "6+31",
+    "t": "7+40",
     "accion": "sorpresa"
-   },
-   {
-    "t": "7",
-    "accion": "piensa"
    },
    {
     "t": "8",
@@ -575,23 +549,23 @@
     ]
    },
    {
-    "t": "8+43",
-    "accion": "sorpresa"
+    "t": "8+74",
+    "accion": "cruza"
    },
    {
     "t": "9",
-    "accion": "piensa"
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "9+70",
+    "accion": "sorpresa"
    },
    {
     "t": "10",
-    "accion": "rie"
-   },
-   {
-    "t": "10+51",
-    "accion": "salta"
-   },
-   {
-    "t": "11",
     "accion": "reposo",
     "mira": [
      1,
@@ -599,35 +573,27 @@
     ]
    },
    {
-    "t": "12",
-    "accion": "reposo",
-    "mira": [
-     1,
-     0
-    ]
+    "t": "10+30",
+    "accion": "facepalm"
    },
    {
-    "t": "12+15",
-    "accion": "sorpresa"
-   },
-   {
-    "t": "13",
-    "accion": "sorpresa"
-   },
-   {
-    "t": "13+30",
-    "accion": "rie"
-   },
-   {
-    "t": "14+2",
+    "t": "11+16",
     "accion": "presenta"
    },
    {
-    "t": "14+74",
-    "accion": "salta"
+    "t": "11+61",
+    "accion": "celebra"
    },
    {
-    "t": "14+105",
+    "t": "11+96",
+    "accion": "senala",
+    "mira": [
+     1,
+     0.2
+    ]
+   },
+   {
+    "t": "11+108",
     "accion": "sorpresa"
    }
   ],
@@ -637,14 +603,6 @@
     "accion": "sorpresa"
    },
    {
-    "t": "1-2",
-    "accion": "golpeado"
-   },
-   {
-    "t": "1+60",
-    "accion": "triste"
-   },
-   {
     "t": "2",
     "accion": "reposo",
     "mira": [
@@ -657,7 +615,7 @@
     "accion": "rie"
    },
    {
-    "t": "3+100",
+    "t": "3+60",
     "accion": "orgulloso"
    },
    {
@@ -669,8 +627,8 @@
     ]
    },
    {
-    "t": "4+57",
-    "accion": "golpeado"
+    "t": "4+60",
+    "accion": "sorpresa"
    },
    {
     "t": "5",
@@ -681,19 +639,11 @@
     ]
    },
    {
-    "t": "6+31",
-    "accion": "sorpresa"
-   },
-   {
-    "t": "7",
+    "t": "6",
     "accion": "orgulloso"
    },
    {
-    "t": "7+24",
-    "accion": "corre"
-   },
-   {
-    "t": "8",
+    "t": "7",
     "accion": "reposo",
     "mira": [
      1,
@@ -701,8 +651,16 @@
     ]
    },
    {
-    "t": "8+51",
-    "accion": "golpeado"
+    "t": "7+90",
+    "accion": "llora"
+   },
+   {
+    "t": "8",
+    "accion": "orgulloso"
+   },
+   {
+    "t": "8+74",
+    "accion": "explica"
    },
    {
     "t": "9",
@@ -713,23 +671,15 @@
     ]
    },
    {
+    "t": "9+43",
+    "accion": "sorpresa"
+   },
+   {
     "t": "10",
     "accion": "sorpresa"
    },
    {
-    "t": "10+64",
-    "accion": "golpeado"
-   },
-   {
-    "t": "11",
-    "accion": "bosteza"
-   },
-   {
-    "t": "11+73",
-    "accion": "orgulloso"
-   },
-   {
-    "t": "12",
+    "t": "11+16",
     "accion": "reposo",
     "mira": [
      1,
@@ -737,32 +687,8 @@
     ]
    },
    {
-    "t": "12+15",
+    "t": "11+108",
     "accion": "sorpresa"
-   },
-   {
-    "t": "13",
-    "accion": "orgulloso"
-   },
-   {
-    "t": "13+13",
-    "accion": "golpeado"
-   },
-   {
-    "t": "13+45",
-    "accion": "triste"
-   },
-   {
-    "t": "14+2",
-    "accion": "reposo",
-    "mira": [
-     1,
-     0
-    ]
-   },
-   {
-    "t": "14+105",
-    "accion": "golpeado"
    }
   ],
   "bit": [
@@ -771,24 +697,12 @@
     "accion": "sorpresa"
    },
    {
-    "t": "1-2",
-    "accion": "golpeado"
-   },
-   {
-    "t": "1+70",
+    "t": "1+40",
     "accion": "piensa"
    },
    {
     "t": "2",
     "accion": "presenta"
-   },
-   {
-    "t": "2+93",
-    "accion": "senala",
-    "mira": [
-     -1,
-     -0.3
-    ]
    },
    {
     "t": "3",
@@ -803,23 +717,15 @@
     "accion": "presenta"
    },
    {
-    "t": "4+57",
+    "t": "4+60",
     "accion": "levanta"
    },
    {
     "t": "5",
-    "accion": "reposo",
-    "mira": [
-     -1,
-     0
-    ]
+    "accion": "presenta"
    },
    {
     "t": "6",
-    "accion": "presenta"
-   },
-   {
-    "t": "7",
     "accion": "reposo",
     "mira": [
      -1,
@@ -827,11 +733,11 @@
     ]
    },
    {
-    "t": "8",
+    "t": "7",
     "accion": "presenta"
    },
    {
-    "t": "8+92",
+    "t": "7+124",
     "accion": "senala",
     "mira": [
      -1,
@@ -839,23 +745,19 @@
     ]
    },
    {
-    "t": "9",
+    "t": "8",
     "accion": "reposo",
     "mira": [
      -1,
      0
     ]
+   },
+   {
+    "t": "9",
+    "accion": "presenta"
    },
    {
     "t": "10",
-    "accion": "presenta"
-   },
-   {
-    "t": "10+51",
-    "accion": "rie"
-   },
-   {
-    "t": "11",
     "accion": "reposo",
     "mira": [
      -1,
@@ -863,19 +765,7 @@
     ]
    },
    {
-    "t": "12",
-    "accion": "presenta"
-   },
-   {
-    "t": "12+15",
-    "accion": "levanta"
-   },
-   {
-    "t": "13",
-    "accion": "rie"
-   },
-   {
-    "t": "14+2",
+    "t": "11+16",
     "accion": "reposo",
     "mira": [
      -1,
@@ -883,8 +773,8 @@
     ]
    },
    {
-    "t": "14+105",
-    "accion": "golpeado"
+    "t": "11+108",
+    "accion": "sorpresa"
    }
   ]
  },
@@ -897,264 +787,303 @@
   },
   {
    "tipo": "avalancha",
-   "desde": "1-12",
+   "desde": "1-30",
    "hasta": "2>-6",
-   "alto": 230,
-   "dur": 14
+   "alto": 130,
+   "dur": 10
+  },
+  {
+   "tipo": "cifra",
+   "desde": "1-30",
+   "hasta": "1+70",
+   "texto": "50 cm",
+   "sub": "¿EN TU CALLE?",
+   "y": 330,
+   "size": 220,
+   "delante": true
+  },
+  {
+   "tipo": "gag",
+   "gag": "hundido",
+   "quien": "topo",
+   "desde": "1-30",
+   "hasta": "1+60",
+   "propio": true
   },
   {
    "tipo": "onomatopeya",
    "desde": "1-30",
    "texto": "¡PLOF!",
-   "x": 540,
-   "y": 560,
-   "size": 150,
+   "x": 760,
+   "y": 760,
+   "size": 130,
    "color": "#FFFFFF",
    "rot": -6,
-   "hasta": "1+24"
+   "hasta": "1+20"
   },
   {
-   "tipo": "efecto",
-   "desde": "1+40",
-   "hasta": "2",
-   "efecto": "gota",
-   "quien": "topo"
+   "tipo": "gag",
+   "gag": "erizada",
+   "quien": "chispa",
+   "desde": "1+70",
+   "hasta": "2+10"
   },
   {
    "tipo": "sello",
-   "desde": "2+35",
-   "hasta": "2+93",
+   "desde": "2",
+   "hasta": "3-2",
    "texto": "¡YA PASÓ!",
-   "y": 560
+   "y": 250
   },
   {
    "tipo": "portal",
-   "desde": "2+93",
-   "hasta": "3+25",
+   "desde": "2+2",
+   "hasta": "3+8",
    "x": 540,
-   "y": 620,
+   "y": 640,
    "r": 220,
-   "absorbe": "2>-6",
-   "escupe": "3-10"
+   "absorbe": "2>",
+   "escupe": "3-2"
   },
   {
    "tipo": "nevada",
-   "desde": "3-10",
-   "hasta": "12",
+   "desde": "3-2",
+   "hasta": "11",
    "n": 60
   },
   {
    "tipo": "cartela",
-   "desde": "3-10",
-   "hasta": "3+90",
+   "desde": "3+2",
+   "hasta": "3+48",
    "texto": "MADRID",
    "sub": "ENERO DE 2021",
    "y": 250
   },
   {
    "tipo": "rotulo",
-   "desde": "4+15",
-   "hasta": "4+55",
+   "desde": "3+50",
+   "hasta": "4",
+   "texto": "ESPERA… ¡Y LUEGO, HIELO!",
+   "y": 300,
+   "size": 72,
+   "fondo": "#FFE75A"
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "4+21",
+   "hasta": "4+58",
    "texto": "BORRASCA FILOMENA",
    "y": 330,
    "size": 90
   },
   {
    "tipo": "cifra",
-   "desde": "4+57",
+   "desde": "4+60",
    "hasta": "5",
    "texto": "50 cm",
-   "sub": "HASTA MEDIO METRO DE NIEVE",
+   "sub": "HASTA MEDIO METRO EN LA CAPITAL",
    "y": 330,
    "size": 220
   },
   {
-   "tipo": "cartela",
-   "desde": "6+31",
-   "hasta": "7",
-   "texto": "LA MAYOR EN +100 AÑOS",
-   "sub": "MUY PROBABLEMENTE · AEMET",
-   "y": 300
-  },
-  {
-   "tipo": "coche",
-   "desde": "7",
-   "hasta": "8+43",
-   "x": 880,
+   "tipo": "muneco_nieve",
+   "desde": "4",
+   "hasta": "6",
+   "x": 990,
    "esc": 0.8,
-   "color": "#E5484D"
+   "cae": "5+93"
+  },
+  {
+   "tipo": "dato",
+   "desde": "5+30",
+   "hasta": "6",
+   "valor": "+100 AÑOS",
+   "etiqueta": "PROBABLE RÉCORD · AEMET",
+   "y": 330
+  },
+  {
+   "tipo": "prop",
+   "prop": "coche",
+   "x": -260,
+   "esc": 1.1,
+   "desde": "6+2",
+   "hasta": "7+40",
+   "lleva": [
+    {
+     "quien": "topo",
+     "dx": 60
+    }
+   ],
+   "movimientos": [
+    {
+     "t": "6+4",
+     "x": 560,
+     "dur": 40
+    }
+   ]
+  },
+  {
+   "tipo": "fx",
+   "fx": "salpicadura",
+   "x": 560,
+   "color": "#FFFFFF",
+   "desde": "7+40",
+   "hasta": "7+60"
   },
   {
    "tipo": "coche",
-   "desde": "8+43",
-   "hasta": "9",
-   "x": 920,
+   "desde": "7+40",
+   "hasta": "8",
+   "x": 760,
    "esc": 0.8,
    "color": "#E5484D",
    "enterrado": true
   },
   {
-   "tipo": "coche",
-   "desde": "8+47",
-   "hasta": "9",
-   "x": 680,
-   "esc": 0.6,
-   "color": "#5B8DEF",
-   "enterrado": true,
-   "espejo": true
+   "tipo": "gag",
+   "gag": "hundido",
+   "quien": "topo",
+   "desde": "7+42",
+   "hasta": "7+90",
+   "propio": true
   },
   {
    "tipo": "onomatopeya",
-   "desde": "8+43",
-   "texto": "¡ATASCADOS!",
+   "desde": "7+40",
+   "texto": "¡ATASCADO!",
    "x": 540,
-   "y": 620,
+   "y": 520,
    "size": 100,
    "color": "#FFFFFF",
    "rot": -4,
-   "hasta": "8+80"
+   "hasta": "7+70"
   },
   {
    "tipo": "cartel",
-   "desde": "8+92",
-   "hasta": "9",
-   "texto": "AEROPUERTO CERRADO",
+   "desde": "7+124",
+   "hasta": "8",
+   "texto": "BARAJAS CERRADO",
    "x": 540,
    "y": 620,
    "rot": -3
   },
   {
-   "tipo": "esquiador",
-   "desde": "10",
-   "hasta": "10+60",
-   "de_x": -200,
-   "a_x": 1300,
-   "dur": 56
-  },
-  {
-   "tipo": "cartela",
-   "desde": "10+2",
-   "hasta": "10+48",
-   "texto": "GRAN VÍA",
-   "sub": "ESQUIANDO EN EL CENTRO",
-   "y": 280
-  },
-  {
-   "tipo": "bola",
-   "desde": "10+51",
-   "de": [
-    980,
-    700
-   ],
-   "a": [
-    300,
-    1150
-   ],
-   "dur": 14
-  },
-  {
-   "tipo": "onomatopeya",
-   "desde": "10+65",
-   "texto": "¡PLAF!",
-   "x": 300,
-   "y": 1000,
-   "size": 90,
-   "color": "#FFFFFF",
-   "rot": -8,
-   "hasta": "10+85"
-  },
-  {
-   "tipo": "bola",
-   "desde": "10+64",
-   "de": [
-    100,
-    700
-   ],
-   "a": [
-    860,
-    1150
-   ],
-   "dur": 14
-  },
-  {
-   "tipo": "onomatopeya",
-   "desde": "10+78",
-   "texto": "¡PLAF!",
-   "x": 820,
-   "y": 980,
-   "size": 90,
-   "color": "#FFFFFF",
-   "rot": 6,
-   "hasta": "11"
+   "tipo": "gag",
+   "gag": "error404",
+   "quien": "bit",
+   "desde": "9",
+   "hasta": "9+40"
   },
   {
    "tipo": "termometro",
-   "desde": "12+15",
-   "hasta": "12+128",
+   "desde": "9+43",
+   "hasta": "9+115",
    "x": 540,
    "y": 520,
    "de": 0.7,
    "a": 0.08,
-   "dur": 50,
+   "dur": 40,
    "etiqueta": "−12 °C · GETAFE"
   },
   {
+   "tipo": "gag",
+   "gag": "congelado",
+   "quien": "bit",
+   "desde": "9+70",
+   "hasta": "9+140",
+   "propio": true
+  },
+  {
    "tipo": "rotulo",
-   "desde": "12+132",
-   "hasta": "13",
+   "desde": "9+150",
+   "hasta": "10",
    "texto": "HIELO DURANTE DÍAS",
    "y": 330,
    "size": 90
   },
   {
+   "tipo": "interaccion",
+   "clase": "abrazo",
+   "quien": "chispa",
+   "con": "topo",
+   "desde": "9+150",
+   "hasta": "10"
+  },
+  {
    "tipo": "onomatopeya",
-   "desde": "13+13",
+   "desde": "10+4",
    "texto": "¡UAAAH!",
    "x": 700,
    "y": 700,
    "size": 120,
    "color": "#BFE8FF",
    "rot": 8,
-   "hasta": "13>-6"
+   "hasta": "10+28"
   },
   {
-   "tipo": "portal",
-   "desde": "13>-12",
-   "hasta": "14+30",
-   "x": 540,
-   "y": 620,
-   "r": 220,
-   "absorbe": "13>-6",
-   "escupe": "14+2"
-  },
-  {
-   "tipo": "nevada",
-   "desde": "14+2",
-   "n": 60
-  },
-  {
-   "tipo": "coche",
-   "desde": "14+90",
-   "hasta": "14+105",
-   "x": 880,
-   "esc": 0.7,
-   "color": "#E5484D"
-  },
-  {
-   "tipo": "avalancha",
-   "desde": "14+105",
-   "alto": 230,
-   "dur": 14
+   "tipo": "gag",
+   "gag": "tortita",
+   "quien": "topo",
+   "desde": "10+30",
+   "hasta": "11+4"
   },
   {
    "tipo": "onomatopeya",
-   "desde": "14+113",
+   "desde": "10+30",
+   "texto": "¡PLAF!",
+   "x": 600,
+   "y": 1300,
+   "size": 110,
+   "color": "#FFFFFF",
+   "rot": -6,
+   "hasta": "10+52"
+  },
+  {
+   "tipo": "portal",
+   "desde": "10>-6",
+   "hasta": "11+40",
+   "x": 540,
+   "y": 620,
+   "r": 220,
+   "absorbe": "11+4",
+   "escupe": "11+16"
+  },
+  {
+   "tipo": "nevada",
+   "desde": "11+16",
+   "n": 60
+  },
+  {
+   "tipo": "prop",
+   "prop": "coche",
+   "x": 880,
+   "esc": 0.8,
+   "desde": "11+96",
+   "hasta": "11+110"
+  },
+  {
+   "tipo": "avalancha",
+   "desde": "11+108",
+   "alto": 200,
+   "dur": 12
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "11+110",
    "texto": "¡PLOF!",
    "x": 540,
    "y": 560,
    "size": 150,
    "color": "#FFFFFF",
    "rot": -6
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "11+112",
+   "texto": "¿La próxima? Síguenos",
+   "y": 140,
+   "size": 64,
+   "fondo": "#FFE75A"
   }
  ]
 }
