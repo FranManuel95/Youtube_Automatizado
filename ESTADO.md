@@ -43,6 +43,7 @@ hechos por código (Remotion) con voces ElevenLabs y música/sonido sintetizados
 - **Estadísticas sin ir a Studio:** `yt-auto analytics canal [--dias 28]` (contadores en vivo + Analytics: % visto,
   retención a 3 s/50 %/final, subs y tráfico por vídeo; Analytics tarda 1-3 días). Token con permiso de lectura
   autorizado en el canal «Bip, Ya Pasó» (`yt-auto publish autorizar` muestra el canal; ojo: no elegir el personal).
+- Canal **verificado por teléfono** (miniaturas personalizadas disponibles). Aun así, el 17-dic la API dio `uploadLimitExceeded` (límite diario): reintento programado a las 23:00 UTC.
 - Cuenta nueva configurada: entorno «Youtube_Automatizado» (red), plugin ElevenLabs (voces OK), OAuth YouTube.
 
 ## Pendiente del usuario
