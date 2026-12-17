@@ -1,0 +1,1375 @@
+{
+ "titulo": "¿Y si un ejército perdiera contra pájaros? Ya pasó",
+ "voz": "short-04/voz.wav",
+ "reparto": {
+  "chispa": {
+   "x": 220,
+   "movimientos": [
+    {
+     "t": "5",
+     "x": 180,
+     "brusco": true
+    },
+    {
+     "t": "8+24",
+     "x": 630,
+     "brusco": true
+    },
+    {
+     "t": "11",
+     "x": 530
+    },
+    {
+     "t": "17+2",
+     "x": 220,
+     "brusco": true
+    }
+   ],
+   "trajes": [
+    {
+     "t": "3-10",
+     "traje": "salacot"
+    }
+   ]
+  },
+  "topo": {
+   "x": 540,
+   "aparece": "1+40",
+   "movimientos": [
+    {
+     "t": "5",
+     "x": 560,
+     "brusco": true
+    },
+    {
+     "t": "8+24",
+     "x": 800,
+     "brusco": true
+    },
+    {
+     "t": "11",
+     "x": 760
+    },
+    {
+     "t": "17+2",
+     "x": 540,
+     "brusco": true
+    }
+   ],
+   "trajes": [
+    {
+     "t": "3-10",
+     "traje": "general"
+    },
+    {
+     "t": "4+10",
+     "traje": "soldado"
+    }
+   ]
+  },
+  "bit": {
+   "x": 860,
+   "espejo": true,
+   "movimientos": [
+    {
+     "t": "5",
+     "x": 880,
+     "brusco": true
+    },
+    {
+     "t": "8+24",
+     "x": 970,
+     "brusco": true
+    },
+    {
+     "t": "11",
+     "x": 980
+    },
+    {
+     "t": "17+2",
+     "x": 860,
+     "brusco": true
+    }
+   ],
+   "trajes": [
+    {
+     "t": "3-10",
+     "traje": "gorra"
+    }
+   ]
+  }
+ },
+ "mundos": [
+  {
+   "t": "1-10",
+   "tipo": "estudio"
+  },
+  {
+   "t": "3-10",
+   "tipo": "outback",
+   "luz": "dia"
+  },
+  {
+   "t": "5",
+   "tipo": "presa",
+   "luz": "dia"
+  },
+  {
+   "t": "8+24",
+   "tipo": "camino",
+   "luz": "dia",
+   "viaje": 1100
+  },
+  {
+   "t": "11",
+   "tipo": "outback",
+   "luz": "dia"
+  },
+  {
+   "t": "12",
+   "tipo": "outback",
+   "luz": "atardecer"
+  },
+  {
+   "t": "13",
+   "tipo": "outback",
+   "luz": "amanecer"
+  },
+  {
+   "t": "14",
+   "tipo": "presa",
+   "luz": "dia"
+  },
+  {
+   "t": "17+2",
+   "tipo": "estudio"
+  }
+ ],
+ "bandas": [],
+ "lento": [
+  [
+   "6",
+   "6+38",
+   0.25
+  ]
+ ],
+ "golpe_cada_turno": 0.6,
+ "golpes": [
+  {
+   "t": "3-10",
+   "fuerza": 1.2
+  },
+  {
+   "t": "6+38",
+   "fuerza": 1.3
+  },
+  {
+   "t": "7+86",
+   "fuerza": 0.8
+  },
+  {
+   "t": "8+24",
+   "fuerza": 1
+  },
+  {
+   "t": "10+19",
+   "fuerza": 1
+  },
+  {
+   "t": "16+88",
+   "fuerza": 0.7
+  },
+  {
+   "t": "16+116",
+   "fuerza": 0.7
+  },
+  {
+   "t": "16+146",
+   "fuerza": 0.7
+  },
+  {
+   "t": "16+176",
+   "fuerza": 1
+  },
+  {
+   "t": "17+2",
+   "fuerza": 1.1
+  }
+ ],
+ "noche": [],
+ "cola": 30,
+ "sonido": {
+  "bips": [
+   "2"
+  ],
+  "musica_vol": 0.6,
+  "archivos": [
+   {
+    "t": "1+85",
+    "src": "short-04/sonido/emu.mp3",
+    "vol": 0.5
+   },
+   {
+    "t": "2+60",
+    "src": "short-04/sonido/portal.mp3",
+    "vol": 0.55
+   },
+   {
+    "t": "3+2",
+    "src": "short-04/sonido/corneta.mp3",
+    "vol": 0.4
+   },
+   {
+    "t": "5+10",
+    "src": "short-04/sonido/estampida.mp3",
+    "vol": 0.35
+   },
+   {
+    "t": "6+38",
+    "src": "short-04/sonido/ametralladora.mp3",
+    "vol": 0.5
+   },
+   {
+    "t": "8+20",
+    "src": "short-04/sonido/camion.mp3",
+    "vol": 0.45
+   },
+   {
+    "t": "9-10",
+    "src": "short-04/sonido/estampida.mp3",
+    "vol": 0.4
+   },
+   {
+    "t": "11+30",
+    "src": "short-04/sonido/emu.mp3",
+    "vol": 0.5
+   },
+   {
+    "t": "13",
+    "src": "short-04/sonido/corneta.mp3",
+    "vol": 0.35
+   },
+   {
+    "t": "16>-20",
+    "src": "short-04/sonido/portal.mp3",
+    "vol": 0.5
+   },
+   {
+    "t": "17+30",
+    "src": "short-04/sonido/emu.mp3",
+    "vol": 0.6
+   }
+  ],
+  "musica": {
+   "estilo": "aventura",
+   "secciones": [
+    {
+     "t": "1-10",
+     "estilo": "comedia",
+     "nivel": 0.5
+    },
+    {
+     "t": "2+60",
+     "estilo": "tension",
+     "nivel": 0.4
+    },
+    {
+     "t": "3-10",
+     "estilo": "aventura",
+     "nivel": 0.75
+    },
+    {
+     "t": "4",
+     "estilo": "aventura",
+     "nivel": 0.5
+    },
+    {
+     "t": "5",
+     "estilo": "aventura",
+     "nivel": 0.6
+    },
+    {
+     "t": "6",
+     "estilo": "tension",
+     "nivel": 0.5
+    },
+    {
+     "t": "6+38",
+     "estilo": "aventura",
+     "nivel": 1.0
+    },
+    {
+     "t": "7+86",
+     "estilo": "comedia",
+     "nivel": 0.4
+    },
+    {
+     "t": "8+24",
+     "estilo": "epica",
+     "nivel": 1.0
+    },
+    {
+     "t": "11",
+     "estilo": "misterio",
+     "nivel": 0.5
+    },
+    {
+     "t": "12",
+     "estilo": "aventura",
+     "nivel": 0.3
+    },
+    {
+     "t": "13",
+     "estilo": "aventura",
+     "nivel": 0.8
+    },
+    {
+     "t": "14",
+     "estilo": "aventura",
+     "nivel": 0.5
+    },
+    {
+     "t": "15+68",
+     "estilo": "comedia",
+     "nivel": 0.8
+    },
+    {
+     "t": "16",
+     "estilo": "misterio",
+     "nivel": 0.4
+    },
+    {
+     "t": "17+2",
+     "estilo": "comedia",
+     "nivel": 0.5
+    }
+   ]
+  }
+ },
+ "acciones": {
+  "chispa": [
+   {
+    "t": "1+16",
+    "accion": "presenta"
+   },
+   {
+    "t": "1+85",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "2",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "3+10",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "5+2",
+    "accion": "senala"
+   },
+   {
+    "t": "5+43",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "6",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "6+40",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "7",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "8+2",
+    "accion": "senala"
+   },
+   {
+    "t": "9+5",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "10",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "11+54",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "12",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "12+60",
+    "accion": "triste"
+   },
+   {
+    "t": "13+2",
+    "accion": "orgulloso"
+   },
+   {
+    "t": "14",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "15+68",
+    "accion": "rie"
+   },
+   {
+    "t": "16",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "17+20",
+    "accion": "piensa"
+   },
+   {
+    "t": "17+34",
+    "accion": "sorpresa"
+   }
+  ],
+  "topo": [
+   {
+    "t": "1+85",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "2",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "3+2",
+    "accion": "orgulloso"
+   },
+   {
+    "t": "3+40",
+    "accion": "saluda"
+   },
+   {
+    "t": "3+91",
+    "accion": "levanta"
+   },
+   {
+    "t": "4+8",
+    "accion": "golpeado"
+   },
+   {
+    "t": "4+50",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "5",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "6",
+    "accion": "levanta"
+   },
+   {
+    "t": "6+38",
+    "accion": "senala"
+   },
+   {
+    "t": "7",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "7+86",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "8",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "9",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "10",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "11",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "11+54",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "12",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "12+60",
+    "accion": "triste"
+   },
+   {
+    "t": "13+2",
+    "accion": "orgulloso"
+   },
+   {
+    "t": "14",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "15+2",
+    "accion": "rie"
+   },
+   {
+    "t": "15+68",
+    "accion": "salta"
+   },
+   {
+    "t": "16",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "16+176",
+    "accion": "golpeado"
+   },
+   {
+    "t": "17+34",
+    "accion": "sorpresa"
+   }
+  ],
+  "bit": [
+   {
+    "t": "2+95",
+    "accion": "levanta"
+   },
+   {
+    "t": "3+5",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "4",
+    "accion": "senala"
+   },
+   {
+    "t": "4+60",
+    "accion": "presenta"
+   },
+   {
+    "t": "5",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "7",
+    "accion": "triste"
+   },
+   {
+    "t": "7+60",
+    "accion": "senala"
+   },
+   {
+    "t": "9",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "10",
+    "accion": "presenta"
+   },
+   {
+    "t": "10+19",
+    "accion": "golpeado"
+   },
+   {
+    "t": "10+77",
+    "accion": "levanta"
+   },
+   {
+    "t": "11",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "12",
+    "accion": "triste"
+   },
+   {
+    "t": "13",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "14",
+    "accion": "presenta"
+   },
+   {
+    "t": "14+98",
+    "accion": "levanta"
+   },
+   {
+    "t": "15",
+    "accion": "reposo",
+    "mira": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": "16",
+    "accion": "enfada"
+   },
+   {
+    "t": "16+88",
+    "accion": "levanta"
+   },
+   {
+    "t": "16+178",
+    "accion": "senala"
+   },
+   {
+    "t": "17+34",
+    "accion": "sorpresa"
+   }
+  ]
+ },
+ "planos": [
+  {
+   "t": "1-6",
+   "zoom": 1.9,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "1+80",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "2",
+   "zoom": 1.7,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "2+60",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "2+100",
+   "zoom": 1.8,
+   "x": 540,
+   "y": 620
+  },
+  {
+   "t": "3-10",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "3+40",
+   "zoom": 1.6,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "3+91",
+   "zoom": 1,
+   "latigo": true
+  },
+  {
+   "t": "4",
+   "zoom": 1.7,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "4+8",
+   "zoom": 1.6,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "4+70",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "5",
+   "zoom": 1,
+   "latigo": true
+  },
+  {
+   "t": "5+43",
+   "zoom": 1.5,
+   "x": 300,
+   "y": 1250,
+   "corte": true
+  },
+  {
+   "t": "6",
+   "zoom": 2.6,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "6+38",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "7",
+   "zoom": 1.7,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "7+55",
+   "zoom": 1.6,
+   "x": 420,
+   "y": 1400,
+   "corte": true
+  },
+  {
+   "t": "8",
+   "zoom": 1.7,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "8+22",
+   "zoom": 0.72,
+   "latigo": true
+  },
+  {
+   "t": "9+30",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "10",
+   "zoom": 1.7,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "10+55",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "11",
+   "zoom": 1.7,
+   "x": 900,
+   "y": 1250,
+   "corte": true
+  },
+  {
+   "t": "11+54",
+   "zoom": 2,
+   "quien": "topo",
+   "latigo": true
+  },
+  {
+   "t": "12",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "12+60",
+   "zoom": 1.3,
+   "y": 1200
+  },
+  {
+   "t": "13",
+   "zoom": 1.7,
+   "quien": "chispa",
+   "corte": true
+  },
+  {
+   "t": "14",
+   "zoom": 1.6,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "14+40",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "14+110",
+   "zoom": 1.3,
+   "y": 1150
+  },
+  {
+   "t": "15",
+   "zoom": 1.8,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "15+66",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "16",
+   "zoom": 1.7,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "16+80",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "16+170",
+   "zoom": 1.6,
+   "quien": "topo",
+   "corte": true
+  },
+  {
+   "t": "16>-12",
+   "zoom": 1,
+   "corte": true
+  },
+  {
+   "t": "17+30",
+   "zoom": 1.7,
+   "x": 540,
+   "y": 880,
+   "corte": true
+  }
+ ],
+ "elementos": [
+  {
+   "tipo": "bandada",
+   "desde": "1+80",
+   "hasta": "2+10",
+   "n": 1,
+   "de_x": -350,
+   "a_x": 1500,
+   "y": 1640,
+   "prof": [
+    1,
+    1
+   ],
+   "semilla": 4,
+   "dur": 45
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "1+27",
+   "hasta": "1+80",
+   "texto": "AMETRALLADORAS",
+   "y": 330,
+   "size": 90
+  },
+  {
+   "tipo": "portal",
+   "desde": "2+60",
+   "hasta": "3+25",
+   "x": 540,
+   "y": 620,
+   "r": 220,
+   "absorbe": "2+100",
+   "escupe": "3-10"
+  },
+  {
+   "tipo": "sello",
+   "desde": "2+32",
+   "hasta": "2+60",
+   "texto": "AUSTRALIA · 1932",
+   "y": 330,
+   "size": 84,
+   "rot": -5
+  },
+  {
+   "tipo": "cartela",
+   "desde": "3-10",
+   "hasta": "3+85",
+   "texto": "AUSTRALIA OCCIDENTAL",
+   "sub": "NOVIEMBRE DE 1932",
+   "y": 250
+  },
+  {
+   "tipo": "bandada",
+   "desde": "3+85",
+   "hasta": "4+70",
+   "n": 16,
+   "de_x": 300,
+   "a_x": 300,
+   "y": 1330,
+   "prof": [
+    0.05,
+    0.35
+   ],
+   "semilla": 2,
+   "quietos": true
+  },
+  {
+   "tipo": "bandada",
+   "desde": "3+85",
+   "hasta": "4+70",
+   "n": 16,
+   "de_x": 800,
+   "a_x": 800,
+   "y": 1330,
+   "prof": [
+    0.05,
+    0.35
+   ],
+   "semilla": 9,
+   "quietos": true
+  },
+  {
+   "tipo": "contador",
+   "desde": "3+104",
+   "hasta": "4",
+   "hasta_valor": 20000,
+   "etiqueta": "EMÚS",
+   "y": 420
+  },
+  {
+   "tipo": "sello",
+   "desde": "4+2",
+   "hasta": "4+40",
+   "texto": "CORRECCIÓN",
+   "y": 330,
+   "rot": -6
+  },
+  {
+   "tipo": "efecto",
+   "desde": "4+8",
+   "hasta": "4+45",
+   "efecto": "estrellas",
+   "quien": "topo"
+  },
+  {
+   "tipo": "tarjeta",
+   "desde": "4+40",
+   "titulo": "MAYOR MEREDITH",
+   "y": 400,
+   "filas": [
+    {
+     "t": "4+85",
+     "texto": "2 SOLDADOS"
+    },
+    {
+     "t": "4+107",
+     "texto": "2 AMETRALLADORAS"
+    }
+   ]
+  },
+  {
+   "tipo": "bandada",
+   "desde": "5+10",
+   "hasta": "8+22",
+   "n": 14,
+   "de_x": -400,
+   "a_x": 250,
+   "y": 1560,
+   "prof": [
+    0.25,
+    0.95
+   ],
+   "semilla": 3,
+   "dur": 130,
+   "dispersa": "6+46"
+  },
+  {
+   "tipo": "ametralladora",
+   "desde": "5",
+   "hasta": "8+22",
+   "x": 560,
+   "y": 1575,
+   "esc": 0.85,
+   "espejo": true,
+   "dispara": "6+38",
+   "atasca": "7+86"
+  },
+  {
+   "tipo": "contador",
+   "desde": "5+43",
+   "hasta": "6",
+   "hasta_valor": 1000,
+   "etiqueta": "EMÚS (Y MÁS)",
+   "y": 420
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "6+38",
+   "hasta": "7",
+   "texto": "¡RATATÁ!",
+   "x": 540,
+   "y": 520,
+   "size": 120
+  },
+  {
+   "tipo": "particulas",
+   "desde": "6+48",
+   "hasta": "8+22",
+   "clase": "plumas",
+   "x": 300,
+   "y": 1100,
+   "ancho": 700,
+   "n": 26
+  },
+  {
+   "tipo": "contador",
+   "desde": "7+5",
+   "hasta": "7+55",
+   "hasta_valor": 12,
+   "etiqueta": "EMÚS",
+   "y": 420,
+   "dur": 20
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "7+86",
+   "hasta": "8",
+   "texto": "¡CLIC!",
+   "x": 330,
+   "y": 560,
+   "size": 130,
+   "color": "#FF5FA2",
+   "rot": 8
+  },
+  {
+   "tipo": "camion",
+   "desde": "8+24",
+   "hasta": "11",
+   "x": 950
+  },
+  {
+   "tipo": "particulas",
+   "desde": "8+24",
+   "hasta": "11",
+   "clase": "polvo",
+   "x": 250,
+   "y": 1650,
+   "ancho": 500,
+   "n": 18
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "8+30",
+   "hasta": "9",
+   "texto": "¡BRRUM!",
+   "x": 760,
+   "y": 520,
+   "size": 110,
+   "color": "#7CF5C8",
+   "rot": -6
+  },
+  {
+   "tipo": "bandada",
+   "desde": "9-15",
+   "hasta": "11",
+   "n": 6,
+   "de_x": -800,
+   "a_x": 330,
+   "y": 1700,
+   "prof": [
+    0.8,
+    1.0
+   ],
+   "semilla": 5,
+   "dur": 55
+  },
+  {
+   "tipo": "efecto",
+   "desde": "10+19",
+   "hasta": "10+60",
+   "efecto": "estrellas",
+   "quien": "bit"
+  },
+  {
+   "tipo": "sello",
+   "desde": "10+77",
+   "hasta": "11",
+   "texto": "0 DISPAROS",
+   "y": 420
+  },
+  {
+   "tipo": "emu",
+   "desde": "11",
+   "hasta": "11+54",
+   "x": 880,
+   "y": 1520,
+   "esc": 0.95,
+   "jefe": true,
+   "mira": "frente",
+   "espejo": true
+  },
+  {
+   "tipo": "emu",
+   "desde": "11+54",
+   "hasta": "12",
+   "x": 880,
+   "y": 1520,
+   "esc": 0.95,
+   "jefe": true,
+   "mira": "camara"
+  },
+  {
+   "tipo": "efecto",
+   "desde": "11+77",
+   "hasta": "12",
+   "efecto": "gota",
+   "quien": "topo"
+  },
+  {
+   "tipo": "contador",
+   "desde": "12+24",
+   "hasta": "12+66",
+   "hasta_valor": 2500,
+   "etiqueta": "BALAS",
+   "y": 420,
+   "dur": 30
+  },
+  {
+   "tipo": "sello",
+   "desde": "12+66",
+   "hasta": "13",
+   "texto": "RETIRADA",
+   "y": 420,
+   "color": "#2B2350"
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "13+5",
+   "hasta": "14",
+   "texto": "2.º INTENTO",
+   "y": 400,
+   "size": 110
+  },
+  {
+   "tipo": "bandada",
+   "desde": "14",
+   "hasta": "16+140",
+   "n": 10,
+   "de_x": 540,
+   "a_x": 540,
+   "y": 1400,
+   "prof": [
+    0.05,
+    0.3
+   ],
+   "semilla": 11,
+   "quietos": true
+  },
+  {
+   "tipo": "tarjeta",
+   "desde": "14+5",
+   "titulo": "SEGÚN EL PROPIO MAYOR",
+   "y": 400,
+   "filas": [
+    {
+     "t": "14+60",
+     "texto": "986 EMÚS"
+    },
+    {
+     "t": "14+98",
+     "texto": "9.860 BALAS"
+    }
+   ]
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "15+52",
+   "texto": "10 BALAS POR EMÚ",
+   "y": 400,
+   "size": 96
+  },
+  {
+   "tipo": "particulas",
+   "desde": "15+68",
+   "hasta": "16",
+   "clase": "confeti",
+   "x": 540,
+   "y": 200,
+   "ancho": 1100,
+   "n": 44,
+   "capa": "pantalla"
+  },
+  {
+   "tipo": "sello",
+   "desde": "16+88",
+   "hasta": "16>",
+   "texto": "1934 · DENEGADO",
+   "y": 330,
+   "size": 76,
+   "rot": -7
+  },
+  {
+   "tipo": "sello",
+   "desde": "16+116",
+   "hasta": "16>",
+   "texto": "1943 · DENEGADO",
+   "y": 500,
+   "size": 76,
+   "rot": 5
+  },
+  {
+   "tipo": "sello",
+   "desde": "16+146",
+   "hasta": "16>",
+   "texto": "1948 · DENEGADO",
+   "y": 670,
+   "size": 76,
+   "rot": -4
+  },
+  {
+   "tipo": "efecto",
+   "desde": "16+176",
+   "hasta": "16>",
+   "efecto": "estrellas",
+   "quien": "topo"
+  },
+  {
+   "tipo": "portal",
+   "desde": "16+150",
+   "hasta": "17>+28",
+   "x": 540,
+   "y": 620,
+   "r": 220,
+   "absorbe": "16>-6",
+   "escupe": "17+2"
+  },
+  {
+   "tipo": "emu",
+   "desde": "17+30",
+   "hasta": "17>+28",
+   "x": 420,
+   "y": 1013,
+   "esc": 0.85,
+   "jefe": true,
+   "mira": "camara",
+   "soloCabeza": true
+  },
+  {
+   "tipo": "ametralladora",
+   "desde": "8+24",
+   "hasta": "11",
+   "x": 560,
+   "y": 1520,
+   "esc": 0.75,
+   "espejo": true,
+   "dispara": "9"
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "9",
+   "hasta": "11",
+   "texto": "¡RATATÁ!",
+   "x": 420,
+   "y": 880,
+   "size": 95,
+   "rot": -8
+  },
+  {
+   "tipo": "contador",
+   "desde": "8+24",
+   "hasta": "11",
+   "hasta_valor": 1000,
+   "etiqueta": "EMÚS CONTRA UN EJÉRCITO",
+   "y": 360,
+   "dur": 8
+  }
+ ],
+ "nombres": false,
+ "subtitulos_y": -600
+}
