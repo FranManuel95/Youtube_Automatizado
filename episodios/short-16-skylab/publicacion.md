@@ -3,10 +3,11 @@
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
-Archivo: `short16_final.mp4` (raíz del repo, fuera de git; 47,3 s; auditoría OK: −14,3 LUFS, pico −3,3 dBTP, 28 cortes,
-mayor hueco 4,4 s en el cierre). **Sin subir.**
-Estructura (regla 10): un trozo humeante atraviesa el techo del estudio y cae junto a Topo con «¡CLONC!» en el
-fotograma 0 → portal → campo de Esperance de noche (reentrada, la estación se parte, lluvia de trozos, canguro) →
+Archivo: `short16_final.mp4` (raíz del repo, fuera de git; v2 con la plantilla de retención: 43,2 s; auditoría OK: −14,3 LUFS, pico −3,0 dBTP, 31 cortes,
+mayor hueco 2,9 s; la v1 de 47,3 s queda como `short16_v1.mp4`). **Sin subir.**
+Estructura (regla 10): en el fotograma 0 un trozo en llamas ya cae por el boquete del techo hacia Topo bajo el cartel
+«+70 t · ¿CAE EN TU JARDÍN?» («¡CLONC!» a los 0,1 s) → Bit solo dice «Bip. Ya pasó.» y el portal se los traga →
+cartela ESPERANCE, AUSTRALIA · JULIO DE 1979 al llegar + bucle abierto «ESPERA… ACABA CON UNA MULTA» (s 7) → portal → campo de Esperance de noche (reentrada, la estación se parte, lluvia de trozos, canguro) →
 amanecer/día (la multa) → atardecer («+30 años», la radio, «PAGADO») → portal → estudio (otro silbido, huyen y cae
 otro trozo donde estaban: bucle con el inicio) + rótulo «¿La próxima? Síguenos».
 
@@ -22,8 +23,8 @@ otro trozo donde estaban: bucle con el inicio) + rótulo «¿La próxima? Sígue
 
 ## 2. Portada
 
-Propuesta: `output/portadas/portada_16_skylab.png` (segundo 0,25: el boquete en el techo, el trozo junto a Topo y
-«¡CLONC!»). Alternativa: segundo ≈ 18,5 («¡KRAKA-BUM!», la estación partiéndose) o ≈ 40,5 (la multa «PAGADO»).
+Propuesta: `output/portadas/portada_16_skylab.png` (segundo ≈ 12,5: «+70 TONELADAS» con la estación en llamas y las
+mascotas reaccionando). Alternativa: segundo ≈ 14,3 («¡KRAKA-BUM!», la estación partiéndose) o ≈ 36,5 (la multa «PAGADO»).
 
 ## 3. Descripción
 
