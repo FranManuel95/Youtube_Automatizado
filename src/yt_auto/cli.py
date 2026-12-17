@@ -775,7 +775,15 @@ def publish_autorizar(
         console.print("Abre este enlace en tu navegador, acepta y copia la dirección final:")
         console.print(r)
     else:
-        console.print(f"[green]Autorizado[/green] -> {r}")
+        from google.oauth2.credentials import Credentials
+        from googleapiclient.discovery import build  # type: ignore[import-untyped]
+
+        yt = build("youtube", "v3", credentials=Credentials.from_authorized_user_file(r),
+                   cache_discovery=False)
+        canal = yt.channels().list(part="snippet", mine=True).execute().get("items", [])
+        nombre = canal[0]["snippet"]["title"] if canal else "(sin canal)"
+        console.print(f"[green]Autorizado[/green] -> {r} · canal: [bold]{nombre}[/bold]")
+        console.print("  Comprueba que es el canal correcto antes de subir nada.")
 
 
 @publish_app.command("list")
