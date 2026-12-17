@@ -4,7 +4,7 @@ Lo usa sonido_mascotas.py: `sonidos_biblioteca(datos, T, efx, F)` coloca en `efx
   - desplazamientos con «accion» (pasos sincronizados con la zancada, saltos, caídas, chapoteos, vuelo, resbalón)
   - acciones de actuación (aplaude, celebra, llora, duerme, come, tropieza, facepalm…)
   - interacciones entre mascotas (choca, abrazo, empujon, carga, hombros, pelea, esconde, tira_mano)
-  - elementos genéricos: fx, prop, transicion, infografías (cifra, cronometro, linea_tiempo, mapa_pin, comparativa, barras, flecha)
+  - elementos genéricos: fx, prop, transicion, infografías (dato, cronometro, linea_tiempo, mapa_pin, comparativa, barras, flecha)
 y `sonido_gag(gag, dur, F)` da el sonido de los gags ampliados. F es el módulo sonido_mascotas (pop, boing, bonk…).
 Las constantes de zancada/velocidad son las de src/short/locomocion.ts.
 """
@@ -233,7 +233,7 @@ def sonidos_biblioteca(datos: dict, T, efx: np.ndarray, F) -> None:
                 poner(efx, 0.6 * son[fx](), t0)
         elif tipo == "transicion":
             poner(efx, 0.45 * (F.glitch(0.5) if e.get("clase") == "glitch" else F.latigazo()), t0)
-        elif tipo in ("cifra", "comparativa", "mapa_pin", "flecha", "barras"):
+        elif tipo in ("dato", "comparativa", "mapa_pin", "flecha", "barras"):
             poner(efx, 0.45 * F.pop(), t0)
             if tipo == "mapa_pin":
                 poner(efx, 0.5 * F.golpe_sordo(), t0 + 0.4)

@@ -13,6 +13,7 @@ import type {ElementoSau} from './sau';
 import type {ElementoValdivia} from './valdivia';
 import type {ElementoSkylab} from './skylab';
 import type {ElementoIndiana} from './indiana';
+import type {ElementoBiblioteca, MundoGenerico} from './biblioteca_elementos';
 
 // Marca de tiempo relativa a las frases (1 = primera frase):
 //   "3"     inicio de la frase 3        "3+20"  20 fotogramas después     "3-6"  6 antes
@@ -39,7 +40,11 @@ export type Personaje = {
 
 // Plano de cámara: desde la marca t, encuadre con zoom (1 = plano general) centrado en una mascota o en (x, y).
 // corte = cambio seco (cuenta como cambio visual fuerte); si no, la cámara viaja con un muelle.
-export type Plano = {t: Marca; zoom: number; quien?: Quien; x?: number; y?: number; corte?: boolean; latigo?: boolean}; // latigo = barrido con desenfoque
+// Recetas: seguimiento = quien (la cámara sigue a la mascota cada fotograma) · whip pan = latigo · plano detalle = zoom 2.2-3
+// sobre quien o (x, y) · paneo / dolly = «a»: tras llegar al encuadre, la cámara viaja en línea hasta «a» en a.dur fotogramas
+// (paneo: cambia x/y; dolly: cambia zoom; ambos a la vez = travelling).
+export type Plano = {t: Marca; zoom: number; quien?: Quien; x?: number; y?: number; corte?: boolean; latigo?: boolean; // latigo = barrido con desenfoque
+  a?: {x?: number; y?: number; zoom?: number; quien?: Quien; dur?: number}};
 
 // acción de una mascota desde t. objeto: lo que lleva en la mano (come → muslo|manzana|pizza|helado|bocata ·
 // carga → caja|roca|saco|cofre|sandia). Lista completa de acciones: src/short/locomocion.ts y references/mascotas.md
@@ -112,6 +117,10 @@ export type Elemento = Base & (
   | ElementoCiudad                                                           // semaforo, coche, radio, esquiador, bola, avalancha, oscuridad, centrales, ventanas (ciudad.tsx)
   | ElementoIndiana                                                         // oficina, bell, caja, plano_calle, rodillos, centralita, pasarela (indiana.tsx)
   | ElementoPueblo                                                           // casa, decimo, vecino, casitas, niebla, ventana, nevada (pueblo.tsx)
+  // --- biblioteca genérica (biblioteca_elementos.tsx), válida para cualquier historia ---
+  //   fx (efectos) · prop (objetos y vehículos, con «lleva» para montar mascotas) · transicion · dato · linea_tiempo · mapa_pin ·
+  //   flecha · comparativa · cronometro · barras. Tabla de parámetros en references/mascotas.md
+  | ElementoBiblioteca
 ) & {capa?: 'mundo' | 'pantalla'}; // mundo = se acerca con la cámara; pantalla = fijo (por defecto según el tipo)
 
 export type DatosEpisodio = {
@@ -130,7 +139,8 @@ export type DatosEpisodio = {
   escenarios?: {t: Marca; tipo: 'roma' | 'templo' | 'muralla' | 'pueblo' | 'campo' | 'ninguno'}[]; // silueta de fondo desde t
   cola?: number;                        // fotogramas tras la última frase
   // --- cine ---
-  mundos?: {t: Marca; tipo: TipoMundo; luz?: Luz; viaje?: number; apagon?: boolean; nieve?: boolean}[]; // decorado desde t (viaje = travelling en px/s)
+  mundos?: {t: Marca; tipo: TipoMundo | MundoGenerico; luz?: Luz; viaje?: number; apagon?: boolean; nieve?: boolean}[]; // decorado desde t (viaje = travelling en px/s)
+  // genéricos (biblioteca_elementos.tsx): campo · playa · montana · casa · laboratorio · espacio · desierto · mar · urbe · arboleda
   nombres?: boolean;                    // false = sin la etiqueta con el nombre de quien habla encima del subtítulo
   bandas?: [Marca, Marca][];            // bandas negras de cine
   lento?: [Marca, Marca, number?][];    // cámara lenta del mundo (factor, por defecto 0.3): emús, partículas, ruedas

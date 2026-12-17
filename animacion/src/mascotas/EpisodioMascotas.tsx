@@ -29,9 +29,11 @@ import type {ElementoPueblo} from './pueblo';
 import type {ElementoVolcan2} from './volcan2';
 import {Interaccion, ajustes, estadoMov} from './movimiento';
 import {EfectoInteraccion} from './biblioteca';
+import {EscenarioGenerico, FX_PANTALLA, MUNDO_BIB, MUNDOS_GENERICOS, PiezaBiblioteca, TIPOS_BIB, montadoEn} from './biblioteca_elementos';
+import type {ElementoBiblioteca, MundoGenerico} from './biblioteca_elementos';
 
 // tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
-const MUNDO = new Set(['interaccion', 'cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU, ...MUNDO_VALDIVIA, ...MUNDO_SKYLAB, ...MUNDO_INDIANA]);
+const MUNDO = new Set(['interaccion', 'cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU, ...MUNDO_VALDIVIA, ...MUNDO_SKYLAB, ...MUNDO_INDIANA, ...MUNDO_BIB]);
 const DELANTE = new Set(['efecto', 'camion', 'ametralladora', 'chamusca', 'interaccion']); // se pintan delante de las mascotas
 type Pos = {x: number; cab: number; esc: number};
 
@@ -127,6 +129,7 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}>
       return <Taco f={f} cabecera={e.cabecera} hojas={hojas} y={e.y} escala={esc} />;
     }
     default:
+      if (TIPOS_BIB.has(e.tipo)) return <PiezaBiblioteca e={e as ElementoBiblioteca} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_VALDIVIA.has(e.tipo)) return <PiezaValdivia e={e as ElementoValdivia} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_SKYLAB.has(e.tipo)) return <PiezaSkylab e={e as ElementoSkylab} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_INDIANA.has(e.tipo)) return <PiezaIndiana e={e as ElementoIndiana} f={f} en={en} fin={fin} c={c} />;
@@ -214,8 +217,16 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
     }
     return 1;
   };
-  const xDe = (q: Quien) => AJ[q]?.x ?? movDe(q, f).x;
-  const altoDe = (q: Quien) => movDe(q, f).y + (AJ[q]?.alto ?? 0);
+  // vehículos de la biblioteca que llevan mascotas («prop» con «lleva»)
+  const bib = datos.elementos.flatMap((e) => (e.tipo === 'prop' && e.lleva?.length
+    ? [{e: e as ElementoBiblioteca, en: R(e.desde), fin: e.hasta ? R(e.hasta) : finPorDefecto(e.desde, lineas, durationInFrames)}] : []));
+  const montado = (q: Quien) => (bib.length ? montadoEn(bib, q, f, R, suelo) : undefined);
+  const xDe = (q: Quien) => montado(q)?.x ?? AJ[q]?.x ?? movDe(q, f).x;
+  const altoDe = (q: Quien) => montado(q)?.alto ?? movDe(q, f).y + (AJ[q]?.alto ?? 0);
+  const marcasMontado = (q: Quien) => bib.flatMap((b) => (b.e.tipo === 'prop' && b.e.lleva?.some((v) => v.quien === q) ? (() => {
+    const decl = [...(datos.acciones[q] ?? [])].map((a) => ({...a, f0: R(a.t)})).filter((a) => a.f0 <= b.fin).sort((a, c) => a.f0 - c.f0).pop();
+    return [{f: b.en, accion: 'montado' as const}, {f: b.fin, accion: decl?.accion ?? ('reposo' as const)}];
+  })() : []));
   const pos = (q: Quien): Pos => { const e = escDe(q); return {x: xDe(q), cab: suelo - altoDe(q) - 380 * e, esc: e}; };
   // acciones que imponen las interacciones (se insertan como marcas, con vuelta a la declarada al acabar)
   const marcasInteraccion = (q: Quien) => ints.flatMap((it) => {
@@ -232,6 +243,7 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
 
   // cámara: planos (zoom y encuadre) + golpes declarados + golpe suave en cada cambio de turno
   const golpes = (datos.golpes ?? []).map((g) => ({f: R(g.t), fuerza: g.fuerza ?? 1}));
+  for (const e of datos.elementos) if (e.tipo === 'fx' && e.fx === 'temblor') golpes.push({f: R(e.desde), fuerza: e.fuerza ?? 1.4});
   if (datos.golpe_cada_turno) L.slice(1).forEach((x) => {
     if (!golpes.some((g) => Math.abs(g.f - x.f0) < 8)) golpes.push({f: x.f0, fuerza: datos.golpe_cada_turno!});
   });
@@ -257,6 +269,11 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
       latigo = {x: dir * 420 * q, blur: 26 * q};
     }
     cam = {z: cam.z + (destino.z - cam.z) * t, cx: cam.cx + (destino.cx - cam.cx) * t, cy: cam.cy + (destino.cy - cam.cy) * t};
+    if (pl.a) { // paneo / dolly: viaje lineal (suavizado) del encuadre al de «a»
+      const fin = encuadre({zoom: pl.a.zoom ?? pl.zoom, quien: pl.a.quien, x: pl.a.x ?? (pl.a.quien ? undefined : destino.cx), y: pl.a.y ?? (pl.a.quien ? undefined : destino.cy)});
+      const u = interpolate(f - pl.f0, [0, pl.a.dur ?? 60], [0, 1], {...cl, easing: (v) => v * v * (3 - 2 * v)});
+      cam = {z: cam.z + (fin.z - cam.z) * u, cx: cam.cx + (fin.cx - cam.cx) * u, cy: cam.cy + (fin.cy - cam.cy) * u};
+    }
   }
   const camara = `translate(${540 - cam.z * cam.cx}px, ${960 - cam.z * cam.cy}px) scale(${cam.z})`;
   const temblor = `translate(${sacudida.x + latigo.x}px, ${sacudida.y}px) scale(${sacudida.s})`;
@@ -264,12 +281,12 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
   const visibles = datos.elementos.map((e, j) => {
     const en = R(e.desde);
     const fin = e.hasta ? R(e.hasta) : finPorDefecto(e.desde, lineas, durationInFrames);
-    return {e, j, en, fin, vivo: f >= en && f < fin, mundo: (e.capa ?? (MUNDO.has(e.tipo) ? 'mundo' : 'pantalla')) === 'mundo'};
+    return {e, j, en, fin, vivo: f >= en && f < fin, mundo: (e.capa ?? (MUNDO.has(e.tipo) && !(e.tipo === 'fx' && FX_PANTALLA.has(e.fx)) ? 'mundo' : 'pantalla')) === 'mundo'};
   }).filter((x) => x.vivo);
   const ctx: Ctx = {R, datos, pos, tm, suelo};
   const pinta = (x: typeof visibles[number], filtro?: 'lejos' | 'cerca') => (
     <Pieza key={`${x.j}${filtro ?? ''}`} e={x.e} f={f} en={x.en} fin={x.fin} c={filtro ? {...ctx, filtro} : ctx} />);
-  const delante = (x: typeof visibles[number]) => DELANTE.has(x.e.tipo) || ((x.e.tipo === 'emu' || x.e.tipo === 'ola' || x.e.tipo === 'rayo' || x.e.tipo === 'hipopotamo') && !!x.e.delante);
+  const delante = (x: typeof visibles[number]) => DELANTE.has(x.e.tipo) || ((x.e.tipo === 'fx' || x.e.tipo === 'prop') && !!x.e.delante) || ((x.e.tipo === 'emu' || x.e.tipo === 'ola' || x.e.tipo === 'rayo' || x.e.tipo === 'hipopotamo') && !!x.e.delante);
   const enCamion = visibles.some((x) => x.e.tipo === 'camion');
 
   // portales: absorben a las mascotas (encogen y giran hacia el centro) y las escupen después (vuelven a caer)
@@ -331,10 +348,12 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
                 ? <Rio luz={m.luz ?? 'dia'} scroll={scroll} cx={cam.cx} f={f} suelo={suelo} />
                 : m.tipo === 'bosque'
                 ? <Bosque luz={m.luz ?? 'dia'} scroll={scroll} cx={cam.cx} f={f} suelo={suelo} />
-                : <Decorado tipo={m.tipo} luz={m.luz ?? 'dia'} scroll={scroll} cx={cam.cx} f={f} suelo={suelo} />}
+                : MUNDOS_GENERICOS.has(m.tipo)
+                ? <EscenarioGenerico tipo={m.tipo as MundoGenerico} luz={m.luz ?? 'dia'} scroll={scroll} cx={cam.cx} f={f} suelo={suelo} />
+                : <Decorado tipo={m.tipo as TipoMundo} luz={m.luz ?? 'dia'} scroll={scroll} cx={cam.cx} f={f} suelo={suelo} />}
             </AbsoluteFill>
           ))}
-          {visibles.filter((x) => x.mundo && !delante(x)).map((x) => pinta(x, x.e.tipo === 'bandada' ? 'lejos' : undefined))}
+          {visibles.filter((x) => x.mundo && !delante(x)).map((x) => pinta(x, x.e.tipo === 'bandada' || (x.e.tipo === 'prop' && x.e.lleva?.length) ? 'lejos' : undefined))}
           {[...reparto].sort((a, b) => (AJ[a[0]]?.z ?? 0) - (AJ[b[0]]?.z ?? 0)).map(([q, p]) => {
             if (AJ[q]?.oculto) return null;
             const primera = L.find((x) => x.quien === q);
@@ -342,7 +361,7 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
             if (f < aparece) return null;
             const acciones: MarcaAccion[] = [{f: aparece, accion: 'entra'},
               ...sucesos.filter((s) => s.tipo === 'escupe' && s.f > aparece).map((s) => ({f: s.f, accion: 'entra' as const})),
-              ...(datos.acciones[q] ?? []).map((a) => ({f: R(a.t), accion: a.accion, mira: a.mira, objeto: a.objeto})), ...marcasInteraccion(q)];
+              ...(datos.acciones[q] ?? []).map((a) => ({f: R(a.t), accion: a.accion, mira: a.mira, objeto: a.objeto})), ...marcasInteraccion(q), ...marcasMontado(q)];
             const habla = l.quien === q && f <= l.f1 + 6;
             const x = xDe(q), e = escDe(q);
             let tr = '';
@@ -367,15 +386,16 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
             return tr ? <AbsoluteFill key={q} style={{transformOrigin: '0 0', transform: tr}}>{m}</AbsoluteFill> : m;
           })}
           {visibles.filter((x) => x.mundo && delante(x)).map((x) => pinta(x))}
-          {visibles.filter((x) => x.mundo && x.e.tipo === 'bandada').map((x) => pinta(x, 'cerca'))}
+          {visibles.filter((x) => x.mundo && (x.e.tipo === 'bandada' || (x.e.tipo === 'prop' && x.e.lleva?.length))).map((x) => pinta(x, 'cerca'))}
         </AbsoluteFill>
-        {visibles.filter((x) => !x.mundo).map((x) => pinta(x))}
+        {visibles.filter((x) => !x.mundo && x.e.tipo !== 'transicion').map((x) => pinta(x))}
         <Bandas t={bandas} />
         {f <= l.f1 + 8 && f >= l.f0 - 3 && (
           <Subtitulo f={f} texto={l.texto} quien={datos.nombres === false ? '' : l.quien} color={COLOR_NOMBRE[l.quien]} f0={l.f0} f1={l.f1} y={datos.subtitulos_y ?? 880}
             palabras={l.palabras} />
         )}
       </AbsoluteFill>
+      {visibles.filter((x) => x.e.tipo === 'transicion').map((x) => pinta(x))}
       {destellos.map((d) => <Destello key={d} f={f} en={d} />)}
       <Audio src={staticFile(datos.voz)} />
     </AbsoluteFill>

@@ -128,3 +128,15 @@ export const Catalogo: React.FC = () => {
         etiqueta={(k) => { const id = ids[k]; return id < ITEMS_PERSONAJES.length ? ITEMS_PERSONAJES[id].nombre : ELEMENTOS_CATALOGO[id - ITEMS_PERSONAJES.length].nombre; }} />
     </AbsoluteFill>);
 };
+
+// hoja de elementos: cada celda es el fotograma entero (1080×1920) reducido
+export const ELE_COLS = 10, ELE_W = 324, ELE_H = 576;
+export const altoHojaElementos = () => Math.ceil(ELEMENTOS_CATALOGO.length / ELE_COLS) * ELE_H;
+export const CatalogoElementos: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{background: '#20183A'}}>
+      <Rejilla n={ELEMENTOS_CATALOGO.length} cols={ELE_COLS} w={ELE_W} h={ELE_H} recorteY={0} celda={(i) => <CeldaElemento e={ELEMENTOS_CATALOGO[i]} t={f} />}
+        etiqueta={(i) => ELEMENTOS_CATALOGO[i].nombre} />
+    </AbsoluteFill>);
+};
