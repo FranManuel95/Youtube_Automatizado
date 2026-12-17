@@ -173,6 +173,14 @@
   {
    "t": "4+22",
    "fuerza": 1.0
+  },
+  {
+   "t": "5+88",
+   "fuerza": 1.2
+  },
+  {
+   "t": "6+30",
+   "fuerza": 1.2
   }
  ],
  "cola": 50,
@@ -390,6 +398,11 @@
    "t": "12>+4",
    "zoom": 1.0,
    "corte": true
+  },
+  {
+   "t": "5+88",
+   "zoom": 1.0,
+   "corte": true
   }
  ],
  "bandas": [],
@@ -509,11 +522,7 @@
    },
    {
     "t": "5+12",
-    "accion": "golpeado"
-   },
-   {
-    "t": "5+30",
-    "accion": "sorpresa"
+    "accion": "reposo"
    },
    {
     "t": "6",
@@ -591,7 +600,7 @@
   "topo": [
    {
     "t": "1-30",
-    "accion": "golpeado"
+    "accion": "sorpresa"
    },
    {
     "t": "1+45",
@@ -622,10 +631,6 @@
     ]
    },
    {
-    "t": "4+30",
-    "accion": "golpeado"
-   },
-   {
     "t": "5",
     "accion": "sorpresa"
    },
@@ -638,10 +643,6 @@
     "accion": "orgulloso"
    },
    {
-    "t": "7+45",
-    "accion": "golpeado"
-   },
-   {
     "t": "8",
     "accion": "reposo",
     "mira": [
@@ -651,7 +652,7 @@
    },
    {
     "t": "8+45",
-    "accion": "sorpresa"
+    "accion": "reposo"
    },
    {
     "t": "9",
@@ -683,7 +684,7 @@
    },
    {
     "t": "12+60",
-    "accion": "sorpresa"
+    "accion": "reposo"
    },
    {
     "t": "12+95",
@@ -741,7 +742,7 @@
    },
    {
     "t": "5+12",
-    "accion": "golpeado"
+    "accion": "reposo"
    },
    {
     "t": "5+40",
@@ -846,13 +847,6 @@
    "rot": -8
   },
   {
-   "tipo": "chamusca",
-   "desde": "1+5",
-   "hasta": "3-2",
-   "quien": "topo",
-   "hollin": true
-  },
-  {
    "tipo": "sello",
    "desde": "2",
    "hasta": "3-2",
@@ -889,7 +883,7 @@
   {
    "tipo": "paraguas",
    "desde": "3-2",
-   "hasta": "5",
+   "hasta": "4+30",
    "x": 310,
    "y": 1090,
    "esc": 0.9,
@@ -1006,12 +1000,6 @@
    "y": 1520,
    "esc": 0.6,
    "quieta": true
-  },
-  {
-   "tipo": "chamusca",
-   "desde": "7+45",
-   "hasta": "11",
-   "quien": "topo"
   },
   {
    "tipo": "multa",
@@ -1154,6 +1142,58 @@
    "size": 110,
    "color": "#FF8A2A",
    "rot": -6
+  },
+  {
+   "tipo": "gag",
+   "gag": "incrustado",
+   "quien": "topo",
+   "desde": "1",
+   "hasta": "2>",
+   "objeto": "chatarra",
+   "propio": true
+  },
+  {
+   "tipo": "gag",
+   "gag": "vuela_paraguas",
+   "quien": "topo",
+   "desde": "4+30",
+   "hasta": "4+110",
+   "propio": true
+  },
+  {
+   "tipo": "gag",
+   "gag": "antena_chispas",
+   "quien": "bit",
+   "desde": "5+12",
+   "hasta": "5+50"
+  },
+  {
+   "tipo": "gag",
+   "gag": "ojos_tapados",
+   "quien": "chispa",
+   "desde": "5+30",
+   "hasta": "5+100"
+  },
+  {
+   "tipo": "gag",
+   "gag": "carbonizado",
+   "quien": "topo",
+   "desde": "7+45",
+   "hasta": "8+40"
+  },
+  {
+   "tipo": "gag",
+   "gag": "mandibula",
+   "quien": "topo",
+   "desde": "8+45",
+   "hasta": "8+85"
+  },
+  {
+   "tipo": "gag",
+   "gag": "escondido",
+   "quien": "topo",
+   "desde": "12+55",
+   "hasta": "12+95"
   }
  ]
 }
