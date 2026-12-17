@@ -28,13 +28,8 @@
      "brusco": true
     },
     {
-     "t": "12+60",
-     "x": 330,
-     "brusco": true
-    },
-    {
-     "t": "12+70",
-     "x": 470,
+     "t": "12+50",
+     "x": 300,
      "brusco": true
     }
    ]
@@ -105,12 +100,7 @@
     },
     {
      "t": "12+50",
-     "x": 640,
-     "brusco": true
-    },
-    {
-     "t": "12+64",
-     "x": 780,
+     "x": 610,
      "brusco": true
     }
    ]
@@ -131,8 +121,8 @@
      "brusco": true
     },
     {
-     "t": "12+66",
-     "x": 930,
+     "t": "12+50",
+     "x": 920,
      "brusco": true
     }
    ]
@@ -581,6 +571,17 @@
    "corte": true
   },
   {
+   "t": "8",
+   "zoom": 1.5,
+   "quien": "bit",
+   "corte": true
+  },
+  {
+   "t": "8+30",
+   "zoom": 1.0,
+   "corte": true
+  },
+  {
    "t": "9",
    "zoom": 1.0,
    "corte": true
@@ -801,15 +802,15 @@
     "accion": "sorpresa"
    },
    {
-    "t": "12+60",
+    "t": "12+50",
     "accion": "corre"
    },
    {
-    "t": "12+90",
+    "t": "12+75",
     "accion": "senala",
     "mira": [
      1,
-     0.3
+     -0.4
     ]
    }
   ],
@@ -927,8 +928,12 @@
     "accion": "golpeado"
    },
    {
-    "t": "12+55",
+    "t": "12+50",
     "accion": "corre"
+   },
+   {
+    "t": "12+75",
+    "accion": "sorpresa"
    }
   ],
   "bit": [
@@ -1033,8 +1038,16 @@
     "accion": "sorpresa"
    },
    {
-    "t": "12+64",
+    "t": "12+50",
     "accion": "corre"
+   },
+   {
+    "t": "12+75",
+    "accion": "senala",
+    "mira": [
+     -1,
+     -0.4
+    ]
    }
   ]
  },
@@ -1140,7 +1153,7 @@
    "tipo": "planeta",
    "desde": "6",
    "hasta": "7",
-   "y": 620
+   "y": 470
   },
   {
    "tipo": "onomatopeya",
@@ -1157,7 +1170,7 @@
    "tipo": "mapa_pacifico",
    "desde": "7+30",
    "hasta": "9",
-   "y": 620,
+   "y": 470,
    "ola": "8+5",
    "dur": 100,
    "hawai": "8+50",
@@ -1223,7 +1236,7 @@
    "tipo": "derrumbe",
    "desde": "11",
    "hasta": "12-6",
-   "y": 620,
+   "y": 470,
    "cae": "11+5",
    "cava": "11+70",
    "vacia": "11+120"
@@ -1234,7 +1247,7 @@
    "hasta": "12-6",
    "texto": "CIENTOS",
    "sub": "DE OBREROS A PALA",
-   "y": 1150,
+   "y": 1330,
    "size": 150
   },
   {
@@ -1268,13 +1281,13 @@
   },
   {
    "tipo": "sello",
-   "desde": "12+75",
+   "desde": "12+48",
    "texto": "¡CORRE!",
-   "y": 470
+   "y": 560
   },
   {
    "tipo": "rotulo",
-   "desde": "12+95",
+   "desde": "12+62",
    "texto": "¿La próxima? Síguenos",
    "y": 300,
    "size": 76,

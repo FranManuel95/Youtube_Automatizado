@@ -17,7 +17,7 @@ import type {Marca} from './tipos';
 
 const lienzo = {position: 'absolute', inset: 0, overflow: 'visible'} as const;
 const muelle = (f: number, t0: number, d = 14, s = 120) => (f < t0 ? 0 : spring({frame: f - t0, fps: FPS, config: {damping: d, stiffness: s}}));
-const fuente = "'Bangers', 'Impact', sans-serif";
+const fuente = 'Inter';
 
 export type ElementoValdivia =
   | {tipo: 'grieta'; x: number; y?: number; ancho?: number; abre: Marca; cierra?: Marca}
@@ -139,7 +139,7 @@ const Tarjeta: React.FC<{y: number; alto: number; s: number; titulo: string; col
     <g transform={`translate(540 ${y}) scale(${s}) translate(-540 ${-y})`}>
       <rect x={70} y={y - alto / 2 + 10} width={940} height={alto} rx={30} fill="rgba(0,0,0,0.25)" />
       <rect x={60} y={y - alto / 2} width={940} height={alto} rx={30} fill={color} stroke={TINTA} strokeWidth={7} />
-      <text x={540} y={y - alto / 2 + 72} textAnchor="middle" fontFamily={fuente} fontSize={64} fill={TINTA}>{titulo}</text>
+      <text x={540} y={y - alto / 2 + 72} textAnchor="middle" fontFamily={fuente} fontWeight={900} fontSize={64} fill={TINTA}>{titulo}</text>
       {children}
     </g>
   </svg>
@@ -161,7 +161,7 @@ const Sismografo: React.FC<{y: number; f: number; en: number; fuerte?: number}> 
       {Array.from({length: 6}, (_, k) => <path key={k} d={`M ${x0} ${y - 110 + k * 50} L ${x1} ${y - 110 + k * 50}`} stroke="#E3D7BC" strokeWidth={3} />)}
       <path d={`M ${pts}`} fill="none" stroke="#E8213A" strokeWidth={6} strokeLinejoin="round" />
       <circle cx={x1} cy={y0} r={14} fill={TINTA} />
-      {fu > 0 && <text x={540} y={y + 230} textAnchor="middle" fontFamily={fuente} fontSize={70} fill="#E8213A"
+      {fu > 0 && <text x={540} y={y + 230} textAnchor="middle" fontFamily={fuente} fontWeight={900} fontSize={70} fill="#E8213A"
         transform={`rotate(-4 540 ${y + 230})`} opacity={fu}>¡SE SALE DEL PAPEL!</text>}
     </Tarjeta>
   );
@@ -184,7 +184,7 @@ const Planeta: React.FC<{y: number; r: number; f: number; en: number}> = ({y, r,
         <path d={`M ${r * 0.25} ${-r * 0.55} q 80 -10 110 50 q -30 60 -100 40 Z`} fill="#5FBF5A" stroke={TINTA} strokeWidth={5} />
         <ellipse cx={-r * 0.35} cy={-r * 0.35} rx={r * 0.22} ry={r * 0.12} fill="#FFFFFF" opacity={0.35} />
       </g>
-      <text x={540} y={y + 340} textAnchor="middle" fontFamily={fuente} fontSize={92} fill="#FFE75A"
+      <text x={540} y={y + 340} textAnchor="middle" fontFamily={fuente} fontWeight={900} fontSize={92} fill="#FFE75A"
         transform={`rotate(${-4 + vib * 0.4} 540 ${y + 340})`}>¡DOOONG!</text>
     </Tarjeta>
   );
@@ -204,8 +204,8 @@ const MapaPacifico: React.FC<{y: number; f: number; en: number; ola: number; dur
   const etiqueta = (x: number, yy: number, t?: number, texto?: string) =>
     t !== undefined && f >= t ? (
       <g transform={`translate(${x} ${yy}) scale(${interpolate(f - t, [0, 5, 9], [0, 1.2, 1], cl)})`}>
-        <rect x={-150} y={-46} width={300} height={70} rx={14} fill="#FFE75A" stroke={TINTA} strokeWidth={5} />
-        <text y={8} textAnchor="middle" fontFamily={fuente} fontSize={50} fill={TINTA}>{texto}</text>
+        <rect x={-175} y={-46} width={350} height={70} rx={14} fill="#FFE75A" stroke={TINTA} strokeWidth={5} />
+        <text y={8} textAnchor="middle" fontFamily={fuente} fontWeight={900} fontSize={42} fill={TINTA}>{texto}</text>
       </g>
     ) : null;
   return (
@@ -227,7 +227,7 @@ const MapaPacifico: React.FC<{y: number; f: number; en: number; ola: number; dur
             strokeWidth={k ? 10 : 16} opacity={1 - k * 0.3} strokeDasharray={k ? '30 18' : undefined} />
         ))}
         <circle cx={chile.x} cy={chile.y} r={14} fill="#E8213A" stroke={TINTA} strokeWidth={4} />
-        <text x={chile.x - 30} y={chile.y + 50} textAnchor="end" fontFamily={fuente} fontSize={40} fill={TINTA}>CHILE</text>
+        <text x={chile.x - 30} y={chile.y + 50} textAnchor="end" fontFamily={fuente} fontWeight={900} fontSize={40} fill={TINTA}>CHILE</text>
         {/* el topo con maleta */}
         <g transform={`translate(${tx} ${ty + salto})`}>
           <ellipse rx={30} ry={24} fill="#8A6A55" stroke={TINTA} strokeWidth={4} />
@@ -236,7 +236,7 @@ const MapaPacifico: React.FC<{y: number; f: number; en: number; ola: number; dur
         </g>
       </g>
       {etiqueta(hw.x, hw.y - 60, hawai, 'HAWÁI · 15 H')}
-      {etiqueta(jp.x + 120, jp.y + 120, japon, 'JAPÓN · 22 H')}
+      {etiqueta(jp.x + 150, jp.y + 130, japon, 'JAPÓN · 22 H')}
     </Tarjeta>
   );
 };
@@ -283,7 +283,7 @@ const Derrumbe: React.FC<{y: number; f: number; en: number; cae: number; cava: n
           <g key={k} transform={`translate(${760 + k * 60} ${base - 10}) scale(0.25)`}><CasaMadera w={180} h={220} color={COLORES_CASA[k]} k={k} /></g>
         ))}
       </g>
-      {f >= cava && <text x={540} y={top + 700} textAnchor="middle" fontFamily={fuente} fontSize={56} fill={TINTA}>¡A PALA!</text>}
+      {f >= cava && <text x={540} y={top + 700} textAnchor="middle" fontFamily={fuente} fontWeight={900} fontSize={56} fill={TINTA}>¡A PALA!</text>}
     </Tarjeta>
   );
 };
