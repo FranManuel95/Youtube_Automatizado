@@ -126,6 +126,19 @@ def subir(video: Path, cuerpo: dict[str, Any], creds: Any) -> str:  # pragma: no
     return str(resp["id"])
 
 
+def poner_portada(video_id: str, imagen: Path, creds: Any) -> None:  # pragma: no cover - red
+    """Sube la portada (JPG/PNG ≤ 2 MB) con `thumbnails.set`; vale el permiso youtube.upload."""
+    from googleapiclient.discovery import build  # type: ignore[import-untyped]
+    from googleapiclient.http import MediaFileUpload  # type: ignore[import-untyped]
+
+    if imagen.stat().st_size > 2 * 1024 * 1024:
+        raise ValueError(f"{imagen.name} pesa más de 2 MB (límite de YouTube): pásala a JPG")
+    tipo = "image/png" if imagen.suffix.lower() == ".png" else "image/jpeg"
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    media = MediaFileUpload(str(imagen), mimetype=tipo)
+    yt.thumbnails().set(videoId=video_id, media_body=media).execute()
+
+
 def autorizar_sin_navegador(
     client_secret: Path, token: Path, estado: Path, respuesta: str | None = None
 ) -> str:  # pragma: no cover - red

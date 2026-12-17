@@ -711,6 +711,9 @@ def publish_upload(
     titulo: str | None = typer.Option(None, "--titulo", help="Sustituye al título #1 del A/B"),
     prueba: bool = typer.Option(False, "--prueba", help="Subida de prueba: título [PRUEBA]"),
     idioma: str = typer.Option("es", "--idioma"),
+    portada: Path | None = typer.Option(
+        None, "--portada", help="Imagen de portada (JPG/PNG ≤ 2 MB) que se pone tras subir"
+    ),
 ) -> None:
     """Sube un vídeo a YouTube SIEMPRE en PRIVADO (en tu PC; la 1.ª vez abre el navegador).
 
@@ -723,11 +726,14 @@ def publish_upload(
         credenciales,
         cuerpo_video,
         leer_publicacion,
+        poner_portada,
         subir,
     )
 
     if not video.exists():
         raise typer.BadParameter(f"No existe {video}")
+    if portada and not portada.exists():
+        raise typer.BadParameter(f"No existe {portada}")
     if episodio:
         pub = ROOT_DIR / "episodios" / episodio / "publicacion.md"
         meta = leer_publicacion(pub.read_text(encoding="utf-8"))
@@ -750,6 +756,12 @@ def publish_upload(
     console.print(f"Subiendo [bold]{video.name}[/bold] en PRIVADO: «{meta.titulo}»")
     vid = subir(video, cuerpo, creds)
     console.print(f"[green]Subido[/green] -> https://studio.youtube.com/video/{vid}/edit")
+    if portada:
+        try:
+            poner_portada(vid, portada, creds)
+            console.print(f"  Portada puesta: {portada.name}")
+        except Exception as exc:  # la subida ya está hecha: solo avisar
+            console.print(f"[yellow]  No se pudo poner la portada ({exc}). Ponla en Studio.[/yellow]")
     console.print(
         "  Está en PRIVADO. Revísalo en Studio (contenido sintético ya marcado) y publícalo tú."
     )
