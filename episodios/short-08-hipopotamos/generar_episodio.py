@@ -52,21 +52,24 @@ ep = {
     "nombres": False,
     "reparto": {
         "chispa": {
-            "x": 760, "aparece": "1-30",
-            "movimientos": mov(("1+70", 820), ("3-2", 220), ("4", 160), ("6", 220), ("8", 140), ("10", 230), ("11", 220),
+            "x": 264, "aparece": "1-30",
+            "movimientos": [{"t": "1-30", "x": 1350, "accion": "corre", "dur": 68}, {"t": "1+20", "x": 1220, "dur": 1},
+                            {"t": "1+21", "x": 420, "accion": "corre", "dur": 76}] + mov(("3-2", 220), ("4", 160), ("6", 220), ("8", 140), ("10", 230), ("11", 220),
                                ("12+2", 760), ("12+96", 860)),
             "trajes": [{"t": "3-2", "traje": "paja"}, {"t": "12+2", "traje": "ninguno"}],
         },
         "topo": {
-            "x": 500, "aparece": "1-30",
-            "movimientos": mov(("1+56", 560), ("2", 520), ("3-2", 540), ("4", 340), ("6", 540), ("8", 520), ("10", 560),
+            "x": 24, "aparece": "1-30",
+            "movimientos": [{"t": "1-30", "x": 1350, "accion": "corre", "dur": 83}, {"t": "1+20", "x": 1330, "dur": 1},
+                            {"t": "1+22", "x": 640, "accion": "corre", "dur": 80}] + mov(("3-2", 540), ("4", 340), ("6", 540), ("8", 520), ("10", 560),
                                ("11", 540), ("12+2", 480), ("12+96", 620)),
             "trajes": [{"t": "3-2", "traje": "salacot"}, {"t": "9+162", "traje": "ninguno"}],
         },
         "bit": {
-            "x": 950, "aparece": "1-30", "espejo": True,
-            "espejos": [{"t": "8", "espejo": False}, {"t": "10", "espejo": True}],
-            "movimientos": mov(("3-2", 860), ("4", 950), ("6", 860), ("8", 300), ("10", 900), ("11", 860), ("12+2", 950)),
+            "x": 484, "aparece": "1-30", "espejo": False,
+            "espejos": [{"t": "1+104", "espejo": False}, {"t": "3-2", "espejo": True}, {"t": "8", "espejo": False}, {"t": "10", "espejo": True}],
+            "movimientos": [{"t": "1-30", "x": 1350, "accion": "corre", "dur": 54}, {"t": "1+20", "x": 1140, "dur": 1},
+                            {"t": "1+21", "x": 200, "accion": "corre", "dur": 74}] + mov(("3-2", 860), ("4", 950), ("6", 860), ("8", 300), ("10", 900), ("11", 860), ("12+2", 950)),
         },
     },
     "golpe_cada_turno": 0.6,
@@ -87,9 +90,10 @@ ep = {
     "planos": [
         # 1 · fotograma 0: el hipopótamo ya está mordiendo en el estudio
         plano("1-30", 1.0),
-        plano("1+30", 1.6, quien="chispa"),
-        plano("1+56", 1.0),
-        plano("1+88", 1.45, x=560, y=1250),
+        plano("1+10", 1.4, quien="topo"),
+        plano("1+20", 1.0, latigo=True),
+        plano("1+70", 1.35, x=520, y=1200),
+        plano("1+100", 1.0),
         # 2 · «Bip. Ya pasó.»
         plano("2", 1.6, quien="bit"),
         # 3 · Topo no lo ve venir
@@ -164,19 +168,19 @@ ep = {
                    ("11", "presenta"), ("11+66", "levanta"), ("12+2", "reposo", [-1, 0]), ("12+94", "corre")),
     },
     "elementos": [
-        # 1 · fotograma 0 lleno: el hipopótamo ya está mordiendo en el estudio; Topo se mete en el casco
-        {"tipo": "hipopotamo", "desde": "1-30", "hasta": "2>-5", "x": 150, "esc": 0.8, "corre": True, "delante": True,
-         "boca": ["1-26", "1+30", "1+66", "1+88", "2"],
-         "movimientos": [{"t": "1+20", "x": 180}, {"t": "1+60", "x": 120}, {"t": "1+80", "x": 260},
-                         {"t": "2>-10", "x": 180}]},
+        # 1 · fotograma 0: persecución en el estudio (ida y vuelta) con el hipopótamo pisándoles los talones
+        {"tipo": "hipopotamo", "desde": "1-30", "hasta": "3-2", "x": -408, "esc": 0.8, "corre": True, "delante": True,
+         "boca": ["1-22", "1+18", "1+96", "2+6"],
+         "movimientos": [{"t": "1-30", "x": 1700, "dur": 117}, {"t": "1+20", "x": 1620, "dur": 1, "espejo": True},
+                         {"t": "1+24", "x": 820, "dur": 76}],
+         "absorbe": {"t": "2>-2", "x": 300, "y": 1020}},
         {"tipo": "cifra", "desde": "1-30", "hasta": "1+52", "texto": "3 TONELADAS", "sub": "¿EN TU RÍO?", "y": 330, "size": 125},
-        onom("1-26", "1+20", "¡ÑAM!", 360, 760, 130, rot=-6),
-        gag("escondido", "topo", "1-26", "1+52", propio=True),
-        onom("1+88", "2+8", "¡ÑAAAM!", 560, 640, 130, rot=5),
+        onom("1-22", "1+12", "¡ÑAM!", 520, 820, 120, rot=-6),
+        onom("1+96", "2+10", "¡ÑAAAM!", 640, 780, 130, rot=5),
         gag("erizada", "chispa", "1+86", "2+20"),
-        # 2 · «Bip. Ya pasó.» y el portal se los traga
+        # 2 · «Bip. Ya pasó.»: Bit abre el portal delante y se los traga… y al hipopótamo también
         {"tipo": "sello", "desde": "2", "hasta": "3-2", "texto": "¡YA PASÓ!", "y": 250},
-        {"tipo": "portal", "desde": "2+2", "hasta": "3+8", "x": 540, "y": 640, "r": 220, "absorbe": "2>", "escupe": "3-2"},
+        {"tipo": "portal", "desde": "1+90", "hasta": "3+8", "x": 300, "y": 1020, "r": 240, "absorbe": "2>-4", "escupe": "3-2"},
         # 3 · «Imposible» … y uno asoma detrás de Topo
         {"tipo": "cartela", "desde": "3+2", "hasta": "3+34", "texto": "COLOMBIA", "sub": "AÑOS 80", "y": 250},
         {"tipo": "rotulo", "desde": "3+36", "hasta": "3+62", "texto": "ESPERA… HOY SON 260", "y": 300, "size": 76, "fondo": "#FFE75A"},

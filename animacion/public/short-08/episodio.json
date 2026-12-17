@@ -4,13 +4,25 @@
  "nombres": false,
  "reparto": {
   "chispa": {
-   "x": 760,
+   "x": 264,
    "aparece": "1-30",
    "movimientos": [
     {
-     "t": "1+70",
-     "x": 820,
-     "brusco": true
+     "t": "1-30",
+     "x": 1350,
+     "accion": "corre",
+     "dur": 68
+    },
+    {
+     "t": "1+20",
+     "x": 1220,
+     "dur": 1
+    },
+    {
+     "t": "1+21",
+     "x": 420,
+     "accion": "corre",
+     "dur": 76
     },
     {
      "t": "3-2",
@@ -65,18 +77,25 @@
    ]
   },
   "topo": {
-   "x": 500,
+   "x": 24,
    "aparece": "1-30",
    "movimientos": [
     {
-     "t": "1+56",
-     "x": 560,
-     "brusco": true
+     "t": "1-30",
+     "x": 1350,
+     "accion": "corre",
+     "dur": 83
     },
     {
-     "t": "2",
-     "x": 520,
-     "brusco": true
+     "t": "1+20",
+     "x": 1330,
+     "dur": 1
+    },
+    {
+     "t": "1+22",
+     "x": 640,
+     "accion": "corre",
+     "dur": 80
     },
     {
      "t": "3-2",
@@ -131,10 +150,18 @@
    ]
   },
   "bit": {
-   "x": 950,
+   "x": 484,
    "aparece": "1-30",
-   "espejo": true,
+   "espejo": false,
    "espejos": [
+    {
+     "t": "1+104",
+     "espejo": false
+    },
+    {
+     "t": "3-2",
+     "espejo": true
+    },
     {
      "t": "8",
      "espejo": false
@@ -145,6 +172,23 @@
     }
    ],
    "movimientos": [
+    {
+     "t": "1-30",
+     "x": 1350,
+     "accion": "corre",
+     "dur": 54
+    },
+    {
+     "t": "1+20",
+     "x": 1140,
+     "dur": 1
+    },
+    {
+     "t": "1+21",
+     "x": 200,
+     "accion": "corre",
+     "dur": 74
+    },
     {
      "t": "3-2",
      "x": 860,
@@ -302,21 +346,26 @@
    "corte": true
   },
   {
-   "t": "1+30",
-   "zoom": 1.6,
-   "quien": "chispa",
+   "t": "1+10",
+   "zoom": 1.4,
+   "quien": "topo",
    "corte": true
   },
   {
-   "t": "1+56",
+   "t": "1+20",
    "zoom": 1.0,
+   "latigo": true
+  },
+  {
+   "t": "1+70",
+   "zoom": 1.35,
+   "x": 520,
+   "y": 1200,
    "corte": true
   },
   {
-   "t": "1+88",
-   "zoom": 1.45,
-   "x": 560,
-   "y": 1250,
+   "t": "1+100",
+   "zoom": 1.0,
    "corte": true
   },
   {
@@ -981,36 +1030,40 @@
   {
    "tipo": "hipopotamo",
    "desde": "1-30",
-   "hasta": "2>-5",
-   "x": 150,
+   "hasta": "3-2",
+   "x": -408,
    "esc": 0.8,
    "corre": true,
    "delante": true,
    "boca": [
-    "1-26",
-    "1+30",
-    "1+66",
-    "1+88",
-    "2"
+    "1-22",
+    "1+18",
+    "1+96",
+    "2+6"
    ],
    "movimientos": [
     {
+     "t": "1-30",
+     "x": 1700,
+     "dur": 117
+    },
+    {
      "t": "1+20",
-     "x": 180
+     "x": 1620,
+     "dur": 1,
+     "espejo": true
     },
     {
-     "t": "1+60",
-     "x": 120
-    },
-    {
-     "t": "1+80",
-     "x": 260
-    },
-    {
-     "t": "2>-10",
-     "x": 180
+     "t": "1+24",
+     "x": 820,
+     "dur": 76
     }
-   ]
+   ],
+   "absorbe": {
+    "t": "2>-2",
+    "x": 300,
+    "y": 1020
+   }
   },
   {
    "tipo": "cifra",
@@ -1023,33 +1076,25 @@
   },
   {
    "tipo": "onomatopeya",
-   "desde": "1-26",
+   "desde": "1-22",
    "texto": "¡ÑAM!",
-   "x": 360,
-   "y": 760,
-   "size": 130,
+   "x": 520,
+   "y": 820,
+   "size": 120,
    "color": "#FFE75A",
    "rot": -6,
-   "hasta": "1+20"
-  },
-  {
-   "tipo": "gag",
-   "gag": "escondido",
-   "quien": "topo",
-   "desde": "1-26",
-   "hasta": "1+52",
-   "propio": true
+   "hasta": "1+12"
   },
   {
    "tipo": "onomatopeya",
-   "desde": "1+88",
+   "desde": "1+96",
    "texto": "¡ÑAAAM!",
-   "x": 560,
-   "y": 640,
+   "x": 640,
+   "y": 780,
    "size": 130,
    "color": "#FFE75A",
    "rot": 5,
-   "hasta": "2+8"
+   "hasta": "2+10"
   },
   {
    "tipo": "gag",
@@ -1067,12 +1112,12 @@
   },
   {
    "tipo": "portal",
-   "desde": "2+2",
+   "desde": "1+90",
    "hasta": "3+8",
-   "x": 540,
-   "y": 640,
-   "r": 220,
-   "absorbe": "2>",
+   "x": 300,
+   "y": 1020,
+   "r": 240,
+   "absorbe": "2>-4",
    "escupe": "3-2"
   },
   {
