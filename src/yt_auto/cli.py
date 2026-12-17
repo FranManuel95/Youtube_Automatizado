@@ -896,7 +896,7 @@ def analytics_canal(
     dias: int = typer.Option(28, "--dias", help="Ventana en días hasta ayer"),
     sin_retencion: bool = typer.Option(False, "--sin-retencion", help="Más rápido: sin curvas"),
 ) -> None:
-    """Estadísticas de TUS vídeos (YouTube Analytics, solo lectura) -> output/analytics/canal_*.md."""
+    """Estadísticas de TUS vídeos (YouTube Analytics, solo lectura) -> output/analytics/."""
     import datetime as dt
 
     from google.auth.transport.requests import Request
