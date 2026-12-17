@@ -35,10 +35,15 @@ import {Interaccion, ajustes, estadoMov} from './movimiento';
 import {EfectoInteraccion} from './biblioteca';
 import {EscenarioGenerico, FX_PANTALLA, MUNDO_BIB, MUNDOS_GENERICOS, PiezaBiblioteca, TIPOS_BIB, montadoEn} from './biblioteca_elementos';
 import type {ElementoBiblioteca, MundoGenerico} from './biblioteca_elementos';
+import {AtmosferaDelante, AtmosferaFondo, Borroso, CapaGrado, CapaLuz, CapaRelampago, ORIGEN_ANGULO, PrecargaCine, PrimerTermino, SombrasProyectadas,
+  atmosferaEn, camaraEnMano, camaraTomas, elevacionProfundidad, escalaProfundidad, filtroGrado, filtroProfundidad, filtroRim, gradoEn, luzEn,
+  pausasEn, profundidadDe, relampagoEn, ritmoPausa, texturasUsadas, tomaEn, tomasDe, transformAngulo} from './camara_cine';
+import {CieloTormenta, MUNDO_SELVA, PiezaSelva, SelvaAmazonica, TIPOS_SELVA} from './selva';
+import type {ElementoSelva} from './selva';
 import {Alarma, EstudioVestido, FuenteLuz, LuzAgua, LuzSelva, OscuridadFocos, TemaEstudio, VestEp, lucesDe, opLuz, vestuarioDe} from './vestuario_episodio';
 
 // tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
-const MUNDO = new Set(['interaccion', 'cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU, ...MUNDO_VALDIVIA, ...MUNDO_SKYLAB, ...MUNDO_INDIANA, ...MUNDO_ESCENA, ...MUNDO_RECURSOS, ...MUNDO_BIB]);
+const MUNDO = new Set(['interaccion', 'cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU, ...MUNDO_VALDIVIA, ...MUNDO_SKYLAB, ...MUNDO_INDIANA, ...MUNDO_ESCENA, ...MUNDO_RECURSOS, ...MUNDO_BIB, ...MUNDO_SELVA]);
 const DELANTE = new Set(['efecto', 'camion', 'ametralladora', 'chamusca', 'interaccion']); // se pintan delante de las mascotas
 type Pos = {x: number; cab: number; esc: number};
 
@@ -134,6 +139,7 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}>
       return <Taco f={f} cabecera={e.cabecera} hojas={hojas} y={e.y} escala={esc} />;
     }
     default:
+      if (TIPOS_SELVA.has(e.tipo)) return <PiezaSelva e={e as ElementoSelva} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_BIB.has(e.tipo)) return <PiezaBiblioteca e={e as ElementoBiblioteca} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_VALDIVIA.has(e.tipo)) return <PiezaValdivia e={e as ElementoValdivia} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_SKYLAB.has(e.tipo)) return <PiezaSkylab e={e as ElementoSkylab} f={f} en={en} fin={fin} c={c} />;
@@ -159,8 +165,9 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
   L.forEach((l, j) => { if (l.f0 - 3 <= f) k = j; });
   const l = L[k];
   // tiempo del mundo (cámara lenta) y travelling: se integran fotograma a fotograma
+  const pausas = pausasEn(datos.pausas, R);
   const ritmo = (fr: number) => {
-    let r = 1;
+    let r = pausas.length ? ritmoPausa(pausas, fr) : 1;
     for (const [a, b, fac] of datos.lento ?? []) {
       const fa = R(a), fb = R(b);
       r = Math.min(r, interpolate(fr, [fa - 4, fa, fb, fb + 4], [1, fac ?? 0.3, fac ?? 0.3, 1], cl));
@@ -191,11 +198,18 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
     const fa = R(a), fb = R(b);
     noche = Math.max(noche, interpolate(f, [fa - 3, fa + 11, fb - 8, fb], [0, 1, 1, 0], cl));
   }
+  // motor de cine (camara_cine.tsx): toma activa y profundidad de cada mascota (sin «tomas»/«profundidad» no cambia nada)
+  const tomas = tomasDe(datos.tomas, R, durationInFrames);
+  const toma = tomas[tomaEn(tomas, f)];
+  const profs: Partial<Record<Quien, ReturnType<typeof profundidadDe>>> = {};
+  if (tomas.length || datos.profundidad?.length) for (const [q] of reparto) profs[q] = profundidadDe(datos.profundidad, R, q, f, toma);
+  const lift = (q: Quien) => elevacionProfundidad(profs[q]?.p ?? 0);
   // posición de cada mascota (con sus desplazamientos) y escala (crece la que habla)
   const tEsc = spring({frame: f - l.f0 + 3, fps, config: {damping: 12, stiffness: 160}});
   const escDe = (q: Quien) => {
     const antes = k > 0 && L[k - 1].quien === q ? 1 : 0, ahora = l.quien === q ? 1 : 0;
-    return esc.base + esc.crece * (antes + (ahora - antes) * tEsc);
+    const e0 = esc.base + esc.crece * (antes + (ahora - antes) * tEsc);
+    return profs[q] ? e0 * escalaProfundidad(profs[q]!.p) : e0;
   };
   // desplazamientos (movimiento.ts): muelle de siempre o locomoción con «accion»; luego, interacciones entre mascotas
   const sprR = (fr: number, brusco?: boolean) => spring({frame: fr, fps, config: brusco ? {damping: 9, stiffness: 260} : {damping: 16, stiffness: 90}});
@@ -228,13 +242,13 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
   const bib = datos.elementos.flatMap((e) => (e.tipo === 'prop' && e.lleva?.length
     ? [{e: e as ElementoBiblioteca, en: R(e.desde), fin: e.hasta ? R(e.hasta) : finPorDefecto(e.desde, lineas, durationInFrames)}] : []));
   const montado = (q: Quien) => (bib.length ? montadoEn(bib, q, f, R, suelo) : undefined);
-  const xDe = (q: Quien) => montado(q)?.x ?? AJ[q]?.x ?? movDe(q, f).x;
+  const xDe = (q: Quien) => profs[q]?.x ?? montado(q)?.x ?? AJ[q]?.x ?? movDe(q, f).x;
   const altoDe = (q: Quien) => montado(q)?.alto ?? movDe(q, f).y + (AJ[q]?.alto ?? 0);
   const marcasMontado = (q: Quien) => bib.flatMap((b) => (b.e.tipo === 'prop' && b.e.lleva?.some((v) => v.quien === q) ? (() => {
     const decl = [...(datos.acciones[q] ?? [])].map((a) => ({...a, f0: R(a.t)})).filter((a) => a.f0 <= b.fin).sort((a, c) => a.f0 - c.f0).pop();
     return [{f: b.en, accion: 'montado' as const}, {f: b.fin, accion: decl?.accion ?? ('reposo' as const)}];
   })() : []));
-  const pos = (q: Quien): Pos => { const e = escDe(q); return {x: xDe(q), cab: suelo - altoDe(q) - 380 * e, esc: e}; };
+  const pos = (q: Quien): Pos => { const e = escDe(q); return {x: xDe(q), cab: suelo - lift(q) - altoDe(q) - 380 * e, esc: e}; };
   // acciones que imponen las interacciones (se insertan como marcas, con vuelta a la declarada al acabar)
   const marcasInteraccion = (q: Quien) => ints.flatMap((it) => {
     if (it.quien !== q && it.con !== q) return [];
@@ -282,8 +296,22 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
       cam = {z: cam.z + (fin.z - cam.z) * u, cx: cam.cx + (fin.cx - cam.cx) * u, cy: cam.cy + (fin.cy - cam.cy) * u};
     }
   }
+  let mano = {x: 0, y: 0, r: 0};
+  if (tomas.length) {
+    cam = camaraTomas(tomas, f, (q) => pos(q), fps).cam;
+    const mv = toma ? (Array.isArray(toma.mov) ? toma.mov : toma.mov ? [toma.mov] : []) : [];
+    if (mv.includes('mano') || toma?.angulo === 'subjetivo' || toma?.angulo === 'hombro') mano = camaraEnMano(f, toma?.amplitud ?? 1);
+  }
   const camara = `translate(${540 - cam.z * cam.cx}px, ${960 - cam.z * cam.cy}px) scale(${cam.z})`;
-  const temblor = `translate(${sacudida.x + latigo.x}px, ${sacudida.y}px) scale(${sacudida.s})`;
+  const temblor = `translate(${sacudida.x + latigo.x + mano.x}px, ${sacudida.y + mano.y}px) scale(${sacudida.s})${mano.r ? ` rotate(${mano.r}deg)` : ''}`;
+  // luz, atmósfera, etalonaje y relámpagos (solo si el episodio los declara)
+  const grado = gradoEn(datos.grado, R, f);
+  const relampago = relampagoEn(datos.relampagos, R, f);
+  const luzC = luzEn(datos.luz_cine, R, f);
+  const atm = atmosferaEn(datos.atmosfera, R, f);
+  const filtroMundo = filtroGrado(grado, 1 + 0.9 * relampago);
+  const angulo = toma?.angulo && toma.angulo !== 'normal' ? transformAngulo(toma.angulo) : '';
+  const texturas = texturasUsadas(datos);
 
   const visibles = datos.elementos.map((e, j) => {
     const en = R(e.desde);
@@ -345,17 +373,28 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
     const p = pos(q), e = p.esc;
     mascotasLuz.push({x: p.x, y: p.cab + 120 * e, r: 330 * e});
   }
+  const mirada = (q: Quien): boolean | undefined => {
+    if (!toma) return undefined;
+    if (toma.hacia && toma.quien === q) return xDe(toma.hacia) < xDe(q);
+    if (toma.miran && toma.miran !== q) return xDe(toma.miran) < xDe(q);
+    return undefined;
+  };
   const temas = (datos.estudio ?? []).map((x) => ({tema: x.tema, f0: R(String(x.t)), f1: x.hasta ? R(String(x.hasta)) : Infinity}))
     .filter((x) => x.tema !== 'ninguno' && f >= x.f0 && f < x.f1);
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       <AbsoluteFill style={{transform: temblor, filter: latigo.blur > 0.5 ? `blur(${latigo.blur}px)` : undefined}}>
-        <AbsoluteFill style={{transformOrigin: '0 0', transform: camara}}>
+        <AbsoluteFill style={angulo ? {transform: angulo, transformOrigin: ORIGEN_ANGULO[toma!.angulo!] ?? '50% 50%'} : undefined}>
+        <AbsoluteFill style={{transformOrigin: '0 0', transform: camara, filter: filtroMundo}}>
           {capasMundo.map(({m, op}, j) => (
             <AbsoluteFill key={j} style={{opacity: op}}>
               {m.tipo === 'estudio'
                 ? <><Fondo color={color} noche={noche} suelo={suelo} escenarios={capasEsc} />
                   {temas.map((x) => <EstudioVestido key={x.tema} tema={x.tema as TemaEstudio} f={f} suelo={suelo} op={x.f0 <= 0 ? 1 : interpolate(f, [x.f0, x.f0 + 8], [0, 1], cl)} />)}</>
+                : m.tipo === 'selva_amazonica'
+                ? <SelvaAmazonica cam={cam} f={f} tm={tm(f)} suelo={suelo} scroll={scroll} agua={'agua' in m ? m.agua : undefined} campamento={'campamento' in m ? m.campamento : false} />
+                : m.tipo === 'cielo_tormenta'
+                ? <CieloTormenta cam={cam} f={f} tm={tm(f)} scroll={scroll} />
                 : m.tipo === 'valdivia'
                 ? <Valdivia luz={m.luz ?? 'dia'} scroll={scroll} cx={cam.cx} f={f} suelo={suelo} />
                 : m.tipo === 'pantano'
@@ -375,9 +414,12 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
                 : <Decorado tipo={m.tipo as TipoMundo} luz={m.luz ?? 'dia'} scroll={scroll} cx={cam.cx} f={f} suelo={suelo} />}
             </AbsoluteFill>
           ))}
+          {atm && <AtmosferaFondo a={atm} cam={cam} tm={tm(f)} suelo={suelo} />}
+          {luzC && luzC.sombra > 0 && <SombrasProyectadas luz={luzC} pies={reparto.filter(([q]) => !profs[q]?.oculto && f >= (datos.reparto[q]?.aparece ? R(datos.reparto[q]!.aparece!) : 0))
+            .map(([q]) => ({x: xDe(q), y: suelo - lift(q), esc: escDe(q)}))} />}
           {visibles.filter((x) => x.mundo && !delante(x)).map((x) => pinta(x, x.e.tipo === 'bandada' || (x.e.tipo === 'prop' && x.e.lleva?.length) ? 'lejos' : undefined))}
           {[...reparto].sort((a, b) => (AJ[a[0]]?.z ?? 0) - (AJ[b[0]]?.z ?? 0)).map(([q, p]) => {
-            if (AJ[q]?.oculto) return null;
+            if (AJ[q]?.oculto || profs[q]?.oculto || toma?.hombro === q || (toma?.angulo === 'subjetivo' && toma.quien === q)) return null;
             const primera = L.find((x) => x.quien === q);
             const aparece = p.aparece ? R(p.aparece) : (primera ? primera.f0 - 8 : 0);
             if (f < aparece) return null;
@@ -402,10 +444,12 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
                 sq: (mv.extra.sq ?? 0) + (aj?.extra?.sq ?? 0), dx: (mv.extra.dx ?? 0) + (aj?.extra?.dx ?? 0)} : undefined;
             const m = (
               <Muneco key={q} diseno={DISENOS[q]} id={`ep${q}`} acciones={acciones} envolvente={envolventes[q] ?? []} visemas={visemas?.[q]}
-                x={x} y={suelo + (habla ? 20 : 0) + bote} escala={e} espejo={espejoEn(q, f)} traje={vest[q] ? undefined : trajeDe(q)} gag={gagDe(q)}
+                x={x} y={suelo - lift(q) + (habla ? 20 : 0) + bote} escala={e} espejo={mirada(q) ?? espejoEn(q, f)} traje={vest[q] ? undefined : trajeDe(q)} gag={gagDe(q)}
                 loco={aj?.accion ? undefined : mv.loco} extra={extra} vestuario={vest[q]} />
             );
-            return tr ? <AbsoluteFill key={q} style={{transformOrigin: '0 0', transform: tr}}>{m}</AbsoluteFill> : m;
+            const fil = [filtroProfundidad(profs[q]?.p ?? 0), filtroRim(luzC, cam.z)].filter(Boolean).join(' ');
+            const mf = fil ? <AbsoluteFill key={q} style={{filter: fil}}>{m}</AbsoluteFill> : m;
+            return tr ? <AbsoluteFill key={q} style={{transformOrigin: '0 0', transform: tr}}>{mf}</AbsoluteFill> : mf;
           })}
           {visibles.filter((x) => x.mundo && delante(x)).map((x) => pinta(x))}
           {visibles.filter((x) => x.mundo && (x.e.tipo === 'bandada' || (x.e.tipo === 'prop' && x.e.lleva?.length))).map((x) => pinta(x, 'cerca'))}
@@ -413,6 +457,20 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
             escala={Object.fromEntries(reparto.map(([q]) => [`ep${q}`, escDe(q)]))} apunta={Object.fromEntries(reparto.map(([q]) => [`ep${q}`, vest[q]?.apunta]))}
             mascotas={mascotasLuz} extra={fuentes} />}
         </AbsoluteFill>
+        </AbsoluteFill>
+        {toma?.borroso && <Borroso f={f} en={toma.f0} />}
+        {atm && <AtmosferaDelante a={atm} cam={cam} tm={tm(f)} suelo={suelo} />}
+        <PrimerTermino ms={datos.primer_termino} r={R} f={f} tm={tm(f)} cam={cam} />
+        {toma?.hombro && datos.reparto[toma.hombro] && (() => {
+          const h = toma.hombro!, izq = toma.quien ? pos(toma.quien).x * cam.z - (cam.cx * cam.z - 540) >= 540 : true;
+          return <AbsoluteFill style={{filter: 'brightness(0.32) saturate(0.6)'}}>
+            <Muneco diseno={DISENOS[h]} id={`hombro${h}`} acciones={[{f: 0, accion: 'reposo'}]} envolvente={[]} x={izq ? 120 : 960} y={2520}
+              escala={1.55} espejo={!izq} vestuario={vest[h]} />
+          </AbsoluteFill>;
+        })()}
+        {luzC && <CapaLuz luz={luzC} />}
+        {grado && <CapaGrado g={grado} f={f} />}
+        <CapaRelampago v={relampago} />
         {luces.map(({x, op}, k) => (x.tipo === 'alarma' ? <Alarma key={k} f={f} op={op} nivel={x.nivel} />
           : x.tipo === 'selva' ? <LuzSelva key={k} f={f} op={op} nivel={x.nivel} /> : x.tipo === 'agua' ? <LuzAgua key={k} f={f} op={op} nivel={x.nivel} /> : null))}
         {visibles.filter((x) => !x.mundo && x.e.tipo !== 'transicion').map((x) => pinta(x))}
@@ -424,6 +482,7 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
       </AbsoluteFill>
       {visibles.filter((x) => x.e.tipo === 'transicion').map((x) => pinta(x))}
       {destellos.map((d) => <Destello key={d} f={f} en={d} />)}
+      {texturas.length > 0 && <PrecargaCine texturas={texturas} />}
       <Audio src={staticFile(datos.voz)} />
     </AbsoluteFill>
   );
