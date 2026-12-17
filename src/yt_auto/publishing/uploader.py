@@ -15,10 +15,12 @@ from pathlib import Path
 from typing import Any
 
 # Subir vídeos, leer la lista y las estadísticas del canal y, con youtube.force-ssl (pedido por el
-# usuario el 17-dic), publicar comentarios como el canal. Fijarlos no lo permite la API: Studio.
+# usuario el 17-dic), comentar como el canal; luego pidió acceso completo. Fijar: solo en Studio.
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.force-ssl",
+    "https://www.googleapis.com/auth/youtube",  # gestión completa (listas, metadatos, borrar…)
+    "https://www.googleapis.com/auth/yt-analytics-monetary.readonly",  # ingresos (YPP)
     "https://www.googleapis.com/auth/youtube.readonly",
     "https://www.googleapis.com/auth/yt-analytics.readonly",
 ]
