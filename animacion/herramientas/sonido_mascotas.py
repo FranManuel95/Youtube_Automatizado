@@ -254,6 +254,136 @@ def apagon(dur: float = 1.2) -> np.ndarray:  # ¡se va la luz!: clac de interrup
     return x / (np.abs(x).max() + 1e-9)
 
 
+# --- biblioteca de gags (src/short/gags.tsx): un sonido propio por gag ---
+def silbato(f0: float, f1: float, dur: float) -> np.ndarray:  # silbido de dibujos que sube o baja (glissando)
+    n = seg(dur)
+    t = np.arange(n) / SR
+    fr = f0 + (f1 - f0) * t / dur + 18 * np.sin(2 * np.pi * 6 * t)
+    return np.sin(2 * np.pi * np.cumsum(fr) / SR) * env(n, 0.01, dur * 0.9, 1.5)
+
+
+def muelle_boing(dur: float = 0.8) -> np.ndarray:  # «boiiing» largo de muelle (vibrato que se apaga)
+    n = seg(dur)
+    t = np.arange(n) / SR
+    fr = 260 + 120 * np.sin(2 * np.pi * 9 * t) * np.exp(-t / 0.35)
+    return np.sin(2 * np.pi * np.cumsum(fr) / SR) * env(n, 0.002, dur * 0.85, 2.5)
+
+
+def clang(dur: float = 1.0) -> np.ndarray:  # chapa/casco metálico: parciales inarmónicos
+    return 0.8 * tono(520, dur, a=0.0005, d=dur * 0.8, arm=((1, 1), (2.41, 0.6), (3.93, 0.4), (5.6, 0.25)))
+
+
+def crujido_hielo(dur: float = 0.6) -> np.ndarray:  # hielo que se forma: chasquidos agudos densos
+    n = seg(dur)
+    rng = np.random.default_rng(3)
+    x = np.zeros(n)
+    for k in rng.integers(0, n - seg(0.01), 60):
+        x[k:k + seg(0.003)] += rng.uniform(0.3, 1.0)
+    return filtro(x, "highpass", 2500, 2) * env(n, 0.005, dur * 0.8, 1.5)
+
+
+def pedorreta(dur: float = 1.2) -> np.ndarray:  # globo que se deshincha: zumbido con pulso que baja
+    n = seg(dur)
+    t = np.arange(n) / SR
+    fr = 160 - 80 * t / dur + 30 * np.sin(2 * np.pi * 11 * t)
+    x = np.sign(np.sin(2 * np.pi * np.cumsum(fr) / SR)) * 0.6
+    x = filtro(x, "lowpass", 1800, 2) * env(n, 0.02, dur * 0.85, 1.2)
+    return x / (np.abs(x).max() + 1e-9)
+
+
+def estiramiento(dur: float = 0.9) -> np.ndarray:  # goma que se estira: chirrido que sube
+    n = seg(dur)
+    t = np.arange(n) / SR
+    fr = 140 + 500 * (t / dur) ** 1.5
+    x = np.sin(2 * np.pi * np.cumsum(fr) / SR) * (0.7 + 0.3 * np.sin(2 * np.pi * 35 * t)) * env(n, 0.05, dur * 0.8, 1.3)
+    return x
+
+
+def fantasma(dur: float = 1.4) -> np.ndarray:  # «uuuuh» etéreo con vibrato que sube
+    n = seg(dur)
+    t = np.arange(n) / SR
+    fr = 330 + 260 * t / dur + 14 * np.sin(2 * np.pi * 5.5 * t)
+    fase = 2 * np.pi * np.cumsum(fr) / SR
+    return (np.sin(fase) + 0.3 * np.sin(2 * fase) + 0.15 * np.sin(3.01 * fase)) * env(n, 0.25, dur * 0.6, 1.5) * 0.6
+
+
+def castaneteo(dur: float = 1.2) -> np.ndarray:  # dientes que castañetean (escondido, con miedo)
+    out = np.zeros(seg(dur))
+    for k in range(int(dur / 0.07)):
+        poner(out, 0.4 * filtro(ruido(seg(0.025)), "bandpass", [1800, 5000], 2) * env(seg(0.025), 0.0005, 0.015, 6), k * 0.07)
+    return out
+
+
+def glitch(dur: float = 1.2) -> np.ndarray:  # error digital: ráfagas cuadradas con saltos de tono + pitidos que bajan
+    n = seg(dur)
+    rng = np.random.default_rng(11)
+    t = np.arange(n) / SR
+    fr = np.repeat(rng.choice([220, 440, 880, 1760, 3520], int(dur * 25) + 1), seg(0.04))[:n]
+    x = np.sign(np.sin(2 * np.pi * np.cumsum(fr) / SR)) * (rng.random(int(dur * 25) + 1).repeat(seg(0.04))[:n] > 0.35)
+    x = 0.35 * x * env(n, 0.002, dur * 0.7, 1.2)
+    for k, f in enumerate([880, 660, 440]):
+        poner(x, 0.3 * tono(f, 0.12, d=0.1, arm=((1, 1),)), dur * 0.55 + k * 0.14)
+    return x
+
+
+def sonido_gag(gag: str, dur: float) -> list[tuple[np.ndarray, float]]:
+    """Lista de (sonido, retraso en s) para un gag de la biblioteca."""
+    if gag == "tortita":
+        return [(golpe_sordo(), 0), (0.9 * muelle_boing(0.8), dur - 0.55)]
+    if gag == "carbonizado":
+        return [(0.6 * chisporroteo(0.5), 0), (0.5 * siseo(1.5), 0.15), (0.4 * golpe_sordo()[: seg(0.12)], 0.9)]
+    if gag == "congelado":
+        return [(0.7 * crujido_hielo(0.6), 0), (0.5 * tintineo(), 0.25), (0.6 * crujido_hielo(0.4), dur - 0.33), (0.5 * tintineo(), dur - 0.3)]
+    if gag == "chicle":
+        return [(0.7 * estiramiento(dur * 0.62), 0), (0.6 * pop(), dur * 0.62), (0.8 * golpe_sordo(), dur * 0.62 + 0.15)]
+    if gag == "disparado":
+        vuelo = dur - 22 / 30 - 5 / 30
+        return [(0.6 * latigazo(), 0.1), (0.5 * silbato(500, 1600, vuelo / 2), 0.17), (0.5 * silbato(1600, 400, vuelo / 2), 0.17 + vuelo / 2),
+                (golpe_sordo(), 0.17 + vuelo), (0.5 * bonk(), 0.2 + vuelo)]
+    if gag == "flan":
+        n = seg(min(dur, 1.2))
+        tt = np.arange(n) / SR
+        return [(0.6 * np.sin(2 * np.pi * np.cumsum(200 + 60 * np.sin(2 * np.pi * 8 * tt)) / SR) * env(n, 0.01, len(tt) / SR * 0.8, 2), 0)]
+    if gag == "globo":
+        return [(0.7 * pedorreta(dur * 0.7), 0), (0.5 * barrido(300, 900, 0.4, 0.2) * env(seg(0.4), 0.01, 0.3, 2), dur * 0.7), (0.4 * pop(), dur * 0.82)]
+    if gag == "alma":
+        return [(0.6 * fantasma(dur * 0.7), 0.05), (0.5 * latigazo(), dur - 0.33), (0.4 * pop(), dur - 0.3)]
+    if gag == "sin_casco":
+        return [(0.6 * pop(), 0), (0.5 * clang(0.5), 0.6), (0.35 * clang(0.4), 0.85), (0.2 * clang(0.3), 1.05), (0.4 * latigazo(), dur - 0.3)]
+    if gag == "incrustado":
+        return [(0.5 * latigazo(), 0), (golpe_sordo(), 0.05), (0.7 * muelle_boing(0.7), 0.08)]
+    if gag == "mandibula":
+        return [(0.6 * silbato(900, 250, 0.2), 0), (0.8 * golpe_sordo(), 0.18), (0.4 * S.papel(0.35), 0.25), (0.4 * silbato(300, 1200, 0.15), dur - 0.22)]
+    if gag == "escondido":
+        return [(0.5 * barrido(400, 1400, 0.18, 0.05) * env(seg(0.18), 0.002, 0.15, 3), 0), (0.7 * castaneteo(max(0.3, dur - 0.6)), 0.25),
+                (0.5 * pop(), dur - 0.25)]
+    if gag == "abollado":
+        return [(0.6 * clang(1.0), 0), (0.6 * golpe_sordo(), 0)]
+    if gag == "hundido":
+        return [(0.6 * silbato(1200, 200, 0.9), 0), (0.35 * golpe_sordo(), 0.95), (0.6 * muelle_boing(0.6), dur - 0.45)]
+    if gag == "vuela_paraguas":
+        sube = dur - 18 / 30
+        return [(0.5 * siseo(sube), 0), (0.5 * pop(), 0.03), (0.5 * latigazo(), sube - 0.07), (golpe_sordo(), sube + 0.3)]
+    if gag == "enredado":
+        return [(0.45 * tono(110 + 40 * k, 0.4, d=0.35, arm=((1, 1), (2, 0.5), (3, 0.3))), 0.08 * k) for k in range(4)] + [(0.3 * plic(), 0.5)]
+    if gag == "pegado":
+        return [(golpe_sordo(), 0), (0.5 * S.papel(0.3), 0.02), (0.5 * estiramiento(0.4)[::-1], dur - 0.47), (0.4 * pop(), dur - 0.15)]
+    if gag == "error404":
+        return [(0.8 * glitch(min(1.4, dur)), 0)]
+    if gag == "antena_chispas":
+        return [(0.7 * chisporroteo(dur * 0.9), 0), (0.4 * latigazo(), 0)]
+    if gag == "erizada":
+        return [(0.6 * barrido(300, 2400, 0.25, 0.08) * env(seg(0.25), 0.002, 0.2, 2), 0), (0.4 * siseo(0.35), 0.02)]
+    if gag == "ojos_tapados":
+        return [(0.5 * barrido(500, 180, 0.2, 0.05) * env(seg(0.2), 0.002, 0.15, 3), 0.05), (0.3 * plic(), dur * 0.45)]
+    return [(0.5 * pop(), 0)]
+
+# duración por defecto (fotogramas) de cada gag: igual que DUR_GAG en src/short/gags.tsx
+DUR_GAG = {"tortita": 34, "carbonizado": 70, "congelado": 70, "chicle": 50, "disparado": 56, "flan": 40, "globo": 56, "alma": 54,
+           "sin_casco": 64, "incrustado": 90, "mandibula": 40, "escondido": 60, "abollado": 60, "hundido": 70, "vuela_paraguas": 80,
+           "enredado": 70, "pegado": 56, "error404": 46, "antena_chispas": 40, "erizada": 40, "ojos_tapados": 54}
+
+
 def leer_audio(ruta: Path) -> np.ndarray:
     """Cualquier formato → mono float a SR (con ffmpeg)."""
     import subprocess
@@ -325,6 +455,10 @@ def main() -> None:
         elif tipo == "cuadro":
             poner(efx, 0.4 * pop(), t0)
             poner(efx, 0.6 * S.papel(0.35), t0 + 0.05)
+        elif tipo == "gag":
+            d_gag = (T(e["hasta"]) - t0) if e.get("hasta") else DUR_GAG.get(e["gag"], 45) / 30
+            for son_g, ret in sonido_gag(e["gag"], d_gag):
+                poner(efx, son_g, t0 + ret)
         elif tipo == "efecto":
             if e["efecto"] == "estrellas":
                 poner(efx, 0.6 * tintineo(), t0)

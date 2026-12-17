@@ -3,6 +3,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, CalculateMetadataFunction, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {DISENOS, MarcaAccion, Muneco, Traje} from '../short/Muneco';
+import {DUR_GAG, GagActivo} from '../short/gags';
 import {LottieArchivo} from '../short/LottieArchivo';
 import {Bocadillo, Cartel, Contador, Cuadro, Efecto, Fondo, HojaTaco, Mes, Reloj, Rotulo, Sello, Subtitulo, Taco, Tarjeta, TipoEscenario, Zzz, cl, golpe} from './piezas';
 import {DatosEpisodio, Elemento, FPS, Linea, PropsMascotas, Quien, finPorDefecto, resolver} from './tipos';
@@ -100,6 +101,7 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}>
     case 'tarjeta': return <Tarjeta f={f} en={en} titulo={e.titulo} y={e.y} filas={e.filas.map((r) => ({t: r.texto, en: R(r.t), color: r.color}))} />;
     case 'cartel': return <Cartel t={e.texto} x={e.x} y={e.y} f={f} en={en} rot={e.rot} cae={e.cae ? R(e.cae) : undefined} />;
     case 'bocadillo': return <Bocadillo t={e.texto} x={pos(e.quien).x} y={e.y ?? 870} f={f} en={en} color={e.color} />;
+    case 'gag': return null; // lo dibuja la propia mascota (Muneco)
     case 'efecto': { const p = pos(e.quien); return <Efecto tipo={e.efecto} f={f} en={en} x={p.x} cab={p.cab} esc={p.esc} texto={e.texto} color={e.color} />; }
     case 'cuadro': return <Cuadro src={e.src} credito={e.credito} f={f} en={en} x={e.x ?? 540} y={e.y} ancho={e.ancho} alto={e.alto}
       rot={e.rot} marco={e.marco} titulo={e.titulo} />;
@@ -246,6 +248,13 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
   ]).sort((a, b) => a.f - b.f);
   const ultimo = [...sucesos].reverse().find((s) => s.f <= f);
   const destellos = sucesos.map((s) => (s.tipo === 'absorbe' ? s.f + 14 : s.f));
+  // gags de reacción: el último que esté en curso para cada mascota
+  const gags = datos.elementos.flatMap((e) => (e.tipo === 'gag' ? [{...e, en: R(e.desde), fin: e.hasta ? R(e.hasta) : R(e.desde) + DUR_GAG[e.gag]}] : []));
+  const gagDe = (q: Quien): GagActivo | undefined => {
+    let g: GagActivo | undefined;
+    for (const x of gags) if (x.quien === q && f >= x.en && f < x.fin) g = {gag: x.gag, a: f - x.en, dur: x.fin - x.en, objeto: x.objeto};
+    return g;
+  };
   const trajeDe = (q: Quien) => {
     let t: string | undefined;
     for (const x of (datos.reparto[q]?.trajes ?? []).map((v) => ({...v, f0: R(v.t)})).sort((a, b) => a.f0 - b.f0)) if (x.f0 <= f) t = x.traje;
@@ -314,7 +323,7 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
             const bote = enCamion ? botesCamion(tm(f)) : 0;
             const m = (
               <Muneco key={q} diseno={DISENOS[q]} id={`ep${q}`} acciones={acciones} envolvente={envolventes[q] ?? []} visemas={visemas?.[q]}
-                x={x} y={suelo + (habla ? 20 : 0) + bote} escala={e} espejo={(p.espejos ?? []).reduce((v, m) => (f >= R(m.t) ? m.espejo : v), p.espejo)} traje={trajeDe(q)} />
+                x={x} y={suelo + (habla ? 20 : 0) + bote} escala={e} espejo={(p.espejos ?? []).reduce((v, m) => (f >= R(m.t) ? m.espejo : v), p.espejo)} traje={trajeDe(q)} gag={gagDe(q)} />
             );
             return tr ? <AbsoluteFill key={q} style={{transformOrigin: '0 0', transform: tr}}>{m}</AbsoluteFill> : m;
           })}

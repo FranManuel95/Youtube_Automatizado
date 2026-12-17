@@ -6,6 +6,7 @@
 import React from 'react';
 import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {bocaDe} from './PresentadorPoses';
+import {CapaGag, GagActivo, colorear, modGag} from './gags';
 
 export type Accion = 'reposo' | 'entra' | 'saluda' | 'senala' | 'presenta' | 'levanta' | 'piensa' | 'sorpresa' | 'salta' | 'corre' | 'sale'
   | 'empuja' | 'golpeado' | 'rie' | 'bosteza' | 'orgulloso' | 'enfada' | 'triste';
@@ -103,8 +104,12 @@ export const Muneco: React.FC<{
   espejo?: boolean; id?: string;
   visemas?: string; // una letra por fotograma: A E I O U M F C o espacio (ver armar_dialogo.py)
   traje?: Traje;
-}> = ({diseno: D, acciones = [], envolvente = [], desde = 0, x = 540, y = 1700, escala = 1, espejo = false, id = 'm', visemas, traje}) => {
-  const f = useCurrentFrame();
+  gag?: GagActivo; // gag de reacción en curso (gags.tsx)
+}> = ({diseno: D0, acciones = [], envolvente = [], desde = 0, x = 540, y = 1700, escala = 1, espejo = false, id = 'm', visemas, traje, gag}) => {
+  // congelado: el tiempo del personaje se para (acciones, respiración, boca)
+  const f = useCurrentFrame() - (gag?.gag === 'congelado' && gag.a < gag.dur - 8 ? Math.max(0, gag.a - 3) : 0);
+  const M = gag ? modGag(gag) : undefined;
+  const D = colorear(D0, M);
   const {fps} = useVideoConfig();
   const g = desde + f;
   const marcas = [...acciones].sort((a, b) => a.f - b.f);
@@ -117,8 +122,9 @@ export const Muneco: React.FC<{
   const tCuerpo = spring({frame: a, fps, config: {damping: 11, stiffness: 170}});
   const tManos = spring({frame: a - 2, fps, config: {damping: 9, stiffness: 120}});
   const pa = POSES[previa], pb = {...POSES[actual.accion], ...(actual.mira ? {mira: actual.mira} : {})};
-  const pc = mezcla(pa, pb, tCuerpo);
-  const pm = mezcla(pa, pb, tManos);
+  let pc = mezcla(pa, pb, tCuerpo);
+  let pm = mezcla(pa, pb, tManos);
+  if (M?.pose) { pc = mezcla(pc, {...pc, ...M.pose}, M.k); pm = mezcla(pm, {...pm, ...M.pose}, M.k); }
 
   // --- saltos, caídas y aplastamientos ---
   let alto = 0; // altura sobre el suelo
@@ -160,18 +166,19 @@ export const Muneco: React.FC<{
     // pequeño rebote al cambiar de acción
     sq = 0.1 * Math.exp(-a / 5) * Math.cos(a * 0.7);
   }
+  if (M) { alto += M.alto - (M.hundir ?? 0); dx += M.dx; }
   // vida en reposo: respiración y balanceo
   const resp = 0.012 * Math.sin((g / fps) * Math.PI * 1.1);
   const balanceo = 1.6 * Math.sin((g / fps) * Math.PI * 0.6);
   const corre = acc === 'corre' || (acc === 'sale' && a > 6);
   const fase = (g / fps) * Math.PI * 2 * 2.6;
   const rebote = corre ? Math.abs(Math.sin(fase)) * 22 : 0;
-  const sx = 1 + sq + resp * 0.5, sy = 1 - sq * 0.9 - resp;
+  const sx = (1 + sq + resp * 0.5) * (M?.sx ?? 1), sy = (1 - sq * 0.9 - resp) * (M?.sy ?? 1);
   const tambaleo = acc === 'golpeado' ? 11 * Math.exp(-a / 14) * Math.sin(a * 0.8) : acc === 'rie' ? 3 * Math.sin(a * 1.1) : 0;
 
   // --- ojos, parpadeo, mirada ---
   const ciclo = (g + (id.charCodeAt(0) % 7) * 13) % 96;
-  const parpado = ciclo < 4 ? Math.sin((ciclo / 4) * Math.PI) : 0;
+  const parpado = ciclo < 4 && gag?.gag !== 'congelado' ? Math.sin((ciclo / 4) * Math.PI) : 0;
   const miraX = pc.mira[0] * 17 + Math.sin(g / 37) * 3, miraY = pc.mira[1] * 14;
   // --- boca ---
   const habla = envolvente.length > 0 && (envolvente[g] ?? 0) > 0.12;
@@ -212,17 +219,24 @@ export const Muneco: React.FC<{
     </g>
   ) : null;
   const clip = `cuerpo-${id}`;
+  const capa = (c: 'detras' | 'cuerpo' | 'suelo') => gag && M ? (
+    <CapaGag capa={c} G={gag} m={M} g={g} espejo={espejo} cuerpo={cuerpo} casco={D.casco} color={D.color} traje={!!traje} />) : null;
+  const hundido = (M?.hundir ?? 0) > 0;
   const ojosEsc = D.gafas || D.casco ? Math.min(pc.ojos, 1.08) : pc.ojos; // con gafas/casco no hay sitio para ojos enormes
   const ojoX = 64, ojoY = -372, ojoRx = 50 * ojosEsc, ojoRy = 60 * ojosEsc;
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
       <defs>
         <clipPath id={clip}><path d={cuerpo} /></clipPath>
+        {hundido && <clipPath id={`suelo-${id}`}><rect x={-5000} y={-5000} width={10000} height={y + 5002} /></clipPath>}
       </defs>
       {/* sombra en el suelo (se encoge al subir) */}
-      <ellipse cx={x + dx} cy={y + 6} rx={(190 * escala) / (1 + alto / 500)} ry={26 * escala} fill="#000" opacity={0.18 / (1 + alto / 400)} />
+      {!M?.sinSombra && !M?.ocultaCuerpo && (
+        <ellipse cx={x + dx} cy={y + 6} rx={(190 * escala) / (1 + Math.max(0, alto) / 500)} ry={26 * escala} fill="#000" opacity={0.18 / (1 + Math.max(0, alto) / 400)} />)}
+      {!M?.ocultaCuerpo && <g clipPath={hundido ? `url(#suelo-${id})` : undefined}>
       <g transform={`translate(${x + dx} ${y - (alto + rebote) * escala}) scale(${(espejo ? -1 : 1) * escala} ${escala})`}>
-        <g transform={`rotate(${pc.incl + tambaleo + (corre ? 0 : balanceo)}) scale(${sx} ${sy})`}>
+        <g transform={`rotate(${pc.incl + tambaleo + (corre ? 0 : balanceo) + (M?.incl ?? 0)}) scale(${sx} ${sy})`}>
+          {capa('detras')}
           {/* piernas y zapatos */}
           {([[-cadera, pieI], [cadera, pieD]] as [number, [number, number]][]).map(([hx, p], k) => (
             <g key={k}>
@@ -245,7 +259,7 @@ export const Muneco: React.FC<{
           <path d={cuerpo} fill="none" stroke={TINTA} strokeWidth={L + 2} strokeLinejoin="round" />
           {traje && <Sombrero traje={traje} />}
           {traje && antena}
-          {D.casco && !traje && (
+          {D.casco && !traje && !M?.ocultaCasco && (
             <g>
               <path d="M -150 -440 Q -150 -560 0 -565 Q 150 -560 150 -440 Z" fill={D.casco} stroke={TINTA} strokeWidth={L} />
               <rect x={-180} y={-452} width={360} height={30} rx={15} fill={D.casco} stroke={TINTA} strokeWidth={L} />
@@ -318,8 +332,11 @@ export const Muneco: React.FC<{
           <Extremidad d={tubo(hombroD, manoD, 38)} color={D.extremidades} />
           <Guante x={manoI[0]} y={manoI[1]} ang={angMano(hombroI, manoI)} dedo={pm.dedoI} color={D.guantes} lado={-1} />
           <Guante x={manoD[0]} y={manoD[1]} ang={angMano(hombroD, manoD)} dedo={pm.dedoD} color={D.guantes} lado={1} />
+          {capa('cuerpo')}
         </g>
       </g>
+      </g>}
+      {gag && <g transform={`translate(${x} ${y}) scale(${escala})`}>{capa('suelo')}</g>}
     </svg>
   );
 };

@@ -1,6 +1,7 @@
 // Formato de public/<episodio>/episodio.json para la plantilla de episodios con mascotas (Chispa, Topo, Bit).
 // Documentación y ejemplo: .claude/skills/short-animado-pro/references/mascotas.md
 import type {Accion, Traje} from '../short/Muneco';
+import type {Gag} from '../short/gags';
 import type {Luz, TipoMundo} from './cine';
 import type {ElementoVolcan2} from './volcan2';
 import type {ElementoRayo} from './rayo';
@@ -54,6 +55,13 @@ export type Elemento = Base & (
   | {tipo: 'bocadillo'; texto: string; quien: Quien; y?: number; color?: string}
   | {tipo: 'zzz'; x: number; y: number; color?: string}
   | {tipo: 'lottie'; src: string; x: number; y: number; ancho: number; loop?: boolean}
+  // gag de reacción de la biblioteca (src/short/gags.tsx): deforma/colorea a la mascota y dibuja piezas pegadas a ella.
+  //   duración por defecto DUR_GAG[gag] si no hay «hasta»; objeto: chatarra|ladrillo|tornillo (incrustado), derecha (pegado),
+  //   izquierda (vuela_paraguas). propio = gag exclusivo de esta historia (el auditor exige ≥ 2 por vídeo).
+  //   Topo: tortita · carbonizado · congelado · chicle · disparado · flan · globo · alma · sin_casco* · incrustado ·
+  //         mandibula · escondido* · abollado* · hundido · vuela_paraguas · enredado · pegado      (* necesitan casco)
+  //   Bit: error404 · antena_chispas      Chispa: erizada · ojos_tapados · antena_chispas
+  | {tipo: 'gag'; gag: Gag; quien: Quien; objeto?: string; propio?: boolean}
   // efecto de cómic pegado a la cabeza de una mascota (la sigue si se mueve)
   | {tipo: 'efecto'; efecto: 'gota' | 'vena' | 'estrellas' | 'rayos' | 'signo'; quien: Quien; texto?: string; color?: string}
   // imagen de archivo enmarcada (public/...), con crédito y licencia en el pie
