@@ -1,5 +1,7 @@
 # Paquete de publicación · Short 11 «¿Y si se va la luz en todo el país a la vez? Ya pasó»
 
+> **v2 (17-dic-2026, plantilla de retención): `short11_final.mp4`, 42,5 s** (la anterior queda como `short11_v1.mp4`). Gancho en el fotograma 0: ¡CLIC!, estudio a oscuras, la linterna de Chispa barre el plató, Topo se tapa los ojos y «12:33 · ¿TODO EL PAÍS A OSCURAS?». Línea 2 recortada a «Bip. Ya pasó.» y portal al momento. Bucle abierto: «ESPERA… ¿CIBERATAQUE?». Frases quitadas (sin regenerar voces): «¿Sin semáforos…?», «¿Y la gente qué hizo?» (con la radio y la calle) y «¿Toda la noche a oscuras?». Piezas nuevas: `linterna`, `enchufe`, `atasco`. Biblioteca: Chispa corre entre coches, Topo anda hasta el enchufe, Bit salta, abrazo, mapa de la península y tarjeta «7:00». Gags: carbonizado* (el enchufe), antena con chispas* (las subidas de tensión), ojos tapados, bombilla, flan. Portada nueva: `output/portadas/portada_11_*.png` (sin subtítulos). **Hay que volver a subirlo: lo que haya en YouTube es la v1.**
+
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
