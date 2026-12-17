@@ -37,6 +37,7 @@ Chispa, Topo y Bit, hechos por código (Remotion) con voces ElevenLabs y sonido 
    (regla 10) · ≥ 2 gags propios (`"propio": true`), máx. 2 por reacción (`scripts/auditar_gags.py`, lo lanza el render).
 
 ## Hecho (resumen)
+- Short 08 v3 (hipopótamo redibujado, gancho de persecución) subido en PRIVADO el 17-dic: `8M41AttxoLU` (rama `claude/jolly-davinci-82vjmv`).
 - Shorts 01-17 producidos. Públicos: 04 emús `yCTIZS-sh9Q`, 05 v2 volcán `KMjz4Pb4HjM`, 06 melaza `zNkkTwdpuIs`,
   07 rayo v2 (ID en Studio). El usuario **borró** 08 (hipopótamos) y 09 (lotería) para rehacerlos.
 - **Biblioteca de animación** (17-dic): 11 locomociones articuladas sin patinar, 25 poses, 8 interacciones, 33 gags,
