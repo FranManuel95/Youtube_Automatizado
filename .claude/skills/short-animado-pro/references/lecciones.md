@@ -313,3 +313,9 @@ no dos a la vez (compiten por la misma audiencia de prueba).
 4. **Golpes**: el detector de cortes (umbral 0,22) no ve un zoom 1,0→1,3 ni zooms sobre fondos oscuros (noche):
    ahí usar zoom ≥ 2 a una mascota de color vivo (Chispa) o alternar sujeto. La auditoría ya avisa > 3,0 s.
 5. **Duración**: 15 → 42,7 s, 16 → 43,2 s; el 17 se queda en 38,6 s (no se rellenó con pausas: sería tramo muerto).
+
+## Anti-repetición (dic-2026)
+El usuario detectó que Topo reaccionaba siempre igual (`golpeado` ≈ 6 veces por vídeo, con `estrellas`/`gota`): eso
+huele a plantilla (riesgo de «contenido inauténtico») y aburre. Regla: biblioteca de gags (`src/short/gags.tsx`, 21 gags
+con sonido propio), máx. 2 usos por reacción/efecto/gag y vídeo, ≥ 2 gags `"propio": true` ligados a la historia, nada
+sobreusado en los últimos 5 episodios. `auditar_gags.py` lo comprueba antes del render.

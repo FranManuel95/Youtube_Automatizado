@@ -38,6 +38,11 @@ Lo que vive en git viaja solo (código, guiones, `ESTADO.md`, lecciones). Lo que
   4. **Un golpe cada 6-8 s** (cifra gigante, gag sobre Topo o cambio de plano); nunca dos explicaciones de Bit
      seguidas en plano fijo.
   5. **40-45 s**, cierre en bucle con «¡CORRE!» y «¿La próxima? Síguenos».
+- **Anti-repetición (dic-2026, obligatoria):** reacciones de la **biblioteca de gags** (`{"tipo": "gag", …}`, tabla en
+  `references/mascotas.md`, muestra en `output/gags_muestra.png`) en vez de `golpeado` + `estrellas` siempre. Por vídeo:
+  ninguna reacción/efecto/gag > 2 veces, **≥ 2 gags exclusivos de la historia** (`"propio": true`) y nada sobreusado
+  (≥ 3 de los 5 episodios anteriores). Chispa y Bit con reacciones propias (`erizada`, `ojos_tapados`, `error404`,
+  `antena_chispas`). Lo vigila `scripts/auditar_gags.py` (lo lanza `render_mascotas.sh`).
 - Auditoría: ≤ 60 s, −14 ± 1,5 LUFS, pico ≤ −1 dBTP, ningún hueco sin cambio fuerte > 3,0 s.
 - **No subir nada a YouTube sin permiso explícito del usuario para ese vídeo concreto.**
 - Datos verificados con fuente primaria (skill `fact-check-datos`); revisión humana registrada antes de publicar.

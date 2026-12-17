@@ -14,6 +14,10 @@ for c in "$RAIZ/.venv-voz/bin/python" /home/user/.venv-voz/bin/python; do [ -z "
 PY=${PY:-python3}
 NAV=$(node -e "import('./herramientas/navegador.mjs').then(m=>process.stdout.write(m.navegador()??''))" 2>/dev/null || true)
 [ -n "$NAV" ] && NAV="--browser-executable=$NAV"
+# anti-repetición (gags, reacciones, efectos) antes de gastar el render; SIN_AUDITAR_GAGS=1 para episodios antiguos
+if [ -z "${SIN_AUDITAR_GAGS:-}" ]; then
+  python3 "$RAIZ/.claude/skills/short-animado-pro/scripts/auditar_gags.py" "$EP" || { echo "Corrige la repetición (o SIN_AUDITAR_GAGS=1)"; exit 1; }
+fi
 $PY herramientas/sonido_mascotas.py "$EP" "$TMP/son"
 npx remotion bundle --out-dir="$TMP/bundle" >/dev/null 2>&1
 npx remotion render "$TMP/bundle" Mascotas "$TMP/video.mp4" --props="{\"episodio\":\"$EP\"}" \
