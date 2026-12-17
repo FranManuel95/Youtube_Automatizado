@@ -3,9 +3,10 @@
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
-Archivo: `short15_final.mp4` (raíz del repo, fuera de git; 46,7 s; auditoría OK: −14,3 LUFS, pico −3,3 dBTP, 34 cortes, mayor hueco 3,5 s). **Sin subir.**
-Estructura (regla 10): el estudio tiembla y se abre una grieta bajo Topo con «¡BRRRUM!» en el fotograma 0 → portal
-dentro del temblor → Valdivia, 1960 (casas de madera, río, los Andes) → portal → estudio (la grieta se reabre: bucle
+Archivo: `short15_final.mp4` (raíz del repo, fuera de git; v2 con la plantilla de retención: 42,7 s; auditoría OK: −14,3 LUFS, pico −3,4 dBTP, 33 cortes, mayor hueco 2,8 s; la v1 de 46,7 s queda como `short15_v1.mp4`). **Sin subir.**
+Estructura (regla 10): en el fotograma 0 la grieta ya está abierta bajo Topo y el cartel «9,5 · ¿TEMBLÓ EL PLANETA?»
+plantea la pregunta → Bit solo dice «Bip. Ya pasó.» y el portal se los traga → cartela VALDIVIA · CHILE 1960 al llegar
++ bucle abierto «ESPERA… LLEGÓ HASTA JAPÓN» (s 7,3) → Valdivia, 1960 (casas de madera, río, los Andes) → portal → estudio (la grieta se reabre: bucle
 con el inicio) + rótulo «¿La próxima? Síguenos».
 
 ## 1. Títulos para el A/B
@@ -20,8 +21,8 @@ con el inicio) + rótulo «¿La próxima? Síguenos».
 
 ## 2. Portada
 
-Propuesta: `output/portadas/portada_15_valdivia.png` (segundo 13,6: el sismógrafo «¡SE SALE DEL PAPEL!» con Topo mareado).
-Alternativa: el «9,5» gigante con la farola meciéndose (segundo ~15).
+Propuesta: `output/portadas/portada_15_valdivia.png` (segundo 11,5: el «9,5 · RÉCORD MUNDIAL» gigante sobre Valdivia con las mascotas reaccionando).
+Alternativa: el sismógrafo «¡SE SALE DEL PAPEL!» con Topo mareado (segundo ~9,5).
 
 ## 3. Descripción
 
