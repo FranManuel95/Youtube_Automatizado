@@ -34,6 +34,9 @@ chiste; el humor recae en Topo, nunca en las víctimas. Título: «¿Y si [X]? Y
 | 9 | Desastres raros | ¿…una ola de melaza inunda tu calle? | Gran inundación de melaza, Boston, 1919 | por verificar |
 | 10 (Short 16) | Tu casa / el cielo | ¿…te cae una estación espacial en el jardín? | Skylab cae sobre Esperance (Australia), jul-1979; el pueblo multa a la NASA con 400 $ por tirar basura | ✅ guion verificado, pendiente de aprobación |
 | 11 (Short 17) | Tu trabajo | ¿…tu oficina se mueve contigo dentro? | Edificio de Indiana Bell (Indianápolis), 1930: 11.000 t desplazadas y giradas 90° con la gente trabajando | ✅ guion verificado, pendiente de aprobación |
+| 12 (Short 18) | Tu cuerpo / la selva | ¿…caes de un avión a 3 km? | Juliane Koepcke, vuelo LANSA 508 (Perú), 24-dic-1971: única superviviente, 11 días siguiendo el agua (prueba de 55-60 s) | ✅ guion verificado, pendiente de aprobación |
+| 13 (Short 19) | El cielo | ¿…tienes que meter un cuadrado en un círculo para respirar? | Apolo 13, abril de 1970: adaptador de filtros de CO₂ con cinta, bolsas y cartón | ✅ guion verificado, pendiente de aprobación |
+| 14 (Short 20) | La tierra | ¿…te quedas atrapado a 700 m bajo tierra? | Los 33 mineros de la mina San José (Chile), 2010: la nota del día 17 y la cápsula Fénix | ✅ guion verificado, pendiente de aprobación |
 
 Piezas de animación reutilizables entre episodios: portal, cartela, contador, mundos (`milpa`, `camino`,
 `outback`, `presa`), `volcan`, `torre` (campo de lava), `jinete` (silueta con bueyes), `edificio` (escala),
