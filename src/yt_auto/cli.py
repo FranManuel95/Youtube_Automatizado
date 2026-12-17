@@ -798,6 +798,21 @@ def publish_autorizar(
         console.print("  Comprueba que es el canal correcto antes de subir nada.")
 
 
+@publish_app.command("comentar")
+def publish_comentar(
+    video_id: str = typer.Argument(..., help="ID del vídeo (p. ej. 2MOjiR_OYOc)"),
+    texto: str = typer.Argument(..., help="Texto del comentario"),
+) -> None:
+    """Publica un comentario como el canal (luego fíjalo tú en Studio: la API no puede)."""
+    from yt_auto.config import get_settings
+    from yt_auto.publishing.uploader import comentar, credenciales
+
+    s = get_settings()
+    creds = credenciales(ROOT_DIR / s.youtube_client_secrets_file, ROOT_DIR / s.youtube_token_file)
+    cid = comentar(video_id, texto, creds)
+    console.print(f"[green]Comentado[/green] ({cid}). Fíjalo en Studio → Comentarios → ⋮ → Fijar.")
+
+
 @publish_app.command("list")
 def publish_list() -> None:
     """Lista planes de publicación guardados."""
