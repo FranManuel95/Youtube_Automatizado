@@ -26,6 +26,9 @@ Lo que vive en git viaja solo (código, guiones, `ESTADO.md`, lecciones). Lo que
   hipopótamo entra intentando comérselos…), entendible sin sonido, con cifra grande.
 - Las tres mascotas desde la frase 1; nada de mascotas en fila mirando (> 3 s); gags físicos sobre Topo;
   persecución/carrera; primeros planos; cifras grandes con golpe; cierre en bucle con «¡CORRE!».
+- **Portada** (`output/portadas/portada_NN_tema.png`, fotograma del propio vídeo): el objeto del suceso (volcán, ola,
+  nube de rayos, emús, edificio) + la cifra grande + las mascotas reaccionando; nunca el estudio vacío, el portal
+  ni un primer plano sin contexto. Referencias aprobadas: 05 volcán, 06 melaza, 07 rayo.
 - Auditoría: ≤ 60 s, −14 ± 1,5 LUFS, pico ≤ −1 dBTP, ningún hueco sin cambio fuerte > 3,5 s.
 - **No subir nada a YouTube sin permiso explícito del usuario para ese vídeo concreto.**
 - Datos verificados con fuente primaria (skill `fact-check-datos`); revisión humana registrada antes de publicar.
