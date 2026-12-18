@@ -17,6 +17,7 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | 07 rayo v2 | `0RRFu1Ri-_c` | público |
 | 08 hipopótamo v3 | `8M41AttxoLU` | público |
 | 10 Kalachi (prueba) | `2MOjiR_OYOc` | público |
+| 18 Koepcke (piloto de cine) | `AFXAfZxQYTk` | **privado** (18-dic), portada «3 KM ¿Y SOBREVIVIÓ?» (`portada_18_koepcke_v2b.png`, elegida por el usuario). Falta su revisión en Studio para hacerlo público |
 
 - **Comentarios:** los 6 tienen un comentario-pregunta del canal (puesto por API). **El usuario tiene que fijarlos en Studio**: la API no puede fijar.
 - **Short 10 = prueba de interacción.** Lleva:
@@ -40,13 +41,15 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | 13 Cheliábinsk | 44,4 s | verificar «del tamaño de un autobús» (~18-20 m) |
 | 14 Sau | 42,7 s | verificar «< 7 %» (abr-2023) y «tapada otra vez en 2025» (ACA) |
 | 09 lotería | 44,4 s | confirmar 58268 / 400.000 € en loteriasyapuestas.es (host permitido) |
-| 18 Koepcke (piloto de cine) | 58,0 s | aprobado por el usuario («renderiza y súbelo»). Arranque cambiado (18-dic) a «¿Caer de un avión a 3 km… y vivir?» (fuera «¡Que alguien me desabroche!», recortado del audio sin créditos; original en `frases/01_original.mp3`, sin versionar). Portada nueva: `portada_18_koepcke_v2.png` («3 KM ¿Y VIVIÓ?»; variante `_v2b` «¿Y SOBREVIVIÓ?»; se rehace con `episodios/short-18-koepcke/portada.py`). Falta re-autorizar OAuth para subirlo. Sin cartel final |
 
 - Portadas: `output/portadas/portada_XX_*.png`.
 - Fichas (título, descripción, fuentes): `episodios/short-XX-*/publicacion.md`. La subida las lee solas.
 - Propuesta: 11 primero; 12-14 después de verificar sus datos; luego el 09.
 
 ## OAuth de YouTube (hay que hacerlo en cada sesión nueva: `token.json` no está en git)
+
+**18-dic:** el `token.json` actual solo tiene upload + readonly + analytics. Si no se ha re-autorizado, el subidor usa esos
+permisos y avisa (suficiente para subir y poner portada). El usuario eligió «acceso completo»: re-autorizar cuando pueda.
 1. El usuario pone `client_secret.json` en la raíz.
 2. Ejecuta `yt-auto publish autorizar`. El enlace sale partido en varias líneas: **únelo** antes de dárselo.
 3. El usuario abre el enlace y elige el canal de marca **«Bip, Ya Pasó»**, no el personal.

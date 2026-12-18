@@ -87,6 +87,29 @@ def cuerpo_video(meta: Metadatos, idioma: str = "es") -> dict[str, Any]:
     }
 
 
+def _token_con_permisos_previos(token: Path) -> Any:  # pragma: no cover - red
+    """Si se añadieron permisos a SCOPES y el usuario aún no ha re-autorizado, usa los que ya
+    concedió (basta con youtube.upload para subir y poner portada) y avisa de re-autorizar."""
+    import json
+    import sys
+
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+
+    concedidos = json.loads(token.read_text(encoding="utf-8")).get("scopes") or []
+    if "https://www.googleapis.com/auth/youtube.upload" not in concedidos:
+        return None
+    creds = Credentials.from_authorized_user_file(str(token))
+    try:
+        creds.refresh(Request())
+    except Exception:
+        return None
+    token.write_text(creds.to_json(), encoding="utf-8")
+    print("Aviso: uso el token con los permisos de antes; para el acceso completo, "
+          "`yt-auto publish autorizar`.", file=sys.stderr)
+    return creds
+
+
 def credenciales(client_secret: Path, token: Path) -> Any:  # pragma: no cover - requiere navegador
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
@@ -98,8 +121,8 @@ def credenciales(client_secret: Path, token: Path) -> Any:  # pragma: no cover -
     if creds and creds.expired and creds.refresh_token:
         try:
             creds.refresh(Request())
-        except Exception:  # token caducado (app en pruebas: 7 días) -> reautorizar
-            creds = None
+        except Exception:  # token caducado (app en pruebas: 7 días) o sin los permisos nuevos
+            creds = _token_con_permisos_previos(token)
     if not creds or not creds.valid:
         if not client_secret.exists():
             raise FileNotFoundError(

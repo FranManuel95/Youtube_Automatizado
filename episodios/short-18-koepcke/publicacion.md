@@ -1,3 +1,5 @@
+> **SUBIDO en PRIVADO el 18-dic: `AFXAfZxQYTk`** (58,0 s, arranque «¿Caer de un avión a 3 km… y vivir?»), con portada `portada_18_koepcke_v2b.png` («3 KM ¿Y SOBREVIVIÓ?») puesta por API. Falta revisión del usuario en Studio antes de hacerlo público.
+
 # Paquete de publicación · Short 18 «Cayó de un avión a 3 KM… y caminó 11 días por la selva 🌴»
 
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
