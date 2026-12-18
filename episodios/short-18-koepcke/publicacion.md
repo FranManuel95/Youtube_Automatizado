@@ -56,7 +56,7 @@ seguirla hasta un río. Once días después llegó a un campamento de trabajador
 - [ ] YouTube Studio → «Contenido alterado o sintético»: **Sí**.
 - [ ] Elegir título y portada; hacer al menos un cambio propio.
 - [ ] Registrar tu revisión (sección 5).
-- [ ] Ya público: comentario del canal (`yt-auto publish comentar AFXAfZxQYTk "…"`, necesita el permiso
+- [x] Ya público: comentario del canal (lo puso el usuario a mano el 18-dic) (`yt-auto publish comentar AFXAfZxQYTk "…"`, necesita el permiso
   `force-ssl` → re-autorizar) y fijarlo en Studio.
   - **Comentario (elegido por el usuario el 18-dic):** ¿Tú qué habrías hecho: esperar a que te encuentren o ponerte a andar siguiendo el agua, como Juliane? 👇
   - Alternativa: ¿Cuántos días crees que aguantarías tú solo en la selva? 👇
