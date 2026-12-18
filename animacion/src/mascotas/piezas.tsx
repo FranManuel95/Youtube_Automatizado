@@ -251,10 +251,12 @@ export const Zzz: React.FC<{f: number; en: number; x: number; y: number; color?:
 // subtítulos palabra a palabra con contorno (textShadow en 16 direcciones: el text-stroke grueso empasta las letras)
 const CONTORNO = [...Array(16)].map((_, k) => `${(6 * Math.cos((k * Math.PI) / 8)).toFixed(1)}px ${(6 * Math.sin((k * Math.PI) / 8)).toFixed(1)}px 0 ${TINTA}`)
   .join(', ') + `, 0 10px 0 ${TINTA}`;
+// contorno + halo oscuro difuso: el subtítulo se lee sobre lluvia, niebla y fondos oscuros sin tapar el plano con una caja
+const SOMBRA_FUERTE = `${CONTORNO}, 0 0 16px rgba(5,8,12,0.95), 0 0 30px rgba(5,8,12,0.8), 0 6px 40px rgba(5,8,12,0.7)`;
 // palabras: [ini, fin] en segundos (opcional). Con ellas cada palabra aparece justo cuando se dice; sin ellas, el
 // tiempo de la frase se reparte por longitud de palabra.
 export const Subtitulo: React.FC<{f: number; texto: string; quien: string; color: string; f0: number; f1: number; y: number;
-  palabras?: [number, number][]}> = ({f, texto, quien, color, f0, f1, y, palabras}) => {
+  palabras?: [number, number][]; sombra?: boolean}> = ({f, texto, quien, color, f0, f1, y, palabras, sombra}) => {
   const ws = texto.split(' ');
   const pesos = ws.map((p) => p.length + 2);
   const tot = pesos.reduce((a, b) => a + b, 0);
@@ -263,7 +265,7 @@ export const Subtitulo: React.FC<{f: number; texto: string; quien: string; color
   const exacto = palabras && palabras.length === ws.length;
   return (
     <div style={{position: 'absolute', top: y, left: 50, right: 50, textAlign: 'center', ...fuente, fontWeight: 900,
-      letterSpacing: '0.03em', wordSpacing: '0.08em', fontSize: 58, lineHeight: 1.25, color: '#fff', textShadow: CONTORNO}}>
+      letterSpacing: '0.03em', wordSpacing: '0.08em', fontSize: 58, lineHeight: 1.25, color: '#fff', textShadow: sombra ? SOMBRA_FUERTE : CONTORNO}}>
       {quien && <><span style={{display: 'inline-block', background: color, color: '#fff', textShadow: 'none', fontSize: 38,
         padding: '2px 18px', borderRadius: 12, border: `5px solid ${TINTA}`, marginBottom: 8}}>{quien.toUpperCase()}</span>
       <br /></>}

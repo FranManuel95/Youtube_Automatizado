@@ -45,8 +45,8 @@ TOMAS = [
      "6 «…a mí»", "—", "Topo mira abajo… y cae", "vacío", "tormenta", "fiuuu de caída", "corte", ""),
     ("7", {"tam": "general", "angulo": "cenital", "pos": TODOS},
      "7 «¡Y cayó atada a su asiento,»", "—", "la fila de asientos gira como una sámara, alejándose", "selva desde arriba", "verde profundo", "zumbido de sámara + fiuuu", "corte", "GAG PROPIO «asiento-semilla»"),
-    ("7+62", {"tam": "detalle", "x": 785, "y": 745, "match": True, "pos": TODOS},
-     "7 «girando como una semilla!»", "—", "una semilla de arce gira igual", "selva desde arriba", "verde", "zumbido", "MATCH CUT (asiento → semilla)", "INSERTO"),
+    ("7+62", {"tam": "detalle", "x": 785, "y": 745, "angulo": "contrapicado", "match": True, "pos": TODOS},
+     "7 «girando como una semilla!»", "—", "una semilla de arce gira igual", "cielo encapotado (contrapicado, contraluz)", "nublado (claro)", "zumbido", "MATCH CUT (asiento → semilla)", "INSERTO"),
     ("8", {"tam": "general", "angulo": "cenital", "mov": "dolly_in", "pos": TODOS},
      "8 «Desde arriba, los árboles parecían brócoli.»", "—", "las copas se convierten en brócoli y vuelven", "río serpenteando", "verde", "pop al convertirse", "corte", "GAG PROPIO «selva de brócoli»"),
     ("8+84", {"tam": "general", "angulo": "picado"},
@@ -57,7 +57,7 @@ TOMAS = [
      "9 «Pues ya está. A casita.»", "hombro/silueta de Chispa", "Topo se desabrocha", "selva", "selva", "voz", "corte (plano/contraplano)", ""),
     ("9+40", {"tam": "general", "mov": "travelling", "dir": 1},
      "9 (se va… ¡TOC!)", "—", "Topo se va andando y se choca con un árbol", "selva", "selva", "pasos en barro + ¡TOC!", "corte", "`ojos_estrella`"),
-    ("10", {"tam": "medio", "quien": "bit", "hacia": "topo", "tercio": "der"},
+    ("10", {"tam": "primer", "quien": "bit", "hacia": "topo", "tercio": "der"},
      "10 «Error.»", "—", "Bit (brújula) señala", "selva", "selva", "voz; inventario: blips", "corte", "INVENTARIO entra"),
     ("10+44", {"tam": "detalle", "x": 610, "y": 1520},
      "10 «con una sola sandalia»", "—", "UNA sandalia junto al pie de Topo", "barro", "selva", "blip", "corte", "INSERTO"),
@@ -69,13 +69,13 @@ TOMAS = [
      "11 «¿Y cómo se sale de ahí?»", "gotas en la «lente»", "— (lo que ve una miope)", "selva desenfocada (precalculada)", "verde borroso", "lluvia", "corte", "subjetivo de Juliane sin gafas"),
     ("12", {"tam": "primer", "quien": "bit", "angulo": "contrapicado", "hacia": "chispa"},
      "12 «Su padre le enseñó:»", "—", "Bit cambia a GPS", "selva", "selva", "voz", "corte", "pantalla gps «RÍO ABAJO»"),
-    ("12+42", {"tam": "detalle", "x": 700, "y": 1480, "mov": "travelling", "pos": TODOS},
+    ("12+42", {"tam": "detalle", "x": 700, "y": 1505, "mov": "travelling", "pos": TODOS},
      "12 «busca agua que corra»", "—", "el arroyo corriendo", "barro", "selva", "J-cut: arroyo 10 f antes", "corte", "INSERTO"),
     ("12+76", {"tam": "medio", "quien": "chispa", "hacia": "bit", "pos": {"chispa": {"x": 330}}},
      "12 «y síguela.»", "ramas que cruzan", "Chispa señala el arroyo", "selva", "selva", "voz", "corte", ""),
     ("13", {"tam": "medio", "quien": "topo", "angulo": "picado"},
      "13 «¿Y cuánto tuvo que andar?»", "—", "Topo, agotado, gatea", "selva", "selva", "voz + barro", "corte", "estado cansado"),
-    ("14", {"tam": "primer", "quien": "bit", "mov": "dolly_in", "hacia": "topo"},
+    ("14", {"tam": "detalle", "quien": "bit", "mov": "dolly_in", "hacia": "topo"},
      "14 «Once días.»", "—", "Bit cuenta los días", "selva", "selva", "voz", "corte", "pantalla días → 11; dato 11 DÍAS"),
     ("14+30", {"tam": "gran_general", "mov": "travelling", "dir": -1},
      "14 «Andando,»", "hojas que cruzan", "los tres andan (travelling)", "arroyo", "selva", "pasos + arroyo", "corte", ""),
@@ -100,7 +100,7 @@ TOMAS = [
     ("17+40", {"tam": "medio", "quien": "chispa", "mov": "dolly_in", "tercio": "izq"},
      "17 «busca agua que corra y síguela río abajo: ahí suele haber gente.»", "—", "Chispa enseña el mapa", "estudio", "estudio", "pops por paso", "corte", "cartel AGUA → RÍO ABAJO → GENTE"),
     ("17+100", {"tam": "general", "angulo": "contrapicado"},
-     "17 (final)", "—", "cae otro asiento vacío; Topo salta", "estudio", "estudio", "fiuuu + golpe", "corte; bucle con el fotograma 0", "CTA"),
+     "17 (final)", "—", "cae otro asiento vacío; Topo salta", "estudio", "estudio", "fiuuu + golpe", "corte; bucle con el fotograma 0", "bucle"),
 ]
 
 
@@ -120,6 +120,7 @@ ep = {
     "voz": "short-18/voz.wav",
     "nombres": False,
     "cola": 30,
+    "subtitulos_sombra": True,
     "golpe_cada_turno": 0,
     "reparto": {
         "chispa": {"x": 250, "aparece": "0-20", "movimientos": [
@@ -186,9 +187,10 @@ ep = {
         {"t": "15", "quien": "bit", "modo": "texto", "texto": "GASOLINA"},
         {"t": "17+6", "quien": "bit", "modo": "ninguno"}],
     "grado": [{"t": "0", "preset": "estudio", "fundido": 0}, {"t": "3-2", "preset": "selva", "fundido": 4},
-              {"t": "4+36", "preset": "tormenta", "fundido": 3}, {"t": "7", "preset": "selva", "fundido": 3},
-              {"t": "10+104", "preset": "tormenta", "fundido": 12, "vineta": 0.55}, {"t": "12", "preset": "selva", "fundido": 10},
-              {"t": "15", "preset": "amanecer", "fundido": 12}, {"t": "17+6", "preset": "estudio", "fundido": 4}],
+              {"t": "4+36", "preset": "tormenta", "fundido": 3}, {"t": "7", "preset": "selva", "fundido": 0},
+              {"t": "7+62", "preset": "nublado", "fundido": 0}, {"t": "8", "preset": "selva", "fundido": 0},
+              {"t": "10+104", "preset": "tormenta", "fundido": 12, "vineta": 0.55}, {"t": "12", "preset": "selva", "fundido": 0},
+              {"t": "15", "preset": "amanecer", "fundido": 0}, {"t": "17+6", "preset": "estudio", "fundido": 4}],
     "luz_cine": [
         {"t": "3-2", "hasta": "4+36", "dir": -35, "principal": "#FFF2C8", "ambiente": "#0F3A22", "rim": "#FFF0C0", "sombra": 0.55, "fundido": 4},
         {"t": "4+36", "hasta": "7", "dir": 25, "principal": "#C8D8FF", "ambiente": "#18223A", "rim": "#BFD3FF", "sombra": 0, "fundido": 3},
@@ -208,7 +210,7 @@ ep = {
         {"t": "12+76", "hasta": "13", "tipo": "ramas", "lado": "der", "cruza": True, "fundido": 0},
         {"t": "14+30", "hasta": "14+62", "tipo": "hojas", "lado": "ambos", "cruza": True, "fundido": 0},
         {"t": "15+92", "hasta": "16-2", "tipo": "hojas", "lado": "der", "fundido": 0}],
-    "relampagos": ["4+40", "4+86", "6+20", "6+120"],
+    "relampagos": ["4+40", "4+86", "5+20", "6+50", "6+120", "7", "11", "14+92"],
     "pausas": [{"t": "4+103", "dur": 12}, {"t": "8+98", "dur": 12}],
     "sonido": {
         "bips": ["2"], "musica_vol": 0.6,
@@ -242,7 +244,8 @@ ep = {
         {"tipo": "asiento_avion", "desde": "5-2", "hasta": "7", "quien": "topo", "parte": "cinturon", "delante": True},
         {"tipo": "avion_lansa", "desde": "6+94", "hasta": "6+150", "x": 700, "y": 560, "a_x": 1750, "a_y": 470, "dur": 50, "esc": 0.8},
         {"tipo": "gag", "gag": "mandibula", "quien": "topo", "desde": "6+128", "hasta": "6+168", "propio": True},
-        {"tipo": "copas_brocoli", "desde": "7", "hasta": "8+84", "morph": "8+50", "vuelve": "8+80", "zoom": 0.35},
+        {"tipo": "copas_brocoli", "desde": "7", "hasta": "7+62", "zoom": 0.12},
+        {"tipo": "copas_brocoli", "desde": "8", "hasta": "8+84", "morph": "8+50", "vuelve": "8+80", "zoom": 0.25},
         {"tipo": "asiento_giro", "desde": "7", "hasta": "8+84", "x": 540, "y": 900, "esc": 1.1, "a_esc": 0.1, "dur": 175, "giro": 16},
         {"tipo": "semilla_arce", "desde": "7+40", "hasta": "8", "x": 770, "y": 640, "a_y": 1000, "dur": 80, "esc": 0.55, "giro": 24},
         {"tipo": "asiento_avion", "desde": "8+84", "hasta": "9+30", "quien": "topo", "parte": "todo"},
@@ -253,11 +256,14 @@ ep = {
         {"tipo": "prop", "prop": "arbol", "desde": "9", "hasta": "10", "x": 1010, "esc": 1.5},
         {"tipo": "onomatopeya", "desde": "9+62", "hasta": "9+84", "texto": "¡TOC!", "x": 820, "y": 900, "size": 120, "color": "#FFE75A", "rot": -6},
         {"tipo": "gag", "gag": "ojos_estrella", "quien": "topo", "desde": "9+62", "hasta": "10+26"},
+        {"tipo": "destello", "desde": "9+62", "hasta": "9+74", "color": "#FFFFFF", "pico": 0.75, "dur": 7, "halo": False},
+        {"tipo": "agua_frente", "desde": "12+42", "hasta": "12+76", "y": 1430, "alto": 420, "color": "#86C8DD", "delante": True},
         {"tipo": "inventario", "desde": "10+8", "hasta": "11", "y": 430, "items": [
             {"t": "10+20", "icono": "gafas", "tacha": True}, {"t": "10+48", "icono": "sandalia", "texto": "SOLO 1"},
             {"t": "10+88", "icono": "caramelos"}, {"t": "10+133", "icono": "lluvia"}]},
         {"tipo": "sandalia", "desde": "10", "hasta": "11", "x": 615, "y": SUELO - 15, "esc": 0.85, "rot": 78},
         {"tipo": "caramelos", "desde": "10", "hasta": "11", "x": 445, "y": SUELO - 50, "esc": 0.85, "rot": -12},
+        {"tipo": "destello", "desde": "14", "hasta": "14+14", "color": "#FFFFFF", "pico": 0.85, "dur": 10, "halo": False},
         {"tipo": "dato", "desde": "14+4", "hasta": "14+60", "valor": "11 DÍAS", "y": 330},
         {"tipo": "agua_frente", "desde": "14+62", "hasta": "14+92", "y": SUELO - 190, "alto": 700, "delante": True},
         {"tipo": "agua_frente", "desde": "14+92", "hasta": "15", "y": SUELO - 300, "alto": 800, "color": "#3F7896", "delante": True},
@@ -270,11 +276,9 @@ ep = {
             {"icono": "gota", "texto": "AGUA QUE CORRE", "t": "17+43"}, {"icono": "rio", "texto": "RÍO ABAJO", "t": "17+81"},
             {"icono": "gente", "texto": "GENTE", "t": "17+121"}]},
         {"tipo": "asiento_avion", "desde": "17+96", "x": 540, "y": SUELO, "esc": 0.85, "cae": "17+100"},
-        {"tipo": "rotulo", "desde": "17+118", "texto": "¿Y TÚ, QUÉ HABRÍAS HECHO? ¡CUÉNTANOS ABAJO!", "y": 330, "size": 58, "fondo": "#FFE75A"},
     ],
     "tomas": [{"t": m, **d} for m, d, *_ in TOMAS],
 }
-# el cartel de ruta tapa al último paso «GENTE» si el CTA entra antes: el CTA sale cuando ya se ha leído
 (RAIZ / "animacion/public/short-18/episodio.json").write_text(json.dumps(ep, ensure_ascii=False, indent=1))
 
 # ---------- planificación ----------

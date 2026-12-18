@@ -3,6 +3,7 @@
  "voz": "short-18/voz.wav",
  "nombres": false,
  "cola": 30,
+ "subtitulos_sombra": true,
  "golpe_cada_turno": 0,
  "reparto": {
   "chispa": {
@@ -500,7 +501,17 @@
   {
    "t": "7",
    "preset": "selva",
-   "fundido": 3
+   "fundido": 0
+  },
+  {
+   "t": "7+62",
+   "preset": "nublado",
+   "fundido": 0
+  },
+  {
+   "t": "8",
+   "preset": "selva",
+   "fundido": 0
   },
   {
    "t": "10+104",
@@ -511,12 +522,12 @@
   {
    "t": "12",
    "preset": "selva",
-   "fundido": 10
+   "fundido": 0
   },
   {
    "t": "15",
    "preset": "amanecer",
-   "fundido": 12
+   "fundido": 0
   },
   {
    "t": "17+6",
@@ -667,8 +678,12 @@
  "relampagos": [
   "4+40",
   "4+86",
-  "6+20",
-  "6+120"
+  "5+20",
+  "6+50",
+  "6+120",
+  "7",
+  "11",
+  "14+92"
  ],
  "pausas": [
   {
@@ -954,10 +969,16 @@
   {
    "tipo": "copas_brocoli",
    "desde": "7",
+   "hasta": "7+62",
+   "zoom": 0.12
+  },
+  {
+   "tipo": "copas_brocoli",
+   "desde": "8",
    "hasta": "8+84",
    "morph": "8+50",
    "vuelve": "8+80",
-   "zoom": 0.35
+   "zoom": 0.25
   },
   {
    "tipo": "asiento_giro",
@@ -1048,6 +1069,24 @@
    "hasta": "10+26"
   },
   {
+   "tipo": "destello",
+   "desde": "9+62",
+   "hasta": "9+74",
+   "color": "#FFFFFF",
+   "pico": 0.75,
+   "dur": 7,
+   "halo": false
+  },
+  {
+   "tipo": "agua_frente",
+   "desde": "12+42",
+   "hasta": "12+76",
+   "y": 1430,
+   "alto": 420,
+   "color": "#86C8DD",
+   "delante": true
+  },
+  {
    "tipo": "inventario",
    "desde": "10+8",
    "hasta": "11",
@@ -1090,6 +1129,15 @@
    "y": 1505,
    "esc": 0.85,
    "rot": -12
+  },
+  {
+   "tipo": "destello",
+   "desde": "14",
+   "hasta": "14+14",
+   "color": "#FFFFFF",
+   "pico": 0.85,
+   "dur": 10,
+   "halo": false
   },
   {
    "tipo": "dato",
@@ -1188,14 +1236,6 @@
    "y": 1555,
    "esc": 0.85,
    "cae": "17+100"
-  },
-  {
-   "tipo": "rotulo",
-   "desde": "17+118",
-   "texto": "¿Y TÚ, QUÉ HABRÍAS HECHO? ¡CUÉNTANOS ABAJO!",
-   "y": 330,
-   "size": 58,
-   "fondo": "#FFE75A"
   }
  ],
  "tomas": [
@@ -1407,6 +1447,7 @@
    "tam": "detalle",
    "x": 785,
    "y": 745,
+   "angulo": "contrapicado",
    "match": true,
    "pos": {
     "chispa": {
@@ -1469,7 +1510,7 @@
   },
   {
    "t": "10",
-   "tam": "medio",
+   "tam": "primer",
    "quien": "bit",
    "hacia": "topo",
    "tercio": "der"
@@ -1509,7 +1550,7 @@
    "t": "12+42",
    "tam": "detalle",
    "x": 700,
-   "y": 1480,
+   "y": 1505,
    "mov": "travelling",
    "pos": {
     "chispa": {
@@ -1542,7 +1583,7 @@
   },
   {
    "t": "14",
-   "tam": "primer",
+   "tam": "detalle",
    "quien": "bit",
    "mov": "dolly_in",
    "hacia": "topo"

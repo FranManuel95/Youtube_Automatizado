@@ -140,6 +140,7 @@ export type DatosEpisodio = {
   escala?: {base: number; crece: number}; // tamaño de las mascotas y cuánto crece el que habla
   suelo?: number;                       // y del suelo (pies)
   subtitulos_y?: number;
+  subtitulos_sombra?: boolean;  // sombra difusa oscura alrededor del subtítulo (fondos oscuros/lluvia de cine); por defecto, solo contorno
   acciones: Partial<Record<Quien, MarcaAccionEp[]>>;
   golpes?: {t: Marca; fuerza?: number}[];
   golpe_cada_turno?: number;            // golpe suave automático al cambiar de turno (0 = no)

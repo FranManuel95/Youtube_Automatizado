@@ -22,7 +22,7 @@ const fuente = {fontFamily: 'Inter', fontWeight: 900} as const;
 const muelle = (f: number, t0: number, d = 14, s = 120) => (f < t0 ? 0 : spring({frame: f - t0, fps: FPS, config: {damping: d, stiffness: s}}));
 
 export type ElementoEscena =
-  | {tipo: 'destello'; color?: string; pico?: number; dur?: number}
+  | {tipo: 'destello'; color?: string; pico?: number; dur?: number; halo?: boolean} // halo: false = sin resplandor naranja (fogonazo limpio)
   | {tipo: 'estela_humo'; de: [number, number]; a: [number, number]; dur?: number; ancho?: number}
   | {tipo: 'onda'; x: number; y: number; dur?: number}
   | {tipo: 'fachada'; x: number; y?: number; esc?: number; color?: string; rompe?: Marca}
@@ -93,7 +93,7 @@ export const PiezaEscena: React.FC<{e: ElementoEscena; f: number; en: number; fi
       return (
         <>
           <AbsoluteFill style={{background: e.color ?? '#FFFBEA', opacity: o}} />
-          <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 20%, rgba(255,170,60,0.55), rgba(255,170,60,0) 70%)', opacity: interpolate(t, [0, 4, dur * 2], [0, 1, 0], cl)}} />
+          {e.halo !== false && <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 20%, rgba(255,170,60,0.55), rgba(255,170,60,0) 70%)', opacity: interpolate(t, [0, 4, dur * 2], [0, 1, 0], cl)}} />}
         </>
       );
     }

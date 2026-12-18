@@ -1,7 +1,7 @@
 # Planificación de cine · Short 18 «Cayó de un avión a 3 KM… y caminó 11 días por la selva»
 
 Piloto del **motor de cine** (`src/mascotas/camara_cine.tsx`, guía en `references/mascotas.md` §Cine). Duración 59.8 s,
-**44 tomas** (media 1.4 s). Tamaños: {'general': 14, 'detalle': 7, 'primer': 8, 'medio': 9, 'gran_general': 6}. Ángulos: {'contrapicado': 9, 'normal': 23, 'hombro': 2, 'picado': 6, 'holandes': 1, 'cenital': 2, 'subjetivo': 1}.
+**44 tomas** (media 1.4 s). Tamaños: {'general': 14, 'detalle': 8, 'primer': 8, 'medio': 8, 'gran_general': 6}. Ángulos: {'contrapicado': 10, 'normal': 22, 'hombro': 2, 'picado': 6, 'holandes': 1, 'cenital': 2, 'subjetivo': 1}.
 Generado desde la misma lista que `animacion/public/short-18/episodio.json` (clave `tomas`), así que tabla y vídeo coinciden.
 
 **Plantilla de retención intacta:** fotograma 0 en el estudio con el suceso (Topo cae atado a la fila de asientos) y la tarjeta
@@ -38,13 +38,13 @@ una sámara (con la semilla al lado), gusanitos que huyen (nada gore). Reaccione
 | 14 | `6+94` · 17.7 s (1.9 s) | 6 «yo no dejé el avión; el avión me dejó a mí» | **general** | normal | mano | — / el avión se va y deja a Topo flotando / nubes | tormenta | motor que se aleja | corte | GAG PROPIO «el avión me deja»: `mandibula` |
 | 15 | `6+150` · 19.5 s (1.0 s) | 6 «…a mí» | **primer** | picado | fijo | — / Topo mira abajo… y cae / vacío | tormenta | fiuuu de caída | corte |  |
 | 16 | `7` · 20.5 s (2.1 s) | 7 «¡Y cayó atada a su asiento,» | **general** | cenital | fijo | — / la fila de asientos gira como una sámara, alejándose / selva desde arriba | verde profundo | zumbido de sámara + fiuuu | corte | GAG PROPIO «asiento-semilla» |
-| 17 | `7+62` · 22.6 s (1.2 s) | 7 «girando como una semilla!» | **detalle** | normal | fijo | — / una semilla de arce gira igual / selva desde arriba | verde | zumbido | MATCH CUT (asiento → semilla) | INSERTO |
+| 17 | `7+62` · 22.6 s (1.2 s) | 7 «girando como una semilla!» | **detalle** | contrapicado | fijo | — / una semilla de arce gira igual / cielo encapotado (contrapicado, contraluz) | nublado (claro) | zumbido | MATCH CUT (asiento → semilla) | INSERTO |
 | 18 | `8` · 23.8 s (2.8 s) | 8 «Desde arriba, los árboles parecían brócoli.» | **general** | cenital | dolly_in | — / las copas se convierten en brócoli y vuelven / río serpenteando | verde | pop al convertirse | corte | GAG PROPIO «selva de brócoli» |
 | 19 | `8+84` · 26.6 s (1.1 s) | 8 «Sobrevivió.» | **general** | picado | fijo | — / Topo atraviesa las copas y se estampa en el barro / selva | selva | PAUSA 0,4 s → golpe grave | corte (cambio de mundo) | estados: barro, hojas, roto |
 | 20 | `8+118` · 27.7 s (1.2 s) | 8 «La única.» | **primer** | contrapicado | fijo | hojas a la izquierda / Topo aturdido / selva | selva, rim cálido | ambiente | corte | `mareo` (propio, del giro); dato LA ÚNICA |
 | 21 | `9` · 28.9 s (1.3 s) | 9 «Pues ya está. A casita.» | **medio** | hombro | fijo | hombro/silueta de Chispa / Topo se desabrocha / selva | selva | voz | corte (plano/contraplano) |  |
 | 22 | `9+40` · 30.3 s (0.9 s) | 9 (se va… ¡TOC!) | **general** | normal | travelling | — / Topo se va andando y se choca con un árbol / selva | selva | pasos en barro + ¡TOC! | corte | `ojos_estrella` |
-| 23 | `10` · 31.1 s (1.5 s) | 10 «Error.» | **medio** | normal | fijo | — / Bit (brújula) señala / selva | selva | voz; inventario: blips | corte | INVENTARIO entra |
+| 23 | `10` · 31.1 s (1.5 s) | 10 «Error.» | **primer** | normal | fijo | — / Bit (brújula) señala / selva | selva | voz; inventario: blips | corte | INVENTARIO entra |
 | 24 | `10+44` · 32.6 s (1.2 s) | 10 «con una sola sandalia» | **detalle** | normal | fijo | — / UNA sandalia junto al pie de Topo / barro | selva | blip | corte | INSERTO |
 | 25 | `10+80` · 33.8 s (0.8 s) | 10 «y una bolsita de caramelos» | **detalle** | normal | fijo | — / la bolsita de caramelos en el barro / barro | selva | blip | corte | INSERTO |
 | 26 | `10+104` · 34.6 s (1.5 s) | 10 «En la selva. Lloviendo.» | **gran_general** | normal | grua_baja | — / los tres, diminutos, bajo el aguacero / selva inmensa | selva más oscura, lluvia fuerte | lluvia fuerte | corte (escala) | Chispa mojada |
@@ -53,7 +53,7 @@ una sámara (con la semilla al lado), gusanitos que huyen (nada gore). Reaccione
 | 29 | `12+42` · 38.8 s (1.1 s) | 12 «busca agua que corra» | **detalle** | normal | travelling | — / el arroyo corriendo / barro | selva | J-cut: arroyo 10 f antes | corte | INSERTO |
 | 30 | `12+76` · 39.9 s (0.8 s) | 12 «y síguela.» | **medio** | normal | fijo | ramas que cruzan / Chispa señala el arroyo / selva | selva | voz | corte |  |
 | 31 | `13` · 40.7 s (2.0 s) | 13 «¿Y cuánto tuvo que andar?» | **medio** | picado | fijo | — / Topo, agotado, gatea / selva | selva | voz + barro | corte | estado cansado |
-| 32 | `14` · 42.7 s (1.0 s) | 14 «Once días.» | **primer** | normal | dolly_in | — / Bit cuenta los días / selva | selva | voz | corte | pantalla días → 11; dato 11 DÍAS |
+| 32 | `14` · 42.7 s (1.0 s) | 14 «Once días.» | **detalle** | normal | dolly_in | — / Bit cuenta los días / selva | selva | voz | corte | pantalla días → 11; dato 11 DÍAS |
 | 33 | `14+30` · 43.7 s (1.1 s) | 14 «Andando,» | **gran_general** | normal | travelling | hojas que cruzan / los tres andan (travelling) / arroyo | selva | pasos + arroyo | corte |  |
 | 34 | `14+62` · 44.8 s (1.0 s) | 14 «vadeando» | **medio** | normal | travelling | agua a la cintura / vadean el riachuelo / riachuelo | selva | chapoteo | corte | mojados |
 | 35 | `14+92` · 45.8 s (0.8 s) | 14 «y nadando.» | **general** | normal | mano | agua al pecho / nadan; Topo agarrado a Chispa / río | selva | río | corte | `tira_mano` |
@@ -65,7 +65,7 @@ una sámara (con la semilla al lado), gusanitos que huyen (nada gore). Reaccione
 | 41 | `16>` · 54.1 s (0.3 s) | 16 (portal) | **general** | picado | fijo | — / el portal los traga / campamento | amanecer | zumbido; J-cut al estudio | portal |  |
 | 42 | `17+6` · 54.4 s (1.1 s) | 17 «Si te pierdes en la selva,» | **general** | contrapicado | fijo | — / salen del portal chorreando barro / estudio vestido | estudio saturado | sala | portal (escupe) | mojados |
 | 43 | `17+40` · 55.5 s (2.0 s) | 17 «busca agua que corra y síguela río abajo: ahí suele haber gente.» | **medio** | normal | dolly_in | — / Chispa enseña el mapa / estudio | estudio | pops por paso | corte | cartel AGUA → RÍO ABAJO → GENTE |
-| 44 | `17+100` · 57.5 s (2.2 s) | 17 (final) | **general** | contrapicado | fijo | — / cae otro asiento vacío; Topo salta / estudio | estudio | fiuuu + golpe | corte; bucle con el fotograma 0 | CTA |
+| 44 | `17+100` · 57.5 s (2.2 s) | 17 (final) | **general** | contrapicado | fijo | — / cae otro asiento vacío; Topo salta / estudio | estudio | fiuuu + golpe | corte; bucle con el fotograma 0 | bucle |
 
 ## Piezas nuevas (reutilizables, con sonido)
 `asiento_avion` (fila con cinturón; sigue a una mascota o cae del techo) · `avion_lansa` (hélices, genérico sin logotipos; `rayo`,

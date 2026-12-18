@@ -95,10 +95,10 @@ export const SelvaAmazonica: React.FC<{cam: Cam; f: number; tm: number; suelo: n
           <path d={`M -600 ${suelo - 70} Q 300 ${suelo - 110} 1080 ${suelo - 70} L 1680 ${suelo - 70} L 1680 ${suelo - 30} L -600 ${suelo - 30} Z`} fill="#4A5B2E" />
           {ancho > 0 && <>
             <path d={`M -600 ${suelo - 60 - ancho * 0.25} Q 540 ${suelo - 80 - ancho * 0.35} 1680 ${suelo - 60 - ancho * 0.2} L 1680 ${suelo - 60 + ancho * 0.6}
-              Q 540 ${suelo - 40 + ancho * 0.55} -600 ${suelo - 60 + ancho * 0.6} Z`} fill={agua === 'rio' ? '#6F7F5E' : '#5D7A6A'} />
+              Q 540 ${suelo - 40 + ancho * 0.55} -600 ${suelo - 60 + ancho * 0.6} Z`} fill={agua === 'rio' ? '#6F7F5E' : '#4E93AE'} />
             {Array.from({length: 10}, (_, k) => {
               const x = ((k * 230 + tm * (agua === 'rio' ? 2.2 : 3.5)) % 2200) - 600, y = suelo - 60 + (rnd(k) - 0.2) * ancho * 0.6;
-              return <path key={k} d={`M ${x} ${y} q 30 -8 60 0`} stroke="#C9D8C4" strokeWidth={4} fill="none" opacity={0.6} strokeLinecap="round" />;
+              return <path key={k} d={`M ${x} ${y} q 30 -8 60 0`} stroke={agua === 'rio' ? '#C9D8C4' : '#E4F6FF'} strokeWidth={agua === 'rio' ? 4 : 5} fill="none" opacity={agua === 'rio' ? 0.6 : 0.85} strokeLinecap="round" />;
             })}
           </>}
           {campamento && <g>
@@ -311,7 +311,7 @@ export const PiezaSelva: React.FC<{e: ElementoSelva; f: number; en: number; fin:
         </Lienzo>);
     }
     case 'copas_brocoli': {
-      const m = e.morph ? interpolate(f, [R(e.morph), R(e.morph) + 12], [0, 1], cl) * (e.vuelve ? interpolate(f, [R(e.vuelve), R(e.vuelve) + 12], [1, 0], cl) : 1) : 0;
+      const m = e.morph ? interpolate(f, [R(e.morph), R(e.morph) + 2], [0, 1], cl) * (e.vuelve ? interpolate(f, [R(e.vuelve), R(e.vuelve) + 2], [1, 0], cl) : 1) : 0;
       const z = 1 + (e.zoom ?? 0.25) * interpolate(a, [0, Math.max(1, fin - en)], [0, 1], cl);
       return (
         <div style={{position: 'absolute', inset: 0, background: '#1E3A22', overflow: 'hidden'}}>
@@ -322,7 +322,7 @@ export const PiezaSelva: React.FC<{e: ElementoSelva; f: number; en: number; fin:
               {Array.from({length: 46}, (_, k) => {
                 const x = (k % 7) * 175 + (Math.floor(k / 7) % 2) * 85 - 40 + rnd(k) * 40, y = Math.floor(k / 7) * 300 - 40 + rnd(k + 3) * 60;
                 const r = 95 + rnd(k + 9) * 45, verde = ['#2F6B35', '#3D7F3A', '#2A5C30', '#4A8C3E'][k % 4];
-                const br = ['#3FA34D', '#58B85A', '#2F8F3F', '#6CC56A'][k % 4];
+                const br = ['#6FD05A', '#86DE68', '#5CC24D', '#9BE87A'][k % 4]; // brócoli de dibujo: verde vivo, salta a la vista
                 return <g key={k} transform={`translate(${x} ${y})`}>
                   <circle r={r} fill={verde} opacity={1 - m} />
                   {[0, 1, 2, 3, 4].map((j) => <circle key={j} cx={Math.cos(j * 1.26 + k) * r * 0.5} cy={Math.sin(j * 1.26 + k) * r * 0.5} r={r * 0.42}
