@@ -373,7 +373,7 @@ export const PiezaSelva: React.FC<{e: ElementoSelva; f: number; en: number; fin:
             const ang = (k / n) * Math.PI * 1.2 + Math.PI * 0.9, d = h > 0 ? h * (12 + rnd(k) * 8) : 0;
             const x = p.x + 120 * p.esc + Math.cos(ang) * d, y = p.cab + 300 * p.esc + Math.sin(ang) * d * 0.4 + (h > 0 ? 0 : -30 * sale * rnd(k));
             const ond = Math.sin(f * 0.8 + k) * 6;
-            return <g key={k} transform={`translate(${x} ${y}) scale(${sale * p.esc / 0.62 * 1.5}) scale(${Math.cos(ang) < 0 ? -1 : 1} 1)`}>
+            return <g key={k} transform={`translate(${x} ${y}) scale(${sale * p.esc / 0.62 * 2}) scale(${Math.cos(ang) < 0 ? -1 : 1} 1)`}>
               <path d={`M -30 0 Q -15 ${-14 + ond} 0 0 Q 15 ${14 - ond} 30 0`} stroke="#F4A6B8" strokeWidth={20} strokeLinecap="round" fill="none" />
               <circle cx={30} cy={-4} r={4} fill={TINTA} />
               {h > 0 && h % 10 < 6 && <path d="M 10 -30 q 4 -10 8 0 q -4 6 -8 0" fill="#7FD3FF" />}

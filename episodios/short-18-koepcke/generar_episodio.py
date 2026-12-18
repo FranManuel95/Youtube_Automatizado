@@ -59,7 +59,7 @@ TOMAS = [
      "9 (se va… ¡TOC!)", "—", "Topo se va andando y se choca con un árbol", "selva", "selva", "pasos en barro + ¡TOC!", "corte", "`ojos_estrella`"),
     ("10", {"tam": "primer", "quien": "bit", "hacia": "topo", "tercio": "der"},
      "10 «Error.»", "—", "Bit (brújula) señala", "selva", "selva", "voz; inventario: blips", "corte", "INVENTARIO entra"),
-    ("10+44", {"tam": "detalle", "x": 610, "y": 1520},
+    ("10+44", {"tam": "detalle", "x": 690, "y": 1585},
      "10 «con una sola sandalia»", "—", "UNA sandalia junto al pie de Topo", "barro", "selva", "blip", "corte", "INSERTO"),
     ("10+80", {"tam": "detalle", "x": 445, "y": 1490},
      "10 «y una bolsita de caramelos»", "—", "la bolsita de caramelos en el barro", "barro", "selva", "blip", "corte", "INSERTO"),
@@ -261,7 +261,7 @@ ep = {
         {"tipo": "inventario", "desde": "10+8", "hasta": "11", "y": 430, "items": [
             {"t": "10+20", "icono": "gafas", "tacha": True}, {"t": "10+48", "icono": "sandalia", "texto": "SOLO 1"},
             {"t": "10+88", "icono": "caramelos"}, {"t": "10+133", "icono": "lluvia"}]},
-        {"tipo": "sandalia", "desde": "10", "hasta": "11", "x": 615, "y": SUELO - 15, "esc": 0.85, "rot": 78},
+        {"tipo": "sandalia", "desde": "10", "hasta": "11", "x": 690, "y": SUELO + 45, "esc": 1.1, "rot": 10},
         {"tipo": "caramelos", "desde": "10", "hasta": "11", "x": 445, "y": SUELO - 50, "esc": 0.85, "rot": -12},
         {"tipo": "destello", "desde": "14", "hasta": "14+14", "color": "#FFFFFF", "pico": 0.85, "dur": 10, "halo": False},
         {"tipo": "dato", "desde": "14+4", "hasta": "14+60", "valor": "11 DÍAS", "y": 330},
