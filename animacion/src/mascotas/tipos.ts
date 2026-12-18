@@ -19,6 +19,7 @@ import type {ElementoRecursos} from './recursos';
 import type {ElementoBiblioteca, MundoGenerico} from './biblioteca_elementos';
 import type {DatosCine} from './camara_cine';
 import type {ElementoSelva, MundoCine} from './selva';
+import type {ElementoBrasil, MundoBrasil} from './brasil';
 
 // Marca de tiempo relativa a las frases (1 = primera frase):
 //   "3"     inicio de la frase 3        "3+20"  20 fotogramas después     "3-6"  6 antes
@@ -131,6 +132,8 @@ export type Elemento = Base & (
   // --- cine / Short 18 (selva.tsx): asiento_avion · avion_lansa · semilla_arce · asiento_giro · copas_brocoli · inventario ·
   //   caramelos · sandalia · gusanos · cartel_ruta · lianas_estudio
   | ElementoSelva
+  // --- Short 21 (brasil.tsx): botella_techo · botella_pet · tejado · vela · ojos_noche · mapa_luces · tejados_luz · coche_viejo
+  | ElementoBrasil
 ) & {capa?: 'mundo' | 'pantalla'}; // mundo = se acerca con la cámara; pantalla = fijo (por defecto según el tipo)
 
 export type DatosEpisodio = {
@@ -150,7 +153,7 @@ export type DatosEpisodio = {
   escenarios?: {t: Marca; tipo: 'roma' | 'templo' | 'muralla' | 'pueblo' | 'campo' | 'ninguno'}[]; // silueta de fondo desde t
   cola?: number;                        // fotogramas tras la última frase
   // --- cine ---
-  mundos?: {t: Marca; tipo: TipoMundo | MundoGenerico | MundoCine; luz?: Luz; viaje?: number; apagon?: boolean; nieve?: boolean;
+  mundos?: {t: Marca; tipo: TipoMundo | MundoGenerico | MundoCine | MundoBrasil; luz?: Luz; viaje?: number; apagon?: boolean; nieve?: boolean;
     agua?: 'ninguna' | 'arroyo' | 'riachuelo' | 'rio'; campamento?: boolean}[]; // decorado desde t (viaje = travelling en px/s)
   // cine (selva.tsx, con capas de paralaje reales): selva_amazonica (agua, campamento) · cielo_tormenta
   // genéricos (biblioteca_elementos.tsx): campo · playa · montana · casa · laboratorio · espacio · desierto · mar · urbe · arboleda

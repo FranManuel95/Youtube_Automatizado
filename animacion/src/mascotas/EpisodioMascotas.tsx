@@ -38,12 +38,15 @@ import type {ElementoBiblioteca, MundoGenerico} from './biblioteca_elementos';
 import {AtmosferaDelante, AtmosferaFondo, Borroso, CapaGrado, CapaLuz, CapaRelampago, ORIGEN_ANGULO, PrecargaCine, PrimerTermino, SombrasProyectadas,
   atmosferaEn, camaraEnMano, camaraTomas, elevacionProfundidad, escalaProfundidad, filtroGrado, filtroProfundidad, filtroRim, gradoEn, luzEn,
   pausasEn, profundidadDe, relampagoEn, ritmoPausa, texturasUsadas, tomaEn, tomasDe, transformAngulo} from './camara_cine';
+import type {Cam} from './camara_cine';
 import {CieloTormenta, MUNDO_SELVA, PiezaSelva, SelvaAmazonica, TIPOS_SELVA} from './selva';
+import {BarrioBrasil, CasaBrasil, MUNDO_BRASIL, PiezaBrasil, TIPOS_BRASIL, fuentesBrasil} from './brasil';
+import type {ElementoBrasil} from './brasil';
 import type {ElementoSelva} from './selva';
 import {Alarma, EstudioVestido, FuenteLuz, LuzAgua, LuzSelva, OscuridadFocos, TemaEstudio, VestEp, lucesDe, opLuz, vestuarioDe} from './vestuario_episodio';
 
 // tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
-const MUNDO = new Set(['interaccion', 'cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU, ...MUNDO_VALDIVIA, ...MUNDO_SKYLAB, ...MUNDO_INDIANA, ...MUNDO_ESCENA, ...MUNDO_RECURSOS, ...MUNDO_BIB, ...MUNDO_SELVA]);
+const MUNDO = new Set(['interaccion', 'cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU, ...MUNDO_VALDIVIA, ...MUNDO_SKYLAB, ...MUNDO_INDIANA, ...MUNDO_ESCENA, ...MUNDO_RECURSOS, ...MUNDO_BIB, ...MUNDO_SELVA, ...MUNDO_BRASIL]);
 const DELANTE = new Set(['efecto', 'camion', 'ametralladora', 'chamusca', 'interaccion']); // se pintan delante de las mascotas
 type Pos = {x: number; cab: number; esc: number};
 
@@ -63,7 +66,7 @@ export const metadatosMascotas: CalculateMetadataFunction<PropsMascotas> = async
 };
 
 type Ctx = {R: (m: string) => number; datos: DatosEpisodio; pos: (q: Quien) => Pos; tm: (fr: number) => number; suelo: number;
-  filtro?: 'lejos' | 'cerca'};
+  filtro?: 'lejos' | 'cerca'; cam?: Cam; quienes?: Quien[]};
 const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}> = ({e, f, en, fin, c}) => {
   const {R, pos, tm, suelo} = c;
   switch (e.tipo) {
@@ -140,6 +143,7 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}>
     }
     default:
       if (TIPOS_SELVA.has(e.tipo)) return <PiezaSelva e={e as ElementoSelva} f={f} en={en} fin={fin} c={c} />;
+      if (TIPOS_BRASIL.has(e.tipo)) return <PiezaBrasil e={e as ElementoBrasil} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_BIB.has(e.tipo)) return <PiezaBiblioteca e={e as ElementoBiblioteca} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_VALDIVIA.has(e.tipo)) return <PiezaValdivia e={e as ElementoValdivia} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_SKYLAB.has(e.tipo)) return <PiezaSkylab e={e as ElementoSkylab} f={f} en={en} fin={fin} c={c} />;
@@ -318,7 +322,7 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
     const fin = e.hasta ? R(e.hasta) : finPorDefecto(e.desde, lineas, durationInFrames);
     return {e, j, en, fin, vivo: f >= en && f < fin, mundo: (e.capa ?? (MUNDO.has(e.tipo) && !(e.tipo === 'fx' && FX_PANTALLA.has(e.fx)) ? 'mundo' : 'pantalla')) === 'mundo'};
   }).filter((x) => x.vivo);
-  const ctx: Ctx = {R, datos, pos, tm, suelo};
+  const ctx: Ctx = {R, datos, pos, tm, suelo, cam, quienes: reparto.map(([q]) => q)};
   const pinta = (x: typeof visibles[number], filtro?: 'lejos' | 'cerca') => (
     <Pieza key={`${x.j}${filtro ?? ''}`} e={x.e} f={f} en={x.en} fin={x.fin} c={filtro ? {...ctx, filtro} : ctx} />);
   const delante = (x: typeof visibles[number]) => DELANTE.has(x.e.tipo) || ((x.e.tipo === 'emu' || x.e.tipo === 'ola' || x.e.tipo === 'rayo' || x.e.tipo === 'hipopotamo') && !!x.e.delante)
@@ -367,7 +371,7 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
   for (const [q] of reparto) vest[q] = vestuarioDe(datos, R, q, f);
   const luces = lucesDe(datos).map((x) => ({x, op: opLuz(x, R, f, durationInFrames)})).filter((x) => x.op > 0);
   const oscuro = luces.find((x) => x.x.tipo === 'oscuro');
-  const fuentes: FuenteLuz[] = [];
+  const fuentes: FuenteLuz[] = oscuro ? fuentesBrasil(visibles, R, f, pos) : [];
   const mascotasLuz: {x: number; y: number; r: number}[] = [];
   if (oscuro) for (const [q] of reparto) {
     const p = pos(q), e = p.esc;
@@ -393,6 +397,10 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
                   {temas.map((x) => <EstudioVestido key={x.tema} tema={x.tema as TemaEstudio} f={f} suelo={suelo} op={x.f0 <= 0 ? 1 : interpolate(f, [x.f0, x.f0 + 8], [0, 1], cl)} />)}</>
                 : m.tipo === 'selva_amazonica'
                 ? <SelvaAmazonica cam={cam} f={f} tm={tm(f)} suelo={suelo} scroll={scroll} agua={'agua' in m ? m.agua : undefined} campamento={'campamento' in m ? m.campamento : false} />
+                : m.tipo === 'barrio_brasil'
+                ? <BarrioBrasil cam={cam} f={f} tm={tm(f)} suelo={suelo} luz={m.luz ?? 'dia'} apagon={'apagon' in m ? !!m.apagon : false} />
+                : m.tipo === 'casa_brasil'
+                ? <CasaBrasil cam={cam} f={f} tm={tm(f)} suelo={suelo} luz={m.luz ?? 'dia'} />
                 : m.tipo === 'cielo_tormenta'
                 ? <CieloTormenta cam={cam} f={f} tm={tm(f)} scroll={scroll} />
                 : m.tipo === 'valdivia'

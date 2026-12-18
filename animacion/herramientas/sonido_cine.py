@@ -2,12 +2,13 @@
 
 - ambientes por capas y por lugar, con fundido entre lugares y J-cut (el sonido del sitio nuevo entra «j» fotogramas
   ANTES del corte de imagen):  "sonido": {"ambientes": [{"t": "3", "lugar": "selva", "j": 12, "nivel": 1}]}
-  lugares: estudio · selva · lluvia · tormenta · avion · cielo · rio · campamento
+  lugares: estudio · selva · lluvia · tormenta · avion · cielo · rio · campamento · barrio · barrio_noche · casa · casa_noche
 - relampagos (clave de cine) → trueno con el retraso de la distancia; pausas → silencio de música y ambiente y GOLPE grave
   al final («pausa dramática»: el oído se vacía antes del impacto)
 - reverberación por espacio (según el mundo activo): estudio seca, selva húmeda media, cielo abierto sin reflexiones
 - sonidos de las piezas de cine (selva.tsx): asiento que cae, avión, rayo en el ala, avión partido, giro de sámara,
-  inventario, gusanos, gasolina, agua a la cintura, cartel de ruta
+  inventario, gusanos, gasolina, agua a la cintura, cartel de ruta; y de brasil.tsx: botella de luz, botella de 2 L,
+  tejado con taladro, vela, mapa de luces, tejados que se encienden, coche viejo que petardea y apagón del barrio
 """
 from __future__ import annotations
 
@@ -88,6 +89,10 @@ def ambiente(lugar: str, dur: float) -> np.ndarray:
         "cielo": lambda: 0.9 * _viento(n) + 0.3 * _lluvia(n, 0.4),
         "rio": lambda: _rio(n) + 0.5 * _insectos(n) + 0.4 * _pajaros(n),
         "campamento": lambda: 0.3 * _rio(n) + _pajaros(n) + 0.6 * _insectos(n),
+        "barrio": lambda: 0.7 * _pajaros(n) + 0.35 * _viento(n) + 2.5 * _sala(n),
+        "barrio_noche": lambda: _insectos(n) + 0.25 * _viento(n),
+        "casa": lambda: 3.0 * _sala(n) + 0.35 * _pajaros(n),
+        "casa_noche": lambda: 3.0 * _sala(n) + 0.45 * _insectos(n),
     }
     x = capas.get(lugar, capas["estudio"])()
     x = x / (np.max(np.abs(x)) + 1e-9)
@@ -165,9 +170,105 @@ def chapoteo() -> np.ndarray:
     return filtro(ruido(n), "bandpass", [300, 2500]) * env(n, 0.005, 0.35, 3)
 
 
+def taladro(dur: float = 0.9) -> np.ndarray:  # ¡RRRRR!: motor agudo con vaivén + polvo
+    n = seg(dur)
+    t = np.arange(n) / SR
+    motor = np.sign(np.sin(2 * np.pi * np.cumsum(170 + 25 * np.sin(2 * np.pi * 9 * t)) / SR))
+    x = 0.35 * filtro(motor, "lowpass", 2500) + 0.5 * filtro(ruido(n), "bandpass", [1500, 6000]) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t))
+    return x * env(n, 0.02, dur, 1.5)
+
+
+def soplido(dur: float = 0.5) -> np.ndarray:  # ¡FFFF! al apagar una vela
+    n = seg(dur)
+    return filtro(ruido(n), "bandpass", [250, 1800]) * env(n, 0.03, dur * 0.8, 2)
+
+
+def brillo(dur: float = 0.8) -> np.ndarray:  # una luz que se enciende: barrido que sube + campanitas
+    n = seg(dur)
+    t = np.arange(n) / SR
+    sube = np.sin(2 * np.pi * np.cumsum(500 + 1600 * t / dur) / SR) * env(n, 0.02, dur, 2)
+    out = 0.35 * sube
+    for k, fr in enumerate((1568, 2093, 2637, 3136)):
+        m = seg(0.25)
+        poner(out, 0.2 * np.sin(2 * np.pi * fr * np.arange(m) / SR) * env(m, 0.002, 0.2, 4), 0.08 * k)
+    return out
+
+
+def petardo() -> np.ndarray:  # ¡PUM! del escape de un coche viejo
+    n = seg(0.6)
+    t = np.arange(n) / SR
+    sub = np.sin(2 * np.pi * np.cumsum(55 + 90 * np.exp(-t / 0.03)) / SR) * env(n, 0.001, 0.35, 4)
+    estallido = filtro(ruido(n), "lowpass", 2200) * env(n, 0.0005, 0.12, 6)
+    return np.tanh(1.8 * (0.8 * sub + 0.9 * estallido))
+
+
+def motor_viejo(dur: float) -> np.ndarray:  # ralentí que tose
+    n = seg(dur)
+    t = np.arange(n) / SR
+    x = filtro(np.sign(np.sin(2 * np.pi * (34 + 3 * np.sin(2 * np.pi * 0.7 * t)) * t)), "lowpass", 260)
+    return x * (0.75 + 0.25 * np.sin(2 * np.pi * 5.5 * t)) * env(n, 0.15, dur, 1.3)
+
+
+def _brasil(e: dict, T: Callable[[str], float], efx: np.ndarray, fx: dict[str, Callable[..., np.ndarray]]) -> None:
+    tipo, t0 = e["tipo"], T(e["desde"])
+    if tipo == "botella_techo":
+        if e.get("enciende"):
+            poner(efx, 0.5 * brillo(0.9), T(e["enciende"]))
+        if e.get("apaga") and "apagon" in fx:
+            poner(efx, 0.55 * fx["apagon"](0.9), T(e["apaga"]))
+    elif tipo == "botella_pet":
+        if e.get("llena"):
+            d = e.get("dur", 40) / 30
+            poner(efx, 0.35 * vertido(d + 0.2), T(e["llena"]))
+            for k in range(int(d * 6)):
+                poner(efx, 0.12 * fx["plic"](), T(e["llena"]) + 0.15 + k / 6 + 0.05 * rng.random())
+        for m in e.get("tapones", []):
+            for k in range(3):
+                poner(efx, 0.35 * fx["plic"](), T(m) + 0.15 + k * 0.17)
+        if e.get("verde"):
+            poner(efx, 0.35 * fx["pop"](), T(e["verde"]) + 0.4)
+        if e.get("tacha"):
+            poner(efx, 0.4 * fx["latigazo"](), T(e["tacha"]))
+    elif tipo == "tejado":
+        if e.get("agujero"):
+            poner(efx, 0.55 * taladro(0.85), T(e["agujero"]))
+        if e.get("mete"):
+            poner(efx, 0.5 * fx["pop"](), T(e["mete"]) + 10 / 30)
+            poner(efx, 0.45 * fx["golpe_sordo"](), T(e["mete"]) + 12 / 30)
+        if e.get("sol"):
+            poner(efx, 0.6 * brillo(1.0), T(e["sol"]))
+    elif tipo == "vela" and e.get("sopla"):
+        poner(efx, 0.55 * soplido(0.45), T(e["sopla"]))
+        poner(efx, 0.25 * fx["siseo"](0.6), T(e["sopla"]) + 0.15)
+    elif tipo == "mapa_luces":
+        if e.get("brasil"):
+            poner(efx, 0.4 * blip(660), T(e["brasil"]))
+        if e.get("paises"):
+            for k in range(15):
+                poner(efx, 0.18 * blip(700 + 45 * k), T(e["paises"]) + k * 3 / 30)
+        if e.get("filipinas"):
+            poner(efx, 0.45 * brillo(0.7), T(e["filipinas"]))
+    elif tipo == "tejados_luz" and e.get("enciende"):
+        te, d = T(e["enciende"]), e.get("dur", 60) / 30
+        for k in range(12):
+            poner(efx, 0.16 * fx["plic"](), te + d * k / 12)
+        poner(efx, 0.45 * fx["tintineo"](), te + d * 0.7)
+    elif tipo == "coche_viejo":
+        d = T(e["hasta"]) - t0 if e.get("hasta") else 2.0
+        poner(efx, 0.3 * motor_viejo(d), t0)
+        for m in e.get("petardea", []):
+            poner(efx, 0.85 * petardo(), T(m))
+
+
 def piezas_cine(datos: dict, T: Callable[[str], float], efx: np.ndarray, fx: dict[str, Callable[..., np.ndarray]]) -> None:
+    for m in datos.get("mundos", []):  # apagón de barrio: se va la luz de las casas
+        if m.get("apagon") and "apagon" in fx:
+            poner(efx, 0.6 * fx["apagon"](1.2), T(m["t"]))
     for e in datos.get("elementos", []):
         tipo, t0 = e["tipo"], T(e["desde"])
+        if tipo in ("botella_techo", "botella_pet", "tejado", "vela", "mapa_luces", "tejados_luz", "coche_viejo"):
+            _brasil(e, T, efx, fx)
+            continue
         if tipo == "asiento_avion" and e.get("cae"):
             tc = T(e["cae"])
             poner(efx, 0.5 * fiuuu(0.6), max(0, tc - 0.1))

@@ -60,10 +60,12 @@ export const vestuarioDe = (datos: DatosEpisodio, R: (m: string) => number, q: Q
 export const lucesDe = (datos: DatosEpisodio): MarcaLuz[] => (datos.luz ? (Array.isArray(datos.luz) ? datos.luz : [datos.luz]) : []);
 export const opLuz = (l: MarcaLuz, R: (m: string) => number, f: number, fin: number) => {
   const a = R(String(l.t)), b = l.hasta ? R(String(l.hasta)) : fin + 999, fu = l.fundido ?? 10;
+  if (fu <= 0) return f >= a && f < b ? 1 : 0; // corte seco (encadenar tramos sin parpadeo)
   return interpolate(f, [a, a + fu], [0, 1], cl) * interpolate(f, [b - fu, b], [1, 0], cl);
 };
 
-export type FuenteLuz = {x: number; y: number; ang: number; largo: number; abre: number; tipo: 'linterna' | 'lampara' | 'antorcha'};
+// tipo «zona»: rectángulo (x, y, ancho = largo, alto = h) que queda FUERA de la oscuridad (p. ej. el cielo sobre un tejado)
+export type FuenteLuz = {x: number; y: number; ang: number; largo: number; abre: number; tipo: 'linterna' | 'lampara' | 'antorcha' | 'zona'; h?: number};
 // haz cónico desde (x,y) con ángulo (grados, 0 = derecha, + hacia abajo)
 const cono = (s: FuenteLuz) => {
   const r = (d: number) => (d * Math.PI) / 180;
@@ -76,7 +78,8 @@ const cono = (s: FuenteLuz) => {
 export const Oscuridad: React.FC<{f: number; op: number; nivel?: number; ver?: number; fuentes: FuenteLuz[];
   mascotas: {x: number; y: number; r: number}[]}> = ({f, op, nivel = 0.9, ver = 0.28, fuentes, mascotas}) => {
   const temb = (k: number) => 1 + 0.025 * Math.sin(f * 0.9 + k * 2) + 0.015 * Math.sin(f * 2.3 + k);
-  const fs = fuentes.map((s, k) => ({...s, largo: s.largo * temb(k)}));
+  const zonas = fuentes.filter((s) => s.tipo === 'zona');
+  const fs = fuentes.filter((s) => s.tipo !== 'zona').map((s, k) => ({...s, largo: s.largo * temb(k)}));
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible', pointerEvents: 'none'}}>
       <defs>
@@ -85,6 +88,7 @@ export const Oscuridad: React.FC<{f: number; op: number; nivel?: number; ver?: n
         <mask id="osc-mask" maskUnits="userSpaceOnUse" x={-3000} y={-3000} width={7080} height={7920}>
           <rect x={-3000} y={-3000} width={7080} height={7920} fill="#fff" />
           {mascotas.map((m, k) => <ellipse key={`m${k}`} cx={m.x} cy={m.y} rx={m.r} ry={m.r * 1.15} fill="url(#osc-masc)" />)}
+          {zonas.map((z, k) => <rect key={`z${k}`} x={z.x} y={z.y} width={z.largo} height={z.h ?? 0} fill="#000" />)}
           <g filter="url(#osc-blur)">
             {fs.map((s, k) => <path key={k} d={cono(s)} fill="#000" />)}
             {fs.map((s, k) => <circle key={`c${k}`} cx={s.x} cy={s.y} r={s.tipo === 'antorcha' ? 260 : 110} fill="#000" />)}

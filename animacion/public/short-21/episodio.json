@@ -1,81 +1,1304 @@
 {
- "titulo": "Una botella de agua… que alumbra como una bombilla",
+ "titulo": "Inventó una luz que no gasta nada… y nunca se hizo rico",
  "voz": "short-21/voz.wav",
+ "nombres": false,
+ "cola": 30,
+ "subtitulos_sombra": true,
+ "golpe_cada_turno": 0,
  "reparto": {
   "chispa": {
-   "x": 220
+   "x": 250,
+   "aparece": "0-20"
   },
   "topo": {
-   "x": 540
+   "x": 540,
+   "aparece": "0-20"
   },
   "bit": {
-   "x": 860,
-   "espejo": true
+   "x": 830,
+   "aparece": "0-20"
   }
- },
- "golpe_cada_turno": 0.6,
- "golpes": [
-  {
-   "t": "1+30",
-   "fuerza": 1
-  }
- ],
- "noche": [],
- "cola": 19,
- "sonido": {
-  "bips": [
-   "2"
-  ]
  },
  "acciones": {
-  "chispa": [
+  "topo": [
    {
-    "t": "1+15",
+    "t": "0",
+    "accion": "sorpresa",
+    "mira": [
+     0,
+     -1
+    ]
+   },
+   {
+    "t": "1+60",
+    "accion": "senala",
+    "mira": [
+     0,
+     -1
+    ]
+   },
+   {
+    "t": "1+100",
+    "accion": "enfada"
+   },
+   {
+    "t": "2+14",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "3+2",
+    "accion": "reposo"
+   },
+   {
+    "t": "5-3",
     "accion": "presenta"
    },
    {
-    "t": "2",
+    "t": "6+8",
+    "accion": "sorpresa"
+   },
+   {
+    "t": "6+22",
+    "accion": "reposo"
+   },
+   {
+    "t": "9+90",
+    "accion": "sorpresa",
+    "mira": [
+     0,
+     -1
+    ]
+   },
+   {
+    "t": "10+20",
+    "accion": "reposo"
+   },
+   {
+    "t": "11",
+    "accion": "cruza"
+   },
+   {
+    "t": "12+4",
+    "accion": "asustado"
+   },
+   {
+    "t": "13",
+    "accion": "rie"
+   },
+   {
+    "t": "14",
+    "accion": "reposo"
+   },
+   {
+    "t": "16",
+    "accion": "celebra"
+   },
+   {
+    "t": "17+4",
+    "accion": "triste"
+   },
+   {
+    "t": "17+98",
+    "accion": "reposo"
+   },
+   {
+    "t": "18+2",
+    "accion": "sorpresa",
+    "mira": [
+     0,
+     -1
+    ]
+   },
+   {
+    "t": "18+50",
+    "accion": "celebra"
+   }
+  ],
+  "chispa": [
+   {
+    "t": "0",
+    "accion": "sorpresa",
+    "mira": [
+     0.3,
+     -1
+    ]
+   },
+   {
+    "t": "1+40",
+    "accion": "piensa"
+   },
+   {
+    "t": "3+2",
+    "accion": "piensa"
+   },
+   {
+    "t": "4",
     "accion": "reposo",
     "mira": [
      1,
      0
     ]
-   }
-  ],
-  "topo": [
+   },
    {
-    "t": "3",
-    "accion": "levanta"
+    "t": "7",
+    "accion": "piensa"
+   },
+   {
+    "t": "9+90",
+    "accion": "sorpresa",
+    "mira": [
+     0,
+     -1
+    ]
+   },
+   {
+    "t": "10+30",
+    "accion": "celebra"
+   },
+   {
+    "t": "11",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "14+47",
+    "accion": "reposo",
+    "mira": [
+     0.4,
+     -1
+    ]
+   },
+   {
+    "t": "16",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   },
+   {
+    "t": "18+2",
+    "accion": "senala",
+    "mira": [
+     0,
+     -1
+    ]
+   },
+   {
+    "t": "18+50",
+    "accion": "celebra"
    }
   ],
   "bit": [
    {
-    "t": "2",
-    "accion": "levanta"
-   },
-   {
-    "t": "3",
+    "t": "0",
     "accion": "reposo",
     "mira": [
-     1,
-     0
+     -0.3,
+     -1
     ]
+   },
+   {
+    "t": "2-4",
+    "accion": "senala"
+   },
+   {
+    "t": "3+2",
+    "accion": "reposo"
+   },
+   {
+    "t": "4",
+    "accion": "explica"
+   },
+   {
+    "t": "5",
+    "accion": "reposo"
+   },
+   {
+    "t": "6",
+    "accion": "senala"
+   },
+   {
+    "t": "6+22",
+    "accion": "reposo"
+   },
+   {
+    "t": "8",
+    "accion": "explica"
+   },
+   {
+    "t": "9+90",
+    "accion": "sorpresa",
+    "mira": [
+     0,
+     -1
+    ]
+   },
+   {
+    "t": "10+20",
+    "accion": "reposo"
+   },
+   {
+    "t": "12+44",
+    "accion": "explica"
+   },
+   {
+    "t": "13",
+    "accion": "reposo"
+   },
+   {
+    "t": "14",
+    "accion": "senala"
+   },
+   {
+    "t": "14+30",
+    "accion": "presenta"
+   },
+   {
+    "t": "16",
+    "accion": "reposo"
+   },
+   {
+    "t": "17",
+    "accion": "explica"
+   },
+   {
+    "t": "17+98",
+    "accion": "presenta"
+   },
+   {
+    "t": "18+2",
+    "accion": "reposo",
+    "mira": [
+     -0.3,
+     -1
+    ]
+   }
+  ]
+ },
+ "golpes": [
+  {
+   "t": "4+76",
+   "fuerza": 0.9
+  },
+  {
+   "t": "6+6",
+   "fuerza": 0.6
+  },
+  {
+   "t": "9+96",
+   "fuerza": 1.3
+  },
+  {
+   "t": "12+4",
+   "fuerza": 1.0
+  },
+  {
+   "t": "14",
+   "fuerza": 1.0
+  },
+  {
+   "t": "17+50",
+   "fuerza": 1.3
+  },
+  {
+   "t": "18+48",
+   "fuerza": 1.0
+  }
+ ],
+ "mundos": [
+  {
+   "t": "0",
+   "tipo": "estudio"
+  },
+  {
+   "t": "3+2",
+   "tipo": "barrio_brasil",
+   "luz": "noche"
+  },
+  {
+   "t": "4+76",
+   "tipo": "barrio_brasil",
+   "luz": "noche",
+   "apagon": true
+  },
+  {
+   "t": "5-3",
+   "tipo": "casa_brasil",
+   "luz": "noche"
+  },
+  {
+   "t": "6+22",
+   "tipo": "casa_brasil",
+   "luz": "dia"
+  },
+  {
+   "t": "12+4",
+   "tipo": "casa_brasil",
+   "luz": "noche"
+  },
+  {
+   "t": "13",
+   "tipo": "casa_brasil",
+   "luz": "dia"
+  },
+  {
+   "t": "14",
+   "tipo": "barrio_brasil",
+   "luz": "dia"
+  },
+  {
+   "t": "18+2",
+   "tipo": "estudio"
+  }
+ ],
+ "luz": [
+  {
+   "t": "0",
+   "hasta": "3+2",
+   "tipo": "oscuro",
+   "nivel": 0.8,
+   "ver": 0.3,
+   "fundido": 0
+  },
+  {
+   "t": "5-3",
+   "hasta": "6+22",
+   "tipo": "oscuro",
+   "nivel": 0.9,
+   "ver": 0.2,
+   "fundido": 0
+  },
+  {
+   "t": "6+22",
+   "hasta": "9",
+   "tipo": "oscuro",
+   "nivel": 0.55,
+   "ver": 0.4,
+   "fundido": 0
+  },
+  {
+   "t": "9",
+   "hasta": "12+4",
+   "tipo": "oscuro",
+   "nivel": 0.86,
+   "ver": 0.25,
+   "fundido": 0
+  },
+  {
+   "t": "12+4",
+   "hasta": "13",
+   "tipo": "oscuro",
+   "nivel": 1,
+   "ver": 0,
+   "fundido": 0
+  },
+  {
+   "t": "13",
+   "hasta": "14",
+   "tipo": "oscuro",
+   "nivel": 0.86,
+   "ver": 0.25,
+   "fundido": 0
+  },
+  {
+   "t": "18+2",
+   "tipo": "oscuro",
+   "nivel": 0.8,
+   "ver": 0.3,
+   "fundido": 0
+  }
+ ],
+ "vestuario": [
+  {
+   "t": "3+2",
+   "quien": "topo",
+   "traje": "paja",
+   "poof": false
+  },
+  {
+   "t": "16",
+   "quien": "topo",
+   "traje": "rey"
+  },
+  {
+   "t": "17+4",
+   "quien": "topo",
+   "traje": "paja"
+  },
+  {
+   "t": "18+2",
+   "quien": "topo",
+   "traje": "ninguno",
+   "poof": false
+  }
+ ],
+ "estados": [
+  {
+   "t": "17+122",
+   "quien": "topo",
+   "tiznado": 0.45,
+   "dur": 8
+  },
+  {
+   "t": "18+2",
+   "quien": "topo",
+   "tiznado": 0,
+   "dur": 1
+  }
+ ],
+ "pantallas": [
+  {
+   "t": "2",
+   "quien": "bit",
+   "modo": "gps",
+   "texto": "BRASIL"
+  },
+  {
+   "t": "4+60",
+   "quien": "bit",
+   "modo": "ninguno"
+  }
+ ],
+ "grado": [
+  {
+   "t": "0",
+   "preset": "estudio",
+   "fundido": 0
+  },
+  {
+   "t": "3+2",
+   "preset": "noche",
+   "fundido": 4
+  },
+  {
+   "t": "5-3",
+   "preset": "calido",
+   "fundido": 0
+  },
+  {
+   "t": "9",
+   "preset": "neutro",
+   "fundido": 0
+  },
+  {
+   "t": "10",
+   "preset": "calido",
+   "fundido": 0
+  },
+  {
+   "t": "12+4",
+   "preset": "noche",
+   "fundido": 0
+  },
+  {
+   "t": "13",
+   "preset": "calido",
+   "fundido": 0
+  },
+  {
+   "t": "18+2",
+   "preset": "estudio",
+   "fundido": 0
+  }
+ ],
+ "atmosfera": [
+  {
+   "t": "10",
+   "hasta": "12+4",
+   "polvo": 0.55,
+   "fundido": 6
+  },
+  {
+   "t": "13",
+   "hasta": "14",
+   "polvo": 0.5,
+   "fundido": 6
+  },
+  {
+   "t": "14",
+   "hasta": "15+30",
+   "polvo": 0.25,
+   "fundido": 6
+  }
+ ],
+ "pausas": [
+  {
+   "t": "9+86",
+   "dur": 10
+  }
+ ],
+ "sonido": {
+  "bips": [
+   "2"
+  ],
+  "musica_vol": 0.6,
+  "musica": {
+   "estilo": "aventura",
+   "secciones": [
+    {
+     "t": "0",
+     "estilo": "misterio",
+     "nivel": 0.55
+    },
+    {
+     "t": "2",
+     "estilo": "aventura",
+     "nivel": 0.6
+    },
+    {
+     "t": "3+2",
+     "estilo": "misterio",
+     "nivel": 0.45
+    },
+    {
+     "t": "5-3",
+     "estilo": "comedia",
+     "nivel": 0.4
+    },
+    {
+     "t": "6+22",
+     "estilo": "comedia",
+     "nivel": 0.55
+    },
+    {
+     "t": "9",
+     "estilo": "aventura",
+     "nivel": 0.6
+    },
+    {
+     "t": "10",
+     "estilo": "epica",
+     "nivel": 0.65
+    },
+    {
+     "t": "12+4",
+     "estilo": "misterio",
+     "nivel": 0.3
+    },
+    {
+     "t": "13",
+     "estilo": "comedia",
+     "nivel": 0.55
+    },
+    {
+     "t": "14",
+     "estilo": "aventura",
+     "nivel": 0.7
+    },
+    {
+     "t": "16",
+     "estilo": "comedia",
+     "nivel": 0.6
+    },
+    {
+     "t": "17+98",
+     "estilo": "epica",
+     "nivel": 0.5
+    },
+    {
+     "t": "18+2",
+     "estilo": "misterio",
+     "nivel": 0.45
+    }
+   ]
+  },
+  "ambientes": [
+   {
+    "t": "0",
+    "lugar": "estudio"
+   },
+   {
+    "t": "3+2",
+    "lugar": "barrio_noche",
+    "j": 8
+   },
+   {
+    "t": "5-3",
+    "lugar": "casa_noche",
+    "j": 6
+   },
+   {
+    "t": "6+22",
+    "lugar": "casa"
+   },
+   {
+    "t": "9",
+    "lugar": "barrio",
+    "j": 6
+   },
+   {
+    "t": "10",
+    "lugar": "casa"
+   },
+   {
+    "t": "12+4",
+    "lugar": "casa_noche",
+    "nivel": 1.3
+   },
+   {
+    "t": "13",
+    "lugar": "casa"
+   },
+   {
+    "t": "14",
+    "lugar": "barrio",
+    "j": 6
+   },
+   {
+    "t": "18+2",
+    "lugar": "estudio",
+    "j": 8
    }
   ]
  },
  "elementos": [
   {
-   "tipo": "rotulo",
-   "desde": "1",
-   "texto": "GANCHO",
-   "y": 330,
-   "size": 110
+   "tipo": "botella_techo",
+   "desde": "0",
+   "hasta": "3+2",
+   "x": 540,
+   "y": 60,
+   "esc": 1.1
+  },
+  {
+   "tipo": "cifra",
+   "desde": "1-20",
+   "hasta": "1+48",
+   "texto": "SIN ENCHUFE",
+   "sub": "¿Y DA LUZ?",
+   "y": 520,
+   "size": 150
+  },
+  {
+   "tipo": "gag",
+   "gag": "escaneo",
+   "quien": "bit",
+   "desde": "1+56",
+   "hasta": "1+100"
   },
   {
    "tipo": "sello",
-   "desde": "2+20",
-   "texto": "¡IMPOSIBLE!",
-   "y": 600
+   "desde": "2",
+   "hasta": "2+30",
+   "texto": "¡YA PASÓ!",
+   "y": 250
+  },
+  {
+   "tipo": "portal",
+   "desde": "2+8",
+   "hasta": "3+30",
+   "x": 540,
+   "y": 1400,
+   "r": 240,
+   "absorbe": "2+20",
+   "escupe": "3+2"
+  },
+  {
+   "tipo": "cartela",
+   "desde": "3+2",
+   "hasta": "4+50",
+   "texto": "BRASIL · 2002",
+   "sub": "UBERABA",
+   "y": 1390
+  },
+  {
+   "tipo": "rotulo",
+   "desde": "4+8",
+   "hasta": "4+56",
+   "texto": "ESPERA… NI UN SOLO CABLE",
+   "y": 300,
+   "size": 56,
+   "fondo": "#FFE75A"
+  },
+  {
+   "tipo": "onomatopeya",
+   "desde": "4+76",
+   "hasta": "4+96",
+   "texto": "¡CLAC!",
+   "x": 760,
+   "y": 520,
+   "size": 130,
+   "color": "#FFE75A",
+   "rot": 8
+  },
+  {
+   "tipo": "gag",
+   "gag": "ojos_tapados",
+   "quien": "chispa",
+   "desde": "4+78",
+   "hasta": "4+130"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "4+100",
+   "hasta": "5-3",
+   "x": 540,
+   "y": 470,
+   "a_x": 380,
+   "a_y": 820,
+   "texto": "SOLO LAS FÁBRICAS",
+   "color": "#FFE75A"
+  },
+  {
+   "tipo": "vela",
+   "desde": "5-3",
+   "hasta": "6+22",
+   "quien": "topo",
+   "sopla": "6+6"
+  },
+  {
+   "tipo": "efecto",
+   "efecto": "gota",
+   "quien": "topo",
+   "desde": "6+10",
+   "hasta": "6+22"
+  },
+  {
+   "tipo": "destello",
+   "desde": "6+22",
+   "hasta": "6+34",
+   "color": "#FFFFFF",
+   "pico": 0.8,
+   "dur": 8,
+   "halo": false
+  },
+  {
+   "tipo": "botella_pet",
+   "desde": "6+22",
+   "hasta": "7",
+   "x": 540,
+   "y": 840,
+   "llena": "6+56",
+   "dur": 30,
+   "lleno": 0.93,
+   "etiqueta": "2 LITROS"
+  },
+  {
+   "tipo": "botella_pet",
+   "desde": "8",
+   "hasta": "8+40",
+   "x": 540,
+   "y": 840,
+   "tapones": [
+    "8+6",
+    "8+16"
+   ],
+   "etiqueta": "2 TAPONES"
+  },
+  {
+   "tipo": "botella_pet",
+   "desde": "8+40",
+   "hasta": "9",
+   "x": 330,
+   "y": 840,
+   "esc": 0.82,
+   "etiqueta": "CON LEJÍA"
+  },
+  {
+   "tipo": "botella_pet",
+   "desde": "8+40",
+   "hasta": "9",
+   "x": 770,
+   "y": 840,
+   "esc": 0.82,
+   "verde": "8+50",
+   "etiqueta": "SIN LEJÍA"
+  },
+  {
+   "tipo": "tejado",
+   "desde": "9",
+   "hasta": "10",
+   "y": 700,
+   "agujero": "9+8",
+   "mete": "9+44",
+   "sol": "9+96"
+  },
+  {
+   "tipo": "botella_techo",
+   "desde": "10",
+   "hasta": "12+30",
+   "x": 540,
+   "y": 236,
+   "apaga": "12+4"
+  },
+  {
+   "tipo": "gag",
+   "gag": "bombilla",
+   "quien": "chispa",
+   "desde": "10+24",
+   "hasta": "10+84",
+   "propio": true
+  },
+  {
+   "tipo": "dato",
+   "desde": "10+26",
+   "hasta": "10+60",
+   "valor": "40-60 W",
+   "etiqueta": "COMO UNA BOMBILLA",
+   "y": 330
+  },
+  {
+   "tipo": "sello",
+   "desde": "10+58",
+   "hasta": "11",
+   "texto": "SIN ENCHUFE",
+   "y": 330,
+   "rot": -6
+  },
+  {
+   "tipo": "efecto",
+   "efecto": "signo",
+   "texto": "?",
+   "quien": "topo",
+   "desde": "11+4",
+   "hasta": "12"
+  },
+  {
+   "tipo": "ojos_noche",
+   "desde": "12+6",
+   "hasta": "13"
+  },
+  {
+   "tipo": "dato",
+   "desde": "12+48",
+   "hasta": "13",
+   "valor": "0 W",
+   "etiqueta": "DE NOCHE",
+   "y": 330
+  },
+  {
+   "tipo": "destello",
+   "desde": "13",
+   "hasta": "13+12",
+   "color": "#FFF6D0",
+   "pico": 0.85,
+   "dur": 8,
+   "halo": false
+  },
+  {
+   "tipo": "botella_techo",
+   "desde": "13",
+   "hasta": "14",
+   "x": 540,
+   "y": 236
+  },
+  {
+   "tipo": "sello",
+   "desde": "14",
+   "hasta": "14+14",
+   "texto": "ERROR",
+   "y": 300
+  },
+  {
+   "tipo": "dato",
+   "desde": "14+15",
+   "hasta": "14+46",
+   "valor": "1 $",
+   "etiqueta": "CADA BOTELLA",
+   "y": 330
+  },
+  {
+   "tipo": "mapa_luces",
+   "desde": "14+47",
+   "hasta": "15+30",
+   "y": 500,
+   "brasil": "14+52",
+   "paises": "14+80",
+   "filipinas": "15+10",
+   "zoom": "15+10",
+   "texto": "EN 2013"
+  },
+  {
+   "tipo": "tejados_luz",
+   "desde": "15+30",
+   "hasta": "16",
+   "enciende": "15+33",
+   "dur": 34
+  },
+  {
+   "tipo": "contador",
+   "desde": "15+33",
+   "hasta": "16",
+   "hasta_valor": 140000,
+   "etiqueta": "CASAS EN FILIPINAS",
+   "y": 220,
+   "dur": 30
+  },
+  {
+   "tipo": "billetes",
+   "desde": "16",
+   "hasta": "17+8",
+   "n": 26
+  },
+  {
+   "tipo": "coche_viejo",
+   "desde": "17+26",
+   "hasta": "17+98",
+   "x": 560,
+   "esc": 0.9,
+   "petardea": [
+    "17+50",
+    "17+70"
+   ]
+  },
+  {
+   "tipo": "gag",
+   "gag": "carbonizado",
+   "quien": "topo",
+   "desde": "17+52",
+   "hasta": "17+122",
+   "propio": true
+  },
+  {
+   "tipo": "dato",
+   "desde": "17+40",
+   "hasta": "17+96",
+   "valor": "1974",
+   "etiqueta": "SU COCHE",
+   "y": 330
+  },
+  {
+   "tipo": "cartela",
+   "desde": "17+110",
+   "hasta": "17+200",
+   "texto": "«LA LUZ ES PARA TODOS»",
+   "sub": "ALFREDO MOSER",
+   "y": 420
+  },
+  {
+   "tipo": "fx",
+   "fx": "brillos",
+   "desde": "17+98",
+   "hasta": "17+200",
+   "x": 540,
+   "y": 1100,
+   "n": 14,
+   "ancho": 900
+  },
+  {
+   "tipo": "portal",
+   "desde": "17+196",
+   "hasta": "18+34",
+   "x": 540,
+   "y": 1400,
+   "r": 220,
+   "absorbe": "17+212",
+   "escupe": "18+2"
+  },
+  {
+   "tipo": "botella_techo",
+   "desde": "18+2",
+   "x": 540,
+   "y": 60,
+   "esc": 1.1,
+   "enciende": "18+48"
+  }
+ ],
+ "tomas": [
+  {
+   "t": "0",
+   "tam": "general",
+   "angulo": "contrapicado"
+  },
+  {
+   "t": "1+50",
+   "tam": "detalle",
+   "x": 540,
+   "y": 300,
+   "angulo": "contrapicado"
+  },
+  {
+   "t": "1+84",
+   "tam": "primer",
+   "quien": "topo",
+   "angulo": "contrapicado",
+   "hacia": "bit"
+  },
+  {
+   "t": "2-4",
+   "tam": "primer",
+   "quien": "bit",
+   "angulo": "contrapicado",
+   "hacia": "topo"
+  },
+  {
+   "t": "2+14",
+   "tam": "general",
+   "angulo": "picado",
+   "mov": "dolly_in"
+  },
+  {
+   "t": "3+2",
+   "tam": "gran_general",
+   "mov": "grua",
+   "pos": {
+    "chispa": {
+     "x": 330,
+     "p": 0.6
+    },
+    "topo": {
+     "x": 560,
+     "p": 0.5
+    },
+    "bit": {
+     "x": 770,
+     "p": 0.6
+    }
+   }
+  },
+  {
+   "t": "4",
+   "tam": "medio",
+   "quien": "bit",
+   "hacia": "chispa",
+   "mov": "mano"
+  },
+  {
+   "t": "4+56",
+   "tam": "general",
+   "mov": "travelling",
+   "dir": 1
+  },
+  {
+   "t": "4+76",
+   "tam": "general",
+   "angulo": "contrapicado"
+  },
+  {
+   "t": "4+94",
+   "tam": "gran_general",
+   "mov": "dolly_out",
+   "pos": {
+    "chispa": {
+     "p": 0.75
+    },
+    "topo": {
+     "p": 0.75
+    },
+    "bit": {
+     "p": 0.75
+    }
+   }
+  },
+  {
+   "t": "5-3",
+   "tam": "medio",
+   "quien": "topo",
+   "angulo": "contrapicado",
+   "hacia": "bit"
+  },
+  {
+   "t": "6",
+   "tam": "general",
+   "mov": "mano"
+  },
+  {
+   "t": "6+22",
+   "tam": "detalle",
+   "x": 950,
+   "y": 1230,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "7",
+   "tam": "medio",
+   "quien": "chispa",
+   "angulo": "picado",
+   "hacia": "bit"
+  },
+  {
+   "t": "8",
+   "tam": "detalle",
+   "x": 950,
+   "y": 1230,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "8+40",
+   "tam": "detalle",
+   "x": 900,
+   "y": 1180,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "9",
+   "tam": "general",
+   "angulo": "contrapicado"
+  },
+  {
+   "t": "9+40",
+   "tam": "detalle",
+   "x": 540,
+   "y": 690,
+   "angulo": "picado"
+  },
+  {
+   "t": "9+86",
+   "tam": "gran_general",
+   "angulo": "contrapicado",
+   "mov": "grua_baja"
+  },
+  {
+   "t": "10",
+   "tam": "general",
+   "angulo": "contrapicado",
+   "mov": "dolly_in"
+  },
+  {
+   "t": "10+44",
+   "tam": "primer",
+   "quien": "chispa",
+   "angulo": "contrapicado",
+   "hacia": "topo"
+  },
+  {
+   "t": "11",
+   "tam": "primer",
+   "quien": "topo",
+   "angulo": "picado",
+   "hacia": "bit"
+  },
+  {
+   "t": "12",
+   "tam": "general"
+  },
+  {
+   "t": "12+44",
+   "tam": "medio",
+   "quien": "bit",
+   "hacia": "topo"
+  },
+  {
+   "t": "13",
+   "tam": "medio",
+   "quien": "topo",
+   "angulo": "contrapicado",
+   "hacia": "bit"
+  },
+  {
+   "t": "14",
+   "tam": "primer",
+   "quien": "bit",
+   "angulo": "contrapicado",
+   "hacia": "topo"
+  },
+  {
+   "t": "14+47",
+   "tam": "general",
+   "angulo": "contrapicado",
+   "miran": "bit"
+  },
+  {
+   "t": "15",
+   "tam": "medio",
+   "quien": "chispa",
+   "angulo": "contrapicado",
+   "miran": "bit"
+  },
+  {
+   "t": "15+30",
+   "tam": "gran_general",
+   "mov": "dolly_out",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "16",
+   "tam": "medio",
+   "quien": "topo",
+   "angulo": "contrapicado",
+   "mov": "mano"
+  },
+  {
+   "t": "17",
+   "tam": "primer",
+   "quien": "bit",
+   "hacia": "topo"
+  },
+  {
+   "t": "17+26",
+   "tam": "general",
+   "mov": "fijo",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "x": 170
+    },
+    "bit": {
+     "x": 930
+    }
+   }
+  },
+  {
+   "t": "17+98",
+   "tam": "gran_general",
+   "mov": "grua"
+  },
+  {
+   "t": "17+200",
+   "tam": "general",
+   "angulo": "picado"
+  },
+  {
+   "t": "18+2",
+   "tam": "general",
+   "angulo": "contrapicado"
+  },
+  {
+   "t": "18+24",
+   "tam": "primer",
+   "quien": "chispa",
+   "angulo": "contrapicado"
+  },
+  {
+   "t": "18+46",
+   "tam": "general",
+   "angulo": "contrapicado"
   }
  ]
 }
