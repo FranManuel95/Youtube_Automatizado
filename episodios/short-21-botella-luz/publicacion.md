@@ -1,3 +1,5 @@
+> **SUBIDO en PRIVADO el 18-dic: `yFjm1AL2YmA`** (53,1 s) con la portada `portada_21_botella_v1.png` («1 BOTELLA ¿Y DA LUZ?») y el título 1. Contenido sintético marcado. Falta tu revisión en Studio antes de hacerlo público; el comentario se pone cuando esté público (a mano, o por API tras re-autorizar con `force-ssl`).
+
 # Paquete de publicación · Short 21 «Inventó una luz que no gasta NADA… y nunca se hizo rico 💡»
 
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
@@ -65,7 +67,7 @@ todo el mundo, y la luz es para todos».
 - [ ] Elegir título y portada; hacer al menos un cambio propio.
 - [ ] Registrar tu revisión (sección 5).
 - [ ] Ya público: comentario del canal y fijarlo en Studio.
-  - **Comentario propuesto:** ¿Tú lo habrías patentado para hacerte rico… o lo habrías regalado como él? 👇
+  - **Comentario propuesto:** Si inventaras algo así, ¿intentarías hacerte rico… o lo dejarías libre para todos? 👇
   - Alternativa: ¿Conocías las botellas de luz? ¿Las has visto en algún tejado? 👇
 
 ## 5. Registro de revisión humana (CLAUDE.md, regla 1) — lo completas tú
