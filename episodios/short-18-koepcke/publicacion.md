@@ -58,7 +58,7 @@ seguirla hasta un río. Once días después llegó a un campamento de trabajador
 - [ ] Registrar tu revisión (sección 5).
 - [ ] Ya público: comentario del canal (`yt-auto publish comentar AFXAfZxQYTk "…"`, necesita el permiso
   `force-ssl` → re-autorizar) y fijarlo en Studio.
-  - **Comentario:** ¿Tú qué habrías hecho: quedarte junto a los restos esperando ayuda o seguir el agua como Juliane? 👇
+  - **Comentario:** ¿Tú qué habrías hecho: esperar a que te encuentren o ponerte a andar siguiendo el agua, como Juliane? 👇
   - Alternativa: ¿Cuántos días crees que aguantarías tú solo en la selva? 👇
 
 ## 5. Registro de revisión humana (CLAUDE.md, regla 1) — lo completas tú
