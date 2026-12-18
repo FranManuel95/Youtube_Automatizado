@@ -1,0 +1,81 @@
+{
+ "titulo": "Una botella de agua… que alumbra como una bombilla",
+ "voz": "short-21/voz.wav",
+ "reparto": {
+  "chispa": {
+   "x": 220
+  },
+  "topo": {
+   "x": 540
+  },
+  "bit": {
+   "x": 860,
+   "espejo": true
+  }
+ },
+ "golpe_cada_turno": 0.6,
+ "golpes": [
+  {
+   "t": "1+30",
+   "fuerza": 1
+  }
+ ],
+ "noche": [],
+ "cola": 19,
+ "sonido": {
+  "bips": [
+   "2"
+  ]
+ },
+ "acciones": {
+  "chispa": [
+   {
+    "t": "1+15",
+    "accion": "presenta"
+   },
+   {
+    "t": "2",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   }
+  ],
+  "topo": [
+   {
+    "t": "3",
+    "accion": "levanta"
+   }
+  ],
+  "bit": [
+   {
+    "t": "2",
+    "accion": "levanta"
+   },
+   {
+    "t": "3",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0
+    ]
+   }
+  ]
+ },
+ "elementos": [
+  {
+   "tipo": "rotulo",
+   "desde": "1",
+   "texto": "GANCHO",
+   "y": 330,
+   "size": 110
+  },
+  {
+   "tipo": "sello",
+   "desde": "2+20",
+   "texto": "¡IMPOSIBLE!",
+   "y": 600
+  }
+ ]
+}

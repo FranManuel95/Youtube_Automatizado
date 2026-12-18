@@ -1,0 +1,20 @@
+[
+  [0.0, "topo", "[shouting] ¿Una botella de agua… que alumbra como una bombilla? ¡Imposible!"],
+  [0.05, "bit", "Bip. Ya pasó."],
+  [0.15, "chispa", "[curious] ¿A quién le pasó?"],
+  [0.1, "bit", "Alfredo Moser, mecánico en Brasil. Había apagones y solo las fábricas tenían luz."],
+  [0.1, "topo", "[proudly] Yo habría comprado velas."],
+  [0.1, "bit", "Error. Él cogió una botella de dos litros y la llenó de agua."],
+  [0.1, "chispa", "[doubtful] ¿Solo agua?"],
+  [0.1, "bit", "Y dos tapones de lejía, para que el agua no se ponga verde."],
+  [0.1, "bit", "Hizo un agujero en el tejado, metió la botella… y el sol hizo el resto."],
+  [0.1, "chispa", "[amazed] ¡Alumbra como una bombilla! ¡Y sin enchufe!"],
+  [0.1, "topo", "[suspicious] ¿Y de noche?"],
+  [0.1, "bit", "De noche… nada. Es luz del sol."],
+  [0.1, "topo", "[laughing] Ja. Pues vaya invento."],
+  [0.1, "bit", "Error. Costaba un dólar. Y en 2013 ya estaba en más de quince países."],
+  [0.1, "bit", "Solo en Filipinas, ciento cuarenta mil casas."],
+  [0.1, "topo", "[amazed] ¡Pues se haría millonario!"],
+  [0.1, "bit", "Qué va. Seguía con su coche de 1974. Él decía: Dios le dio el sol a todo el mundo, y la luz es para todos."],
+  [0.15, "chispa", "[softly] Y a veces… cabe en una botella."]
+]
