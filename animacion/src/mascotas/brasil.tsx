@@ -36,8 +36,10 @@ export type ElementoBrasil =
   | {tipo: 'ojos_noche'; quienes?: Quien[]}
   | {tipo: 'mapa_luces'; y?: number; brasil?: Marca; paises?: Marca; filipinas?: Marca; zoom?: Marca; texto?: string}
   | {tipo: 'tejados_luz'; enciende?: Marca; dur?: number; semilla?: number}
-  | {tipo: 'coche_viejo'; x: number; y?: number; esc?: number; espejo?: boolean; petardea?: Marca[]; color?: string};
-export const TIPOS_BRASIL = new Set(['botella_techo', 'botella_pet', 'tejado', 'vela', 'ojos_noche', 'mapa_luces', 'tejados_luz', 'coche_viejo']);
+  | {tipo: 'coche_viejo'; x: number; y?: number; esc?: number; espejo?: boolean; petardea?: Marca[]; color?: string}
+  | {tipo: 'ventana_noche'; apaga?: Marca};
+export const TIPOS_BRASIL = new Set(['botella_techo', 'botella_pet', 'tejado', 'vela', 'ojos_noche', 'mapa_luces', 'tejados_luz', 'coche_viejo',
+  'ventana_noche']);
 export const MUNDO_BRASIL = new Set(['botella_techo', 'tejado', 'vela', 'tejados_luz', 'coche_viejo']);
 type Pos = {x: number; cab: number; esc: number};
 export type CtxBrasil = {R: (m: string) => number; pos: (q: Quien) => Pos; tm: (fr: number) => number; suelo: number; cam?: Cam;
@@ -551,7 +553,7 @@ export const PiezaBrasil: React.FC<{e: ElementoBrasil; f: number; en: number; fi
           </g>}
           {me >= 14 && <ellipse cx={cx} cy={y - 6} rx={70} ry={16} fill="#9A9A9A" stroke={TINTA} strokeWidth={4} />}
           {ag >= 0 && <Onomatopeya t="¡RRRRR!" x={cx - 250} y={y - 200} f={f} en={R(e.agujero!)} size={96} rot={-8} />}
-          {me >= 0 && <Onomatopeya t="¡PLOP!" x={cx + 125} y={y - 175} f={f} en={R(e.mete!) + 10} size={58} rot={8} />}
+          {me >= 0 && <Onomatopeya t="¡PLOP!" x={cx + 55} y={y - 200} f={f} en={R(e.mete!) + 10} size={40} rot={8} />}
         </Lienzo>
       );
     }
@@ -579,6 +581,27 @@ export const PiezaBrasil: React.FC<{e: ElementoBrasil; f: number; en: number; fi
             })}
           </g>
           {so >= 0 && <Onomatopeya t="¡FFFF!" x={x + 130} y={yb - 260} f={f} en={R(e.sopla!)} size={88} rot={10} color="#DDEBFF" />}
+        </Lienzo>
+      );
+    }
+    case 'ventana_noche': { // inserto a pantalla completa: una ventana encendida de noche que se apaga con el apagón
+      const ap = e.apaga ? f - R(e.apaga) : -1;
+      const on = ap < 0 ? 1 : ap < 4 ? [1, 0, 1, 0][ap] : 0;
+      const wx = 540, wy = 860, an = 600, al = 720;
+      return (
+        <Lienzo>
+          <rect x={-200} y={-200} width={1480} height={2320} fill="#1E2748" />
+          {Array.from({length: 14}, (_, k) => <rect key={k} x={-40} y={60 + k * 140} width={1160} height={6} fill="#141B36" />)}
+          <rect x={wx - an / 2 - 40} y={wy - al / 2 - 40} width={an + 80} height={al + 80} fill="#5A3A22" stroke={TINTA} strokeWidth={10} />
+          <rect x={wx - an / 2} y={wy - al / 2} width={an} height={al} fill={on > 0 ? '#FFE08A' : '#0B0F22'} stroke={TINTA} strokeWidth={8} />
+          {on > 0 && <circle cx={wx} cy={wy - 120} r={230} fill="#FFF6C8" opacity={0.7} />}
+          <line x1={wx} y1={wy - al / 2} x2={wx} y2={wy - 170} stroke={TINTA} strokeWidth={6} />
+          <ellipse cx={wx} cy={wy - 130} rx={44} ry={54} fill={on > 0 ? '#FFFDE8' : '#2A2F45'} stroke={TINTA} strokeWidth={6} />
+          <rect x={wx - 20} y={wy - 186} width={40} height={20} fill="#8E8E8E" stroke={TINTA} strokeWidth={4} />
+          {/* cortinas y cruz del marco */}
+          <path d={`M ${wx - an / 2} ${wy - al / 2} q 120 ${al * 0.5} 30 ${al} l -30 0 Z`} fill={on > 0 ? '#E8735A' : '#3A1E2A'} stroke={TINTA} strokeWidth={5} />
+          <path d={`M ${wx + an / 2} ${wy - al / 2} q -120 ${al * 0.5} -30 ${al} l 30 0 Z`} fill={on > 0 ? '#E8735A' : '#3A1E2A'} stroke={TINTA} strokeWidth={5} />
+          <rect x={wx - an / 2 - 60} y={wy + al / 2 + 30} width={an + 120} height={40} fill="#7A5236" stroke={TINTA} strokeWidth={8} />
         </Lienzo>
       );
     }

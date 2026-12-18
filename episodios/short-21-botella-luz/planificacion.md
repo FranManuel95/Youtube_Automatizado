@@ -22,8 +22,8 @@ solo ojos en la oscuridad · el coche de 1974 petardea y deja a Topo `carbonizad
 | 5 | `2+14` · 5.1 s (0.7 s) | 2 (portal) | **general** | picado | dolly_in | el portal se abre bajo ellos y los traga | oscuro + remolino | portal; J-cut del barrio de noche | portal (absorbe) |  |
 | 6 | `3+2` · 5.8 s (0.9 s) | 3 «¿A quién le pasó?» | **gran_general** | normal | grua | caen en una calle de Uberaba de noche; casas con luz y fábricas al fondo | noche azul | grillos, perro lejano | portal (escupe) + grúa | cartela BRASIL · 2002; ESPERA… |
 | 7 | `4` · 6.7 s (1.9 s) | 4 «Alfredo Moser, mecánico en Brasil.» | **medio** | normal | mano | Bit explica | noche | voz | corte | pantalla GPS BRASIL |
-| 8 | `4+56` · 8.6 s (0.7 s) | 4 «Había apagones…» | **general** | normal | travelling | la calle con las ventanas encendidas | noche | ambiente | corte |  |
-| 9 | `4+76` · 9.2 s (0.6 s) | 4 «…apagones» | **general** | contrapicado | fijo | ¡CLAC! se apagan todas las casas a la vez | noche, solo luna | apagón | corte en acción | Chispa `ojos_tapados` |
+| 8 | `4+56` · 8.6 s (1.1 s) | 4 «Había apagones…» | **general** | normal | fijo | INSERTO: una ventana encendida de noche; ¡CLAC! parpadea y se apaga | luz cálida → negro | apagón (clac + zumbido que cae) | corte (cambio de luz real) | ¡CLAC! |
+| 9 | `4+88` · 9.6 s (0.2 s) | 4 «…y solo…» | **general** | contrapicado | fijo | la calle entera a oscuras; Chispa se tapa los ojos | noche, solo luna | grillos | corte | Chispa `ojos_tapados` |
 | 10 | `4+94` · 9.8 s (1.4 s) | 4 «…y solo las fábricas tenían luz.» | **gran_general** | normal | dolly_out | el barrio a oscuras y, al fondo, solo las fábricas encendidas | noche; fábricas cálidas | zumbido de fábrica | corte (escala) |  |
 | 11 | `5-3` · 11.2 s (1.7 s) | 5 «Yo habría comprado velas.» | **medio** | contrapicado | fijo | casa a oscuras; Topo presume con una vela | vela: círculo cálido en la oscuridad | voz | corte (cambio de mundo) | vela |
 | 12 | `6` · 12.9 s (0.7 s) | 6 «Error.» | **general** | normal | mano | ¡FFF! la vela se apaga y todo queda negro | oscuro total | soplido + siseo | corte | GAG PROPIO «vela apagada» |
@@ -56,4 +56,4 @@ solo ojos en la oscuridad · el coche de 1974 petardea y deja a Topo `carbonizad
 ## Piezas nuevas (reutilizables, `src/mascotas/brasil.tsx`, sonido en `herramientas/sonido_cine.py`)
 Mundos `barrio_brasil` (luz dia/noche, `apagon`) y `casa_brasil` · `botella_techo` (haz real en la oscuridad) · `botella_pet`
 (llenar, tapones, verde + alga, tachón) · `tejado` (taladro, botella, sol; el cielo queda fuera de la oscuridad) · `vela` ·
-`ojos_noche` · `mapa_luces` · `tejados_luz` · `coche_viejo`.
+`ojos_noche` · `ventana_noche` · `mapa_luces` · `tejados_luz` · `coche_viejo`.

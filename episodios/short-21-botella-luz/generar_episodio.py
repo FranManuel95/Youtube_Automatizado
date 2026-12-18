@@ -31,10 +31,11 @@ TOMAS = [
      "grillos, perro lejano", "portal (escupe) + grúa", "cartela BRASIL · 2002; ESPERA…"),
     ("4", {"tam": "medio", "quien": "bit", "hacia": "chispa", "mov": "mano"},
      "4 «Alfredo Moser, mecánico en Brasil.»", "Bit explica", "noche", "voz", "corte", "pantalla GPS BRASIL"),
-    ("4+56", {"tam": "general", "mov": "travelling", "dir": 1},
-     "4 «Había apagones…»", "la calle con las ventanas encendidas", "noche", "ambiente", "corte", ""),
-    ("4+76", {"tam": "general", "angulo": "contrapicado"},
-     "4 «…apagones»", "¡CLAC! se apagan todas las casas a la vez", "noche, solo luna", "apagón", "corte en acción", "Chispa `ojos_tapados`"),
+    ("4+56", {"tam": "general", "pos": NADIE},
+     "4 «Había apagones…»", "INSERTO: una ventana encendida de noche; ¡CLAC! parpadea y se apaga", "luz cálida → negro",
+     "apagón (clac + zumbido que cae)", "corte (cambio de luz real)", "¡CLAC!"),
+    ("4+88", {"tam": "general", "angulo": "contrapicado"},
+     "4 «…y solo…»", "la calle entera a oscuras; Chispa se tapa los ojos", "noche, solo luna", "grillos", "corte", "Chispa `ojos_tapados`"),
     ("4+94", {"tam": "gran_general", "mov": "dolly_out", "pos": {"chispa": {"p": 0.75}, "topo": {"p": 0.75}, "bit": {"p": 0.75}}},
      "4 «…y solo las fábricas tenían luz.»", "el barrio a oscuras y, al fondo, solo las fábricas encendidas", "noche; fábricas cálidas",
      "zumbido de fábrica", "corte (escala)", ""),
@@ -204,9 +205,10 @@ ep = {
         # --- Brasil, de noche ---
         {"tipo": "cartela", "desde": "3+2", "hasta": "4+50", "texto": "BRASIL · 2002", "sub": "UBERABA", "y": 1390},
         {"tipo": "rotulo", "desde": "4+8", "hasta": "4+56", "texto": "ESPERA… NI UN SOLO CABLE", "y": 300, "size": 56, "fondo": "#FFE75A"},
-        {"tipo": "onomatopeya", "desde": "4+76", "hasta": "4+96", "texto": "¡CLAC!", "x": 760, "y": 520, "size": 130, "color": "#FFE75A", "rot": 8},
-        {"tipo": "gag", "gag": "ojos_tapados", "quien": "chispa", "desde": "4+78", "hasta": "4+130"},
-        {"tipo": "flecha", "desde": "4+100", "hasta": "5-3", "x": 540, "y": 470, "a_x": 380, "a_y": 820, "texto": "SOLO LAS FÁBRICAS", "color": "#FFE75A"},
+        {"tipo": "ventana_noche", "desde": "4+56", "hasta": "4+88", "apaga": "4+76"},
+        {"tipo": "onomatopeya", "desde": "4+76", "hasta": "4+96", "texto": "¡CLAC!", "x": 680, "y": 380, "size": 130, "color": "#FFE75A", "rot": 8},
+        {"tipo": "gag", "gag": "ojos_tapados", "quien": "chispa", "desde": "4+89", "hasta": "4+130"},
+        {"tipo": "flecha", "desde": "4+100", "hasta": "5-3", "x": 600, "y": 560, "a_x": 420, "a_y": 1000, "texto": "SOLO LAS FÁBRICAS", "color": "#FFE75A"},
         # --- la vela ---
         {"tipo": "vela", "desde": "5-3", "hasta": "6+22", "quien": "topo", "sopla": "6+6"},
         {"tipo": "efecto", "efecto": "gota", "quien": "topo", "desde": "6+10", "hasta": "6+22"},
@@ -281,7 +283,7 @@ solo ojos en la oscuridad · el coche de 1974 petardea y deja a Topo `carbonizad
 ## Piezas nuevas (reutilizables, `src/mascotas/brasil.tsx`, sonido en `herramientas/sonido_cine.py`)
 Mundos `barrio_brasil` (luz dia/noche, `apagon`) y `casa_brasil` · `botella_techo` (haz real en la oscuridad) · `botella_pet`
 (llenar, tapones, verde + alga, tachón) · `tejado` (taladro, botella, sol; el cielo queda fuera de la oscuridad) · `vela` ·
-`ojos_noche` · `mapa_luces` · `tejados_luz` · `coche_viejo`.
+`ojos_noche` · `ventana_noche` · `mapa_luces` · `tejados_luz` · `coche_viejo`.
 """
 (RAIZ / "episodios/short-21-botella-luz/planificacion.md").write_text(md)
 print("ok", len(TOMAS), "tomas", round(tot / 30, 1), "s", dict(tams))

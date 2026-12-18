@@ -1,0 +1,51 @@
+{
+  "reparto": {
+    "topo": {
+      "x": 540,
+      "movimientos": [
+        {
+          "t": "0-2",
+          "x": 540,
+          "y": 900,
+          "dur": 1
+        }
+      ]
+    },
+    "chispa": {
+      "movimientos": []
+    },
+    "bit": {
+      "movimientos": []
+    }
+  },
+  "acciones": {
+    "topo": [
+      {
+        "t": "0",
+        "accion": "sorpresa",
+        "mira": [
+          0,
+          -1
+        ]
+      }
+    ],
+    "chispa": [],
+    "bit": []
+  },
+  "vestuario": [],
+  "tomas": [
+    {
+      "t": "0",
+      "tam": "general",
+      "pos": {
+        "chispa": {
+          "oculto": true
+        },
+        "bit": {
+          "oculto": true
+        }
+      }
+    }
+  ],
+  "luz": []
+}

@@ -715,12 +715,18 @@
    "fondo": "#FFE75A"
   },
   {
+   "tipo": "ventana_noche",
+   "desde": "4+56",
+   "hasta": "4+88",
+   "apaga": "4+76"
+  },
+  {
    "tipo": "onomatopeya",
    "desde": "4+76",
    "hasta": "4+96",
    "texto": "¡CLAC!",
-   "x": 760,
-   "y": 520,
+   "x": 680,
+   "y": 380,
    "size": 130,
    "color": "#FFE75A",
    "rot": 8
@@ -729,17 +735,17 @@
    "tipo": "gag",
    "gag": "ojos_tapados",
    "quien": "chispa",
-   "desde": "4+78",
+   "desde": "4+89",
    "hasta": "4+130"
   },
   {
    "tipo": "flecha",
    "desde": "4+100",
    "hasta": "5-3",
-   "x": 540,
-   "y": 470,
-   "a_x": 380,
-   "a_y": 820,
+   "x": 600,
+   "y": 560,
+   "a_x": 420,
+   "a_y": 1000,
    "texto": "SOLO LAS FÁBRICAS",
    "color": "#FFE75A"
   },
@@ -1060,11 +1066,20 @@
   {
    "t": "4+56",
    "tam": "general",
-   "mov": "travelling",
-   "dir": 1
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
   },
   {
-   "t": "4+76",
+   "t": "4+88",
    "tam": "general",
    "angulo": "contrapicado"
   },

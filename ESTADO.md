@@ -41,6 +41,7 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | 13 Cheliábinsk | 44,4 s | verificar «del tamaño de un autobús» (~18-20 m) |
 | 14 Sau | 42,7 s | verificar «< 7 %» (abr-2023) y «tapada otra vez en 2025» (ACA) |
 | 09 lotería | 44,4 s | confirmar 58268 / 400.000 € en loteriasyapuestas.es (host permitido) |
+| **21 botella de luz** (Moser, Brasil 2002) | 53,1 s | listo y auditado (18-dic). Falta que el usuario escuche las frases 08/10/14/17 (Whisper oye «lefía», «entufe», «costado», «Sería»; rehacerlas ≈143 créditos, solo con su OK) y elija título y portada (`portada_21_botella_v1/v2.png`) |
 
 - Portadas: `output/portadas/portada_XX_*.png`. **Desde el 18 se hacen DESDE CERO** (decisión del usuario, 18-dic): mascota
   en pose extrema recortada (`portada_personaje.py`) + fondo propio luminoso + cifra gigante + sello rojo (`portada_kit.py`).
@@ -93,6 +94,13 @@ El 18 se genera con `episodios/short-18-koepcke/generar_episodio.py` (tabla de 4
 Lección: con etalonaje oscuro el detector de cortes (umbral 0,22) no ve los cortes entre planos del mismo tono; hacen
 falta cambios de luz reales (relámpago, fogonazo de salto de tiempo, preset claro, inserto de otro color).
 **Pendiente:** recetas de secuencia reutilizables (caída, viaje, rescate…) para que 19 y 20 salgan combinándolas.
+
+**Short 21 (18-dic, segundo episodio de cine):** decorados `src/mascotas/brasil.tsx` (barrio y casa de día/noche, botella de
+luz en el techo, botella de 2 L, tejado con taladro, vela, ventana que se apaga, ojos en la oscuridad, mapa de luces, tejados
+que se encienden, coche de 1974). La oscuridad admite fuentes `zona` (rectángulos fuera del velo) y `fundido: 0`. Sonidos y
+ambientes nuevos (barrio, barrio_noche, casa, casa_noche) en `sonido_cine.py`. Generador: `episodios/short-21-botella-luz/
+generar_episodio.py`. Lecciones: un texto/onomatopeya dentro de un plano detalle se escala ×3,3 (ponerlo pequeño y centrado);
+`portada_personaje.json` debe vaciar `luz` y subir a la mascota (el recorte ignora el 30 % inferior).
 Ojo: cada render deja un bundle de ~200 MB en `/tmp/remotion-webpack-bundle-*`; si el disco se llena, bórralos.
 
 ## Plantilla obligatoria de cada Short
