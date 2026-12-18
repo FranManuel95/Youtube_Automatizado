@@ -12,13 +12,11 @@ TODOS = {"chispa": OC, "bit": OC, "topo": OC}
 # (marca, toma, planificación: frase, primer término / medio / fondo, luz-paleta, sonido, transición, gag-vestuario)
 TOMAS = [
     ("0", {"tam": "general", "angulo": "contrapicado"},
-     "1 «¡Que alguien me desabroche!»", "—", "Topo cae del techo atado a la fila de asientos; Chispa y Bit a los lados", "estudio vestido de selva (lianas, gotera)",
+     "1 «¿Caer de un avión a 3 km…»", "—", "Topo cae del techo atado a la fila de asientos; Chispa y Bit a los lados", "estudio vestido de selva (lianas, gotera)",
      "estudio saturado, sin grado de cine", "fiuuu + golpe sordo al caer", "abre en el fotograma 0 (suceso + «3 KM»)", "Chispa `erizada`; Topo explorador (salacot), Chispa chubasquero"),
-    ("0+44", {"tam": "detalle", "x": 540, "y": 1440, "mov": "mano"},
-     "1 (forcejeo)", "hebilla del cinturón", "manos de Topo tirando", "asiento azul", "estudio", "clic-clic de la hebilla", "corte en acción (tras el rebote)", "INSERTO"),
-    ("1+62", {"tam": "primer", "quien": "topo", "hacia": "chispa", "mov": "mano"},
-     "1 «¿Caer de un avión a 3 km… y vivir?»", "—", "Topo atado, enfadado", "lianas desenfocadas", "estudio", "voz", "corte", ""),
-    ("1+118", {"tam": "medio", "quien": "chispa", "angulo": "hombro", "hombro": "topo", "hacia": "topo", "pos": {"chispa": {"x": 400}}},
+    ("0+44", {"tam": "primer", "quien": "topo", "hacia": "chispa", "mov": "mano"},
+     "1 «¿Caer de un avión a 3 km… y vivir?»", "—", "Topo atado al asiento, forcejea y se enfada", "lianas desenfocadas", "estudio", "voz", "corte en acción (tras el rebote)", ""),
+    ("1+84", {"tam": "medio", "quien": "chispa", "angulo": "hombro", "hombro": "topo", "hacia": "topo", "pos": {"chispa": {"x": 400}}},
      "1 «¡Imposible!»", "hombro/silueta de Topo", "Chispa reacciona", "estudio", "estudio", "voz", "corte (contraplano)", ""),
     ("2-6", {"tam": "primer", "quien": "bit", "angulo": "contrapicado", "hacia": "topo"},
      "2 «Bip. Ya pasó.»", "—", "Bit pulsa: sello ¡YA PASÓ!", "estudio", "estudio", "bip + sello", "corte", "pantalla brújula"),
@@ -146,7 +144,7 @@ ep = {
             {"t": "15", "x": 840, "dur": 2}]},
     },
     "acciones": {
-        "topo": [{"t": "0", "accion": "sorpresa"}, {"t": "0+46", "accion": "empuja"}, {"t": "1+62", "accion": "enfada"},
+        "topo": [{"t": "0", "accion": "sorpresa"}, {"t": "0+46", "accion": "empuja"}, {"t": "1+50", "accion": "enfada"},
                  {"t": "2+18", "accion": "sorpresa"}, {"t": "5-2", "accion": "orgulloso"}, {"t": "6+10", "accion": "reposo"},
                  {"t": "6+128", "accion": "sorpresa"}, {"t": "8+118", "accion": "reposo"}, {"t": "9+18", "accion": "rie"},
                  {"t": "10", "accion": "triste"}, {"t": "12", "accion": "reposo"}, {"t": "15+92", "accion": "sorpresa"},

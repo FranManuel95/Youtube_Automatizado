@@ -40,7 +40,7 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | 13 Cheliábinsk | 44,4 s | verificar «del tamaño de un autobús» (~18-20 m) |
 | 14 Sau | 42,7 s | verificar «< 7 %» (abr-2023) y «tapada otra vez en 2025» (ACA) |
 | 09 lotería | 44,4 s | confirmar 58268 / 400.000 € en loteriasyapuestas.es (host permitido) |
-| 18 Koepcke (piloto de cine) | 59,8 s | aprobado por el usuario («renderiza y súbelo»); la subida la hace el coordinador. Sin cartel final (prueba del Short 10) |
+| 18 Koepcke (piloto de cine) | 58,0 s | aprobado por el usuario («renderiza y súbelo»). Arranque cambiado (18-dic) a «¿Caer de un avión a 3 km… y vivir?» (fuera «¡Que alguien me desabroche!», recortado del audio sin créditos; original en `frases/01_original.mp3`, sin versionar). Falta re-autorizar OAuth para subirlo. Sin cartel final |
 
 - Portadas: `output/portadas/portada_XX_*.png`.
 - Fichas (título, descripción, fuentes): `episodios/short-XX-*/publicacion.md`. La subida las lee solas.

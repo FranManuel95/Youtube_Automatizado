@@ -6,7 +6,7 @@ duración estimada ≈58-60 s (prueba de formato largo) a tempo 1.1 · 885 carac
 
 | # | Quién | Texto |
 |---|---|---|
-| 1 | Topo | [shouting] ¡Que alguien me desabroche! ¿Caer de un avión a tres kilómetros… y vivir? ¡Imposible! |
+| 1 | Topo | [shouting] ¿Caer de un avión a tres kilómetros… y vivir? ¡Imposible! |
 | 2 | Bit | Bip. Ya pasó. |
 | 3 | Chispa | [curious] ¿A quién le pasó? |
 | 4 | Bit | Juliane, diecisiete años. Un rayo cayó en el ala y el avión se partió en el aire. |

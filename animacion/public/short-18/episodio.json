@@ -159,7 +159,7 @@
     "accion": "empuja"
    },
    {
-    "t": "1+62",
+    "t": "1+50",
     "accion": "enfada"
    },
    {
@@ -1246,20 +1246,13 @@
   },
   {
    "t": "0+44",
-   "tam": "detalle",
-   "x": 540,
-   "y": 1440,
-   "mov": "mano"
-  },
-  {
-   "t": "1+62",
    "tam": "primer",
    "quien": "topo",
    "hacia": "chispa",
    "mov": "mano"
   },
   {
-   "t": "1+118",
+   "t": "1+84",
    "tam": "medio",
    "quien": "chispa",
    "angulo": "hombro",
