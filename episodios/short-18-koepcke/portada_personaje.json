@@ -1,0 +1,13 @@
+{
+  "reparto": {
+    "topo": {"movimientos": [{"t": "0-2", "x": 540, "y": 520, "accion": "vuela", "dur": 1}]},
+    "chispa": {"movimientos": []},
+    "bit": {"movimientos": []}
+  },
+  "acciones": {"topo": [{"t": "0", "accion": "reposo"}, {"t": "1+92", "accion": "sorpresa"}], "chispa": [], "bit": []},
+  "elementos": [
+    {"tipo": "asiento_avion", "desde": "0", "hasta": "2>+4", "quien": "topo", "parte": "todo"},
+    {"tipo": "asiento_avion", "desde": "0", "hasta": "2>+4", "quien": "topo", "parte": "cinturon", "delante": true}
+  ],
+  "tomas": [{"t": "0", "tam": "general", "pos": {"chispa": {"oculto": true}, "bit": {"oculto": true}}}]
+}

@@ -90,6 +90,9 @@ node herramientas/hoja_contactos.mjs Mascotas "60,300,600,900,1200,1500" ../hoja
 # 7) borrador para revisar en movimiento (540×960, ~3× más rápido) y, cuando esté bien, render final
 BORRADOR=1 bash herramientas/render_mascotas.sh short-04   # → short04_borrador.mp4
 bash herramientas/render_mascotas.sh short-04              # → short04_final.mp4 (PERFIL=1: fotogramas más lentos)
+# 8) portada DESDE CERO (obligatorio, skill thumbnail-checklist § «Flujo del canal»; ejemplo: episodios/short-18-koepcke/portada.py)
+python herramientas/portada_personaje.py short-04 FOTOGRAMA ../output/portadas/recortes/topo_04.png --ajustes ../episodios/short-04-*/portada_personaje.json
+python ../episodios/short-04-*/portada.py     # fondo propio + mascota recortada + cifra gigante + sello rojo (portada_kit.py)
 ```
 
 Versión inglesa: `armar_dialogo.py short-04-en --idioma en` + `public/short-04-en/episodio.json` traducido (ver

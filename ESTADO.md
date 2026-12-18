@@ -42,7 +42,9 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | 14 Sau | 42,7 s | verificar «< 7 %» (abr-2023) y «tapada otra vez en 2025» (ACA) |
 | 09 lotería | 44,4 s | confirmar 58268 / 400.000 € en loteriasyapuestas.es (host permitido) |
 
-- Portadas: `output/portadas/portada_XX_*.png`.
+- Portadas: `output/portadas/portada_XX_*.png`. **Desde el 18 se hacen DESDE CERO** (decisión del usuario, 18-dic): mascota
+  en pose extrema recortada (`portada_personaje.py`) + fondo propio luminoso + cifra gigante + sello rojo (`portada_kit.py`).
+  Ejemplo: `episodios/short-18-koepcke/portada.py`. Guía: skill `thumbnail-checklist` § «Flujo del canal». Las antiguas se quedan.
 - Fichas (título, descripción, fuentes): `episodios/short-XX-*/publicacion.md`. La subida las lee solas.
 - Propuesta: 11 primero; 12-14 después de verificar sus datos; luego el 09.
 

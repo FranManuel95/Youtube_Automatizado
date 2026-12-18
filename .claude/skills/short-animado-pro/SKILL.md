@@ -46,7 +46,7 @@ Comandos exactos y trampas del entorno: `references/stack.md`.
 
 Para el formato «¿Qué pasaría si…? Ya pasó» con las tres mascotas discutiendo, **no escribir código nuevo**:
 seguir `references/mascotas.md` (esqueleto → guion → voces ElevenLabs → `armar_dialogo.py` →
-`episodio.json` → hoja de contactos → `BORRADOR=1 render_mascotas.sh` para iterar → `render_mascotas.sh` final). Referencia: Short 03.
+`episodio.json` → hoja de contactos → `BORRADOR=1 render_mascotas.sh` para iterar → `render_mascotas.sh` final → **portada desde cero** con `portada_personaje.py` + `portada_kit.py`, skill `thumbnail-checklist` § «Flujo del canal»). Referencia: Short 03.
 
 ### Estructura narrativa (lección v3: causa antes que efecto)
 

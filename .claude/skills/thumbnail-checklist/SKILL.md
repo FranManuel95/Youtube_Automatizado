@@ -14,6 +14,26 @@ La miniatura es el primer contacto con la propiedad digital. En 2026 compite en 
 - Cuando se genera una imagen en `output/visuals/` etiquetada como `thumbnail_*`.
 - Cuando el usuario menciona "miniatura", "thumbnail", "portada" o "imagen del video".
 
+## Flujo del canal «Bip, Ya Pasó» (OBLIGATORIO desde el Short 18)
+
+El usuario lo fijó el 18-dic: la portada se crea **desde cero**, como la del Short 18 («3 KM ¿Y SOBREVIVIÓ?»),
+nunca un fotograma del vídeo. Las portadas antiguas (04-17) se quedan como están.
+
+1. **Idea** (1 frase): la cifra o el suceso más bestia + la pregunta. P. ej. «3 KM» + «¿Y SOBREVIVIÓ?».
+   Texto ≤ 3-4 palabras, que complete el título sin repetirlo. Proponer 2 variantes de sello y que elija el usuario.
+2. **Mascota en pose extrema** (miedo, grito, brazos arriba, mandíbula…), con el vestuario y los props del
+   episodio, recortada con transparencia:
+   `python animacion/herramientas/portada_personaje.py short-XX FOTOGRAMA output/portadas/recortes/QUIEN_XX.png --ajustes episodios/short-XX-*/portada_personaje.json`
+   (el JSON dice qué mascotas se ven, acción, props y toma; buscar antes el fotograma con la boca más abierta
+   con una hoja de contactos del episodio temporal). Ejemplo: `episodios/short-18-koepcke/portada_personaje.json`.
+3. **Composición** en `episodios/short-XX-*/portada.py` con `animacion/herramientas/portada_kit.py`:
+   fondo de la historia dibujado y **luminoso** (no el etalonaje oscuro del vídeo), sensación de escala
+   (`suelo_lejano`, nubes, estelas `lineas_velocidad`), mascota grande con `pegar_figura`, cifra amarilla gigante
+   (`texto_contorno`) y sello rojo con la pregunta (`sello`). Ejemplo completo: `episodios/short-18-koepcke/portada.py`.
+4. **Comprobar** a 108 px de ancho (móvil) y < 2 MB; enseñar al usuario las variantes (SendUserFile).
+5. **Subir** con el vídeo: `yt-auto publish upload … --portada output/portadas/portada_XX_*.png`.
+   Si al hacerlo público el canal enseña un fotograma, reaplicar la portada (`poner_portada`) y esperar unos minutos.
+
 ## Checklist crítico (todos obligatorios)
 
 ### Técnico
