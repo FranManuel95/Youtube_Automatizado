@@ -17,7 +17,7 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | 07 rayo v2 | `0RRFu1Ri-_c` | público |
 | 08 hipopótamo v3 | `8M41AttxoLU` | público |
 | 10 Kalachi (prueba) | `2MOjiR_OYOc` | público |
-| 18 Koepcke (piloto de cine) | `AFXAfZxQYTk` | **privado** (18-dic), portada «3 KM ¿Y SOBREVIVIÓ?» (`portada_18_koepcke_v2b.png`, elegida por el usuario). Falta su revisión en Studio para hacerlo público |
+| 18 Koepcke (piloto de cine) | `AFXAfZxQYTk` | público (el usuario lo publicó el 18-dic). Portada «3 KM ¿Y SOBREVIVIÓ?» (`portada_18_koepcke_v2b.png`) reaplicada tras publicar porque el canal mostraba un fotograma. Falta el comentario (elegido en `publicacion.md`; necesita re-autorizar con force-ssl) |
 
 - **Comentarios:** los 6 tienen un comentario-pregunta del canal (puesto por API). **El usuario tiene que fijarlos en Studio**: la API no puede fijar.
 - **Short 10 = prueba de interacción.** Lleva:
