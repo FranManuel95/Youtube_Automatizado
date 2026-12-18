@@ -3,7 +3,7 @@
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
-Archivo: `short18_final.mp4` (aún no existe: **fase 1 = guion verificado**; voces sin generar, esperan tu OK al coste).
+Archivo: `short18_final.mp4` (18-dic: piloto de cine, 59,8 s, 1080×1920, −14,3 LUFS, auditorías aptas; sin cartel final de pregunta para no contaminar la prueba del Short 10).
 Estructura (regla 10): estudio vestido con el tema y el suceso del gancho en el fotograma 0 → «Bip. Ya pasó.» y portal →
 historia → portal → estudio (bucle con el inicio). Detalle en `storyboard.md`.
 
@@ -23,6 +23,8 @@ La fila 1 es la que lee la subida. Títulos con paradoja de acción, sin «Ya pa
 ## 2. Portada
 
 Propuesta (la haces tú en Studio): Fila de tres asientos de avión clavada en el barro de la selva bajo la lluvia, con Topo aún atado y sin salacot; cifra enorme **«3 KM»** en amarillo arriba; Chispa (chubasquero) y Bit (pantalla brújula) boquiabiertos a los lados. Momento: frase 8 (selva de brócoli) o fotograma 0 del estudio con el asiento cayendo.
+
+Hecha: `output/portadas/portada_18_koepcke.png` (fotograma 28, sin subtítulos: la fila de asientos cae con Topo bajo «3 KM · ¿Y SOBREVIVES?», Chispa y Bit con los brazos arriba).
 
 ## 3. Descripción
 

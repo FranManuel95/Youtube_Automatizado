@@ -1,7 +1,7 @@
 # Planificación de cine · Short 18 «Cayó de un avión a 3 KM… y caminó 11 días por la selva»
 
 Piloto del **motor de cine** (`src/mascotas/camara_cine.tsx`, guía en `references/mascotas.md` §Cine). Duración 59.8 s,
-**44 tomas** (media 1.4 s). Tamaños: {'general': 14, 'detalle': 8, 'primer': 8, 'medio': 8, 'gran_general': 6}. Ángulos: {'contrapicado': 10, 'normal': 22, 'hombro': 2, 'picado': 6, 'holandes': 1, 'cenital': 2, 'subjetivo': 1}.
+**45 tomas** (media 1.3 s). Tamaños: {'general': 14, 'detalle': 9, 'primer': 8, 'medio': 8, 'gran_general': 6}. Ángulos: {'contrapicado': 10, 'normal': 23, 'hombro': 2, 'picado': 6, 'holandes': 1, 'cenital': 2, 'subjetivo': 1}.
 Generado desde la misma lista que `animacion/public/short-18/episodio.json` (clave `tomas`), así que tabla y vídeo coinciden.
 
 **Plantilla de retención intacta:** fotograma 0 en el estudio con el suceso (Topo cae atado a la fila de asientos) y la tarjeta
@@ -60,12 +60,13 @@ una sámara (con la semilla al lado), gusanitos que huyen (nada gore). Reaccione
 | 36 | `14+116` · 46.6 s (1.8 s) | 14 «Del arroyo al río.» | **gran_general** | normal | dolly_out | — / el río, ancho; ellos diminutos / río | selva | río | corte |  |
 | 37 | `15` · 48.4 s (1.9 s) | 15 «Dio con unos trabajadores del bosque.» | **gran_general** | normal | grua | — / aparece el campamento (cabaña, canoa) / amanecer entre los árboles | AMANECER cálido (la luz cuenta el rescate) | J-cut: campamento 10 f antes | corte |  |
 | 38 | `15+56` · 50.3 s (1.2 s) | 15 «Le echaron gasolina» | **detalle** | normal | fijo | — / la lata vierte / campamento | amanecer | chorro | corte | INSERTO |
-| 39 | `15+92` · 51.5 s (2.0 s) | 15 «…para sacarle los gusanos.» | **medio** | normal | fijo | hojas a la derecha / los gusanitos huyen de la manga / campamento | amanecer | chillidos | corte | GAG PROPIO «gusanos en desbandada» |
-| 40 | `16-2` · 53.5 s (0.6 s) | 16 «Puaj.» | **primer** | contrapicado | fijo | — / Topo asqueado / campamento | amanecer | siseo | corte | `vapor` |
-| 41 | `16>` · 54.1 s (0.3 s) | 16 (portal) | **general** | picado | fijo | — / el portal los traga / campamento | amanecer | zumbido; J-cut al estudio | portal |  |
-| 42 | `17+6` · 54.4 s (1.1 s) | 17 «Si te pierdes en la selva,» | **general** | contrapicado | fijo | — / salen del portal chorreando barro / estudio vestido | estudio saturado | sala | portal (escupe) | mojados |
-| 43 | `17+40` · 55.5 s (2.0 s) | 17 «busca agua que corra y síguela río abajo: ahí suele haber gente.» | **medio** | normal | dolly_in | — / Chispa enseña el mapa / estudio | estudio | pops por paso | corte | cartel AGUA → RÍO ABAJO → GENTE |
-| 44 | `17+100` · 57.5 s (2.2 s) | 17 (final) | **general** | contrapicado | fijo | — / cae otro asiento vacío; Topo salta / estudio | estudio | fiuuu + golpe | corte; bucle con el fotograma 0 | bucle |
+| 39 | `15+92` · 51.5 s (1.1 s) | 15 «…para sacarle los gusanos.» | **medio** | normal | fijo | hojas a la derecha / los gusanitos huyen de la manga / campamento | amanecer | chillidos | corte | GAG PROPIO «gusanos en desbandada» |
+| 40 | `15+124` · 52.5 s (1.0 s) | 15 «…los gusanos.» | **detalle** | normal | fijo | — / INSERTO: los gusanitos huyen por el barro / barro | amanecer | chillidos | corte | gag gusanos (remate) |
+| 41 | `16-2` · 53.5 s (0.6 s) | 16 «Puaj.» | **primer** | contrapicado | fijo | — / Topo asqueado / campamento | amanecer | siseo | corte | `vapor` |
+| 42 | `16>` · 54.1 s (0.3 s) | 16 (portal) | **general** | picado | fijo | — / el portal los traga / campamento | amanecer | zumbido; J-cut al estudio | portal |  |
+| 43 | `17+6` · 54.4 s (1.1 s) | 17 «Si te pierdes en la selva,» | **general** | contrapicado | fijo | — / salen del portal chorreando barro / estudio vestido | estudio saturado | sala | portal (escupe) | mojados |
+| 44 | `17+40` · 55.5 s (2.0 s) | 17 «busca agua que corra y síguela río abajo: ahí suele haber gente.» | **medio** | normal | dolly_in | — / Chispa enseña el mapa / estudio | estudio | pops por paso | corte | cartel AGUA → RÍO ABAJO → GENTE |
+| 45 | `17+100` · 57.5 s (2.2 s) | 17 (final) | **general** | contrapicado | fijo | — / cae otro asiento vacío; Topo salta / estudio | estudio | fiuuu + golpe | corte; bucle con el fotograma 0 | bucle |
 
 ## Piezas nuevas (reutilizables, con sonido)
 `asiento_avion` (fila con cinturón; sigue a una mascota o cae del techo) · `avion_lansa` (hélices, genérico sin logotipos; `rayo`,

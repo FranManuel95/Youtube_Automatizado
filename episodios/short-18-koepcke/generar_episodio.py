@@ -91,6 +91,8 @@ TOMAS = [
      "15 «Le echaron gasolina»", "—", "la lata vierte", "campamento", "amanecer", "chorro", "corte", "INSERTO"),
     ("15+92", {"tam": "medio", "quien": "topo", "hacia": "bit"},
      "15 «…para sacarle los gusanos.»", "hojas a la derecha", "los gusanitos huyen de la manga", "campamento", "amanecer", "chillidos", "corte", "GAG PROPIO «gusanos en desbandada»"),
+    ("15+124", {"tam": "detalle", "x": 540, "y": 1480, "pos": TODOS},
+     "15 «…los gusanos.»", "—", "INSERTO: los gusanitos huyen por el barro", "barro", "amanecer", "chillidos", "corte", "gag gusanos (remate)"),
     ("16-2", {"tam": "primer", "quien": "topo", "angulo": "contrapicado"},
      "16 «Puaj.»", "—", "Topo asqueado", "campamento", "amanecer", "siseo", "corte", "`vapor`"),
     ("16>", {"tam": "general", "angulo": "picado"},
@@ -209,7 +211,7 @@ ep = {
         {"t": "11", "hasta": "12", "tipo": "gotas", "fundido": 0},
         {"t": "12+76", "hasta": "13", "tipo": "ramas", "lado": "der", "cruza": True, "fundido": 0},
         {"t": "14+30", "hasta": "14+62", "tipo": "hojas", "lado": "ambos", "cruza": True, "fundido": 0},
-        {"t": "15+92", "hasta": "16-2", "tipo": "hojas", "lado": "der", "fundido": 0}],
+        {"t": "15+92", "hasta": "15+124", "tipo": "hojas", "lado": "der", "fundido": 0}],
     "relampagos": ["4+40", "4+86", "5+20", "6+50", "6+120", "7", "11", "14+92"],
     "pausas": [{"t": "4+103", "dur": 12}, {"t": "8+98", "dur": 12}],
     "sonido": {

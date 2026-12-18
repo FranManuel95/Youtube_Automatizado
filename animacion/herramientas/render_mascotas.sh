@@ -40,7 +40,7 @@ for d in public/*; do
   ln -s "$PWD/$d" "$TMP/public/$n"
 done
 npx remotion bundle --public-dir="$TMP/public" --out-dir="$TMP/bundle" >/dev/null 2>&1
-CALIDAD="--crf=23 --x264-preset=medium"
+CALIDAD="--crf=23 --x264-preset=medium --max-rate=8M --buffer-size=16M" # tope: grano/lluvia de cine dispararían el tamaño (>250 MB)
 [ -n "${BORRADOR:-}" ] && CALIDAD="--scale=0.5 --crf=28 --x264-preset=veryfast"
 LOG=error; [ -n "${PERFIL:-}" ] && LOG=verbose
 npx remotion render "$TMP/bundle" Mascotas "$TMP/video.mp4" --props="{\"episodio\":\"$EP\"}" \

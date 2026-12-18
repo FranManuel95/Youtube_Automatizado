@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión)
 
-Última actualización: 2026-12-17 (noche) · Todo está en `main`. Para trabajar, crea una rama de feature desde `main`.
+Última actualización: 2026-12-18 · Todo está en `main`. Para trabajar, crea una rama de feature desde `main`.
 
 ## Qué es esto
 Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**: «Bip, Ya Pasó», `UCL5598Kg1yVfNBPoufQJrPQ`.
@@ -40,6 +40,7 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | 13 Cheliábinsk | 44,4 s | verificar «del tamaño de un autobús» (~18-20 m) |
 | 14 Sau | 42,7 s | verificar «< 7 %» (abr-2023) y «tapada otra vez en 2025» (ACA) |
 | 09 lotería | 44,4 s | confirmar 58268 / 400.000 € en loteriasyapuestas.es (host permitido) |
+| 18 Koepcke (piloto de cine) | 59,8 s | aprobado por el usuario («renderiza y súbelo»); la subida la hace el coordinador. Sin cartel final (prueba del Short 10) |
 
 - Portadas: `output/portadas/portada_XX_*.png`.
 - Fichas (título, descripción, fuentes): `episodios/short-XX-*/publicacion.md`. La subida las lee solas.
@@ -75,6 +76,19 @@ historial de la rama `claude/jolly-davinci-82vjmv` (transporte httpx con `Author
 Trajes completos (22), accesorios de mano (14), estados que crecen (11), pantallas de Bit (9), luz (oscuro con haces reales,
 alarma, selva, agua) y estudio vestido (6 temas), todo declarativo en `episodio.json`. Guía: `mascotas.md` §Vestuario.
 Muestras: `output/vestuario_muestra.png` y `output/vestuario_demo.mp4` (demo sin voz, NO publicar). Pensado para 18-20.
+
+## Motor de cine (18-dic, rama `claude/cine`; piloto: Short 18)
+Planos con intención declarados en `episodio.json` (todo opcional; sin estas claves los Shorts antiguos salen idénticos):
+`tomas` (tamaño, ángulo, movimiento, raccord de miradas, hombro, subjetivo, profundidad por toma), `profundidad`, `atmosfera`
+(niebla, lluvia por capas, rayos, polvo, bokeh), `primer_termino` (hojas/ramas/gotas desenfocadas), `luz_cine`, `grado`
+(presets estudio · selva · tormenta · amanecer · noche · calido · frio · nublado · neutro), `relampagos`, `pausas`,
+`sonido.ambientes` (con J-cut) y `subtitulos_sombra`. Código: `src/mascotas/camara_cine.tsx`, mundos `selva.tsx`,
+sonido `herramientas/sonido_cine.py`, auditor `scripts/auditar_cine.py`, texturas `herramientas/precalcular_cine.py`.
+El 18 se genera con `episodios/short-18-koepcke/generar_episodio.py` (tabla de 44 tomas en `planificacion.md`).
+Lección: con etalonaje oscuro el detector de cortes (umbral 0,22) no ve los cortes entre planos del mismo tono; hacen
+falta cambios de luz reales (relámpago, fogonazo de salto de tiempo, preset claro, inserto de otro color).
+**Pendiente:** recetas de secuencia reutilizables (caída, viaje, rescate…) para que 19 y 20 salgan combinándolas.
+Ojo: cada render deja un bundle de ~200 MB en `/tmp/remotion-webpack-bundle-*`; si el disco se llena, bórralos.
 
 ## Plantilla obligatoria de cada Short
 Detalle en `.claude/skills/short-animado-pro/references/lecciones.md`.
