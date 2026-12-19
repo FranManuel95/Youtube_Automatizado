@@ -71,7 +71,7 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | 14 Sau | 42,7 s | verificar «< 7 %» (abr-2023) y «tapada otra vez en 2025» (ACA) |
 | 09 lotería | 44,4 s | confirmar 58268 / 400.000 € en loteriasyapuestas.es (host permitido) |
 | **21 botella de luz** (Moser, Brasil 2002) | 53,1 s | YA SUBIDO en privado (`yFjm1AL2YmA`). Falta que el usuario escuche las frases 08/10/14/17 (Whisper oye «lefía», «entufe», «costado», «Sería»; rehacerlas ≈143 créditos, solo con su OK) y elija título y portada (`portada_21_botella_v1/v2.png`) |
-| **22 Rjukan** (espejos de sol, Noruega 2013) | 63,0 s | «historia primero», 1.ª prueba de 60-75 s. Voces 531 créditos. Portada v1 «6 MESES SIN SOL / ¿Y CON ESPEJOS?». Final con 1,7 s de cola y fundido. Falta: el usuario escucha «Rjukan» (s 8) y «¡Hay sol en la plaza!» (s 51) y confirma el título. Rama `claude/short22-rjukan` |
+| **22 Rjukan** (espejos de sol, Noruega 2013) | 63,0 s | «historia primero», 1.ª prueba de 60-75 s. Voces 531 créditos. Portada v1 «6 MESES SIN SOL / ¿Y CON ESPEJOS?». Final con 1,7 s de cola y fundido. **Subido en PRIVADO el 19-dic: `RZgGOMhbIzI`** con portada v1 y título #1. Falta: el usuario escucha «Rjukan» (s 8) y «¡Hay sol en la plaza!» (s 51), registra la revisión y lo publica; al publicarlo, reaplicar la portada y poner el comentario. Rama `claude/short22-rjukan` |
 
 - Portadas: `output/portadas/portada_XX_*.png`. **Desde el 18 se hacen DESDE CERO** (decisión del usuario, 18-dic): mascota
   en pose extrema recortada (`portada_personaje.py`) + fondo propio luminoso + cifra gigante + sello rojo (`portada_kit.py`).
