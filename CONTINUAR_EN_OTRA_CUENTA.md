@@ -14,7 +14,7 @@ Lo que vive en git viaja solo (código, guiones, `ESTADO.md`, lecciones). Lo que
 
 ## Primer mensaje recomendado en la nueva cuenta
 
-> Lee ESTADO.md y CONTINUAR_EN_OTRA_CUENTA.md. Trabaja en segundo plano. Siguiente: el Short que toque, al
+> Lee ESTADO.md, MEMORIA.md y CONTINUAR_EN_OTRA_CUENTA.md. Trabaja en segundo plano. Siguiente: el Short que toque, al
 > nivel de los Shorts 04, 05 v2 y 07 (apertura en frío), sin gastar créditos sin decirme el coste.
 
 ## Listón de calidad (no bajar de aquí)

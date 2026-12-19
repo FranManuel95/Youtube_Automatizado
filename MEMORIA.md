@@ -104,3 +104,17 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   - las teselas tienen 24 px de cabecera.
 - **Rótulos:** con `size` 70 o más, los rótulos largos tocan el borde. Usar 60.
 - **Hipopótamo (Short 08):** el usuario lo vio «feo» y pidió más animación y que en el gancho huyeran de él. Además, la pregunta «¿y qué hicieron?» debe verse en pantalla.
+
+## 9. Ritmo y duración de la competencia (CSV del 17-dic; últimos 30 días)
+- **Ritmo de publicación:**
+  - casi todos suben **1-3 al día**, todos los días o casi;
+  - Empty M es el extremo: unos 17 al día en sus últimos 12 días;
+  - KyzenDatos sube 0,6 al día y le basta, porque la nostalgia rinde mucho.
+- **Duración mediana de los Shorts:**
+  - Weird Little Facts 59 s · Te Fuiste de Paso 69 s · ¿Qué pasaría si…? MX 89 s · El Calacas 83 s · KyzenDatos 71 s · Pobre Paco 44 s;
+  - nosotros, 45 s;
+  - sus 10 mejores Shorts duran lo mismo que su mediana: cada canal tiene una duración fija.
+- **Interacción:**
+  - «me gusta» por vista: El Calacas 5,3 %, Empty M 3,5 %, la mayoría 1-3 %;
+  - comentarios: 0,03-0,3 por cada 1.000 vistas.
+- **Límite de los datos:** el CSV solo trae la fecha, sin hora, así que no se sabe a qué hora publican.
