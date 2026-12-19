@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión)
 
-Última actualización: 2026-12-18 · Todo está en `main`. Para trabajar, crea una rama de feature desde `main`.
+Última actualización: 2026-12-19 · Todo está en `main`. Para trabajar, crea una rama de feature desde `main`.
 
 ## Qué es esto
 Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**: «Bip, Ya Pasó», `UCL5598Kg1yVfNBPoufQJrPQ`.
@@ -32,6 +32,12 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
   se sube solo cuando él lo pide para ese vídeo, en ese momento. Nunca usar `send_later`/tareas para subir.
   15 Valdivia, 16 Skylab y 17 edificio están listos (mp4 en la raíz) pero SIN SUBIR. Títulos con paradoja y cifra ya
   puestos en sus `publicacion.md` (19-dic); falta que el usuario los elija.
+- **Short 17 rehecho con la capa de cine (19-dic)**, sin gastar créditos (mismas voces): `episodios/short-17-edificio-movil/
+  generar_episodio.py` parte del episodio.json y añade 31 tomas, grado nuevo `epoca` (sepia + grano, en `camara_cine.tsx`),
+  luz de sol, polvo/rayos, ambientes nuevos `ciudad` (calle de 1930) y `oficina` (máquinas de escribir) en `sonido_cine.py`,
+  vestuario (Chispa detective, Topo obrero), estados y pantallas de Bit. Auditoría sin avisos. Portada desde cero en 2
+  variantes (`portada_17_edificio_v1.png` «600 PERSONAS DENTRO», `_v2` «11.000 TONELADAS», sello «¿Y LO MOVIERON?»).
+  **Siguiente:** si al usuario le gusta, hacer lo mismo con 15 y 16.
 - **Límite de subidas:** unas 3 al día, espaciadas. Si se pasa, la API devuelve `uploadLimitExceeded`.
 
 ## Listos para subir (los mp4 están en git, en la raíz; todos pasan la auditoría)
@@ -88,7 +94,7 @@ Muestras: `output/vestuario_muestra.png` y `output/vestuario_demo.mp4` (demo sin
 Planos con intención declarados en `episodio.json` (todo opcional; sin estas claves los Shorts antiguos salen idénticos):
 `tomas` (tamaño, ángulo, movimiento, raccord de miradas, hombro, subjetivo, profundidad por toma), `profundidad`, `atmosfera`
 (niebla, lluvia por capas, rayos, polvo, bokeh), `primer_termino` (hojas/ramas/gotas desenfocadas), `luz_cine`, `grado`
-(presets estudio · selva · tormenta · amanecer · noche · calido · frio · nublado · neutro), `relampagos`, `pausas`,
+(presets estudio · selva · tormenta · amanecer · noche · calido · frio · nublado · neutro · epoca), `relampagos`, `pausas`,
 `sonido.ambientes` (con J-cut) y `subtitulos_sombra`. Código: `src/mascotas/camara_cine.tsx`, mundos `selva.tsx`,
 sonido `herramientas/sonido_cine.py`, auditor `scripts/auditar_cine.py`, texturas `herramientas/precalcular_cine.py`.
 El 18 se genera con `episodios/short-18-koepcke/generar_episodio.py` (tabla de 44 tomas en `planificacion.md`).

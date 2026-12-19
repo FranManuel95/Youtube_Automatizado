@@ -1,0 +1,15 @@
+{
+  "reparto": {
+    "topo": {"x": 540, "movimientos": [{"t": "0-2", "x": 540, "y": 900, "dur": 1}]},
+    "chispa": {"movimientos": []},
+    "bit": {"movimientos": []}
+  },
+  "acciones": {
+    "topo": [{"t": "0", "accion": "sorpresa", "mira": [-0.6, -1]}],
+    "chispa": [],
+    "bit": []
+  },
+  "vestuario": [{"t": "0", "quien": "topo", "traje": "obrero", "poof": false}],
+  "tomas": [{"t": "0", "tam": "general", "pos": {"chispa": {"oculto": true}, "bit": {"oculto": true}}}],
+  "luz": []
+}

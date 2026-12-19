@@ -3,8 +3,10 @@
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
-Archivo: `short17_final.mp4` (raíz del repo, fuera de git; v2 con la plantilla de retención: 38,6 s; auditoría OK: −14,2 LUFS, pico −3,4 dBTP,
-44 cortes, mayor hueco 2,6 s; la v1 de 43,1 s queda como `short17_v1.mp4`). **Sin subir.**
+Archivo: `short17_final.mp4` (raíz del repo). **v3 de cine (19-dic)**: mismas voces y tiempos (38,6 s), con 31 tomas
+planificadas (`planificacion.md`), etalonaje de época 1930, luz de sol con sombras, polvo y rayos, ambientes de oficina y
+de calle de 1930, Chispa de detective y Topo de obrero en 1930. Auditoría OK sin avisos: −14,3 LUFS, pico −3,3 dBTP,
+33 cortes, mayor hueco 2,6 s; gags APTO; cine APTA. **Sin subir.**
 Estructura (regla 10): en el fotograma 0 la oficina del estudio ya está inclinada con las mascotas dentro bajo el
 cartel «11.000 t · ¿CON GENTE DENTRO?» («¡CRRRK!», el teléfono suena) → Bit solo dice «Bip. Ya pasó.» y el portal
 se los traga → cartela INDIANÁPOLIS · EE. UU. 1930 al llegar + bucle abierto «ESPERA… CON 600 PERSONAS DENTRO» (s 6,5) → Indianápolis, 1930 (el edificio sobre rodillos chafa la oficina de
@@ -27,8 +29,16 @@ de la serie sigue dentro del vídeo con «Bip. Ya pasó.»). Todos los datos est
 
 ## 2. Portada
 
-Propuesta: `output/portadas/portada_17_edificio.png` (segundo ≈ 24: «600 PERSONAS TRABAJANDO DENTRO» con el
-edificio en sección y las mascotas), o segundo ≈ 9,5 («11.000 TONELADAS» y el edificio chafando la caja).
+Hecha **desde cero** (como la del 18 y la del 21; `portada.py` + recorte `output/portadas/recortes/topo_17.png`):
+el edificio de 8 pisos con la gente en las ventanas, rodando sobre rodillos con estela y polvo; Topo con casco de
+obrero mirándolo; cifra gigante arriba y sello «¿Y LO MOVIERON?». Dos variantes para elegir:
+
+- **v1** `output/portadas/portada_17_edificio_v1.png`: «600 · PERSONAS DENTRO» (recomendada: es lo increíble y
+  encaja con el título 1).
+- **v2** `output/portadas/portada_17_edificio_v2.png`: «11.000 · TONELADAS» (encaja con el título 2 si se prueba
+  el del giro).
+
+La portada antigua (`portada_17_edificio.png`, un fotograma con subtítulos quemados) queda descartada.
 
 ## 3. Descripción
 

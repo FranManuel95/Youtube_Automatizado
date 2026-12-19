@@ -42,7 +42,7 @@ export type MarcaAtmosfera = {t: Marca; hasta?: Marca; niebla?: number; polvo?: 
 export type MarcaPrimerTermino = {t: Marca; hasta?: Marca; tipo: 'hojas' | 'ramas' | 'gotas'; lado?: 'izq' | 'der' | 'ambos';
   cruza?: boolean; op?: number};
 export type MarcaLuzCine = {t: Marca; hasta?: Marca; dir?: number; principal?: string; ambiente?: string; rim?: string; sombra?: number; fundido?: number};
-export type PresetGrado = 'estudio' | 'selva' | 'tormenta' | 'amanecer' | 'noche' | 'calido' | 'frio' | 'neutro' | 'nublado';
+export type PresetGrado = 'estudio' | 'selva' | 'tormenta' | 'amanecer' | 'noche' | 'calido' | 'frio' | 'neutro' | 'nublado' | 'epoca';
 export type MarcaGrado = {t: Marca; preset: PresetGrado; fundido?: number; grano?: number; vineta?: number};
 export type MarcaPausa = {t: Marca; dur?: number};
 export type DatosCine = {
@@ -172,6 +172,7 @@ const PRESETS: Record<PresetGrado, {sat: number; con: number; bri: number; tinte
   frio: {sat: 0.82, con: 1.06, bri: 0.97, tinte: '#3A6EA8', tOp: 0.12, vin: 0.35, grano: 0.045},
   neutro: {sat: 1, con: 1, bri: 1, tOp: 0, vin: 0, grano: 0},
   nublado: {sat: 0.7, con: 0.96, bri: 1.3, tinte: '#D2DCEC', tOp: 0.22, vin: 0.15, grano: 0.05}, // cielo encapotado claro (contraluz)
+  epoca: {sat: 0.8, con: 1.06, bri: 1.01, tinte: '#C8975A', tOp: 0.15, vin: 0.4, grano: 0.075}, // pasado (años 20-50): sepia suave + grano de película
 };
 export const gradoEn = (ms: MarcaGrado[] | undefined, r: R, f: number) => {
   const capas = fundidoMarcas(ms, r, f);

@@ -2,7 +2,8 @@
 
 - ambientes por capas y por lugar, con fundido entre lugares y J-cut (el sonido del sitio nuevo entra «j» fotogramas
   ANTES del corte de imagen):  "sonido": {"ambientes": [{"t": "3", "lugar": "selva", "j": 12, "nivel": 1}]}
-  lugares: estudio · selva · lluvia · tormenta · avion · cielo · rio · campamento · barrio · barrio_noche · casa · casa_noche
+  lugares: estudio · selva · lluvia · tormenta · avion · cielo · rio · campamento · barrio · barrio_noche · casa · casa_noche ·
+  ciudad (calle de 1930) · oficina (máquinas de escribir)
 - relampagos (clave de cine) → trueno con el retraso de la distancia; pausas → silencio de música y ambiente y GOLPE grave
   al final («pausa dramática»: el oído se vacía antes del impacto)
 - reverberación por espacio (según el mundo activo): estudio seca, selva húmeda media, cielo abierto sin reflexiones
@@ -78,8 +79,53 @@ def _sala(n: int) -> np.ndarray:
     return 0.08 * filtro(ruido(n, "marron"), "lowpass", 220)
 
 
+def _ciudad_1930(n: int) -> np.ndarray:
+    """Calle de 1930: tráfico grave lejano, murmullo de gente, dos bocinas antiguas y la campana de un tranvía."""
+    t = np.arange(n) / SR
+    trafico = filtro(ruido(n, "marron"), "lowpass", 260) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.13 * t))
+    gente = filtro(ruido(n), "bandpass", [300, 1100]) * (0.55 + 0.45 * np.abs(np.sin(2 * np.pi * 0.7 * t + np.sin(2 * np.pi * 0.23 * t))))
+    x = 0.5 * trafico / (np.max(np.abs(trafico)) + 1e-9) + 0.22 * gente / (np.max(np.abs(gente)) + 1e-9)
+    for tb, g in ((1.6, 0.11), (5.9, 0.07)):  # «a-uu-ga» lejano: diente de sierra que sube
+        m = seg(0.55)
+        tt = np.arange(m) / SR
+        fr = 300 + 180 * np.clip(tt / 0.18, 0, 1)
+        b = filtro(signal.sawtooth(2 * np.pi * np.cumsum(fr) / SR), "bandpass", [400, 2500]) * env(m, 0.02, 0.2)
+        x[seg(tb):seg(tb) + m] += g * b
+    for td in (3.7, 3.95):  # tranvía: «ding-ding»
+        m = seg(0.7)
+        tt = np.arange(m) / SR
+        d = sum(np.sin(2 * np.pi * f * tt) / k for k, f in enumerate([1250, 1870, 2950], 1)) * np.exp(-tt * 6)
+        x[seg(td):seg(td) + m] += 0.05 * d
+    return x
+
+
+def _oficina(n: int) -> np.ndarray:
+    """Oficina de los años 30: rachas de máquina de escribir, el «ding» del carro y un teléfono lejano."""
+    x = 3.0 * _sala(n)
+    tecla = seg(0.03)
+    golpe = filtro(ruido(tecla), "highpass", 2000) * np.exp(-np.arange(tecla) / 40) + \
+        0.6 * np.sin(2 * np.pi * 180 * np.arange(tecla) / SR) * np.exp(-np.arange(tecla) / 90)
+    for r0, r1 in ((0.3, 2.1), (3.0, 5.4), (6.4, 7.6)):  # rachas de tecleo
+        t = r0
+        while t < r1:
+            k = seg(t)
+            x[k:k + tecla] += 0.09 * rng.uniform(0.6, 1) * golpe
+            t += rng.uniform(0.07, 0.16)
+    m = seg(0.9)
+    tt = np.arange(m) / SR
+    x[seg(5.55):seg(5.55) + m] += 0.05 * np.sin(2 * np.pi * 2350 * tt) * np.exp(-tt * 5)  # ding del carro
+    m = seg(1.0)
+    tt = np.arange(m) / SR
+    ring = (np.sin(2 * np.pi * 440 * tt) + np.sin(2 * np.pi * 480 * tt)) * (np.sin(2 * np.pi * 20 * tt) > 0)
+    x[seg(2.4):seg(2.4) + m] += 0.025 * filtro(ring, "bandpass", [350, 1800]) * env(m, 0.01, 0.9, 1.5)
+    return x
+
+
+_LARGO = {"ciudad": 8.0, "oficina": 8.0}  # lugares con sucesos sueltos: bucle más largo para que no se note
+
+
 def ambiente(lugar: str, dur: float) -> np.ndarray:
-    n = seg(4.0)
+    n = seg(_LARGO.get(lugar, 4.0))
     capas: dict[str, Callable[[], np.ndarray]] = {
         "estudio": lambda: _sala(n),
         "selva": lambda: 0.55 * _lluvia(n, 0.3) + _insectos(n) + _pajaros(n) + 0.18 * _rio(n),
@@ -93,6 +139,8 @@ def ambiente(lugar: str, dur: float) -> np.ndarray:
         "barrio_noche": lambda: _insectos(n) + 0.25 * _viento(n),
         "casa": lambda: 3.0 * _sala(n) + 0.35 * _pajaros(n),
         "casa_noche": lambda: 3.0 * _sala(n) + 0.45 * _insectos(n),
+        "ciudad": lambda: _ciudad_1930(n),
+        "oficina": lambda: _oficina(n),
     }
     x = capas.get(lugar, capas["estudio"])()
     x = x / (np.max(np.abs(x)) + 1e-9)
@@ -312,7 +360,7 @@ def piezas_cine(datos: dict, T: Callable[[str], float], efx: np.ndarray, fx: dic
 
 # ---------- reverberación por espacio ----------
 _REVERB = {"estudio": (0.35, 0.12), "selva": (1.3, 0.28), "selva_amazonica": (1.3, 0.28), "cielo_tormenta": (0.0, 0.0),
-           "cielo": (0.0, 0.0)}
+           "cielo": (0.0, 0.0), "ciudad": (0.9, 0.18)}
 
 
 def reverb_por_espacio(efx: np.ndarray, mundos: list[tuple[float, str]]) -> np.ndarray:
