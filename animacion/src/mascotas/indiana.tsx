@@ -6,7 +6,8 @@
 //                  pasos = se desplaza despacio sobre rodillos; rodillos = troncos bajo la base
 //   caja         · oficina de cartón con ventanita dibujada; aplasta = queda chafada
 //   plano_calle  · vista cenital con brújula: 16 m al sur, giro de 90°, 30 m al oeste; al final, el hueco = SEDE NUEVA (pantalla)
-//   sede         · contorno de plano (azul, discontinuo) de la sede nueva, más grande, sobre el mismo solar (mundo)
+//   sede         · contorno de plano (azul, discontinuo) de la sede nueva, más grande, sobre el mismo solar (mundo);
+//                  solida = ya construida (fachada con ventanas) creciendo desde el suelo
 //   red_telefonos· la central con líneas a toda la ciudad; corta = las líneas se apagan: «SIN LÍNEA» (pantalla)
 //   conductos    · agua, luz, gas y teléfono con tramos flexibles que se estiran al moverse el edificio (pantalla)
 //   rodillos     · primer plano bajo el edificio: rodillos que giran y gatos que empujan (pantalla)
@@ -30,7 +31,7 @@ type Paso = {t: Marca; x?: number; rot?: number};
 export type ElementoIndiana =
   | {tipo: 'oficina'; pasos?: Paso[]; cambia?: Marca}
   | {tipo: 'bell'; x: number; y?: number; esc?: number; seccion?: Marca; pasos?: {t: Marca; x: number}[]; rodillos?: boolean; lento?: boolean; derribo?: Marca}
-  | {tipo: 'sede'; x: number; y?: number; esc?: number}
+  | {tipo: 'sede'; x: number; y?: number; esc?: number; solida?: boolean}
   | {tipo: 'red_telefonos'; y?: number; corta?: Marca}
   | {tipo: 'conductos'; y?: number; marcas?: Marca[]; zoom?: Marca}
   | {tipo: 'caja'; x: number; y?: number; esc?: number; aplasta?: Marca}
@@ -378,9 +379,25 @@ export const PiezaIndiana: React.FC<{e: ElementoIndiana; f: number; en: number; 
       return (
         <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={lienzo}>
           <g transform={`translate(${e.x} ${y}) scale(${esc} ${esc * s})`} opacity={Math.min(1, s * 1.4)}>
-            <rect x={-W / 2} y={-H} width={W} height={H} fill="#2E86DE" fillOpacity={0.16} stroke="#2E86DE" strokeWidth={9} strokeDasharray="30 16" />
-            {Array.from({length: 9}, (_, k) => <path key={k} d={`M ${-W / 2} ${-H + (k + 1) * (H / 10)} L ${W / 2} ${-H + (k + 1) * (H / 10)}`} stroke="#2E86DE" strokeWidth={3} opacity={0.5} />)}
-            {[-0.25, 0, 0.25].map((k) => <path key={k} d={`M ${k * W} ${-H} L ${k * W} 0`} stroke="#2E86DE" strokeWidth={3} opacity={0.5} />)}
+            {e.solida ? (
+              <g>
+                {/* la sede ya construida: fachada clara, más ancha y más alta que el edificio viejo */}
+                <rect x={-W / 2} y={-H} width={W} height={H} fill="#EADFC6" stroke={TINTA} strokeWidth={7} />
+                <rect x={-W / 2 - 16} y={-H - 20} width={W + 32} height={28} fill="#CDBB93" stroke={TINTA} strokeWidth={6} />
+                {Array.from({length: 9 * 8}, (_, i) => {
+                  const cc = i % 8, r = Math.floor(i / 8);
+                  return <rect key={i} x={-W / 2 + 24 + cc * ((W - 48) / 8) + 6} y={-H + 30 + r * ((H - 130) / 9)} width={(W - 48) / 8 - 12}
+                    height={(H - 130) / 9 - 22} fill={azar(i + 23) > 0.6 ? '#FFE9A0' : '#6E8FB0'} stroke={TINTA} strokeWidth={3} />;
+                })}
+                <rect x={-70} y={-96} width={140} height={96} fill="#4A3426" stroke={TINTA} strokeWidth={6} />
+              </g>
+            ) : (
+              <g>
+                <rect x={-W / 2} y={-H} width={W} height={H} fill="#2E86DE" fillOpacity={0.16} stroke="#2E86DE" strokeWidth={9} strokeDasharray="30 16" />
+                {Array.from({length: 9}, (_, k) => <path key={k} d={`M ${-W / 2} ${-H + (k + 1) * (H / 10)} L ${W / 2} ${-H + (k + 1) * (H / 10)}`} stroke="#2E86DE" strokeWidth={3} opacity={0.5} />)}
+                {[-0.25, 0, 0.25].map((k) => <path key={k} d={`M ${k * W} ${-H} L ${k * W} 0`} stroke="#2E86DE" strokeWidth={3} opacity={0.5} />)}
+              </g>
+            )}
           </g>
           <g transform={`translate(${e.x} ${y - H * esc * s - 70})`} opacity={interpolate(f - en, [10, 18], [0, 1], cl)}>
             <rect x={-230} y={-50} width={460} height={92} rx={18} fill="#2E86DE" stroke={TINTA} strokeWidth={6} />

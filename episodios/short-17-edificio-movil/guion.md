@@ -7,15 +7,21 @@ el portal (segundos 4-9). Ahora el vídeo cuenta el **proceso** de principio a f
 - Bit narra, Chispa hace las preguntas del espectador y Topo hace una sola pregunta, en serio;
 - la última frase enlaza con la primera, para que el bucle funcione.
 
-**Estado:** guion verificado, **pendiente de aprobación del usuario**.
-- 15 frases, ~140 palabras, ~46-48 s.
-- Voces: 843 caracteres, unos 845 créditos de ElevenLabs (v3) como máximo.
+**Estado:** aprobado por el usuario y producido.
+- 15 frases, diálogo de 47,1 s.
+- Voces: 421 créditos de ElevenLabs (v3) en la primera tanda, más 83 al rehacer la frase 1 y las 13-15.
+
+**Cambio del 19-dic, tras ver el primer render:**
+- **Principio.** La frase 1 dice la hazaña entera de golpe: un edificio de 11.000 t movido con 600 personas dentro.
+- **Final.** Se quitan el derribo y el CTA. Ahora termina con el éxito: la sede nueva se levanta en el hueco y la
+  última frase («…para no cortar ni una llamada») enlaza con la primera («Movieron un edificio…»).
+- **El derribo** se cuenta solo en la descripción.
 
 ## Frases (pausa tras la frase · quién · texto)
 
 | # | Quién | Texto | Qué se ve |
 |---|---|---|---|
-| 1 | Bit | Once mil toneladas. Unas seiscientas personas dentro. Y el edificio… se está moviendo. | Fotograma 0: el edificio, en sección con gente en las mesas, rodando por la calle |
+| 1 | Bit | Movieron un edificio de once mil toneladas… con unas seiscientas personas dentro. | Fotograma 0: el edificio, en sección con gente en las mesas, rodando por la calle · «11.000 t» y luego el contador hasta 600 |
 | 2 | Chispa | [curious] ¿Pero por qué? | Chispa en la acera, mirándolo pasar |
 | 3 | Bit | Indianápolis, mil novecientos treinta. La telefónica quería una sede más grande… justo en este solar. | Rótulo de fecha; el solar con el plano de la sede nueva superpuesto |
 | 4 | Bit | Pero dentro estaba la central de teléfonos, y la ciudad no podía quedarse sin línea. | Centralita con operadoras; cables que salen hacia toda la ciudad |
@@ -27,11 +33,11 @@ el portal (segundos 4-9). Ahora el vídeo cuenta el **proceso** de principio a f
 | 10 | Topo | ¿Y cómo entraban, si la puerta se iba moviendo? | Topo en la entrada, mirando la puerta alejarse |
 | 11 | Bit | Por una pasarela que avanzaba con el edificio. | Pasarela móvil con gente entrando |
 | 12 | Bit | Tardó un mes. Y la central no se cortó ni un momento. | Calendario oct→nov; centralita encendida todo el rato |
-| 13 | Chispa | ¿Y sigue allí? | El edificio ya en su sitio, la sede nueva al lado |
-| 14 | Bit | No. Décadas después… lo derribaron igualmente. | Fundido: el edificio desaparece |
-| 15 | Bit | Pero en mil novecientos treinta… | Vuelta al plano 1 (bucle): «Once mil toneladas…» |
+| 13 | Chispa | ¿Y funcionó? | Chispa en primer plano |
+| 14 | Bit | En el hueco levantaron la sede nueva. | El edificio viejo a un lado; la sede nueva crece en el solar que dejó libre |
+| 15 | Bit | Todo… para no cortar ni una llamada. | Vuelta al plano del fotograma 0 (bucle con «Movieron un edificio…») |
 
-CTA visual (no hablado) en el cierre: rótulo «¿La próxima? Síguenos».
+Sin CTA en pantalla, para que el bucle enlace limpio.
 
 ## Verificación (skill `fact-check-datos`)
 
@@ -44,7 +50,7 @@ del entorno las bloquea. Por eso:
 | Dato del guion | Estado | Fuente | Redacción segura |
 |---|---|---|---|
 | Indianápolis, 1930; edificio de Indiana Bell de 11.000 t | VERIFICADO | IHS: https://indianahistory.org/blog/instead-of-moving-mountains-they-moved-a-building/ · Indiana State Library, fotos Bass: https://digital.library.in.gov/Record/ISL_p16066coll13-2633 | «Once mil toneladas» |
-| La compañía quería una sede mayor en ese mismo solar (la nueva se terminó en 1932) | VERIFICADO | IHS; Wikipedia, «AT&T Building (Indianapolis)»: https://en.wikipedia.org/wiki/AT%26T_Building_(Indianapolis) | «quería una sede más grande… justo en este solar» |
+| La compañía quería una sede mayor en ese mismo solar; la nueva se levantó en el sitio que dejó libre y se terminó en 1932 | VERIFICADO | IHS; Wikipedia, «AT&T Building (Indianapolis)»: https://en.wikipedia.org/wiki/AT%26T_Building_(Indianapolis) | «quería una sede más grande… justo en este solar» · «En el hueco levantaron la sede nueva» |
 | No podían derribarlo porque allí estaba la central y el servicio no podía cortarse | CORREGIDO | Telephone Museum, «On This Day… October 14th 1930»: https://telephone-museum.org/telephone-history-347 · IHS | Cualitativo, sin cifra de abonados: «la ciudad no podía quedarse sin línea» |
 | Los arquitectos (Vonnegut, Bohn & Mueller) propusieron moverlo en vez de derribarlo | VERIFICADO | IHS · Wikipedia (AT&T Building) | «los arquitectos propusieron… moverlo». Sin nombres: Kurt Vonnegut padre no aporta al Short |
 | Sobre rodillos y empujado con gatos (de 75 t) | VERIFICADO | IHS | «Lo subieron a rodillos y lo empujaron con gatos». Se quita «hidráulicos»: unas fuentes hablan de gatos manuales y otras de hidráulicos |
@@ -54,7 +60,7 @@ del entorno las bloquea. Por eso:
 | Se entraba por una pasarela que se movía con el edificio | VERIFICADO | ArchDaily · Amusing Planet | «una pasarela que avanzaba con el edificio» |
 | Duró en torno a un mes (14 oct – 12/15 nov 1930) | VERIFICADO | Telephone Museum (14 oct – 12 nov) · IHS (14 oct – 15 nov) | «Tardó un mes» |
 | La central no se interrumpió | VERIFICADO | Telephone Museum · IHS | «no se cortó ni un momento» |
-| Más tarde lo derribaron (1963 según Wikipedia; otras fuentes dicen «hacia 1968») | CORREGIDO | Wikipedia (AT&T Building) · IBJ, «Memory Bank: An incredible move»: https://www.ibj.com/articles/an-incredible-move | Sin año: «Décadas después… lo derribaron igualmente» |
+| Más tarde lo derribaron (1963 según Wikipedia; otras fuentes dicen «hacia 1968») | CORREGIDO | Wikipedia (AT&T Building) · IBJ, «Memory Bank: An incredible move»: https://www.ibj.com/articles/an-incredible-move | Ya no sale en el vídeo. Solo en la descripción, sin año: «Décadas después, el edificio se derribó igualmente» |
 
 **Descartado a propósito:**
 

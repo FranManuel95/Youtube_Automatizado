@@ -1,8 +1,9 @@
 """Short 17 v5 «historia primero» (edificio de Indiana Bell, Indianápolis, 1930).
 
 Sin estudio, sin portales, sin gags ni vestuario: todo el vídeo es la historia, contada en orden:
-gancho → por qué → la idea → cómo → el recorrido → la gente dentro → la pasarela → un mes → giro final → bucle.
-Las mascotas solo salen cuando hablan (Chispa pregunta, Topo una vez, Bit narra en dos momentos).
+gancho (la hazaña dicha entera) → por qué → la idea → cómo → el recorrido → la gente dentro → la pasarela →
+un mes → desenlace (la sede nueva en el hueco) → remate que enlaza con el principio (bucle).
+Las mascotas solo salen cuando hablan (Chispa pregunta, Topo una vez, Bit narra y sale una vez).
 Las versiones anteriores (v1-v4, con mascotas y portal) están en el historial de git.
 
 Reescribe animacion/public/short-17/episodio.json (conserva la voz) y planificacion.md.
@@ -22,11 +23,10 @@ SOLO = {q: {k: {"oculto": True} for k in ("chispa", "topo", "bit") if k != q} fo
 # (marca, toma, qué se ve)
 TOMAS = [
     ("0", {"tam": "primer", "x": 700, "y": 1150, "mov": "mano", "pos": NADIE},
-     "1 · fotograma 0: el edificio en sección, con la gente trabajando, rodando por la calle · 11.000 t"),
-    ("1+42", {"tam": "medio", "x": 960, "y": 900, "mov": "mano", "pos": NADIE},
-     "1 · «unas seiscientas personas dentro»: las plantas con gente · contador 600"),
-    ("1+84", {"tam": "general", "x": 760, "y": 960, "mov": "travelling", "pos": NADIE},
-     "1 · «y el edificio… se está moviendo»: la calle entera, el edificio avanza"),
+     "1 · fotograma 0: «Movieron un edificio de once mil toneladas…»: el edificio en sección, con la gente "
+     "trabajando, rodando por la calle · 11.000 t"),
+    ("1+72", {"tam": "medio", "x": 960, "y": 900, "mov": "mano", "pos": NADIE},
+     "1 · «…con unas seiscientas personas dentro»: las plantas con gente · contador 600"),
     ("2", {"tam": "primer", "quien": "chispa", "pos": SOLO["chispa"]},
      "2 · Chispa en la acera, mirándolo pasar: «¿Pero por qué?»"),
     ("3", {"tam": "gran_general", "x": 620, "y": 960, "mov": "grua", "pos": NADIE},
@@ -70,13 +70,11 @@ TOMAS = [
     ("12+36", {"tam": "medio", "x": 760, "y": 900, "pos": NADIE},
      "12 · centralita: la central no se corta"),
     ("13", {"tam": "primer", "quien": "chispa", "pos": SOLO["chispa"]},
-     "13 · Chispa: «¿Y sigue allí?» (detrás, el edificio ya en su sitio)"),
-    ("14", {"tam": "primer", "quien": "bit", "angulo": "contrapicado", "pos": SOLO["bit"]},
-     "14 · Bit: «No.»"),
-    ("14+10", {"tam": "general", "x": 760, "y": 900, "mov": "grua", "pos": NADIE},
-     "14 · DÉCADAS DESPUÉS… el edificio se desploma en una nube de polvo"),
+     "13 · Chispa: «¿Y funcionó?»"),
+    ("14", {"tam": "gran_general", "x": 540, "y": 960, "mov": "mano", "pos": NADIE},
+     "14 · «En el hueco levantaron la sede nueva»: el edificio viejo a un lado y la sede nueva creciendo en el solar"),
     ("15", {"tam": "primer", "x": 700, "y": 1150, "mov": "mano", "pos": NADIE},
-     "15 · «Pero en 1930…»: mismo plano que el fotograma 0 (bucle)"),
+     "15 · «Todo… para no cortar ni una llamada»: mismo plano que el fotograma 0 (bucle)"),
 ]
 
 
@@ -87,9 +85,8 @@ def bell(desde, hasta, x, **kw):
 ELEMENTOS = [
     # 1 · gancho (mismo plano que el final, para el bucle)
     bell("0", "3", 900, rodillos=True, seccion="0-12", pasos=[{"t": "0-4", "x": 960}, {"t": "1+40", "x": 1010}, {"t": "2", "x": 1060}]),
-    {"tipo": "cifra", "desde": "1", "hasta": "1+40", "texto": "11.000 t", "y": 300, "size": 200},
-    {"tipo": "contador", "desde": "1+42", "hasta": "1+84", "hasta_valor": 600, "etiqueta": "PERSONAS DENTRO", "y": 300, "dur": 30},
-    {"tipo": "rotulo", "desde": "1+120", "hasta": "1>+2", "texto": "¡Y SE MUEVE!", "y": 300, "size": 96, "fondo": "#FFE75A"},
+    {"tipo": "cifra", "desde": "1", "hasta": "1+70", "texto": "11.000 t", "y": 300, "size": 200},
+    {"tipo": "contador", "desde": "1+72", "hasta": "2", "hasta_valor": 600, "etiqueta": "PERSONAS DENTRO", "y": 300, "dur": 30},
     # 3 · por qué: el solar y la sede nueva
     bell("3", "4+60", 760, seccion="4"),
     {"tipo": "cartela", "desde": "3", "hasta": "3+56", "texto": "INDIANÁPOLIS · EE. UU.", "sub": "1930", "y": 250},
@@ -116,23 +113,23 @@ ELEMENTOS = [
     # 12 · un mes, sin cortes
     {"tipo": "mes", "desde": "12", "hasta": "12+36", "titulo": "UN MES", "dias": 30, "tachar": [1, 30], "tacha_desde": "12+2", "y": 470},
     {"tipo": "centralita", "desde": "12+36", "hasta": "13", "y": 500},
-    # 13-14 · el giro final: décadas después, lo derriban
-    bell("12", "15", 760, derribo="14+56"),
-    {"tipo": "cartela", "desde": "14+12", "hasta": "14+56", "texto": "DÉCADAS DESPUÉS…", "y": 250},
-    # 15 · bucle con el fotograma 0
-    bell("15", "15>+40", 840, rodillos=True, seccion="15-12", pasos=[{"t": "15-4", "x": 900}]),
-    {"tipo": "rotulo", "desde": "15>+8", "texto": "¿La próxima? Síguenos", "y": 700, "size": 84, "fondo": "#1B1530", "color": "#FFE75A"},
+    # 13-14 · desenlace: el edificio viejo, a un lado; en el hueco, la sede nueva
+    bell("12", "14", 760),
+    bell("14", "15", 250, esc=0.8),
+    {"tipo": "sede", "desde": "14+8", "hasta": "15", "x": 785, "esc": 0.72, "solida": True},
+    # 15 · remate y bucle con el fotograma 0
+    bell("15", "15>+20", 840, rodillos=True, seccion="15-12", pasos=[{"t": "15-4", "x": 900}]),
 ]
 
 ACCIONES = {
     "chispa": [{"t": "2", "accion": "sorpresa", "mira": [1, -0.5]}, {"t": "2>", "accion": "reposo", "mira": [1, -0.5]},
                {"t": "8", "accion": "reposo", "mira": [1, -0.6]}, {"t": "13", "accion": "reposo", "mira": [1, -0.3]}],
     "topo": [{"t": "10", "accion": "reposo", "mira": [1, -0.4]}],
-    "bit": [{"t": "5", "accion": "reposo", "mira": [-0.3, 0]}, {"t": "14", "accion": "reposo", "mira": [-0.3, 0]}],
+    "bit": [{"t": "5", "accion": "reposo", "mira": [-0.3, 0]}],
 }
 
 MUSICA = [("0", "tension", 0.55), ("3", "misterio", 0.45), ("5", "aventura", 0.5), ("7", "epica", 0.65),
-          ("8", "aventura", 0.5), ("12", "epica", 0.6), ("13", "misterio", 0.45), ("15", "tension", 0.55)]
+          ("8", "aventura", 0.5), ("12", "epica", 0.6), ("13", "aventura", 0.5), ("14", "epica", 0.7), ("15", "tension", 0.55)]
 
 
 def main() -> None:
@@ -143,9 +140,9 @@ def main() -> None:
         "nombres": False,
         "reparto": {"bit": {"x": 200, "aparece": "0"}, "chispa": {"x": 310, "aparece": "0"}, "topo": {"x": 430, "aparece": "0"}},
         "golpe_cada_turno": 0,
-        "golpes": [{"t": "5+80", "fuerza": 0.8}, {"t": "14+58", "fuerza": 1.3}],
+        "golpes": [{"t": "5+80", "fuerza": 0.8}],
         "noche": [],
-        "cola": 40,
+        "cola": 20,
         "mundos": [{"t": "0", "tipo": "ciudad", "luz": "dia"}],
         "bandas": [],
         "sonido": {
@@ -161,9 +158,7 @@ def main() -> None:
         "vestuario": [], "estados": [], "pantallas": [],
         "grado": [{"t": "0", "preset": "epoca", "fundido": 0}],
         "luz_cine": [{"t": "0", "dir": -40, "principal": "#FFE9C0", "ambiente": "#3A2A18", "rim": "#FFE6B0", "sombra": 0.5, "fundido": 0}],
-        "atmosfera": [{"t": "0", "hasta": "14+56", "rayos": 0.3, "polvo": 0.2, "fundido": 0},
-                      {"t": "14+56", "hasta": "15", "polvo": 0.85, "rayos": 0.2, "fundido": 4},
-                      {"t": "15", "rayos": 0.3, "polvo": 0.2, "fundido": 0}],
+        "atmosfera": [{"t": "0", "rayos": 0.3, "polvo": 0.2, "fundido": 0}],
         "tomas": [{"t": t, **d} for t, d, _ in TOMAS],
     }
     EP.write_text(json.dumps(nuevo, ensure_ascii=False, indent=1) + "\n")

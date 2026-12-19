@@ -4,13 +4,14 @@
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
 Archivo: `short17_final.mp4` (raíz del repo). **v5 · «historia primero» (19-dic, decisión del usuario):** guion
-y voces nuevas (15 frases, 421 créditos). Sin estudio, sin portales, sin gags ni vestuario:
+y voces nuevas (15 frases, 421 + 83 créditos). Sin estudio, sin portales, sin gags ni vestuario:
+- la frase 1 dice la hazaña entera: «Movieron un edificio de once mil toneladas… con unas seiscientas personas dentro»;
 - el vídeo cuenta el proceso entero: por qué no podían derribarlo, la idea de moverlo, rodillos y gatos, el recorrido
-  (16 m al sur, giro de 90°, 30 m al oeste), cómo seguía funcionando por dentro, la pasarela, el mes que duró y el
-  giro final (décadas después lo derribaron igualmente);
+  (16 m al sur, giro de 90°, 30 m al oeste), cómo seguía funcionando por dentro, la pasarela y el mes que duró;
+- final con el éxito: «¿Y funcionó?» → la sede nueva se levanta en el hueco → «Todo… para no cortar ni una llamada»;
 - Bit narra; Chispa hace las preguntas del espectador y Topo una sola, en serio;
-- el último plano repite el fotograma 0 (bucle). Etalonaje de época en todo el vídeo.
-Auditoría: 49,9 s, −14,2 LUFS, pico −3,2 dBTP, 28 cortes, cine APTA; un AVISO: 4,3 s sin corte fuerte en la vista desde arriba (24-28 s), que es animación continua. **Sin subir.**
+- el último plano repite el fotograma 0 y la última frase enlaza con la primera (bucle). Sin CTA. Etalonaje de época.
+Auditoría: 47,3 s, −14,3 LUFS, pico −3,4 dBTP, 25 cortes, cine APTA; un AVISO: 4,3 s sin corte fuerte en la vista desde arriba (23-27 s), que es animación continua. **Sin subir.**
 
 **Qué medir tras publicarlo:** la retención entre los segundos 4 y 9. En emús, melaza y volcán (con portal) se pierden
 ahí 33-46 puntos, casi tanto como en todo el resto del vídeo.
@@ -50,7 +51,8 @@ Indianápolis, 1930. La compañía telefónica quería una sede más grande en e
 central de teléfonos y el servicio no podía cortarse. Los arquitectos propusieron moverlo: lo subieron a rodillos
 y lo empujaron con gatos, poco a poco. Unos 16 metros al sur, un giro de 90° y unos 30 metros al oeste, en cerca de
 un mes. Agua, luz, gas y teléfono siguieron conectados con tramos flexibles, la gente entraba por una pasarela que
-avanzaba con el edificio y la central no se cortó. Décadas después, el edificio se derribó igualmente.
+avanzaba con el edificio y la central no se cortó. En el hueco levantaron la sede nueva, terminada en 1932.
+Décadas después, el edificio viejo se derribó igualmente.
 
 📚 Fuentes
 - Indiana Historical Society, «Instead of moving mountains, they moved a building».

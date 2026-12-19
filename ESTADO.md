@@ -42,10 +42,13 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
   casi tanto como en todo el resto del vídeo (49/47/48). Hay otra caída menor en la frase en que Topo se equivoca adrede.
   **17 v5 «historia primero» (19-dic, pedido por el usuario):** guion nuevo verificado (`guion.md`) y voces nuevas
   (15 frases, 421 créditos). Sin estudio, sin portales (ni al principio ni al final), sin gags ni vestuario: cuenta el
-  proceso entero (por qué, idea, rodillos y gatos, recorrido, conductos flexibles, pasarela, un mes, derribo décadas
-  después) y el último plano repite el fotograma 0. Bit narra, Chispa pregunta, Topo una pregunta seria. Piezas nuevas
-  en `indiana.tsx`: `sede`, `red_telefonos`, `conductos`, `bell.derribo`, `pasarela.gente`, `plano_calle` con brújula
-  y cotas. Render con `SIN_AUDITAR_GAGS=1`. Lección en `short-animado-pro/references/lecciones.md`. **Si funciona tras
+  proceso entero (por qué, idea, rodillos y gatos, recorrido, conductos flexibles, pasarela, un mes) y el último plano
+  repite el fotograma 0. Bit narra, Chispa pregunta, Topo una pregunta seria. **Mismo día, tras ver el render:** la
+  frase 1 dice la hazaña entera («Movieron un edificio de once mil toneladas… con unas seiscientas personas dentro») y
+  el final pasa a ser el éxito («¿Y funcionó?» → la sede nueva crece en el hueco → «Todo… para no cortar ni una
+  llamada», que enlaza con la frase 1). El derribo y el CTA salen del vídeo; el derribo queda en la descripción.
+  4 frases nuevas: 83 créditos. Piezas nuevas en `indiana.tsx`: `sede` (con `solida`), `red_telefonos`, `conductos`,
+  `bell.derribo` (ya sin usar), `pasarela.gente`, `plano_calle` con brújula y cotas. Render con `SIN_AUDITAR_GAGS=1`. Lección en `short-animado-pro/references/lecciones.md`. **Si funciona tras
   publicarlo (curva entre 4 y 9 s), cambiar la regla 10 de CLAUDE.md.** El 15 y el 16 esperan a ese resultado.
   Curvas: se sacan con `consultar()` de `yt_auto.analytics.canal` + `retencion_episodio.py`.
 - **Límite de subidas:** unas 3 al día, espaciadas. Si se pasa, la API devuelve `uploadLimitExceeded`.

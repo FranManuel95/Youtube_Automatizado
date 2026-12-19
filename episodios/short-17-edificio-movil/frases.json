@@ -1,5 +1,5 @@
 [
- [0.05, "bit", "Once mil toneladas. Unas seiscientas personas dentro. Y el edificio… se está moviendo."],
+ [0.05, "bit", "Movieron un edificio de once mil toneladas… con unas seiscientas personas dentro."],
  [0.08, "chispa", "[curious] ¿Pero por qué?"],
  [0.12, "bit", "Indianápolis, mil novecientos treinta. La telefónica quería una sede más grande… justo en este solar."],
  [0.15, "bit", "Pero dentro estaba la central de teléfonos, y la ciudad no podía quedarse sin línea."],
@@ -11,7 +11,7 @@
  [0.08, "topo", "¿Y cómo entraban, si la puerta se iba moviendo?"],
  [0.15, "bit", "Por una pasarela que avanzaba con el edificio."],
  [0.2, "bit", "Tardó un mes. Y la central no se cortó ni un momento."],
- [0.1, "chispa", "¿Y sigue allí?"],
- [0.3, "bit", "No. Décadas después… lo derribaron igualmente."],
- [0.35, "bit", "Pero en mil novecientos treinta…"]
+ [0.1, "chispa", "¿Y funcionó?"],
+ [0.12, "bit", "En el hueco levantaron la sede nueva."],
+ [0.25, "bit", "Todo… para no cortar ni una llamada."]
 ]

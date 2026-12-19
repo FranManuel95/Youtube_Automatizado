@@ -5,9 +5,8 @@ Etalonaje de época todo el vídeo; el último plano repite el fotograma 0 para 
 
 | Marca | Toma | Qué se ve |
 |---|---|---|
-| `0` | primer | 1 · fotograma 0: el edificio en sección, con la gente trabajando, rodando por la calle · 11.000 t |
-| `1+42` | medio | 1 · «unas seiscientas personas dentro»: las plantas con gente · contador 600 |
-| `1+84` | general | 1 · «y el edificio… se está moviendo»: la calle entera, el edificio avanza |
+| `0` | primer | 1 · fotograma 0: «Movieron un edificio de once mil toneladas…»: el edificio en sección, con la gente trabajando, rodando por la calle · 11.000 t |
+| `1+72` | medio | 1 · «…con unas seiscientas personas dentro»: las plantas con gente · contador 600 |
 | `2` | primer · chispa | 2 · Chispa en la acera, mirándolo pasar: «¿Pero por qué?» |
 | `3` | gran_general | 3 · flashback: el edificio quieto en su solar · cartela INDIANÁPOLIS 1930 |
 | `3+56` | primer | 3 · «la telefónica…»: el rótulo TELÉFONOS de la fachada |
@@ -29,7 +28,6 @@ Etalonaje de época todo el vídeo; el último plano repite el fotograma 0 para 
 | `11+38` | general | 11 · edificio y pasarela avanzan juntos |
 | `12` | gran_general | 12 · calendario UN MES |
 | `12+36` | medio | 12 · centralita: la central no se corta |
-| `13` | primer · chispa | 13 · Chispa: «¿Y sigue allí?» (detrás, el edificio ya en su sitio) |
-| `14` | primer · bit | 14 · Bit: «No.» |
-| `14+10` | general | 14 · DÉCADAS DESPUÉS… el edificio se desploma en una nube de polvo |
-| `15` | primer | 15 · «Pero en 1930…»: mismo plano que el fotograma 0 (bucle) |
+| `13` | primer · chispa | 13 · Chispa: «¿Y funcionó?» |
+| `14` | gran_general | 14 · «En el hueco levantaron la sede nueva»: el edificio viejo a un lado y la sede nueva creciendo en el solar |
+| `15` | primer | 15 · «Todo… para no cortar ni una llamada»: mismo plano que el fotograma 0 (bucle) |
