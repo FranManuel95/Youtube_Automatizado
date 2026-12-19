@@ -319,3 +319,15 @@ El usuario detectó que Topo reaccionaba siempre igual (`golpeado` ≈ 6 veces p
 huele a plantilla (riesgo de «contenido inauténtico») y aburre. Regla: biblioteca de gags (`src/short/gags.tsx`, 21 gags
 con sonido propio), máx. 2 usos por reacción/efecto/gag y vídeo, ≥ 2 gags `"propio": true` ligados a la historia, nada
 sobreusado en los últimos 5 episodios. `auditar_gags.py` lo comprueba antes del render.
+
+## Historia primero (19-dic-2026 · Short 17 v5)
+Usuario (literal): «nos centramos mucho en los personajes cuando lo importante son las historias» y «quitamos lo del
+portal al final también, nos dejamos de las tonterías de topo y contamos mucho más lo de la historia».
+Causa real: en emús, melaza y volcán la curva pierde 33-46 puntos entre los segundos 4 y 9, justo en el ritual de
+mascotas («Bip. Ya pasó… Abriendo portal»), casi tanto como en todo el resto del vídeo.
+Regla nueva (en prueba con el 17 v5; si funciona, pasa a CLAUDE.md regla 10 y a `mascotas.md`):
+- fotograma 0 = el suceso; sin estudio, sin portales, sin gags ni vestuario;
+- se cuenta el PROCESO en orden causal (por qué → idea → cómo → obstáculo → giro final) y el último plano repite el
+  fotograma 0 para el bucle;
+- Bit narra; Chispa pregunta lo que se preguntaría el espectador; Topo, como mucho una pregunta seria;
+- render con `SIN_AUDITAR_GAGS=1` (la regla de ≥ 2 gags propios no aplica a este formato).

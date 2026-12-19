@@ -1,200 +1,180 @@
-"""Short 17 (edificio de Indiana Bell, 1930) con la capa de cine: tomas, etalonaje de época, atmósfera, ambientes,
-vestuario, estados y pantallas de Bit. Parte del episodio.json existente (voces, tiempos, gags y decorados) y solo
-cambia la puesta en escena; no gasta créditos de voz. Escribe también planificacion.md.
+"""Short 17 v5 «historia primero» (edificio de Indiana Bell, Indianápolis, 1930).
 
+Sin estudio, sin portales, sin gags ni vestuario: todo el vídeo es la historia, contada en orden:
+gancho → por qué → la idea → cómo → el recorrido → la gente dentro → la pasarela → un mes → giro final → bucle.
+Las mascotas solo salen cuando hablan (Chispa pregunta, Topo una vez, Bit narra en dos momentos).
+Las versiones anteriores (v1-v4, con mascotas y portal) están en el historial de git.
+
+Reescribe animacion/public/short-17/episodio.json (conserva la voz) y planificacion.md.
 Uso: python episodios/short-17-edificio-movil/generar_episodio.py .   (desde la raíz del repo; se puede repetir)
 """
 import json
-import re
 import sys
-from collections import Counter
 from pathlib import Path
 
 RAIZ = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 EP = RAIZ / "animacion/public/short-17/episodio.json"
-TL = json.loads((RAIZ / "animacion/public/short-17/linea_tiempo.json").read_text())
+PLAN = RAIZ / "episodios/short-17-edificio-movil/planificacion.md"
 
 NADIE = {"chispa": {"oculto": True}, "topo": {"oculto": True}, "bit": {"oculto": True}}
+SOLO = {q: {k: {"oculto": True} for k in ("chispa", "topo", "bit") if k != q} for q in ("chispa", "topo", "bit")}
 
-# (marca, toma, frase, qué se ve, luz, sonido, transición, gag · grafismo)
+# (marca, toma, qué se ve)
 TOMAS = [
     ("0", {"tam": "primer", "x": 700, "y": 1150, "mov": "mano", "pos": NADIE},
-     "1 «¿Y si tu oficina…»", "fotograma 0: la calle de 1930 y el edificio en sección, con la gente trabajando, "
-     "rodando sobre rodillos a sacudidas", "época", "crujido + teléfonos", "abre en el fotograma 0 YA en la historia (sin portal)",
-     "tarjeta 11.000 t · ¿CON GENTE DENTRO? · Topo `flan`"),
-    ("1+30", {"tam": "primer", "quien": "chispa", "angulo": "contrapicado", "hacia": "topo"},
-     "1 «…se mueve contigo dentro?»", "Chispa, en la calle; detrás, el edificio con gente rueda", "época", "¡CRRRK!", "corte", ""),
-    ("1+56", {"tam": "medio", "quien": "topo", "angulo": "holandes", "mov": "mano"},
-     "1 (sacudida)", "plano torcido: suena el teléfono y Topo pierde el casco", "época", "¡RIIING!", "corte", "Topo `sin_casco`"),
-    ("2-4", {"tam": "primer", "quien": "bit", "angulo": "contrapicado", "hacia": "topo"},
-     "2 «Bip. Ya pasó.»", "Bit pulsa: sello ¡YA PASÓ! sobre el propio suceso", "época", "bip + sello", "corte",
-     "pantalla GPS INDIANA"),
-    ("3-2", {"tam": "medio", "quien": "topo", "hacia": "bit"},
-     "3 «Bah. Sería una oficina pequeñita…»", "Topo, chulo, con su caja de cartón; detrás se ve el edificio de verdad",
-     "época", "calle de 1930", "corte", "cartela INDIANÁPOLIS · 1930"),
-    ("3+62", {"tam": "general", "angulo": "contrapicado"},
-     "3 «…De cartón.»", "Topo señala la caja; detrás aparece el edificio de verdad", "época", "voz", "corte",
-     "¡MI OFICINA! · ESPERA… CON 600 PERSONAS DENTRO"),
-    ("4", {"tam": "medio", "x": 900, "y": 700, "angulo": "contrapicado", "mov": "grua_baja"},
-     "4 «Error. Un edificio de ocho pisos.»", "panorámica de abajo arriba por la fachada", "época", "voz", "corte (escala)", "8 PISOS"),
-    ("4+38", {"tam": "general"},
-     "4 «Once mil toneladas.»", "el edificio rueda y aplasta la caja de cartón", "época + polvo", "¡CRUNCH! + golpe", "corte",
-     "11.000 TONELADAS · Topo `tortita`"),
-    ("4+72", {"tam": "primer", "quien": "topo", "angulo": "picado", "hacia": "bit"},
-     "4 (reacción)", "Topo aplastado y lleno de polvo", "época + polvo", "voz", "corte", ""),
-    ("5", {"tam": "medio", "quien": "chispa", "hacia": "bit", "mov": "mano"},
-     "5 «¡Lo apartaron, lo giraron noventa grados…»", "vista de arriba: el edificio se aparta y gira 90°", "época", "chirrido de rodillos",
-     "corte", "INSERTO plano de la calle · 90°"),
-    ("5+70", {"tam": "primer", "quien": "chispa", "angulo": "contrapicado", "hacia": "bit"},
-     "5 «…y lo volvieron a mover!»", "a Chispa le saltan chispas de la antena", "época", "voz", "corte", "Chispa `antena_chispas`"),
-    ("6", {"tam": "general"},
-     "6 «Sobre rodillos, empujado con gatos.»", "INSERTO: rodillos y gatos bajo el edificio", "época", "chirrido + crujido", "corte",
-     "INSERTO rodillos"),
-    ("6+30", {"tam": "medio", "quien": "topo", "angulo": "picado", "hacia": "bit"},
-     "6 «Poquito a poco…»", "Topo se queda pegado", "época", "voz", "corte", "GAG PROPIO `pegado`"),
-    ("6+95", {"tam": "general", "mov": "dolly_out"},
-     "6 «…durante un mes.»", "calendario: UN MES, días tachados", "época", "tachones", "corte", "UN MES"),
-    ("7", {"tam": "medio", "quien": "topo", "angulo": "contrapicado", "hacia": "bit"},
-     "7 «Claro.»", "Topo, orgulloso", "época", "voz", "corte", ""),
-    ("7+40", {"tam": "general", "mov": "travelling"},
-     "7 «Y a los trabajadores los mandaron a casa.»", "Topo se va andando hacia casa", "época", "pasos", "corte", "¡A CASA!"),
-    ("8", {"tam": "primer", "quien": "bit", "angulo": "contrapicado", "hacia": "topo"},
-     "8 «Error.»", "Bit corrige", "época", "sello", "corte", "ERROR · Bit `error404`"),
-    ("8+18", {"tam": "medio", "x": 600, "y": 800, "mov": "dolly_in"},
-     "8 «Unas seiscientas personas siguieron trabajando dentro.»", "el edificio se abre en corte y se ve a la gente trabajando",
-     "época", "contador que sube", "corte", "contador 600 PERSONAS"),
-    ("9", {"tam": "medio", "quien": "topo", "hacia": "bit"},
-     "9 «Y la central de teléfonos…»", "INSERTO de la centralita arriba; abajo, Topo enredado en los cables", "época (interior)",
-     "¡RIIING! + oficina", "corte", "INSERTO centralita · GAG PROPIO `enredado`"),
-    ("9+50", {"tam": "primer", "quien": "bit", "angulo": "contrapicado", "hacia": "topo"},
-     "9 «…no dejó de funcionar ni un momento.»", "Bit, con la pantalla de señal a tope", "época", "voz", "corte",
-     "pantalla SEÑAL"),
-    ("10", {"tam": "gran_general", "mov": "travelling"},
-     "10 «¿Y cómo entraban…»", "el edificio rueda; Topo corre detrás de la puerta", "época + polvo", "rodillos", "corte", ""),
-    ("10+30", {"tam": "medio", "quien": "topo", "mov": "mano"},
-     "10 «…si la puerta se iba?»", "Topo corre cámara en mano", "época + polvo", "pasos rápidos", "corte", ""),
-    ("10+50", {"tam": "general", "angulo": "holandes"},
-     "10 (golpe)", "¡PLAF! contra la fachada y se le escapa el alma", "época + polvo", "¡PLAF!", "corte en acción", "Topo `alma`"),
-    ("11", {"tam": "medio", "x": 760, "y": 1300, "mov": "travelling"},
-     "11 «Por una pasarela que se movía con el edificio.»", "la pasarela de madera rueda pegada al edificio", "época", "rodillos",
-     "corte", ""),
-    ("11+38", {"tam": "general", "angulo": "picado", "mov": "dolly_in"},
-     "11 (portal)", "el portal los absorbe", "época + remolino", "portal; J-cut de la oficina", "portal (absorbe)", ""),
-    ("12-4", {"tam": "general"},
-     "12 «Así que si miras…»", "vuelven a la oficina del estudio (el mismo plano del fotograma 0)", "estudio", "máquinas de escribir",
-     "portal (escupe)", "bucle"),
-    ("12+30", {"tam": "detalle", "x": 800, "y": 560},
-     "12 «…por la ventana… y la calle ha cambiado…»", "INSERTO: por la ventana la calle se convierte en campo", "estudio", "—",
-     "corte", "la vista cambia"),
-    ("12+56", {"tam": "primer", "quien": "topo", "hacia": "chispa"},
-     "12 (Topo no entiende)", "Topo, con un «?»", "estudio", "—", "corte", "efecto «?»"),
-    ("12+70", {"tam": "general", "mov": "mano"},
-     "12 «¡corre!»", "la oficina vuelve a temblar y salen corriendo (vuelve al fotograma 0)", "estudio", "¡CRRRK!", "corte; bucle",
-     "¡CORRE! · ¿La próxima? Síguenos"),
+     "1 · fotograma 0: el edificio en sección, con la gente trabajando, rodando por la calle · 11.000 t"),
+    ("1+42", {"tam": "medio", "x": 960, "y": 900, "mov": "mano", "pos": NADIE},
+     "1 · «unas seiscientas personas dentro»: las plantas con gente · contador 600"),
+    ("1+84", {"tam": "general", "x": 760, "y": 960, "mov": "travelling", "pos": NADIE},
+     "1 · «y el edificio… se está moviendo»: la calle entera, el edificio avanza"),
+    ("2", {"tam": "primer", "quien": "chispa", "pos": SOLO["chispa"]},
+     "2 · Chispa en la acera, mirándolo pasar: «¿Pero por qué?»"),
+    ("3", {"tam": "gran_general", "x": 620, "y": 960, "mov": "grua", "pos": NADIE},
+     "3 · flashback: el edificio quieto en su solar · cartela INDIANÁPOLIS 1930"),
+    ("3+56", {"tam": "primer", "x": 760, "y": 1290, "mov": "mano", "pos": NADIE},
+     "3 · «la telefónica…»: el rótulo TELÉFONOS de la fachada"),
+    ("3+88", {"tam": "general", "x": 760, "y": 900, "pos": NADIE},
+     "3 · «una sede más grande»: crece encima el contorno azul de la SEDE NUEVA"),
+    ("3+132", {"tam": "medio", "x": 700, "y": 1230, "mov": "mano", "pos": NADIE},
+     "3 · «justo en este solar»: flecha al solar"),
+    ("4", {"tam": "medio", "x": 760, "y": 900, "mov": "dolly_in", "pos": NADIE},
+     "4 · «dentro estaba la central»: el edificio se abre en sección · centralita"),
+    ("4+60", {"tam": "gran_general", "x": 540, "y": 960, "pos": NADIE},
+     "4 · «la ciudad no podía quedarse sin línea»: red de la central; las líneas se apagan · SIN LÍNEA"),
+    ("5", {"tam": "primer", "quien": "bit", "angulo": "contrapicado", "pos": SOLO["bit"]},
+     "5 · Bit narra: «los arquitectos propusieron algo más loco…»"),
+    ("5+74", {"tam": "general", "x": 760, "y": 900, "pos": NADIE},
+     "5 · «…moverlo»: el edificio da un tirón · sello ¡MOVERLO!"),
+    ("6", {"tam": "medio", "x": 780, "y": 1200, "mov": "mano", "pos": NADIE},
+     "6 · inserto RODILLOS Y GATOS"),
+    ("6+78", {"tam": "detalle", "x": 840, "y": 1400, "mov": "travelling", "pos": NADIE},
+     "6 · «poquito a poco»: detalle de los rodillos girando bajo la base"),
+    ("7", {"tam": "gran_general", "x": 540, "y": 960, "mov": "dolly_in", "pos": NADIE},
+     "7 · vista cenital con brújula: 16 m al sur, giro de 90°, 30 m al oeste; el hueco = SEDE NUEVA"),
+    ("8", {"tam": "primer", "quien": "chispa", "pos": SOLO["chispa"]},
+     "8 · Chispa: «¿Y la gente de dentro?» (detrás, el edificio en sección)"),
+    ("9", {"tam": "primer", "x": 960, "y": 760, "mov": "mano", "pos": NADIE},
+     "9 · «seguía trabajando»: oficinistas en sus mesas, con el edificio en marcha"),
+    ("9+40", {"tam": "general", "x": 760, "y": 960, "mov": "dolly_in", "pos": NADIE},
+     "9 · inserto: AGUA, LUZ, GAS y TELÉFONO con tramos en acordeón que se estiran; zoom en «flexibles»"),
+    ("10", {"tam": "primer", "quien": "topo", "pos": SOLO["topo"]},
+     "10 · Topo, en serio: «¿Y cómo entraban, si la puerta se iba moviendo?»"),
+    ("10+40", {"tam": "medio", "x": 830, "y": 1250, "mov": "mano", "pos": NADIE},
+     "10 · la puerta alejándose"),
+    ("11", {"tam": "primer", "x": 760, "y": 1370, "mov": "travelling", "pos": NADIE},
+     "11 · la pasarela con gente cruzando"),
+    ("11+38", {"tam": "general", "x": 860, "y": 1000, "pos": NADIE},
+     "11 · edificio y pasarela avanzan juntos"),
+    ("12", {"tam": "gran_general", "x": 540, "y": 960, "pos": NADIE},
+     "12 · calendario UN MES"),
+    ("12+36", {"tam": "medio", "x": 760, "y": 900, "pos": NADIE},
+     "12 · centralita: la central no se corta"),
+    ("13", {"tam": "primer", "quien": "chispa", "pos": SOLO["chispa"]},
+     "13 · Chispa: «¿Y sigue allí?» (detrás, el edificio ya en su sitio)"),
+    ("14", {"tam": "primer", "quien": "bit", "angulo": "contrapicado", "pos": SOLO["bit"]},
+     "14 · Bit: «No.»"),
+    ("14+10", {"tam": "general", "x": 760, "y": 900, "mov": "grua", "pos": NADIE},
+     "14 · DÉCADAS DESPUÉS… el edificio se desploma en una nube de polvo"),
+    ("15", {"tam": "primer", "x": 700, "y": 1150, "mov": "mano", "pos": NADIE},
+     "15 · «Pero en 1930…»: mismo plano que el fotograma 0 (bucle)"),
 ]
 
 
-def resolver(m: str) -> int:
-    r = re.match(r"^\s*(\d+)\s*(>)?\s*([+-]\s*\d+)?\s*$", m)
-    d = int(r.group(3).replace(" ", "")) if r.group(3) else 0
-    if int(r.group(1)) == 0:
-        return d
-    li = TL[int(r.group(1)) - 1]
-    return round((li["fin"] if r.group(2) else li["ini"]) * 30) + d
+def bell(desde, hasta, x, **kw):
+    return {"tipo": "bell", "desde": desde, "hasta": hasta, "x": x, "esc": 1.3, **kw}
 
 
-ep = json.loads(EP.read_text())
-ep.pop("planos", None)  # «tomas» sustituye a la cámara antigua
-# PRUEBA «sin portal al principio» (19-dic): se abre ya en Indianápolis, 1930; el final sigue volviendo al estudio
-els = [e for e in ep["elementos"] if not (e["tipo"] == "oficina" and e["desde"] == "1-30")
-       and not (e["tipo"] == "portal" and e["desde"] == "2+2") and not (e["tipo"] == "bell" and e["desde"] == "0")]
-for e in els:
-    if e["tipo"] == "bell" and e["desde"] in ("3+60", "3+62"):
-        e["desde"] = "3+62"  # el edificio en fachada entra en el corte al plano general
-    if e["tipo"] == "gag" and e["gag"] == "flan":
-        e["desde"], e["hasta"] = "1+30", "1+56"  # Topo tiembla en el plano de Chispa (en el 0 no se le ve)
-ep["elementos"] = [{"tipo": "bell", "desde": "0", "hasta": "3+62", "x": 900, "esc": 1.3, "rodillos": True, "lento": False,
-                    "seccion": "0-12", "pasos": [{"t": "0-4", "x": 960}, {"t": "1+28", "x": 900}, {"t": "1+56", "x": 980},
-                                                 {"t": "2+20", "x": 930}, {"t": "2>-2", "x": 900}]}] + els
-ep["mundos"] = [{"t": "0", "tipo": "ciudad", "luz": "dia"}, {"t": "12-4", "tipo": "estudio"}]
-for q in ("chispa", "topo", "bit"):  # en la calle no hay sacudidas: fuera los saltos de la oficina del principio
-    ep["reparto"][q]["movimientos"] = [m for m in ep["reparto"][q]["movimientos"]
-                                       if m["t"] not in ("1+28", "1+56", "2+20", "2>-2", "3-2")]
-ep.update({
-    "subtitulos_sombra": True,
-    "golpe_cada_turno": 0,
-    "vestuario": [
-        {"t": "0", "quien": "chispa", "traje": "detective", "poof": False},
-        {"t": "0", "quien": "topo", "traje": "obrero", "poof": False},
-        {"t": "12-4", "quien": "chispa", "traje": "ninguno", "poof": False},
-        {"t": "12-4", "quien": "topo", "traje": "ninguno", "poof": False}],
-    "estados": [
-        {"t": "4+50", "quien": "topo", "tiznado": 0.35, "despeinado": 0.5, "dur": 6},
-        {"t": "6", "quien": "topo", "tiznado": 0, "despeinado": 0, "dur": 12},
-        {"t": "10+10", "quien": "topo", "sudor": 0.6, "dur": 10},
-        {"t": "10+54", "quien": "topo", "despeinado": 0.7, "dur": 4},
-        {"t": "12-4", "quien": "topo", "sudor": 0, "despeinado": 0, "dur": 1}],
-    "pantallas": [
-        {"t": "2", "quien": "bit", "modo": "gps", "texto": "INDIANA"},
-        {"t": "3+40", "quien": "bit", "modo": "ninguno"},
-        {"t": "9", "quien": "bit", "modo": "senal"},
-        {"t": "10", "quien": "bit", "modo": "ninguno"}],
-    "grado": [
-        {"t": "0", "preset": "epoca", "fundido": 0},
-        {"t": "12-4", "preset": "estudio", "fundido": 0}],
-    "luz_cine": [
-        {"t": "0", "hasta": "12-4", "dir": -40, "principal": "#FFE9C0", "ambiente": "#3A2A18", "rim": "#FFE6B0", "sombra": 0.5,
-         "fundido": 4}],
-    "atmosfera": [
-        {"t": "0", "hasta": "4+36", "rayos": 0.35, "polvo": 0.2, "fundido": 0},
-        {"t": "4+36", "hasta": "5", "polvo": 0.7, "rayos": 0.3, "fundido": 3},
-        {"t": "5", "hasta": "10", "rayos": 0.3, "polvo": 0.2, "fundido": 6},
-        {"t": "10", "hasta": "12-4", "polvo": 0.5, "rayos": 0.3, "fundido": 6}],
-})
-ep["sonido"]["ambientes"] = [
-    {"t": "0", "lugar": "ciudad"},
-    {"t": "9", "lugar": "oficina", "nivel": 0.8, "j": 4},
-    {"t": "10", "lugar": "ciudad", "j": 4},
-    {"t": "12-4", "lugar": "oficina", "j": 8}]
-for e in ep["elementos"]:  # la tarjeta del gancho aguanta hasta el 1,7 s (antes se fundía al segundo)
-    if e["tipo"] == "cifra" and e.get("texto") == "11.000 t":
-        e["hasta"] = "1+52"
-ep["tomas"] = [{"t": m, **d} for m, d, *_ in TOMAS]
-EP.write_text(json.dumps(ep, ensure_ascii=False, indent=1))
+ELEMENTOS = [
+    # 1 · gancho (mismo plano que el final, para el bucle)
+    bell("0", "3", 900, rodillos=True, seccion="0-12", pasos=[{"t": "0-4", "x": 960}, {"t": "1+40", "x": 1010}, {"t": "2", "x": 1060}]),
+    {"tipo": "cifra", "desde": "1", "hasta": "1+40", "texto": "11.000 t", "y": 300, "size": 200},
+    {"tipo": "contador", "desde": "1+42", "hasta": "1+84", "hasta_valor": 600, "etiqueta": "PERSONAS DENTRO", "y": 300, "dur": 30},
+    {"tipo": "rotulo", "desde": "1+120", "hasta": "1>+2", "texto": "¡Y SE MUEVE!", "y": 300, "size": 96, "fondo": "#FFE75A"},
+    # 3 · por qué: el solar y la sede nueva
+    bell("3", "4+60", 760, seccion="4"),
+    {"tipo": "cartela", "desde": "3", "hasta": "3+56", "texto": "INDIANÁPOLIS · EE. UU.", "sub": "1930", "y": 250},
+    {"tipo": "sede", "desde": "3+86", "hasta": "4", "x": 760, "esc": 1.2},
+    {"tipo": "flecha", "desde": "3+134", "hasta": "4", "x": 560, "y": 1000, "a_x": 700, "a_y": 1330, "texto": "ESTE SOLAR"},
+    # 4 · la central
+    {"tipo": "centralita", "desde": "4", "hasta": "4+60", "y": 500},
+    {"tipo": "red_telefonos", "desde": "4+60", "hasta": "5", "y": 500, "corta": "4+90"},
+    # 5 · la idea
+    bell("4+60", "6+78", 760, rodillos=True, pasos=[{"t": "5+78", "x": 790}]),
+    {"tipo": "sello", "desde": "5+76", "hasta": "5>+4", "texto": "¡MOVERLO!", "y": 300},
+    # 6 · cómo
+    {"tipo": "rodillos", "desde": "6", "hasta": "6+78", "y": 500},
+    bell("6+78", "8", 790, rodillos=True, pasos=[{"t": "6+78", "x": 900}]),
+    # 7 · el recorrido
+    {"tipo": "plano_calle", "desde": "7", "hasta": "8", "y": 500, "dur": 118},
+    # 8-9 · la gente dentro y los suministros
+    bell("8", "10", 860, rodillos=True, seccion="8-12", pasos=[{"t": "8", "x": 930}, {"t": "9+40", "x": 990}]),
+    {"tipo": "conductos", "desde": "9+40", "hasta": "10", "y": 500, "marcas": ["9+45", "9+60", "9+70", "9+86"], "zoom": "9+124"},
+    # 10-11 · la puerta y la pasarela
+    bell("10", "12", 860, rodillos=True, pasos=[{"t": "10+30", "x": 900}, {"t": "11", "x": 950}, {"t": "11+40", "x": 1000}]),
+    {"tipo": "pasarela", "desde": "10", "hasta": "12", "x": 700, "y": 1395, "ancho": 300, "gente": True,
+     "pasos": [{"t": "10+30", "x": 740}, {"t": "11", "x": 790}, {"t": "11+40", "x": 840}]},
+    # 12 · un mes, sin cortes
+    {"tipo": "mes", "desde": "12", "hasta": "12+36", "titulo": "UN MES", "dias": 30, "tachar": [1, 30], "tacha_desde": "12+2", "y": 470},
+    {"tipo": "centralita", "desde": "12+36", "hasta": "13", "y": 500},
+    # 13-14 · el giro final: décadas después, lo derriban
+    bell("12", "15", 760, derribo="14+56"),
+    {"tipo": "cartela", "desde": "14+12", "hasta": "14+56", "texto": "DÉCADAS DESPUÉS…", "y": 250},
+    # 15 · bucle con el fotograma 0
+    bell("15", "15>+40", 840, rodillos=True, seccion="15-12", pasos=[{"t": "15-4", "x": 900}]),
+    {"tipo": "rotulo", "desde": "15>+8", "texto": "¿La próxima? Síguenos", "y": 700, "size": 84, "fondo": "#1B1530", "color": "#FFE75A"},
+]
 
-# ---------- planificación ----------
-tot = round(TL[-1]["fin"] * 30) + ep["cola"]
-fr = [max(0, resolver(m)) for m, *_ in TOMAS] + [tot]
-filas = []
-for k, (m, d, frase, ve, luz, son, tr, gag) in enumerate(TOMAS):
-    filas.append(f"| {k + 1} | `{m}` · {fr[k] / 30:.1f} s ({(fr[k + 1] - fr[k]) / 30:.1f} s) | {frase} | **{d['tam']}** | "
-                 f"{d.get('angulo', 'normal')} | {d.get('mov', 'fijo')} | {ve} | {luz} | {son} | {tr} | {gag} |")
-tams = Counter(d["tam"] for _, d, *_ in TOMAS)
-md = f"""# Planificación de cine · Short 17 «Movieron un edificio de 11.000 toneladas… con 600 personas DENTRO»
+ACCIONES = {
+    "chispa": [{"t": "2", "accion": "sorpresa", "mira": [1, -0.5]}, {"t": "2>", "accion": "reposo", "mira": [1, -0.5]},
+               {"t": "8", "accion": "reposo", "mira": [1, -0.6]}, {"t": "13", "accion": "reposo", "mira": [1, -0.3]}],
+    "topo": [{"t": "10", "accion": "reposo", "mira": [1, -0.4]}],
+    "bit": [{"t": "5", "accion": "reposo", "mira": [-0.3, 0]}, {"t": "14", "accion": "reposo", "mira": [-0.3, 0]}],
+}
 
-Duración {tot / 30:.1f} s, **{len(TOMAS)} tomas** (media {tot / 30 / len(TOMAS):.1f} s). Tamaños: {dict(tams)}.
-Generado desde la misma lista que `animacion/public/short-17/episodio.json` (clave `tomas`). Voces y tiempos sin
-cambios respecto a la primera versión: solo cambia la puesta en escena (sin créditos de ElevenLabs).
+MUSICA = [("0", "tension", 0.55), ("3", "misterio", 0.45), ("5", "aventura", 0.5), ("7", "epica", 0.65),
+          ("8", "aventura", 0.5), ("12", "epica", 0.6), ("13", "misterio", 0.45), ("15", "tension", 0.55)]
 
-**PRUEBA «sin portal al principio» (19-dic, decisión del usuario):** las curvas reales de emús, melaza y volcán pierden
-33-46 puntos entre los segundos 4 y 9, justo en «Bip. Ya pasó… Abriendo portal» + el viaje. Aquí el fotograma 0 ya es
-la historia: primer plano del edificio en sección con la gente trabajando mientras da sacudidas, con la tarjeta
-«11.000 t · ¿CON GENTE DENTRO?»; «Bip. Ya pasó.» queda como sello sobre el suceso, sin viaje. Topo no ve el edificio que
-tiene detrás («oficina de cartón») hasta el plano general. El final no cambia: portal de vuelta a «tu oficina» y
-«¡corre!». Tras publicar: comparar su curva entre 4 y 9 s con la de los Shorts con portal.
 
-**Época:** etalonaje nuevo `epoca` (sepia suave, viñeta y grano de película) solo en Indianápolis, 1930; el estudio
-conserva su color. Chispa lleva sombrero de detective y Topo casco de obrero mientras están en 1930. Luz de sol con
-sombras proyectadas, rayos y polvo cuando rueda el edificio. Ambientes: oficina (máquinas de escribir, «ding» del
-carro, teléfono lejano) en el estudio y en la centralita; calle de 1930 (tráfico grave, bocina antigua, tranvía)
-fuera, con J-cut en cada portal.
+def main() -> None:
+    e = json.loads(EP.read_text())
+    nuevo = {
+        "titulo": "El edificio que se movió con 600 personas dentro (Indianápolis, 1930)",
+        "voz": e["voz"],
+        "nombres": False,
+        "reparto": {"bit": {"x": 200, "aparece": "0"}, "chispa": {"x": 310, "aparece": "0"}, "topo": {"x": 430, "aparece": "0"}},
+        "golpe_cada_turno": 0,
+        "golpes": [{"t": "5+80", "fuerza": 0.8}, {"t": "14+58", "fuerza": 1.3}],
+        "noche": [],
+        "cola": 40,
+        "mundos": [{"t": "0", "tipo": "ciudad", "luz": "dia"}],
+        "bandas": [],
+        "sonido": {
+            "bips": [], "musica_vol": 0.6, "archivos": [],
+            "musica": {"estilo": "aventura", "secciones": [{"t": t, "estilo": s, "nivel": n} for t, s, n in MUSICA]},
+            "ambientes": [{"t": "0", "lugar": "ciudad"}, {"t": "9", "lugar": "oficina", "nivel": 0.7, "j": 4},
+                          {"t": "10", "lugar": "ciudad", "j": 4}, {"t": "12+36", "lugar": "oficina", "nivel": 0.7, "j": 4},
+                          {"t": "13", "lugar": "ciudad", "j": 4}],
+        },
+        "acciones": ACCIONES,
+        "elementos": ELEMENTOS,
+        "subtitulos_sombra": True,
+        "vestuario": [], "estados": [], "pantallas": [],
+        "grado": [{"t": "0", "preset": "epoca", "fundido": 0}],
+        "luz_cine": [{"t": "0", "dir": -40, "principal": "#FFE9C0", "ambiente": "#3A2A18", "rim": "#FFE6B0", "sombra": 0.5, "fundido": 0}],
+        "atmosfera": [{"t": "0", "hasta": "14+56", "rayos": 0.3, "polvo": 0.2, "fundido": 0},
+                      {"t": "14+56", "hasta": "15", "polvo": 0.85, "rayos": 0.2, "fundido": 4},
+                      {"t": "15", "rayos": 0.3, "polvo": 0.2, "fundido": 0}],
+        "tomas": [{"t": t, **d} for t, d, _ in TOMAS],
+    }
+    EP.write_text(json.dumps(nuevo, ensure_ascii=False, indent=1) + "\n")
+    filas = "\n".join(f"| `{t}` | {d['tam']}{' · ' + d['quien'] if 'quien' in d else ''} | {q} |" for t, d, q in TOMAS)
+    PLAN.write_text(
+        "# Short 17 v5 · planificación «historia primero»\n\n"
+        "Sin estudio, sin portales, sin gags ni vestuario. Las mascotas salen solo cuando hablan.\n"
+        "Etalonaje de época todo el vídeo; el último plano repite el fotograma 0 para el bucle.\n\n"
+        "| Marca | Toma | Qué se ve |\n|---|---|---|\n" + filas + "\n")
+    print(f"ok · {len(TOMAS)} tomas · {len(ELEMENTOS)} elementos → {EP}")
 
-**Gags propios:** Topo `pegado` · Topo `enredado` en los cables de la centralita · la caja de cartón aplastada por el
-edificio (`tortita`) · ¡PLAF! contra la fachada (`alma`). Sin pausa dramática: las frases van pegadas y la pausa
-retrasaría el mundo respecto a los rótulos.
 
-| # | Marca · inicio (dura) | Frase | Tamaño | Ángulo | Movimiento | Qué se ve | Luz | Sonido | Transición | Gag · grafismo |
-|---|---|---|---|---|---|---|---|---|---|---|
-""" + "\n".join(filas) + "\n"
-(RAIZ / "episodios/short-17-edificio-movil/planificacion.md").write_text(md)
-print("ok", len(TOMAS), "tomas", round(tot / 30, 1), "s", dict(tams))
+if __name__ == "__main__":
+    main()

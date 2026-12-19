@@ -3,14 +3,14 @@
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
-Archivo: `short17_final.mp4` (raíz del repo). **v4 · PRUEBA «sin portal al principio» (19-dic, decisión del usuario):**
-mismas voces y tiempos (38,6 s, 0 créditos). El fotograma 0 ya es la historia: la calle de Indianápolis en 1930 y el
-edificio en sección, con la gente trabajando, rodando a sacudidas sobre rodillos, con la tarjeta «11.000 t · ¿CON GENTE
-DENTRO?». «Bip. Ya pasó.» queda como sello sobre el suceso, sin viaje. Topo presume de su «oficina de cartón» sin ver el
-edificio que tiene detrás → plano general: ¡MI OFICINA! + «ESPERA… CON 600 PERSONAS DENTRO» → el resto igual que antes →
-portal de vuelta a «tu oficina»: por la ventana la calle ha cambiado y corren. Capa de cine completa (29 tomas, grado de
-época, ambientes de calle y oficina). Auditoría sin avisos: −14,3 LUFS, pico −3,3 dBTP, 34 cortes, mayor hueco 2,6 s;
-gags APTO; cine APTA. **Sin subir.**
+Archivo: `short17_final.mp4` (raíz del repo). **v5 · «historia primero» (19-dic, decisión del usuario):** guion
+y voces nuevas (15 frases, 421 créditos). Sin estudio, sin portales, sin gags ni vestuario:
+- el vídeo cuenta el proceso entero: por qué no podían derribarlo, la idea de moverlo, rodillos y gatos, el recorrido
+  (16 m al sur, giro de 90°, 30 m al oeste), cómo seguía funcionando por dentro, la pasarela, el mes que duró y el
+  giro final (décadas después lo derribaron igualmente);
+- Bit narra; Chispa hace las preguntas del espectador y Topo una sola, en serio;
+- el último plano repite el fotograma 0 (bucle). Etalonaje de época en todo el vídeo.
+Auditoría: RESULTADO_AUDITORIA. **Sin subir.**
 
 **Qué medir tras publicarlo:** la retención entre los segundos 4 y 9. En emús, melaza y volcán (con portal) se pierden
 ahí 33-46 puntos, casi tanto como en todo el resto del vídeo.
@@ -44,19 +44,20 @@ La portada antigua (`portada_17_edificio.png`, un fotograma con subtítulos quem
 ## 3. Descripción
 
 ```
-¿Y si tu oficina… se mueve contigo dentro? En 1930 pasó. 🏢
+Movieron un edificio de 11.000 toneladas… con unas 600 personas trabajando dentro. 🏢
 
-En Indianápolis, la compañía telefónica necesitaba sitio para un edificio nuevo, pero no podía cerrar su central:
-de ella dependían los teléfonos de la ciudad. Así que movieron el edificio de 8 pisos y unas 11.000 toneladas:
-lo apartaron, lo giraron 90° y lo volvieron a desplazar, sobre rodillos y empujado con gatos, poco a poco durante
-cerca de un mes. Unas 600 personas siguieron trabajando dentro, entraban por una pasarela móvil y la central no
-dejó de dar servicio.
+Indianápolis, 1930. La compañía telefónica quería una sede más grande en el mismo solar, pero dentro estaba la
+central de teléfonos y el servicio no podía cortarse. Los arquitectos propusieron moverlo: lo subieron a rodillos
+y lo empujaron con gatos, poco a poco. Unos 16 metros al sur, un giro de 90° y unos 30 metros al oeste, en cerca de
+un mes. Agua, luz, gas y teléfono siguieron conectados con tramos flexibles, la gente entraba por una pasarela que
+avanzaba con el edificio y la central no se cortó. Décadas después, el edificio se derribó igualmente.
 
 📚 Fuentes
 - Indiana Historical Society, «Instead of moving mountains, they moved a building».
 - Indiana State Library, colección fotográfica Bass Photo Co.
 - Telephone Museum, «On This Day… October 14th 1930».
 - ArchDaily, «The Building That Moved».
+- Wikipedia, «AT&T Building (Indianapolis)» (sede nueva y demolición posterior).
 
 🎙️ Voces sintéticas (ElevenLabs) · animación por código (Remotion) · música y efectos sintetizados por código.
 

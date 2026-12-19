@@ -40,11 +40,14 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
   **19-dic, giro del usuario: «lo importante son las historias, no los personajes».** Las curvas reales le dan la razón:
   emús, melaza y volcán pierden 46/43/33 puntos entre los segundos 4 y 9 (justo «Bip. Ya pasó… Abriendo portal» + viaje),
   casi tanto como en todo el resto del vídeo (49/47/48). Hay otra caída menor en la frase en que Topo se equivoca adrede.
-  **Prueba aprobada:** el 17 (v4) abre YA en la historia, sin portal al principio (excepción a la regla 10 solo para esta
-  prueba; el final sí vuelve por el portal). Tras publicarlo, comparar su curva entre 4 y 9 s. Mientras tanto: nada de
-  vestuario ni gags nuevos; el esfuerzo va a elegir y contar mejor las historias (cada frase avanza la historia; las
-  mascotas, como voz del espectador). El 15 y el 16 NO se pasan a cine hasta ver el resultado.
-  Curvas: `/tmp/.../curvas.py` no se guardó; se sacan con `consultar()` de `yt_auto.analytics.canal` + `retencion_episodio.py`.
+  **17 v5 «historia primero» (19-dic, pedido por el usuario):** guion nuevo verificado (`guion.md`) y voces nuevas
+  (15 frases, 421 créditos). Sin estudio, sin portales (ni al principio ni al final), sin gags ni vestuario: cuenta el
+  proceso entero (por qué, idea, rodillos y gatos, recorrido, conductos flexibles, pasarela, un mes, derribo décadas
+  después) y el último plano repite el fotograma 0. Bit narra, Chispa pregunta, Topo una pregunta seria. Piezas nuevas
+  en `indiana.tsx`: `sede`, `red_telefonos`, `conductos`, `bell.derribo`, `pasarela.gente`, `plano_calle` con brújula
+  y cotas. Render con `SIN_AUDITAR_GAGS=1`. Lección en `short-animado-pro/references/lecciones.md`. **Si funciona tras
+  publicarlo (curva entre 4 y 9 s), cambiar la regla 10 de CLAUDE.md.** El 15 y el 16 esperan a ese resultado.
+  Curvas: se sacan con `consultar()` de `yt_auto.analytics.canal` + `retencion_episodio.py`.
 - **Límite de subidas:** unas 3 al día, espaciadas. Si se pasa, la API devuelve `uploadLimitExceeded`.
 
 ## Listos para subir (los mp4 están en git, en la raíz; todos pasan la auditoría)
