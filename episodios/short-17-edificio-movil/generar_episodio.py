@@ -14,24 +14,24 @@ RAIZ = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 EP = RAIZ / "animacion/public/short-17/episodio.json"
 TL = json.loads((RAIZ / "animacion/public/short-17/linea_tiempo.json").read_text())
 
+NADIE = {"chispa": {"oculto": True}, "topo": {"oculto": True}, "bit": {"oculto": True}}
+
 # (marca, toma, frase, qué se ve, luz, sonido, transición, gag · grafismo)
 TOMAS = [
-    ("0", {"tam": "general", "mov": "mano"},
-     "1 «¿Y si tu oficina…»", "ESTUDIO-oficina: el suelo se inclina y todo tiembla en el fotograma 0", "estudio",
-     "máquinas de escribir + crujido", "abre en el fotograma 0 (suceso + tarjeta)", "tarjeta 11.000 t · ¿CON GENTE DENTRO? · Topo `flan`"),
+    ("0", {"tam": "primer", "x": 700, "y": 1150, "mov": "mano", "pos": NADIE},
+     "1 «¿Y si tu oficina…»", "fotograma 0: la calle de 1930 y el edificio en sección, con la gente trabajando, "
+     "rodando sobre rodillos a sacudidas", "época", "crujido + teléfonos", "abre en el fotograma 0 YA en la historia (sin portal)",
+     "tarjeta 11.000 t · ¿CON GENTE DENTRO? · Topo `flan`"),
     ("1+30", {"tam": "primer", "quien": "chispa", "angulo": "contrapicado", "hacia": "topo"},
-     "1 «…se mueve contigo dentro?»", "Chispa, agarrada, mientras la oficina se va", "estudio", "¡CRRRK!", "corte", ""),
-    ("1+56", {"tam": "general", "angulo": "holandes", "mov": "mano"},
-     "1 (sacudida)", "plano torcido: suena el teléfono y Topo pierde el casco", "estudio", "¡RIIING!", "corte", "Topo `sin_casco`"),
+     "1 «…se mueve contigo dentro?»", "Chispa, en la calle; detrás, el edificio con gente rueda", "época", "¡CRRRK!", "corte", ""),
+    ("1+56", {"tam": "medio", "quien": "topo", "angulo": "holandes", "mov": "mano"},
+     "1 (sacudida)", "plano torcido: suena el teléfono y Topo pierde el casco", "época", "¡RIIING!", "corte", "Topo `sin_casco`"),
     ("2-4", {"tam": "primer", "quien": "bit", "angulo": "contrapicado", "hacia": "topo"},
-     "2 «Bip. Ya pasó.»", "Bit pulsa: sello ¡YA PASÓ!", "estudio", "bip + sello", "corte", "pantalla GPS INDIANA"),
-    ("2+14", {"tam": "general", "angulo": "picado", "mov": "dolly_in"},
-     "2 (portal)", "el portal los absorbe", "estudio + remolino", "portal; J-cut de la calle de 1930", "portal (absorbe)", ""),
-    ("3-2", {"tam": "gran_general", "angulo": "contrapicado", "mov": "grua"},
-     "3 «Bah…»", "caen en una calle de Indianápolis en 1930; Chispa con sombrero de detective y Topo de obrero",
-     "sol de época (sepia, grano)", "tráfico antiguo, bocina, tranvía", "portal (escupe) + grúa", "cartela INDIANÁPOLIS · 1930"),
-    ("3+25", {"tam": "medio", "quien": "topo", "hacia": "bit"},
-     "3 «Sería una oficina pequeñita. De cartón.»", "Topo, chulo, junto a una caja de cartón", "época", "voz", "corte", ""),
+     "2 «Bip. Ya pasó.»", "Bit pulsa: sello ¡YA PASÓ! sobre el propio suceso", "época", "bip + sello", "corte",
+     "pantalla GPS INDIANA"),
+    ("3-2", {"tam": "medio", "quien": "topo", "hacia": "bit"},
+     "3 «Bah. Sería una oficina pequeñita…»", "Topo, chulo, con su caja de cartón; detrás se ve el edificio de verdad",
+     "época", "calle de 1930", "corte", "cartela INDIANÁPOLIS · 1930"),
     ("3+62", {"tam": "general", "angulo": "contrapicado"},
      "3 «…De cartón.»", "Topo señala la caja; detrás aparece el edificio de verdad", "época", "voz", "corte",
      "¡MI OFICINA! · ESPERA… CON 600 PERSONAS DENTRO"),
@@ -105,12 +105,27 @@ def resolver(m: str) -> int:
 
 ep = json.loads(EP.read_text())
 ep.pop("planos", None)  # «tomas» sustituye a la cámara antigua
+# PRUEBA «sin portal al principio» (19-dic): se abre ya en Indianápolis, 1930; el final sigue volviendo al estudio
+els = [e for e in ep["elementos"] if not (e["tipo"] == "oficina" and e["desde"] == "1-30")
+       and not (e["tipo"] == "portal" and e["desde"] == "2+2") and not (e["tipo"] == "bell" and e["desde"] == "0")]
+for e in els:
+    if e["tipo"] == "bell" and e["desde"] in ("3+60", "3+62"):
+        e["desde"] = "3+62"  # el edificio en fachada entra en el corte al plano general
+    if e["tipo"] == "gag" and e["gag"] == "flan":
+        e["desde"], e["hasta"] = "1+30", "1+56"  # Topo tiembla en el plano de Chispa (en el 0 no se le ve)
+ep["elementos"] = [{"tipo": "bell", "desde": "0", "hasta": "3+62", "x": 900, "esc": 1.3, "rodillos": True, "lento": False,
+                    "seccion": "0-12", "pasos": [{"t": "0-4", "x": 960}, {"t": "1+28", "x": 900}, {"t": "1+56", "x": 980},
+                                                 {"t": "2+20", "x": 930}, {"t": "2>-2", "x": 900}]}] + els
+ep["mundos"] = [{"t": "0", "tipo": "ciudad", "luz": "dia"}, {"t": "12-4", "tipo": "estudio"}]
+for q in ("chispa", "topo", "bit"):  # en la calle no hay sacudidas: fuera los saltos de la oficina del principio
+    ep["reparto"][q]["movimientos"] = [m for m in ep["reparto"][q]["movimientos"]
+                                       if m["t"] not in ("1+28", "1+56", "2+20", "2>-2", "3-2")]
 ep.update({
     "subtitulos_sombra": True,
     "golpe_cada_turno": 0,
     "vestuario": [
-        {"t": "3-2", "quien": "chispa", "traje": "detective", "poof": False},
-        {"t": "3-2", "quien": "topo", "traje": "obrero", "poof": False},
+        {"t": "0", "quien": "chispa", "traje": "detective", "poof": False},
+        {"t": "0", "quien": "topo", "traje": "obrero", "poof": False},
         {"t": "12-4", "quien": "chispa", "traje": "ninguno", "poof": False},
         {"t": "12-4", "quien": "topo", "traje": "ninguno", "poof": False}],
     "estados": [
@@ -125,21 +140,19 @@ ep.update({
         {"t": "9", "quien": "bit", "modo": "senal"},
         {"t": "10", "quien": "bit", "modo": "ninguno"}],
     "grado": [
-        {"t": "0", "preset": "estudio", "fundido": 0},
-        {"t": "3-2", "preset": "epoca", "fundido": 4},
+        {"t": "0", "preset": "epoca", "fundido": 0},
         {"t": "12-4", "preset": "estudio", "fundido": 0}],
     "luz_cine": [
-        {"t": "3-2", "hasta": "12-4", "dir": -40, "principal": "#FFE9C0", "ambiente": "#3A2A18", "rim": "#FFE6B0", "sombra": 0.5,
+        {"t": "0", "hasta": "12-4", "dir": -40, "principal": "#FFE9C0", "ambiente": "#3A2A18", "rim": "#FFE6B0", "sombra": 0.5,
          "fundido": 4}],
     "atmosfera": [
-        {"t": "3-2", "hasta": "4+36", "rayos": 0.35, "polvo": 0.2, "fundido": 4},
+        {"t": "0", "hasta": "4+36", "rayos": 0.35, "polvo": 0.2, "fundido": 0},
         {"t": "4+36", "hasta": "5", "polvo": 0.7, "rayos": 0.3, "fundido": 3},
         {"t": "5", "hasta": "10", "rayos": 0.3, "polvo": 0.2, "fundido": 6},
         {"t": "10", "hasta": "12-4", "polvo": 0.5, "rayos": 0.3, "fundido": 6}],
 })
 ep["sonido"]["ambientes"] = [
-    {"t": "0", "lugar": "oficina"},
-    {"t": "3-2", "lugar": "ciudad", "j": 8},
+    {"t": "0", "lugar": "ciudad"},
     {"t": "9", "lugar": "oficina", "nivel": 0.8, "j": 4},
     {"t": "10", "lugar": "ciudad", "j": 4},
     {"t": "12-4", "lugar": "oficina", "j": 8}]
@@ -163,9 +176,12 @@ Duración {tot / 30:.1f} s, **{len(TOMAS)} tomas** (media {tot / 30 / len(TOMAS)
 Generado desde la misma lista que `animacion/public/short-17/episodio.json` (clave `tomas`). Voces y tiempos sin
 cambios respecto a la primera versión: solo cambia la puesta en escena (sin créditos de ElevenLabs).
 
-**Plantilla de retención:** fotograma 0 en el ESTUDIO-oficina que tiembla con la tarjeta «11.000 t · ¿CON GENTE DENTRO?»
-· frase 2 «Bip. Ya pasó.» con el portal · «ESPERA… CON 600 PERSONAS DENTRO» a los 6 s · vuelta a la misma oficina y
-mismo plano general para el «¡corre!» (bucle con el fotograma 0).
+**PRUEBA «sin portal al principio» (19-dic, decisión del usuario):** las curvas reales de emús, melaza y volcán pierden
+33-46 puntos entre los segundos 4 y 9, justo en «Bip. Ya pasó… Abriendo portal» + el viaje. Aquí el fotograma 0 ya es
+la historia: primer plano del edificio en sección con la gente trabajando mientras da sacudidas, con la tarjeta
+«11.000 t · ¿CON GENTE DENTRO?»; «Bip. Ya pasó.» queda como sello sobre el suceso, sin viaje. Topo no ve el edificio que
+tiene detrás («oficina de cartón») hasta el plano general. El final no cambia: portal de vuelta a «tu oficina» y
+«¡corre!». Tras publicar: comparar su curva entre 4 y 9 s con la de los Shorts con portal.
 
 **Época:** etalonaje nuevo `epoca` (sepia suave, viñeta y grano de película) solo en Indianápolis, 1930; el estudio
 conserva su color. Chispa lleva sombrero de detective y Topo casco de obrero mientras están en 1930. Luz de sol con

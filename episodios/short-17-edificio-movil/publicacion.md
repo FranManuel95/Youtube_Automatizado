@@ -3,16 +3,17 @@
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
-Archivo: `short17_final.mp4` (raíz del repo). **v3 de cine (19-dic)**: mismas voces y tiempos (38,6 s), con 31 tomas
-planificadas (`planificacion.md`), etalonaje de época 1930, luz de sol con sombras, polvo y rayos, ambientes de oficina y
-de calle de 1930, Chispa de detective y Topo de obrero en 1930. Auditoría OK sin avisos: −14,3 LUFS, pico −3,3 dBTP,
-33 cortes, mayor hueco 2,6 s; gags APTO; cine APTA. **Sin subir.**
-Estructura (regla 10): en el fotograma 0 la oficina del estudio ya está inclinada con las mascotas dentro bajo el
-cartel «11.000 t · ¿CON GENTE DENTRO?» («¡CRRRK!», el teléfono suena) → Bit solo dice «Bip. Ya pasó.» y el portal
-se los traga → cartela INDIANÁPOLIS · EE. UU. 1930 al llegar + bucle abierto «ESPERA… CON 600 PERSONAS DENTRO» (s 6,5) → Indianápolis, 1930 (el edificio sobre rodillos chafa la oficina de
-cartón de Topo, vista desde arriba con el giro de 90°, rodillos y gatos, edificio en sección con la gente
-trabajando, centralita, persecución de la puerta, pasarela) → portal → estudio: por la ventana la calle ha
-cambiado, todo vuelve a deslizarse y corren (bucle con el inicio) + «¿La próxima? Síguenos».
+Archivo: `short17_final.mp4` (raíz del repo). **v4 · PRUEBA «sin portal al principio» (19-dic, decisión del usuario):**
+mismas voces y tiempos (38,6 s, 0 créditos). El fotograma 0 ya es la historia: la calle de Indianápolis en 1930 y el
+edificio en sección, con la gente trabajando, rodando a sacudidas sobre rodillos, con la tarjeta «11.000 t · ¿CON GENTE
+DENTRO?». «Bip. Ya pasó.» queda como sello sobre el suceso, sin viaje. Topo presume de su «oficina de cartón» sin ver el
+edificio que tiene detrás → plano general: ¡MI OFICINA! + «ESPERA… CON 600 PERSONAS DENTRO» → el resto igual que antes →
+portal de vuelta a «tu oficina»: por la ventana la calle ha cambiado y corren. Capa de cine completa (29 tomas, grado de
+época, ambientes de calle y oficina). Auditoría sin avisos: −14,3 LUFS, pico −3,3 dBTP, 34 cortes, mayor hueco 2,6 s;
+gags APTO; cine APTA. **Sin subir.**
+
+**Qué medir tras publicarlo:** la retención entre los segundos 4 y 9. En emús, melaza y volcán (con portal) se pierden
+ahí 33-46 puntos, casi tanto como en todo el resto del vídeo.
 
 ## 1. Títulos para el A/B
 
