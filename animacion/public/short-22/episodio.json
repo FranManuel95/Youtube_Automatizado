@@ -28,7 +28,7 @@
   }
  ],
  "noche": [],
- "cola": 24,
+ "cola": 51,
  "mundos": [
   {
    "t": "0",
@@ -333,7 +333,7 @@
   {
    "tipo": "valle",
    "desde": "17",
-   "hasta": "17>+20",
+   "hasta": "17>+60",
    "espejos": true,
    "gente": true,
    "sol": "17-40"

@@ -108,7 +108,7 @@ ELEMENTOS = [
     # 16 · desde arriba
     {"tipo": "plaza_cenital", "desde": "16", "hasta": "17", "crece": "16"},
     # 17 · remate y bucle
-    valle("17", "17>+20", espejos=True, gente=True, sol="17-40"),
+    valle("17", "17>+60", espejos=True, gente=True, sol="17-40"),
 ]
 
 ACCIONES = {
@@ -134,7 +134,7 @@ def main() -> None:
         "golpe_cada_turno": 0,
         "golpes": [{"t": "1+97", "fuerza": 0.6}, {"t": "15", "fuerza": 0.8}],
         "noche": [],
-        "cola": 24,
+        "cola": 51,
         "mundos": [{"t": "0", "tipo": "montana", "luz": "dia"}],
         "bandas": [],
         "sonido": {

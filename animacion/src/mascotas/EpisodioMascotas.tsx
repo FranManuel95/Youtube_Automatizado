@@ -310,7 +310,7 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
     if (mv.includes('mano') || toma?.angulo === 'subjetivo' || toma?.angulo === 'hombro') mano = camaraEnMano(f, toma?.amplitud ?? 1);
   }
   const camara = `translate(${540 - cam.z * cam.cx}px, ${960 - cam.z * cam.cy}px) scale(${cam.z})`;
-  const temblor = `translate(${sacudida.x + latigo.x + mano.x}px, ${sacudida.y + mano.y}px) scale(${sacudida.s})${mano.r ? ` rotate(${mano.r}deg)` : ''}`;
+  const temblor = `translate(${sacudida.x + latigo.x + mano.x}px, ${sacudida.y + mano.y}px) scale(${sacudida.s * (mano.x || mano.y ? 1 + 0.03 * (toma?.amplitud ?? 1) : 1)})${mano.r ? ` rotate(${mano.r}deg)` : ''}`;
   // luz, atmósfera, etalonaje y relámpagos (solo si el episodio los declara)
   const grado = gradoEn(datos.grado, R, f);
   const relampago = relampagoEn(datos.relampagos, R, f);

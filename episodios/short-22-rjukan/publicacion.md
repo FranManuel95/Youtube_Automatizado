@@ -28,9 +28,12 @@ La fila 1 es la que lee la subida. Todos los datos están en la tabla de verific
 
 **A/B recomendado:** 1 · 2.
 
-## 2. Portada (pendiente: se hace desde cero, como la del 17 y la del 18)
+## 2. Portada
 
-**Idea:**
+**Hecha (v1):** `output/portadas/portada_22_rjukan_v1.png` (generador `portada.py`; recorte de Chispa con `portada_personaje.json`).
+Subir con `--portada output/portadas/portada_22_rjukan_v1.png` y **reaplicarla al hacerlo público**.
+
+**Composición:**
 - fondo: la plaza azul y en sombra, con el óvalo dorado de sol;
 - Chispa con gorro y bufanda, en pose extrema (brazos arriba), dentro del óvalo;
 - cifra gigante «6 MESES SIN SOL»;
