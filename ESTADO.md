@@ -30,8 +30,8 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
   **Hacia el 24-dic:** comparar sus «me gusta» y comentarios por vista con 11-14. Si gana, aplicarlo a todos.
 - **Subidas programadas: NINGUNA.** El usuario canceló las del 18-dic (15-17) y **no quiere subidas programadas**:
   se sube solo cuando él lo pide para ese vídeo, en ese momento. Nunca usar `send_later`/tareas para subir.
-  15 Valdivia, 16 Skylab y 17 edificio están listos (mp4 en la raíz) pero SIN SUBIR; antes, proponerle títulos con
-  paradoja («Hizo X… y pasó Y»): el `publicacion.md` aún tiene los antiguos «¿Y si…? Ya pasó».
+  15 Valdivia, 16 Skylab y 17 edificio están listos (mp4 en la raíz) pero SIN SUBIR. Títulos con paradoja y cifra ya
+  puestos en sus `publicacion.md` (19-dic); falta que el usuario los elija.
 - **Límite de subidas:** unas 3 al día, espaciadas. Si se pasa, la API devuelve `uploadLimitExceeded`.
 
 ## Listos para subir (los mp4 están en git, en la raíz; todos pasan la auditoría)

@@ -1,4 +1,4 @@
-# Paquete de publicación · Short 15 «¿Y si la tierra tiembla tan fuerte que vibra el planeta entero? Ya pasó»
+# Paquete de publicación · Short 15 «Un terremoto de 9,5… y la Tierra entera vibró como una CAMPANA 🔔»
 
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
@@ -11,11 +11,15 @@ con el inicio) + rótulo «¿La próxima? Síguenos».
 
 ## 1. Títulos para el A/B
 
-| # | Estilo | Título | Car. | Riesgo clickbait |
-|---|---|---|---|---|
-| 1 | Serie (open loop) | ¿Y si la tierra tiembla tan fuerte que vibra el planeta entero? Ya pasó | 70 | bajo |
-| 2 | Revelación | El terremoto que hizo sonar la Tierra como una campana | 54 | bajo |
-| 3 | Cifra | 9,5: el terremoto más fuerte jamás medido (y el tsunami que llegó a Japón) | 74 | bajo |
+La fila 1 es la que lee la subida. Títulos de afirmación con giro y cifra (19-dic, sin «¿Y si…? Ya pasó»: el nombre
+de la serie sigue dentro del vídeo con «Bip. Ya pasó.»). Todos los datos están en la tabla de verificación de `guion.md`.
+
+| # | Estilo | Título | Car. | CTR estimado | Riesgo clickbait | Por qué |
+|---|---|---|---|---|---|---|
+| 1 | Cifra + paradoja | Un terremoto de 9,5… y la Tierra entera vibró como una CAMPANA 🔔 | 64 | alto | bajo | cifra récord + imagen física sorprendente (Berkeley, USGS) |
+| 2 | Paradoja (distancia) | Tembló en Chile… y 22 horas después el tsunami llegó a JAPÓN 🌊 | 62 | alto | bajo | causa y efecto a 17.000 km; dato USGS Circular 1187 |
+| 3 | Paradoja (duración) | Tembló tan fuerte en Chile… que la Tierra vibró durante DÍAS 🌎 | 62 | medio | bajo | «durante días» = oscilaciones libres (Berkeley) |
+| 4 | Revelación | El terremoto MÁS fuerte jamás medido fue en Chile: 9,5 🌎 | 56 | medio | bajo | récord instrumental (USGS); menos giro |
 
 **A/B recomendado**: 1 · 2.
 

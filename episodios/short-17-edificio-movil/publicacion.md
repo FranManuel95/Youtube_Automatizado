@@ -1,4 +1,4 @@
-# Paquete de publicación · Short 17 «¿Y si tu oficina se mueve contigo dentro? Ya pasó»
+# Paquete de publicación · Short 17 «Movieron un edificio de 11.000 toneladas… con 600 personas DENTRO 🏢»
 
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
@@ -14,13 +14,16 @@ cambiado, todo vuelve a deslizarse y corren (bucle con el inicio) + «¿La próx
 
 ## 1. Títulos para el A/B
 
-| # | Estilo | Título | Car. | Riesgo clickbait |
-|---|---|---|---|---|
-| 1 | Serie (open loop) | ¿Y si tu oficina se mueve contigo dentro? Ya pasó | 48 | bajo |
-| 2 | Revelación | Movieron un edificio de 11.000 toneladas… con 600 personas dentro | 63 | bajo |
-| 3 | Paradoja | Giraron un edificio 90° y nadie dejó de trabajar | 47 | bajo |
+La fila 1 es la que lee la subida. Títulos de afirmación con giro y cifra (19-dic, sin «¿Y si…? Ya pasó»: el nombre
+de la serie sigue dentro del vídeo con «Bip. Ya pasó.»). Todos los datos están en la tabla de verificación de `guion.md`.
 
-**A/B recomendado**: 1 · 3.
+| # | Estilo | Título | Car. | CTR estimado | Riesgo clickbait | Por qué |
+|---|---|---|---|---|---|---|
+| 1 | Cifra + paradoja | Movieron un edificio de 11.000 toneladas… con 600 personas DENTRO 🏢 | 67 | alto | bajo | dos cifras del vídeo; «unas 600» en el guion (ArchDaily y otras) |
+| 2 | Paradoja (acción) | Giraron un edificio 90°… y la gente siguió TRABAJANDO dentro 🏢 | 62 | alto | bajo | la imagen más rara del vídeo (Indiana Historical Society) |
+| 3 | Paradoja (tiempo) | Movieron un edificio durante un MES… y nunca cerró 🏢 | 52 | medio | bajo | «sin suspender operaciones» (ArchDaily); «un mes» redondea 29-34 días |
+
+**A/B recomendado**: 1 · 2.
 
 ## 2. Portada
 

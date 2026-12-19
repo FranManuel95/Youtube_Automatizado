@@ -1,4 +1,4 @@
-# Paquete de publicación · Short 16 «¿Y si te cae una estación espacial en el jardín? Ya pasó»
+# Paquete de publicación · Short 16 «Cayó una estación espacial en su pueblo… y multaron a la NASA 🛰️»
 
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
@@ -13,11 +13,15 @@ otro trozo donde estaban: bucle con el inicio) + rótulo «¿La próxima? Sígue
 
 ## 1. Títulos para el A/B
 
-| # | Estilo | Título | Car. | Riesgo clickbait |
-|---|---|---|---|---|
-| 1 | Serie (open loop) | ¿Y si te cae una estación espacial en el jardín? Ya pasó | 55 | bajo |
-| 2 | Revelación | El pueblo que multó a la NASA por tirar basura | 46 | bajo |
-| 3 | Paradoja | Le cayó una estación espacial encima… y puso una multa | 54 | bajo |
+La fila 1 es la que lee la subida. Títulos de afirmación con giro y cifra (19-dic, sin «¿Y si…? Ya pasó»: el nombre
+de la serie sigue dentro del vídeo con «Bip. Ya pasó.»). Todos los datos están en la tabla de verificación de `guion.md`.
+
+| # | Estilo | Título | Car. | CTR estimado | Riesgo clickbait | Por qué |
+|---|---|---|---|---|---|---|
+| 1 | Paradoja (acción) | Cayó una estación espacial en su pueblo… y multaron a la NASA 🛰️ | 64 | alto | bajo | el giro cómico del vídeo; multa a la NASA (Guinness) |
+| 2 | Paradoja (quién paga) | La NASA no pagó una multa de 400 $… y la pagó un locutor de RADIO 🛰️ | 68 | alto | bajo | desenlace real (Scott Barley, 2009); abre bucle |
+| 3 | Cifra | Multaron a la NASA con 400 dólares… por tirar BASURA desde el espacio 🛰️ | 72 | medio | bajo | cifra exacta + absurdo |
+| 4 | Cifra (tamaño) | Una estación de 70 TONELADAS cayó del cielo… y el pueblo puso una multa 🛰️ | 74 | medio | medio | «70 t» es la estación entera (75,7 t, Guinness); casi toda ardió al reentrar |
 
 **A/B recomendado**: 1 · 2.
 
