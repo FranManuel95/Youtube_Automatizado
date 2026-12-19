@@ -1,4 +1,4 @@
-> **SUBIDO en PRIVADO el 19-dic: `LGYbzPk08ZQ`** (47,3 s) con la portada `portada_17_edificio_v3.png` («600 PERSONAS
+> **PÚBLICO desde el 19-dic (lo publicó el usuario); portada v3 reaplicada tras publicar.** Subido en privado el 19-dic: `LGYbzPk08ZQ` (47,3 s) con la portada `portada_17_edificio_v3.png` («600 PERSONAS
 > DENTRO» + flecha de giro + «¿Y LO MOVIERON?») y el título 1. Contenido sintético marcado. Falta tu revisión en Studio
 > antes de hacerlo público; el comentario lo pegas y lo fijas tú cuando esté público (la API solo comenta en vídeos públicos
 > y el token actual no tiene `force-ssl`).

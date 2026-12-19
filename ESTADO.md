@@ -18,9 +18,11 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | 08 hipopótamo v3 | `8M41AttxoLU` | público |
 | 10 Kalachi (prueba) | `2MOjiR_OYOc` | público |
 | 21 botella de luz (Moser) | `yFjm1AL2YmA` | público (el usuario lo publicó el 18-dic, con comentario). Portada v1 «1 BOTELLA ¿Y DA LUZ?». 19-dic: 1028 vistas, 2 likes |
-| 17 edificio Indiana Bell (v5 historia primero) | `LGYbzPk08ZQ` | **PRIVADO** (subido 19-dic con portada v3 «600 PERSONAS DENTRO» + flecha). Falta: revisión del usuario, hacerlo público, pegar y fijar el comentario (en `publicacion.md` §4) |
+| 17 edificio Indiana Bell (v5 historia primero) | `LGYbzPk08ZQ` | público (el usuario lo publicó el 19-dic). Portada v3 «600 PERSONAS DENTRO» + flecha, **reaplicada tras publicar** (YouTube mostraba la automática, igual que en el 18). Comentario para pegar y fijar en `publicacion.md` §4 |
 | 18 Koepcke (piloto de cine) | `AFXAfZxQYTk` | público (el usuario lo publicó el 18-dic). Portada «3 KM ¿Y SOBREVIVIÓ?» (`portada_18_koepcke_v2b.png`) reaplicada tras publicar (el canal mostraba un fotograma; ya sale bien). Comentario puesto a mano por el usuario |
 
+- **Al publicar, YouTube puede volver a la portada automática** (pasó con el 18 y el 17): en cuanto el usuario lo haga
+  público, reaplicar la portada con `poner_portada` sin esperar a que lo pida.
 - **Comentarios:** los 6 tienen un comentario-pregunta del canal (puesto por API). **El usuario tiene que fijarlos en Studio**: la API no puede fijar.
 - **Short 10 = prueba de interacción.** Lleva:
   - cartel final «¿Y TÚ, QUÉ HABRÍAS HECHO? ¡CUÉNTANOS ABAJO!»;
