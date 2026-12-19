@@ -10,7 +10,7 @@ y voces nuevas (15 frases, 421 créditos). Sin estudio, sin portales, sin gags n
   giro final (décadas después lo derribaron igualmente);
 - Bit narra; Chispa hace las preguntas del espectador y Topo una sola, en serio;
 - el último plano repite el fotograma 0 (bucle). Etalonaje de época en todo el vídeo.
-Auditoría: RESULTADO_AUDITORIA. **Sin subir.**
+Auditoría: 49,9 s, −14,2 LUFS, pico −3,2 dBTP, 28 cortes, cine APTA; un AVISO: 4,3 s sin corte fuerte en la vista desde arriba (24-28 s), que es animación continua. **Sin subir.**
 
 **Qué medir tras publicarlo:** la retención entre los segundos 4 y 9. En emús, melaza y volcán (con portal) se pierden
 ahí 33-46 puntos, casi tanto como en todo el resto del vídeo.
