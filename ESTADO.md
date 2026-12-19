@@ -158,6 +158,11 @@ Comprobar con la curva (API, a partir del 21-22 dic): 1) ¿desaparece la caída 
 - Una prueba de 55-65 s.
 - Temas «David contra Goliat» o latinoamericanos (público de MX, CO y PE), siempre con datos verificados.
 - Series en varias partes.
+- 19-dic, 2.ª tanda de canales (`output/canales/informe_canales_nuevos_20261219.md`):
+  - fórmula de título fija como serie (Un Minuto de Porqués pasó de 46 k a 800 k de mediana con «Lo condenaron a…»);
+  - duraciones de 60-180 s;
+  - ingeniería que parece imposible («Ese techo NO tiene columnas… y no se cae», 25 M);
+  - temas por verificar: Rjukan (espejos), hielo a la India, techos sin columnas.
 
 ## Dudas abiertas
 - 16: ¿multa «a la NASA» o «a EE. UU.»?
