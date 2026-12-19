@@ -17,7 +17,7 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | 07 rayo v2 | `0RRFu1Ri-_c` | público |
 | 08 hipopótamo v3 | `8M41AttxoLU` | público |
 | 10 Kalachi (prueba) | `2MOjiR_OYOc` | público |
-| 21 botella de luz (Moser) | `yFjm1AL2YmA` | **PRIVADO** (subido el 18-dic a petición del usuario) con portada v1 «1 BOTELLA ¿Y DA LUZ?». Falta: revisión del usuario en Studio, publicarlo y poner el comentario (a mano: el token no tiene `force-ssl`) |
+| 21 botella de luz (Moser) | `yFjm1AL2YmA` | público (el usuario lo publicó el 18-dic, con comentario). Portada v1 «1 BOTELLA ¿Y DA LUZ?». 19-dic: 1028 vistas, 2 likes |
 | 18 Koepcke (piloto de cine) | `AFXAfZxQYTk` | público (el usuario lo publicó el 18-dic). Portada «3 KM ¿Y SOBREVIVIÓ?» (`portada_18_koepcke_v2b.png`) reaplicada tras publicar (el canal mostraba un fotograma; ya sale bien). Comentario puesto a mano por el usuario |
 
 - **Comentarios:** los 6 tienen un comentario-pregunta del canal (puesto por API). **El usuario tiene que fijarlos en Studio**: la API no puede fijar.
@@ -115,6 +115,12 @@ Detalle en `.claude/skills/short-animado-pro/references/lecciones.md`.
 - Al menos 2 gags propios.
 
 Biblioteca de animación: `references/mascotas.md` §«Biblioteca» (locomoción, poses, interacciones, gags, props, infografías).
+
+## Retención real (analytics del 19-dic, `output/analytics/canal_2026-12-18.md`)
+Solo hay curvas de 3 Shorts (la API va 2-3 días por detrás): volcán (41,6 s) 68 % visto y 38 % llega al final; melaza
+(44,7 s) 48 % y 21 %; emús (59 s) 37 % y 13 %. Todos los públicos rondan 1.000-1.400 vistas (prueba inicial del feed).
+Coincide con el análisis de Studio del 19-dic (más de 100 Shorts de 2x en el nicho): títulos de afirmación con giro y cifra
+concreta, gancho con número en los 2 primeros segundos, y probar píldoras de 25-30 s frente a mini-historias de 50-70 s.
 
 ## Ideas de la competencia, pendientes de probar
 - Constancia: 1 Short al día.
