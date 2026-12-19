@@ -24,7 +24,9 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 - **Al publicar, YouTube puede volver a la portada automática** (pasó con el 18 y el 17): en cuanto el usuario lo haga
   público, reaplicar la portada con `poner_portada` sin esperar a que lo pida.
   19-dic: reaplicadas también las del 08 (`portada_08_hipopotamos.png`) y el 21 (`portada_21_botella_v1.png`).
-  La del 06 melaza (`portada_06_melaza.png`) es un fotograma con subtítulos: falta hacerle una desde cero.
+  **06 y 08 con portada nueva desde cero (19-dic, pedido del usuario), ya puestas en YouTube:**
+  `portada_06_melaza_v2.png` («8,7 MILLONES DE LITROS ¿DE MELAZA?», ola rizada y Topo huyendo) y
+  `portada_08_hipopotamos_v2.png` («DE 4 A 260 HIPOPÓTAMOS ¿EN COLOMBIA?», hipopótamo saliendo del río y Chispa huyendo).
 - **Comentarios:** los 6 tienen un comentario-pregunta del canal (puesto por API). **El usuario tiene que fijarlos en Studio**: la API no puede fijar.
 - **Short 10 = prueba de interacción.** Lleva:
   - cartel final «¿Y TÚ, QUÉ HABRÍAS HECHO? ¡CUÉNTANOS ABAJO!»;

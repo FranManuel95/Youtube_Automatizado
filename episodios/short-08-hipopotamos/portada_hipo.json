@@ -1,0 +1,53 @@
+{
+ "reparto": {
+  "topo": {
+   "movimientos": []
+  },
+  "chispa": {
+   "movimientos": []
+  },
+  "bit": {
+   "movimientos": []
+  }
+ },
+ "acciones": {
+  "topo": [],
+  "chispa": [],
+  "bit": []
+ },
+ "elementos": [
+  {
+   "tipo": "hipopotamo",
+   "desde": "1-30",
+   "x": 540,
+   "y": 1000,
+   "esc": 1.2,
+   "corre": true,
+   "delante": true,
+   "boca": [
+    "1-8"
+   ]
+  }
+ ],
+ "tomas": [
+  {
+   "t": "0",
+   "tam": "general",
+   "pos": {
+    "topo": {
+     "oculto": true
+    },
+    "chispa": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  }
+ ],
+ "luz": [],
+ "planos": [],
+ "bandas": [],
+ "lento": []
+}

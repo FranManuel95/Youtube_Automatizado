@@ -26,6 +26,13 @@ nunca un fotograma del vídeo. Las portadas antiguas (04-17) se quedan como est�
    `python animacion/herramientas/portada_personaje.py short-XX FOTOGRAMA output/portadas/recortes/QUIEN_XX.png --ajustes episodios/short-XX-*/portada_personaje.json`
    (el JSON dice qué mascotas se ven, acción, props y toma; buscar antes el fotograma con la boca más abierta
    con una hoja de contactos del episodio temporal). Ejemplo: `episodios/short-18-koepcke/portada_personaje.json`.
+   Trucos (19-dic, portadas del 06 y el 08):
+   - Sube la mascota (`y` ≈ 900 con un movimiento de 1 fotograma): el recorte descarta el 30 % inferior.
+   - Episodios antiguos (≤ 14): añade `"planos": [], "bandas": [], "lento": []` o sale un primer plano cortado.
+   - Para huir: movimiento con `accion: "corre"` + acción `asustado` mirando atrás.
+   - Las piezas de mundo (hipopótamo…) solo se dibujan en el estudio con `"delante": true`. Las marcas antes de la
+     frase 1 van como `"1-30"`. Si quedan restos sueltos (polvo), quédate con la mancha más grande
+     (`solo_lo_grande` en `episodios/short-08-hipopotamos/portada.py`).
 3. **Composición** en `episodios/short-XX-*/portada.py` con `animacion/herramientas/portada_kit.py`:
    fondo de la historia dibujado y **luminoso** (no el etalonaje oscuro del vídeo), sensación de escala
    (`suelo_lejano`, nubes, estelas `lineas_velocidad`), mascota grande con `pegar_figura`, cifra amarilla gigante
