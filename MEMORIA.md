@@ -52,6 +52,17 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   - El título que funciona cuenta una **paradoja de acción concreta**: «… y …», 1-2 palabras en MAYÚSCULAS y un emoji al final.
   - Funcionan **ingenio y supervivencia** de alguien concreto.
   - El formato madura en 4-6 semanas de constancia.
+- **2.ª tanda (19-dic)** → [informe](output/canales/informe_canales_nuevos_20261219.md):
+  - **Desarmado** (MX, 49 días, 231 M vistas al mes): «Si te pasa X, lo peor que puedes hacer es…». Su mayor éxito,
+    «Ese techo del estadio NO tiene columnas… y no se cae», 25 M.
+  - **ÓRBITA** (BR, «Nessa cidade…»): mediana de 3,8 M.
+  - **Un Minuto de Porqués** (VE): pasó de 46 k a 800 k de mediana con la serie «Lo condenaron a…».
+  - **Conclusiones:**
+    - una fórmula de título fija, repetida como serie;
+    - duraciones de 60-180 s (las nuestras, 40-48 s);
+    - funciona la ingeniería que parece imposible.
+  - **Temas por verificar:** Rjukan (espejos para tener sol), hielo a la India sin neveras, techos sin columnas.
+  - **No copiar:** Cosas de interes (clips de 5-8 s que parecen ajenos) ni Sorprendix (cifras sospechosas).
 
 ## 5. Temas que tratan los canales que funcionan (y cuáles nos sirven)
 - **Sí nos sirven:**
