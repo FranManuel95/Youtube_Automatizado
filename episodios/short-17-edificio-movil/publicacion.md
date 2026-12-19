@@ -1,3 +1,8 @@
+> **SUBIDO en PRIVADO el 19-dic: `LGYbzPk08ZQ`** (47,3 s) con la portada `portada_17_edificio_v3.png` («600 PERSONAS
+> DENTRO» + flecha de giro + «¿Y LO MOVIERON?») y el título 1. Contenido sintético marcado. Falta tu revisión en Studio
+> antes de hacerlo público; el comentario lo pegas y lo fijas tú cuando esté público (la API solo comenta en vídeos públicos
+> y el token actual no tiene `force-ssl`).
+
 # Paquete de publicación · Short 17 «Movieron un edificio de 11.000 toneladas… con 600 personas DENTRO 🏢»
 
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
@@ -39,6 +44,8 @@ obrero mirándolo; cifra gigante arriba y sello «¿Y LO MOVIERON?». Dos varian
   encaja con el título 1).
 - **v2** `output/portadas/portada_17_edificio_v2.png`: «11.000 · TONELADAS» (encaja con el título 2 si se prueba
   el del giro).
+- **v3 (la subida, 19-dic)** `output/portadas/portada_17_edificio_v3.png`: la v1 con una flecha de giro gigante que rodea
+  el edificio, para que a tamaño móvil se lea que se mueve (`portada.py … --flecha`).
 
 La portada antigua (`portada_17_edificio.png`, un fotograma con subtítulos quemados) queda descartada.
 
@@ -74,6 +81,9 @@ Décadas después, el edificio viejo se derribó igualmente.
 - [ ] YouTube Studio → «Contenido alterado o sintético»: **Sí**.
 - [ ] Elegir título y portada; hacer al menos un cambio propio.
 - [ ] Registrar tu revisión (sección 5).
+- [ ] Ya público: pegar el comentario del canal y fijarlo en Studio.
+  - **Comentario propuesto:** ¿Tú habrías seguido trabajando dentro mientras movían el edificio… o te habrías ido a casa? 👇
+  - Alternativa: ¿Qué edificio de tu ciudad te gustaría ver moverse así? 👇
 
 ## 5. Registro de revisión humana (CLAUDE.md, regla 1) — lo completas tú
 

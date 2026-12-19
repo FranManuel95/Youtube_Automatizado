@@ -3,8 +3,9 @@
 1) Recorte de Topo con casco de obrero (sorpresa, mirando al edificio):
    python animacion/herramientas/portada_personaje.py short-17 30 output/portadas/recortes/topo_17.png \
           --ajustes episodios/short-17-edificio-movil/portada_personaje.json
-2) Composición: python episodios/short-17-edificio-movil/portada.py [SALIDA.png] ["600"] ["PERSONAS DENTRO"] ["¿Y LO MOVIERON?"]
+2) Composición: python episodios/short-17-edificio-movil/portada.py [SALIDA.png] ["600"] ["PERSONAS DENTRO"] ["¿Y LO MOVIERON?"] [--flecha]
    Variante A: 600 · PERSONAS DENTRO     Variante B: 11.000 · TONELADAS
+   --flecha (v3, 19-dic): flecha de giro gigante alrededor del edificio, para que a tamaño móvil se lea que se mueve.
 """
 
 import random
@@ -17,6 +18,8 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "animacion/herramientas"))
 import portada_kit as K  # noqa: E402
 
+FLECHA = "--flecha" in sys.argv
+sys.argv = [a for a in sys.argv if a != "--flecha"]
 SALIDA = Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "output/portadas/portada_17_edificio_v1.png"
 CIFRA = sys.argv[2] if len(sys.argv) > 2 else "600"
 LINEA = sys.argv[3] if len(sys.argv) > 3 else "PERSONAS DENTRO"
@@ -121,6 +124,31 @@ def edificio(img: Image.Image) -> None:
     img.alpha_composite(c, (px, py))
 
 
+def flecha_giro(img: Image.Image) -> None:
+    """Flecha curva gigante (blanca con contorno de tinta) que rodea el edificio por la derecha: «lo están girando»."""
+    import math
+    c = capa()
+    d = ImageDraw.Draw(c)
+    cx, cy, r = EX, 1000, 455
+    a0, a1 = -56, -12  # grados (0 = derecha, positivo hacia abajo)
+    caja = [cx - r, cy - r, cx + r, cy + r]
+    d.arc(caja, a0, a1, fill=K.TINTA, width=100)
+    d.arc(caja, a0 + 1, a1, fill=(255, 255, 255), width=68)
+    # punta en a1, apuntando en la dirección del giro (tangente, sentido horario)
+    t = math.radians(a1 - 2)
+    px, py = cx + r * math.cos(t), cy + r * math.sin(t)
+    tx, ty = -math.sin(t), math.cos(t)          # tangente
+    nx, ny = math.cos(t), math.sin(t)           # normal hacia fuera
+    def tri(L: float, A: float) -> list[tuple[float, float]]:
+        return [(px + tx * L, py + ty * L), (px + nx * A, py + ny * A), (px - nx * A, py - ny * A)]
+    d.polygon(tri(190, 120), fill=K.TINTA)
+    d.polygon([(x + tx * 6, y + ty * 6) for x, y in tri(150, 86)], fill=(255, 255, 255))
+    sombra = Image.new("RGBA", c.size, (20, 14, 30, 0))
+    sombra.putalpha(c.getchannel("A").point(lambda v: int(v * 0.35)).filter(ImageFilter.GaussianBlur(14)))
+    img.alpha_composite(sombra, (14, 18))
+    img.alpha_composite(c.rotate(0))
+
+
 def main() -> None:
     img = K.degradado([(0.0, (36, 92, 120)), (0.5, (92, 150, 160)), (1.0, (226, 186, 132))])
     sol = capa()
@@ -129,6 +157,8 @@ def main() -> None:
     ciudad(img)
     estela(img)
     edificio(img)
+    if FLECHA:
+        flecha_giro(img)
     K.pegar_figura(img, Image.open(RECORTE), 790, 1570, 540, rot=-6)
     tam = 250 if len(CIFRA) <= 4 else 210
     K.texto_contorno(img, CIFRA, K.W / 2, 205, tam, rot=-3)

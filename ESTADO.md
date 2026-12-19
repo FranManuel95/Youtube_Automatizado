@@ -18,6 +18,7 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | 08 hipopótamo v3 | `8M41AttxoLU` | público |
 | 10 Kalachi (prueba) | `2MOjiR_OYOc` | público |
 | 21 botella de luz (Moser) | `yFjm1AL2YmA` | público (el usuario lo publicó el 18-dic, con comentario). Portada v1 «1 BOTELLA ¿Y DA LUZ?». 19-dic: 1028 vistas, 2 likes |
+| 17 edificio Indiana Bell (v5 historia primero) | `LGYbzPk08ZQ` | **PRIVADO** (subido 19-dic con portada v3 «600 PERSONAS DENTRO» + flecha). Falta: revisión del usuario, hacerlo público, pegar y fijar el comentario (en `publicacion.md` §4) |
 | 18 Koepcke (piloto de cine) | `AFXAfZxQYTk` | público (el usuario lo publicó el 18-dic). Portada «3 KM ¿Y SOBREVIVIÓ?» (`portada_18_koepcke_v2b.png`) reaplicada tras publicar (el canal mostraba un fotograma; ya sale bien). Comentario puesto a mano por el usuario |
 
 - **Comentarios:** los 6 tienen un comentario-pregunta del canal (puesto por API). **El usuario tiene que fijarlos en Studio**: la API no puede fijar.
@@ -30,7 +31,7 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
   **Hacia el 24-dic:** comparar sus «me gusta» y comentarios por vista con 11-14. Si gana, aplicarlo a todos.
 - **Subidas programadas: NINGUNA.** El usuario canceló las del 18-dic (15-17) y **no quiere subidas programadas**:
   se sube solo cuando él lo pide para ese vídeo, en ese momento. Nunca usar `send_later`/tareas para subir.
-  15 Valdivia, 16 Skylab y 17 edificio están listos (mp4 en la raíz) pero SIN SUBIR. Títulos con paradoja y cifra ya
+  15 Valdivia y 16 Skylab están listos (mp4 en la raíz) pero SIN SUBIR; el 17 se subió en privado el 19-dic. Títulos con paradoja y cifra ya
   puestos en sus `publicacion.md` (19-dic); falta que el usuario los elija.
 - **Short 17 rehecho con la capa de cine (19-dic)**, sin gastar créditos (mismas voces): `episodios/short-17-edificio-movil/
   generar_episodio.py` parte del episodio.json y añade 31 tomas, grado nuevo `epoca` (sepia + grano, en `camara_cine.tsx`),
