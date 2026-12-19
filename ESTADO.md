@@ -147,6 +147,11 @@ Solo hay curvas de 3 Shorts (la API va 2-3 días por detrás): volcán (41,6 s) 
 (44,7 s) 48 % y 21 %; emús (59 s) 37 % y 13 %. Todos los públicos rondan 1.000-1.400 vistas (prueba inicial del feed).
 Coincide con el análisis de Studio del 19-dic (más de 100 Shorts de 2x en el nicho): títulos de afirmación con giro y cifra
 concreta, gancho con número en los 2 primeros segundos, y probar píldoras de 25-30 s frente a mini-historias de 50-70 s.
+**17 «historia primero», primeras 2 h (Studio, 19-dic):** 1.154 vistas, 472 interesadas, 47,9 % «se quedaron viendo»,
+22 s de media (46,7 %), 8 likes (~10 ‰, de los mejores del canal). Retención media como la melaza; peor que el volcán.
+Hipótesis: la caída llega hacia los 22-23 s, justo antes de la vista desde arriba (el AVISO de 4,3 s sin corte).
+Comprobar con la curva (API, a partir del 21-22 dic): 1) ¿desaparece la caída de los 4-9 s? 2) ¿dónde se va la gente?
+3) ¿pasa de ~1.400 vistas (segundo empujón del feed) o se queda como los demás?
 
 ## Ideas de la competencia, pendientes de probar
 - Constancia: 1 Short al día.
