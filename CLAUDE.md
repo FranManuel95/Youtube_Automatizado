@@ -1,6 +1,6 @@
 # Guía operativa para Claude Code
 
-**Arranque (sin gastar tokens):** lee `ESTADO.md` (y, si vienes de otra cuenta, `CONTINUAR_EN_OTRA_CUENTA.md`) (qué está hecho, qué falta, siguiente paso). El hook de inicio
+**Arranque (sin gastar tokens):** lee `ESTADO.md` y luego `MEMORIA.md` (lo aprendido: canales, temas, decisiones) (y, si vienes de otra cuenta, `CONTINUAR_EN_OTRA_CUENTA.md`) (qué está hecho, qué falta, siguiente paso). El hook de inicio
 ya instala el entorno y te lo muestra. Luego abre solo la sección de `AGENTS.md` que toque a la tarea
 (§4.1 episodio nuevo · §4.2 tabla de tareas · §5 skills · §7 mapa de archivos). `AGENTS.md` es la guía
 universal para cualquier agente; si algo se contradice, mandan las reglas de aquí.

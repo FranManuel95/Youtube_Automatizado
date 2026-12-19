@@ -2,6 +2,8 @@
 
 Última actualización: 2026-12-19 · Todo está en `main`. Para trabajar, crea una rama de feature desde `main`.
 
+**Memoria del proyecto (competencia, temas, decisiones, próxima tanda): `MEMORIA.md`.**
+
 ## Qué es esto
 Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**: «Bip, Ya Pasó», `UCL5598Kg1yVfNBPoufQJrPQ`.
 - Mascotas: Chispa, Topo y Bit.
