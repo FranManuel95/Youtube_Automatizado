@@ -41,12 +41,14 @@ import {AtmosferaDelante, AtmosferaFondo, Borroso, CapaGrado, CapaLuz, CapaRelam
 import type {Cam} from './camara_cine';
 import {CieloTormenta, MUNDO_SELVA, PiezaSelva, SelvaAmazonica, TIPOS_SELVA} from './selva';
 import {BarrioBrasil, CasaBrasil, MUNDO_BRASIL, PiezaBrasil, TIPOS_BRASIL, fuentesBrasil} from './brasil';
+import {MUNDO_RJUKAN, PiezaRjukan, TIPOS_RJUKAN} from './rjukan';
+import type {ElementoRjukan} from './rjukan';
 import type {ElementoBrasil} from './brasil';
 import type {ElementoSelva} from './selva';
 import {Alarma, EstudioVestido, FuenteLuz, LuzAgua, LuzSelva, OscuridadFocos, TemaEstudio, VestEp, lucesDe, opLuz, vestuarioDe} from './vestuario_episodio';
 
 // tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
-const MUNDO = new Set(['interaccion', 'cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU, ...MUNDO_VALDIVIA, ...MUNDO_SKYLAB, ...MUNDO_INDIANA, ...MUNDO_ESCENA, ...MUNDO_RECURSOS, ...MUNDO_BIB, ...MUNDO_SELVA, ...MUNDO_BRASIL]);
+const MUNDO = new Set(['interaccion', 'cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU, ...MUNDO_VALDIVIA, ...MUNDO_SKYLAB, ...MUNDO_INDIANA, ...MUNDO_ESCENA, ...MUNDO_RECURSOS, ...MUNDO_BIB, ...MUNDO_SELVA, ...MUNDO_BRASIL, ...MUNDO_RJUKAN]);
 const DELANTE = new Set(['efecto', 'camion', 'ametralladora', 'chamusca', 'interaccion']); // se pintan delante de las mascotas
 type Pos = {x: number; cab: number; esc: number};
 
@@ -143,6 +145,7 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}>
     }
     default:
       if (TIPOS_SELVA.has(e.tipo)) return <PiezaSelva e={e as ElementoSelva} f={f} en={en} fin={fin} c={c} />;
+      if (TIPOS_RJUKAN.has(e.tipo)) return <PiezaRjukan e={e as ElementoRjukan} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_BRASIL.has(e.tipo)) return <PiezaBrasil e={e as ElementoBrasil} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_BIB.has(e.tipo)) return <PiezaBiblioteca e={e as ElementoBiblioteca} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_VALDIVIA.has(e.tipo)) return <PiezaValdivia e={e as ElementoValdivia} f={f} en={en} fin={fin} c={c} />;

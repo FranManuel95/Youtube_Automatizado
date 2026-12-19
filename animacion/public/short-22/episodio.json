@@ -1,0 +1,792 @@
+{
+ "titulo": "El pueblo sin sol que se lo trajo con espejos (Rjukan, Noruega)",
+ "voz": "short-22/voz.wav",
+ "nombres": false,
+ "reparto": {
+  "bit": {
+   "x": 200,
+   "aparece": "0"
+  },
+  "chispa": {
+   "x": 330,
+   "aparece": "0"
+  },
+  "topo": {
+   "x": 450,
+   "aparece": "0"
+  }
+ },
+ "golpe_cada_turno": 0,
+ "golpes": [
+  {
+   "t": "1+97",
+   "fuerza": 0.6
+  },
+  {
+   "t": "15",
+   "fuerza": 0.8
+  }
+ ],
+ "noche": [],
+ "cola": 24,
+ "mundos": [
+  {
+   "t": "0",
+   "tipo": "montana",
+   "luz": "dia"
+  }
+ ],
+ "bandas": [],
+ "sonido": {
+  "bips": [],
+  "musica_vol": 0.6,
+  "archivos": [],
+  "musica": {
+   "estilo": "aventura",
+   "secciones": [
+    {
+     "t": "0",
+     "estilo": "misterio",
+     "nivel": 0.5
+    },
+    {
+     "t": "1+92",
+     "estilo": "epica",
+     "nivel": 0.6
+    },
+    {
+     "t": "3",
+     "estilo": "misterio",
+     "nivel": 0.45
+    },
+    {
+     "t": "6",
+     "estilo": "tension",
+     "nivel": 0.45
+    },
+    {
+     "t": "7",
+     "estilo": "aventura",
+     "nivel": 0.5
+    },
+    {
+     "t": "9",
+     "estilo": "aventura",
+     "nivel": 0.55
+    },
+    {
+     "t": "12",
+     "estilo": "aventura",
+     "nivel": 0.5
+    },
+    {
+     "t": "14",
+     "estilo": "tension",
+     "nivel": 0.6
+    },
+    {
+     "t": "15",
+     "estilo": "epica",
+     "nivel": 0.7
+    },
+    {
+     "t": "17",
+     "estilo": "aventura",
+     "nivel": 0.55
+    }
+   ]
+  },
+  "ambientes": [
+   {
+    "t": "0",
+    "lugar": "valle_invierno",
+    "nivel": 0.8
+   }
+  ]
+ },
+ "acciones": {
+  "chispa": [
+   {
+    "t": "2",
+    "accion": "sorpresa",
+    "mira": [
+     0.6,
+     -1
+    ]
+   },
+   {
+    "t": "2>",
+    "accion": "reposo",
+    "mira": [
+     0.6,
+     -1
+    ]
+   },
+   {
+    "t": "5",
+    "accion": "reposo",
+    "mira": [
+     1,
+     -0.3
+    ]
+   },
+   {
+    "t": "11",
+    "accion": "reposo",
+    "mira": [
+     0.8,
+     -1
+    ]
+   },
+   {
+    "t": "15",
+    "accion": "sorpresa",
+    "mira": [
+     0.6,
+     -1
+    ]
+   }
+  ],
+  "topo": [
+   {
+    "t": "8",
+    "accion": "reposo",
+    "mira": [
+     1,
+     -0.4
+    ]
+   }
+  ],
+  "bit": []
+ },
+ "elementos": [
+  {
+   "tipo": "valle",
+   "desde": "0",
+   "hasta": "3",
+   "espejos": true,
+   "gente": true,
+   "sol": "1+97"
+  },
+  {
+   "tipo": "cifra",
+   "desde": "0",
+   "hasta": "1+92",
+   "texto": "6 MESES",
+   "sub": "CASI MEDIO AÑO SIN SOL",
+   "y": 300,
+   "size": 150
+  },
+  {
+   "tipo": "sello",
+   "desde": "1+118",
+   "hasta": "2",
+   "texto": "¡ESPEJOS!",
+   "y": 330
+  },
+  {
+   "tipo": "valle",
+   "desde": "3",
+   "hasta": "6",
+   "gente": true
+  },
+  {
+   "tipo": "cartela",
+   "desde": "3",
+   "hasta": "3+58",
+   "texto": "RJUKAN · NORUEGA",
+   "sub": "un valle muy hondo",
+   "y": 250
+  },
+  {
+   "tipo": "seccion_valle",
+   "desde": "4",
+   "hasta": "5",
+   "y": 160,
+   "meses": "4+60"
+  },
+  {
+   "tipo": "valle",
+   "desde": "6",
+   "hasta": "9",
+   "gente": true,
+   "epoca": true
+  },
+  {
+   "tipo": "cifra",
+   "desde": "6",
+   "hasta": "6+70",
+   "texto": "1913",
+   "y": 250,
+   "size": 150
+  },
+  {
+   "tipo": "boceto",
+   "desde": "6+20",
+   "hasta": "7",
+   "y": 290,
+   "arruga": "6+128"
+  },
+  {
+   "tipo": "valle",
+   "desde": "7",
+   "hasta": "8",
+   "gente": true,
+   "epoca": true,
+   "teleferico": "7+28"
+  },
+  {
+   "tipo": "cifra",
+   "desde": "7",
+   "hasta": "7+60",
+   "texto": "1928",
+   "y": 250,
+   "size": 150
+  },
+  {
+   "tipo": "valle",
+   "desde": "9",
+   "hasta": "10",
+   "gente": true
+  },
+  {
+   "tipo": "boceto",
+   "desde": "9",
+   "hasta": "10",
+   "y": 290,
+   "arruga": "9-27",
+   "rescata": "9+8"
+  },
+  {
+   "tipo": "espejos_cerca",
+   "desde": "10",
+   "hasta": "11",
+   "cota": "10+95"
+  },
+  {
+   "tipo": "valle",
+   "desde": "11",
+   "hasta": "12",
+   "espejos": true,
+   "gente": true
+  },
+  {
+   "tipo": "espejos_cerca",
+   "desde": "12",
+   "hasta": "14",
+   "gira": "12",
+   "placa": "13+28"
+  },
+  {
+   "tipo": "valle",
+   "desde": "14",
+   "hasta": "16",
+   "espejos": true,
+   "gente": true,
+   "sol": "15"
+  },
+  {
+   "tipo": "cifra",
+   "desde": "14",
+   "hasta": "14+40",
+   "texto": "2013",
+   "y": 250,
+   "size": 150
+  },
+  {
+   "tipo": "cifra",
+   "desde": "14+44",
+   "hasta": "14+58",
+   "texto": "3",
+   "y": 330,
+   "size": 220
+  },
+  {
+   "tipo": "cifra",
+   "desde": "14+60",
+   "hasta": "14+74",
+   "texto": "2",
+   "y": 330,
+   "size": 220
+  },
+  {
+   "tipo": "cifra",
+   "desde": "14+76",
+   "hasta": "15",
+   "texto": "1",
+   "y": 330,
+   "size": 220
+  },
+  {
+   "tipo": "sello",
+   "desde": "15+18",
+   "hasta": "16",
+   "texto": "¡SOL!",
+   "y": 330
+  },
+  {
+   "tipo": "plaza_cenital",
+   "desde": "16",
+   "hasta": "17",
+   "crece": "16"
+  },
+  {
+   "tipo": "valle",
+   "desde": "17",
+   "hasta": "17>+20",
+   "espejos": true,
+   "gente": true,
+   "sol": "17-40"
+  }
+ ],
+ "subtitulos_sombra": true,
+ "vestuario": [
+  {
+   "t": "0",
+   "quien": "chispa",
+   "traje": "invierno",
+   "poof": false
+  },
+  {
+   "t": "0",
+   "quien": "topo",
+   "traje": "invierno",
+   "poof": false
+  }
+ ],
+ "estados": [
+  {
+   "t": "5",
+   "quien": "chispa",
+   "frio": 1,
+   "dur": 10
+  },
+  {
+   "t": "6",
+   "quien": "chispa",
+   "frio": 0,
+   "dur": 10
+  }
+ ],
+ "pantallas": [],
+ "grado": [
+  {
+   "t": "0",
+   "preset": "frio",
+   "fundido": 0
+  },
+  {
+   "t": "1+97",
+   "preset": "calido",
+   "fundido": 20
+  },
+  {
+   "t": "3",
+   "preset": "frio",
+   "fundido": 0
+  },
+  {
+   "t": "6",
+   "preset": "epoca",
+   "fundido": 0
+  },
+  {
+   "t": "9+30",
+   "preset": "neutro",
+   "fundido": 12
+  },
+  {
+   "t": "11",
+   "preset": "frio",
+   "fundido": 0
+  },
+  {
+   "t": "12",
+   "preset": "neutro",
+   "fundido": 0
+  },
+  {
+   "t": "14",
+   "preset": "frio",
+   "fundido": 0
+  },
+  {
+   "t": "15",
+   "preset": "calido",
+   "fundido": 16
+  }
+ ],
+ "tomas": [
+  {
+   "t": "0",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "1+40",
+   "tam": "detalle",
+   "x": 874,
+   "y": 730,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "1+92",
+   "tam": "medio",
+   "x": 700,
+   "y": 1250,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "2",
+   "tam": "primer",
+   "quien": "chispa",
+   "pos": {
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "3",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "grua",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "3+60",
+   "tam": "medio",
+   "x": 900,
+   "y": 1250,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "4",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "5",
+   "tam": "primer",
+   "quien": "chispa",
+   "pos": {
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "6",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "6+90",
+   "tam": "medio",
+   "x": 540,
+   "y": 1150,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "7",
+   "tam": "medio",
+   "x": 880,
+   "y": 980,
+   "mov": "grua",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "8",
+   "tam": "primer",
+   "quien": "topo",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "9",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "10",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "10+90",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "11",
+   "tam": "primer",
+   "quien": "chispa",
+   "pos": {
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "12",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "13+20",
+   "tam": "medio",
+   "x": 760,
+   "y": 1150,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "14",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "15",
+   "tam": "primer",
+   "quien": "chispa",
+   "pos": {
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "16",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "17",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  }
+ ]
+}

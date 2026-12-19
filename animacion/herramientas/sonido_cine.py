@@ -141,6 +141,7 @@ def ambiente(lugar: str, dur: float) -> np.ndarray:
         "casa_noche": lambda: 3.0 * _sala(n) + 0.45 * _insectos(n),
         "ciudad": lambda: _ciudad_1930(n),
         "oficina": lambda: _oficina(n),
+        "valle_invierno": lambda: 0.7 * _viento(n) + 0.3 * _rio(n),  # Short 22: viento de montaña y la cascada
     }
     x = capas.get(lugar, capas["estudio"])()
     x = x / (np.max(np.abs(x)) + 1e-9)
