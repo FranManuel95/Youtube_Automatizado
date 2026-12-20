@@ -121,7 +121,50 @@ def _oficina(n: int) -> np.ndarray:
     return x
 
 
-_LARGO = {"ciudad": 8.0, "oficina": 8.0}  # lugares con sucesos sueltos: bucle más largo para que no se note
+def _burbujas(n: int) -> np.ndarray:
+    """Burbujas sueltas: «blup» de tono que sube rápido (resonancia de una burbuja que se agranda)."""
+    out = np.zeros(n)
+    t = 0.2
+    while t < n / SR - 0.3:
+        m = seg(0.09)
+        tt = np.arange(m) / SR
+        f0 = rng.uniform(500, 1100)
+        out[seg(t):seg(t) + m] += np.sin(2 * np.pi * np.cumsum(f0 * (1 + 4 * tt)) / SR) * np.exp(-tt * 45) * rng.uniform(0.3, 1)
+        t += rng.uniform(0.15, 0.9)
+    return 0.25 * out
+
+
+def _bajo_agua(n: int) -> np.ndarray:
+    """Fondo del mar: presión grave y apagada, crujidos lejanos del casco y burbujas."""
+    t = np.arange(n) / SR
+    zumbido = filtro(ruido(n, "marron"), "lowpass", 160) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.11 * t))
+    return zumbido / (np.max(np.abs(zumbido)) + 1e-9) + 0.6 * _burbujas(n)
+
+
+def _olas(n: int) -> np.ndarray:
+    t = np.arange(n) / SR
+    return filtro(ruido(n), "bandpass", [200, 2200]) * (0.25 + 0.75 * np.sin(np.pi * t / 2.0) ** 4)
+
+
+def _mina(n: int) -> np.ndarray:
+    """Galería de mina: rumor grave de la roca, goteo con eco y algún crujido lejano."""
+    t = np.arange(n) / SR
+    x = filtro(ruido(n, "marron"), "lowpass", 120) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.07 * t))
+    x = x / (np.max(np.abs(x)) + 1e-9)
+    g = seg(0.25)
+    tt = np.arange(g) / SR
+    tg = 0.4
+    while tg < n / SR - 0.4:
+        f0 = rng.uniform(900, 1600)
+        gota = np.sin(2 * np.pi * np.cumsum(f0 * (1 - 0.5 * tt)) / SR) * np.exp(-tt * 30)
+        k = seg(tg)
+        x[k:k + g] += 0.35 * gota
+        x[k + seg(0.11):k + seg(0.11) + g] += 0.12 * gota[: max(0, min(g, n - k - seg(0.11)))]
+        tg += rng.uniform(0.7, 1.9)
+    return x
+
+
+_LARGO = {"ciudad": 8.0, "oficina": 8.0, "bajo_agua": 8.0, "mina": 8.0}  # lugares con sucesos sueltos: bucle más largo para que no se note
 
 
 def ambiente(lugar: str, dur: float) -> np.ndarray:
@@ -142,6 +185,9 @@ def ambiente(lugar: str, dur: float) -> np.ndarray:
         "ciudad": lambda: _ciudad_1930(n),
         "oficina": lambda: _oficina(n),
         "valle_invierno": lambda: 0.7 * _viento(n) + 0.3 * _rio(n),  # Short 22: viento de montaña y la cascada
+        "mar_noche": lambda: _olas(n) + 0.5 * _viento(n),  # Short 23: oleaje de madrugada
+        "bajo_agua": lambda: _bajo_agua(n),  # Short 23: dentro del barco hundido
+        "mina": lambda: _mina(n),  # Short 20: la mina San José, a 700 m
     }
     x = capas.get(lugar, capas["estudio"])()
     x = x / (np.max(np.abs(x)) + 1e-9)

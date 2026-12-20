@@ -10,5 +10,12 @@
         ]
       }
     ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npx -y mojulo@3.3.0:*)",
+      "Bash(timeout 600 npx -y mojulo@3.3.0:*)",
+      "Bash(timeout 300 npx -y mojulo@3.3.0:*)"
+    ]
   }
 }

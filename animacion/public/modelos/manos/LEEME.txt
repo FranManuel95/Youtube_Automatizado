@@ -1,0 +1,2 @@
+Manos con esqueleto (25 articulaciones) de @webxr-input-profiles/assets 1.0.20, perfil generic-hand.
+Licencia MIT (c) 2019 Amazon: ver LICENSE-webxr-input-profiles.txt. Modelos hechos por personas, no IA.

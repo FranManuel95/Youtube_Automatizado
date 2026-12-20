@@ -21,6 +21,8 @@ import type {DatosCine} from './camara_cine';
 import type {ElementoSelva, MundoCine} from './selva';
 import type {ElementoBrasil, MundoBrasil} from './brasil';
 import type {ElementoRjukan} from './rjukan';
+import type {ElementoOkene} from './okene';
+import type {ElementoLos33} from './los33';
 
 // Marca de tiempo relativa a las frases (1 = primera frase):
 //   "3"     inicio de la frase 3        "3+20"  20 fotogramas después     "3-6"  6 antes
@@ -137,6 +139,8 @@ export type Elemento = Base & (
   | ElementoBrasil
   // --- Short 22 (rjukan.tsx): valle · seccion_valle · boceto · espejos_cerca · plaza_cenital
   | ElementoRjukan
+  | ElementoOkene
+  | ElementoLos33
 ) & {capa?: 'mundo' | 'pantalla'}; // mundo = se acerca con la cámara; pantalla = fijo (por defecto según el tipo)
 
 export type DatosEpisodio = {

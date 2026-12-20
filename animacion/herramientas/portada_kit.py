@@ -6,7 +6,6 @@ Receta (skill `thumbnail-checklist` § «Flujo del canal»):
      grande y algo girada, con `sombra_suave` para despegarla del fondo y `lineas_velocidad` si hay movimiento.
   3. Cifra gigante amarilla con contorno (`texto_contorno`) + sello rojo con la pregunta (`sello`).
   4. `guardar`: 1080×1920, < 2 MB. Revisar a 108 px de ancho (móvil).
-     Avisa si un texto queda fuera de `ZONA_SEGURA` y deja en `vista_canal/` cómo se verá en el canal.
 """
 
 from __future__ import annotations
@@ -22,14 +21,6 @@ TINTA = (28, 27, 58)
 AMARILLO = (255, 225, 77)
 ROJO = (232, 36, 56)
 FUENTE = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
-
-# La cuadrícula «Shorts» del canal (app del iPhone) NO enseña la portada entera: hace zoom.
-# Medido el 20-dic sobre una captura real: se ve x 54-1026, y 150-1767; los «⋯» tapan la esquina de
-# arriba a la derecha y «N visualizaciones» la franja de abajo. Los textos van dentro de ZONA_SEGURA.
-VISIBLE_CANAL = (54, 150, 1026, 1767)
-ZONA_SEGURA = (80, 185, 1000, 1560)
-MENU_CANAL = (850, 235, 1000, 330)
-_CAJAS: list[tuple[str, tuple[int, int, int, int]]] = []
 
 
 def fuente(tam: int) -> ImageFont.FreeTypeFont:
@@ -141,18 +132,28 @@ def pegar_figura(img: Image.Image, fig: Image.Image, cx: float, cy: float, ancho
     img.alpha_composite(fig, (x, y))
 
 
+# Zona segura de las portadas (regla del usuario, 20-dic): la cuadrícula de Shorts del canal recorta arriba y abajo, y
+# un cartel que se sale por un lado pierde letras. Todo texto debe quedar ENTERO dentro de esta caja; si no cabe, el kit
+# lo encoge y lo recoloca solo y avisa por consola.
+MARGEN_LADO, ZONA_SUP, ZONA_INF = 40, 150, 1920 - 150  # 150: la caja del texto incluye 30 px de holgura
+
+
+def _colocar(img: Image.Image, tmp: Image.Image, cx: float, cy: float, que: str) -> None:
+    x = cx - tmp.width / 2
+    y = cy - tmp.height / 2
+    x2 = min(max(x, MARGEN_LADO), W - MARGEN_LADO - tmp.width)
+    y2 = min(max(y, ZONA_SUP), ZONA_INF - tmp.height)
+    if (int(x2), int(y2)) != (int(x), int(y)):
+        print(f"aviso portada: «{que}» se salía de la zona segura; recolocado ({int(x)},{int(y)}) → ({int(x2)},{int(y2)})")
+    img.alpha_composite(tmp, (int(x2), int(y2)))
+
+
 def texto_contorno(img: Image.Image, txt: str, cx: float, cy: float, tam: int, relleno=AMARILLO, borde=TINTA,
-                   grosor: int = 18, sombra: int = 16, rot: float = 0,
-                   ancho_max: float = ZONA_SEGURA[2] - ZONA_SEGURA[0]) -> None:
-    """Texto gordo con contorno y sombra desplazada (la cifra gigante de las portadas).
-    Si no cabe en `ancho_max` (por defecto, el ancho de la zona segura), encoge la letra."""
-    while True:
-        f = fuente(tam)
-        bb = ImageDraw.Draw(img).textbbox((0, 0), txt, font=f, stroke_width=grosor)
-        tw, th = bb[2] - bb[0], bb[3] - bb[1]
-        if tw + 40 <= ancho_max or tam <= 40:
-            break
-        tam -= 4
+                   grosor: int = 18, sombra: int = 16, rot: float = 0) -> None:
+    """Texto gordo con contorno y sombra desplazada (la cifra gigante de las portadas)."""
+    f = fuente(tam)
+    bb = ImageDraw.Draw(img).textbbox((0, 0), txt, font=f, stroke_width=grosor)
+    tw, th = bb[2] - bb[0], bb[3] - bb[1]
     tmp = Image.new("RGBA", (tw + 60, th + 60 + sombra), (0, 0, 0, 0))
     d = ImageDraw.Draw(tmp)
     ox, oy = 30 - bb[0], 30 - bb[1]
@@ -160,54 +161,19 @@ def texto_contorno(img: Image.Image, txt: str, cx: float, cy: float, tam: int, r
     d.text((ox, oy), txt, font=f, fill=relleno, stroke_width=grosor, stroke_fill=borde)
     if rot:
         tmp = tmp.rotate(rot, resample=Image.BICUBIC, expand=True)
-    _pegar_texto(img, tmp, txt, cx, cy)
-
-
-def _pegar_texto(img: Image.Image, tmp: Image.Image, txt: str, cx: float, cy: float) -> None:
-    x, y = int(cx - tmp.width / 2), int(cy - tmp.height / 2)
-    img.alpha_composite(tmp, (x, y))
-    b = tmp.getbbox() or (0, 0, tmp.width, tmp.height)
-    _CAJAS.append((txt, (x + b[0], y + b[1], x + b[2], y + b[3])))
-
-
-def avisos_zona_segura() -> list[str]:
-    """Textos pegados con `texto_contorno`/`sello` que se cortan o quedan tapados en el canal."""
-    x0, y0, x1, y1 = ZONA_SEGURA
-    mx0, my0, mx1, my1 = MENU_CANAL
-    avisos = []
-    for txt, (a, b, c, d) in _CAJAS:
-        fuera = [n for n, v in (("arriba", y0 - b), ("abajo", d - y1), ("izquierda", x0 - a), ("derecha", c - x1)) if v > 0]
-        if fuera:
-            avisos.append(f"«{txt}» sale de la zona segura por {', '.join(fuera)} (caja {a},{b}-{c},{d})")
-        if a < mx1 and c > mx0 and b < my1 and d > my0 and d - b < 110:  # sobre una cifra gorda se lee bien
-            avisos.append(f"«{txt}» queda bajo los «⋯» del canal (caja {a},{b}-{c},{d})")
-    return avisos
-
-
-def vista_canal(img: Image.Image, ancho: int = 374) -> Image.Image:
-    """Cómo se ve la portada en la cuadrícula del canal: recorte real + «⋯» + «1 K visualizaciones»."""
-    v = img.convert("RGB").crop(VISIBLE_CANAL)
-    v = v.resize((ancho, round(ancho * v.height / v.width)), Image.LANCZOS)
-    d = ImageDraw.Draw(v)
-    k = ancho / (VISIBLE_CANAL[2] - VISIBLE_CANAL[0])
-    for i in range(3):
-        cx = (MENU_CANAL[0] - VISIBLE_CANAL[0] + 40 + i * 34) * k
-        cy = (MENU_CANAL[1] + MENU_CANAL[3]) / 2 * k - VISIBLE_CANAL[1] * k
-        d.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], fill=(255, 255, 255))
-    d.text((20, v.height - 62), "1 K visualizaciones", font=fuente(int(30 * ancho / 374)), fill=(255, 255, 255))
-    return v
+    if tmp.width > W - 2 * MARGEN_LADO and tam > 40:
+        print(f"aviso portada: «{txt}» no cabe a {tam}; se encoge")
+        texto_contorno(img, txt, cx, cy, int(tam * 0.92), relleno, borde, grosor, sombra, rot)
+        return
+    _colocar(img, tmp, cx, cy, txt)
 
 
 def sello(img: Image.Image, txt: str, cx: float, cy: float, tam: int = 112, rot: float = -4, fondo=ROJO,
           color=(255, 255, 255)) -> None:
-    """Cartel redondeado (rojo por defecto) con la pregunta, ligeramente girado; encoge si no cabe."""
-    while True:
-        f = fuente(tam)
-        bb = ImageDraw.Draw(img).textbbox((0, 0), txt, font=f)
-        tw, th = bb[2] - bb[0], bb[3] - bb[1]
-        if tw + 150 <= ZONA_SEGURA[2] - ZONA_SEGURA[0] or tam <= 40:
-            break
-        tam -= 4
+    """Cartel redondeado (rojo por defecto) con la pregunta, ligeramente girado."""
+    f = fuente(tam)
+    bb = ImageDraw.Draw(img).textbbox((0, 0), txt, font=f)
+    tw, th = bb[2] - bb[0], bb[3] - bb[1]
     pw, ph = tw + 90, th + 70
     tmp = Image.new("RGBA", (pw + 40, ph + 50), (0, 0, 0, 0))
     d = ImageDraw.Draw(tmp)
@@ -215,18 +181,16 @@ def sello(img: Image.Image, txt: str, cx: float, cy: float, tam: int = 112, rot:
     d.rounded_rectangle([20, 20, 20 + pw, 20 + ph], radius=34, fill=fondo, outline=TINTA, width=10)
     d.text((20 + pw / 2 - tw / 2 - bb[0], 20 + ph / 2 - th / 2 - bb[1]), txt, font=f, fill=color)
     tmp = tmp.rotate(rot, resample=Image.BICUBIC, expand=True)
-    _pegar_texto(img, tmp, txt, cx, cy)
+    if tmp.width > W - 2 * MARGEN_LADO and tam > 40:
+        print(f"aviso portada: sello «{txt}» no cabe a {tam}; se encoge")
+        sello(img, txt, cx, cy, int(tam * 0.92), rot, fondo, color)
+        return
+    _colocar(img, tmp, cx, cy, txt)
 
 
 def guardar(img: Image.Image, salida: Path) -> None:
-    """PNG 1080×1920; si pasa de 2 MB (límite de YouTube) se guarda como JPG de alta calidad.
-    Avisa de los textos fuera de la zona segura y guarda la vista del canal en `vista_canal/`."""
+    """PNG 1080×1920; si pasa de 2 MB (límite de YouTube) se guarda como JPG de alta calidad."""
     salida = Path(salida)
-    for aviso in avisos_zona_segura():
-        print("AVISO", aviso)
-    _CAJAS.clear()
-    (salida.parent / "vista_canal").mkdir(exist_ok=True)
-    vista_canal(img).save(salida.parent / "vista_canal" / f"{salida.stem}.png")
     rgb = img.convert("RGB")
     rgb.save(salida, optimize=True)
     if salida.stat().st_size > 2_000_000:

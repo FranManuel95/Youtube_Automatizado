@@ -1,0 +1,790 @@
+{
+ "titulo": "La nota de los 33 (mina San José, Chile 2010)",
+ "voz": "short-20/voz.wav",
+ "nombres": false,
+ "reparto": {
+  "bit": {
+   "x": 200,
+   "aparece": "0"
+  },
+  "chispa": {
+   "x": 330,
+   "aparece": "0"
+  },
+  "topo": {
+   "x": 450,
+   "aparece": "0"
+  }
+ },
+ "golpe_cada_turno": 0,
+ "golpes": [
+  {
+   "t": "3+55",
+   "fuerza": 0.7
+  },
+  {
+   "t": "9+46",
+   "fuerza": 0.5
+  },
+  {
+   "t": "14+40",
+   "fuerza": 0.5
+  }
+ ],
+ "noche": [],
+ "cola": 51,
+ "mundos": [
+  {
+   "t": "0",
+   "tipo": "desierto",
+   "luz": "noche"
+  }
+ ],
+ "bandas": [],
+ "sonido": {
+  "bips": [],
+  "musica_vol": 0.6,
+  "archivos": [],
+  "musica": {
+   "estilo": "misterio",
+   "secciones": [
+    {
+     "t": "0",
+     "estilo": "misterio",
+     "nivel": 0.5
+    },
+    {
+     "t": "3",
+     "estilo": "tension",
+     "nivel": 0.5
+    },
+    {
+     "t": "3+50",
+     "estilo": "tension",
+     "nivel": 0.65
+    },
+    {
+     "t": "5",
+     "estilo": "misterio",
+     "nivel": 0.4
+    },
+    {
+     "t": "7",
+     "estilo": "tension",
+     "nivel": 0.5
+    },
+    {
+     "t": "9",
+     "estilo": "tension",
+     "nivel": 0.55
+    },
+    {
+     "t": "9+86",
+     "estilo": "epica",
+     "nivel": 0.65
+    },
+    {
+     "t": "11",
+     "estilo": "aventura",
+     "nivel": 0.45
+    },
+    {
+     "t": "14",
+     "estilo": "epica",
+     "nivel": 0.7
+    },
+    {
+     "t": "15",
+     "estilo": "misterio",
+     "nivel": 0.45
+    }
+   ]
+  },
+  "ambientes": [
+   {
+    "t": "0",
+    "lugar": "barrio_noche",
+    "nivel": 0.7
+   },
+   {
+    "t": "2",
+    "lugar": "mina",
+    "nivel": 0.8
+   },
+   {
+    "t": "6",
+    "lugar": "estudio",
+    "nivel": 0.5
+   },
+   {
+    "t": "7",
+    "lugar": "mina",
+    "nivel": 0.8
+   },
+   {
+    "t": "9+86",
+    "lugar": "barrio_noche",
+    "nivel": 0.7
+   },
+   {
+    "t": "10",
+    "lugar": "estudio",
+    "nivel": 0.5
+   },
+   {
+    "t": "11",
+    "lugar": "mina",
+    "nivel": 0.8
+   },
+   {
+    "t": "12",
+    "lugar": "estudio",
+    "nivel": 0.5
+   },
+   {
+    "t": "13",
+    "lugar": "mina",
+    "nivel": 0.8
+   },
+   {
+    "t": "14",
+    "lugar": "barrio_noche",
+    "nivel": 0.8
+   },
+   {
+    "t": "15",
+    "lugar": "estudio",
+    "nivel": 0.5
+   }
+  ]
+ },
+ "acciones": {
+  "chispa": [
+   {
+    "t": "2",
+    "accion": "sorpresa",
+    "mira": [
+     0.8,
+     0.6
+    ]
+   },
+   {
+    "t": "2>",
+    "accion": "reposo",
+    "mira": [
+     0.8,
+     0.6
+    ]
+   },
+   {
+    "t": "8",
+    "accion": "reposo",
+    "mira": [
+     1,
+     0.3
+    ]
+   }
+  ],
+  "topo": [
+   {
+    "t": "5",
+    "accion": "reposo",
+    "mira": [
+     1,
+     -0.2
+    ]
+   },
+   {
+    "t": "11",
+    "accion": "reposo",
+    "mira": [
+     0.8,
+     0.5
+    ]
+   }
+  ],
+  "bit": []
+ },
+ "elementos": [
+  {
+   "tipo": "sonda_nota",
+   "desde": "0",
+   "hasta": "2",
+   "sube": "0"
+  },
+  {
+   "tipo": "cifra",
+   "desde": "1+20",
+   "hasta": "2",
+   "texto": "700 m",
+   "sub": "BAJO TIERRA",
+   "y": 1560,
+   "size": 150
+  },
+  {
+   "tipo": "galeria",
+   "desde": "2",
+   "hasta": "3"
+  },
+  {
+   "tipo": "mina_corte",
+   "desde": "3",
+   "hasta": "3+50"
+  },
+  {
+   "tipo": "cartela",
+   "desde": "3",
+   "hasta": "3+50",
+   "texto": "CHILE · 2010",
+   "sub": "mina San José",
+   "y": 250
+  },
+  {
+   "tipo": "mina_corte",
+   "desde": "3+50",
+   "hasta": "5",
+   "derrumbe": "3+55",
+   "cota": "4+10"
+  },
+  {
+   "tipo": "galeria",
+   "desde": "5",
+   "hasta": "6"
+  },
+  {
+   "tipo": "atun",
+   "desde": "6",
+   "hasta": "7"
+  },
+  {
+   "tipo": "cifra",
+   "desde": "6+30",
+   "hasta": "7",
+   "texto": "CADA 2 DÍAS",
+   "y": 300,
+   "size": 110
+  },
+  {
+   "tipo": "mina_corte",
+   "desde": "7",
+   "hasta": "8",
+   "derrumbe": "3+55",
+   "sondas": "7"
+  },
+  {
+   "tipo": "contador",
+   "desde": "7+60",
+   "hasta": "8",
+   "hasta_valor": 17,
+   "etiqueta": "DÍAS SIN NOTICIAS",
+   "y": 250,
+   "dur": 70,
+   "color": "#FFE75A"
+  },
+  {
+   "tipo": "galeria",
+   "desde": "8",
+   "hasta": "9"
+  },
+  {
+   "tipo": "mina_corte",
+   "desde": "9",
+   "hasta": "9+86",
+   "derrumbe": "3+55",
+   "acierta": "9+10"
+  },
+  {
+   "tipo": "sonda_nota",
+   "desde": "9+86",
+   "hasta": "10",
+   "sube": "9+86"
+  },
+  {
+   "tipo": "nota",
+   "desde": "10",
+   "hasta": "11",
+   "escribe": "10"
+  },
+  {
+   "tipo": "galeria",
+   "desde": "11",
+   "hasta": "12"
+  },
+  {
+   "tipo": "fenix",
+   "desde": "12",
+   "hasta": "13",
+   "cota": "12+40"
+  },
+  {
+   "tipo": "mina_corte",
+   "desde": "13",
+   "hasta": "14",
+   "derrumbe": "3+55",
+   "capsula": "13"
+  },
+  {
+   "tipo": "contador",
+   "desde": "13+40",
+   "hasta": "14",
+   "hasta_valor": 33,
+   "etiqueta": "MINEROS",
+   "y": 250,
+   "dur": 70,
+   "color": "#FFE75A"
+  },
+  {
+   "tipo": "rescate",
+   "desde": "14",
+   "hasta": "15",
+   "sale": "14+5"
+  },
+  {
+   "tipo": "sello",
+   "desde": "14+45",
+   "hasta": "15",
+   "texto": "69 DÍAS",
+   "y": 330
+  },
+  {
+   "tipo": "nota",
+   "desde": "15",
+   "hasta": "15>",
+   "vacia": true
+  },
+  {
+   "tipo": "sonda_nota",
+   "desde": "15>",
+   "hasta": "15>+60",
+   "sube": "15>"
+  }
+ ],
+ "subtitulos_sombra": true,
+ "vestuario": [
+  {
+   "t": "0",
+   "quien": "chispa",
+   "traje": "minero",
+   "lampara": true,
+   "poof": false
+  },
+  {
+   "t": "0",
+   "quien": "topo",
+   "traje": "minero",
+   "lampara": true,
+   "poof": false
+  }
+ ],
+ "estados": [],
+ "pantallas": [],
+ "grado": [
+  {
+   "t": "0",
+   "preset": "noche",
+   "fundido": 0
+  },
+  {
+   "t": "2",
+   "preset": "calido",
+   "fundido": 0
+  },
+  {
+   "t": "3",
+   "preset": "neutro",
+   "fundido": 0
+  },
+  {
+   "t": "5",
+   "preset": "calido",
+   "fundido": 0
+  },
+  {
+   "t": "7",
+   "preset": "neutro",
+   "fundido": 0
+  },
+  {
+   "t": "8",
+   "preset": "calido",
+   "fundido": 0
+  },
+  {
+   "t": "9",
+   "preset": "neutro",
+   "fundido": 0
+  },
+  {
+   "t": "9+86",
+   "preset": "noche",
+   "fundido": 0
+  },
+  {
+   "t": "10",
+   "preset": "calido",
+   "fundido": 0
+  },
+  {
+   "t": "12",
+   "preset": "neutro",
+   "fundido": 0
+  },
+  {
+   "t": "14",
+   "preset": "noche",
+   "fundido": 0
+  },
+  {
+   "t": "15",
+   "preset": "calido",
+   "fundido": 0
+  },
+  {
+   "t": "15>",
+   "preset": "noche",
+   "fundido": 0
+  }
+ ],
+ "tomas": [
+  {
+   "t": "0",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   },
+   "mov": "dolly_in"
+  },
+  {
+   "t": "2",
+   "tam": "primer",
+   "quien": "chispa",
+   "pos": {
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "3",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   },
+   "mov": "grua"
+  },
+  {
+   "t": "3+50",
+   "tam": "medio",
+   "x": 540,
+   "y": 820,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   },
+   "mov": "mano"
+  },
+  {
+   "t": "4",
+   "tam": "general",
+   "x": 540,
+   "y": 1250,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   },
+   "mov": "dolly_in"
+  },
+  {
+   "t": "5",
+   "tam": "primer",
+   "quien": "topo",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "6",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   },
+   "mov": "dolly_in"
+  },
+  {
+   "t": "7",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   },
+   "mov": "grua"
+  },
+  {
+   "t": "7+75",
+   "tam": "medio",
+   "x": 540,
+   "y": 1250,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   },
+   "mov": "mano"
+  },
+  {
+   "t": "8",
+   "tam": "primer",
+   "quien": "chispa",
+   "pos": {
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "9",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   },
+   "mov": "grua"
+  },
+  {
+   "t": "9+45",
+   "tam": "detalle",
+   "x": 600,
+   "y": 1540,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   },
+   "mov": "mano"
+  },
+  {
+   "t": "9+86",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   },
+   "mov": "dolly_in"
+  },
+  {
+   "t": "10",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   },
+   "mov": "dolly_in"
+  },
+  {
+   "t": "11",
+   "tam": "primer",
+   "quien": "topo",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "12",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   },
+   "mov": "dolly_in"
+  },
+  {
+   "t": "13",
+   "tam": "general",
+   "x": 540,
+   "y": 1000,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   },
+   "mov": "grua"
+  },
+  {
+   "t": "14",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   },
+   "mov": "grua"
+  },
+  {
+   "t": "15",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   },
+   "mov": "dolly_in"
+  },
+  {
+   "t": "15>",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   },
+   "mov": "dolly_in"
+  }
+ ]
+}

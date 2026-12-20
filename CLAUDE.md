@@ -33,6 +33,12 @@ repetitivo y el usuario revisa, decide y sube. NO convertir esto en generación 
     viajan al decorado de la historia, donde se quedan; al final vuelven por el portal al estudio (bucle con el
     inicio). Nunca empezar en el decorado de la historia para luego pasar al estudio y volver a viajar.
 
+11. **Portadas (regla del usuario, 20-dic): todo el texto ENTERO dentro de la zona segura.** La cuadrícula de Shorts del
+    canal recorta arriba y abajo: la cifra grande empieza a ≥ 330 px del borde superior (centro, como el «3 KM» del 18),
+    la segunda línea hacia 510, y el sello rojo **centrado** y sin salirse por los lados. `portada_kit.py` lo vigila
+    (encoge o recoloca y avisa con «aviso portada:»); si sale un aviso, revisa la composición. Antes de subir, mira la
+    portada a tamaño de cuadrícula.
+
 ## Contexto técnico
 
 - Python 3.11+ (`pyproject.toml`, CLI `yt-auto`, `src/yt_auto/` + `tests/`), `pydantic-settings` con `.env`.

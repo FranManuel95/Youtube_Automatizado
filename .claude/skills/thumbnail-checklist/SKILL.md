@@ -40,11 +40,10 @@ nunca un fotograma del vídeo. Las portadas antiguas (04-17) se quedan como est�
 4. **Comprobar** a 108 px de ancho (móvil) y < 2 MB; enseñar al usuario las variantes (SendUserFile).
    **Zona segura (20-dic, el usuario vio letras cortadas en el canal):** la cuadrícula «Shorts» del canal hace
    zoom y solo enseña x 54-1026, y 150-1767 (de 1080×1920). Además, «⋯» tapa la esquina superior derecha y
-   «N visualizaciones» tapa la franja de abajo. Los textos van dentro de `ZONA_SEGURA` (x 80-1000, y 185-1560):
-   - la cifra de arriba, con su borde superior en y ≥ 185 (centro ≈ 300 para una cifra de 190);
-   - `texto_contorno` y `sello` encogen solos si no caben de ancho;
-   - `guardar` escribe un `AVISO` si algo se sale y deja la vista del canal en `output/portadas/vista_canal/`.
-     Mírala siempre.
+   «N visualizaciones» tapa la franja de abajo. Se aplica la regla 11 de `CLAUDE.md`:
+   - cifra grande centrada hacia y ≈ 330, segunda línea hacia 510, sello centrado;
+   - `portada_kit` encoge o recoloca lo que se sale y avisa con «aviso portada:». Si sale un aviso, recompón.
+   - Para mirarla como en el canal: recorta x 54-1026, y 150-1767 y redúcela a 374 px de ancho.
 5. **Subir** con el vídeo: `yt-auto publish upload … --portada output/portadas/portada_XX_*.png`.
    Si al hacerlo público el canal enseña un fotograma, reaplicar la portada (`poner_portada`) y esperar unos minutos.
 
