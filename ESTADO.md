@@ -34,13 +34,12 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
   `portada_08_hipopotamos_v2.png` («DE 4 A 260 HIPOPÓTAMOS ¿EN COLOMBIA?», hipopótamo saliendo del río y Chispa huyendo).
 - **20-dic: letras cortadas en la cuadrícula del canal** (lo vio el usuario).
   - Causa: el canal hace zoom y quita ~150 px arriba y abajo y ~55 por lado.
-  - Kit corregido (`ZONA_SEGURA` + avisos + `vista_canal/`).
+  - El kit vigente es el de `main`: recoloca el texto y avisa con «aviso portada:» (regla 11).
   - Portadas rehechas y ya puestas en YouTube: `portada_06_melaza_v3`, `portada_08_hipopotamos_v3`,
-    `portada_17_edificio_v4`, `portada_18_koepcke_v3`, `portada_21_botella_v3` y `portada_22_rjukan_v2`.
+    `portada_17_edificio_v4`, `portada_18_koepcke_v3`, `portada_21_botella_v3` y `portada_22_rjukan_v2`. La del 20
+    y la del 23 (v2) las rehizo la otra cuenta.
   - **Pendiente:** 07 (rayo; «7 RAYOS» cortado y un trozo de subtítulo) y 10 (el «?» toca el borde). Son
     fotogramas: rehacerlas desde cero si el usuario quiere.
-  - **El Short 23 (rama `claude/short23-okene`) tiene la cifra en y=200:** al fusionar, regenerar su portada con el
-    kit nuevo y mirar el `AVISO`.
 - **Comentarios:** los 6 tienen un comentario-pregunta del canal (puesto por API). **El usuario tiene que fijarlos en Studio**: la API no puede fijar.
 - **Short 10 = prueba de interacción.** Lleva:
   - cartel final «¿Y TÚ, QUÉ HABRÍAS HECHO? ¡CUÉNTANOS ABAJO!»;
@@ -172,9 +171,12 @@ Comprobar con la curva (API, a partir del 21-22 dic): 1) ¿desaparece la caída 
 
 ## Siguiente paso (20-dic)
 1. **Próxima historia**, en formato «historia primero» con el gancho reforzado (`MEMORIA.md` §6):
-   - **Apolo 13** (`episodios/short-19-apolo13`): el guion es del formato viejo (estudio + «Bip. Ya pasó.»). Rehacerlo
-     como el 20 v2; los datos ya están verificados en su `guion.md`. Sus voces viejas también sobran: muévelas a
-     `output/archivo/` como se hizo con las del 20.
+   - **Apolo 13 v2** (`episodios/short-19-apolo13`):
+     - 20-dic: guion «historia primero» hecho y verificado contra la NASA y el Smithsonian. 18 frases y 162 palabras;
+       la frase 1 tiene 8 palabras; dura unos 55-57 s.
+     - Storyboard con sus piezas en `storyboard.md`; los archivos viejos quedan como `*_v1_estudio.*`.
+     - **Espera el OK del usuario a ~460 créditos** para generar las voces.
+     - Después: archivar las voces viejas de `animacion/public/short-19/` y dibujar `apolo.tsx`.
    - **Alvarenga** (náufrago 2012-2014): ficha S3 en `output/canales/ideas_ingenio_supervivencia_20261217.md`. Falta
      verificarla con fuentes primarias.
 2. **Medir el gancho:** en Analytics, el porcentaje de vistos frente a deslizados del 20 v2 (gancho de 2,9 s) comparado
