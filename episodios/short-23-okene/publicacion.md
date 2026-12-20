@@ -9,7 +9,7 @@ Archivo: `short23_final.mp4` (raíz del repo). **Sin subir.**
 - **Voces:** 17 frases, 529 créditos.
 - **Auditoría:** 63,8 s · −14,2 LUFS · pico −3,5 dBTP · 19 cortes · cine APTA. Dos avisos:
   - dura más de 60 s (como el 22: segunda prueba de 60-75 s);
-  - hay 7,6 s sin corte fuerte (4,6-12 s): del pasillo oscuro al mar de noche los planos son igual de oscuros.
+  - hay 6,1 s sin corte fuerte (12-18 s): el barco gira y se inunda en un plano continuo.
 
 **Qué medir tras publicarlo:** la retención frente al 22 (mismo largo) y si la gente se queda hasta el «¡VIVO!» (segundo 48).
 
