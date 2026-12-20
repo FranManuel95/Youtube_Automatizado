@@ -23,6 +23,7 @@ import type {ElementoBrasil, MundoBrasil} from './brasil';
 import type {ElementoRjukan} from './rjukan';
 import type {ElementoOkene} from './okene';
 import type {ElementoApolo} from './apolo';
+import type {ElementoAlvarenga} from './alvarenga';
 import type {ElementoLos33} from './los33';
 
 // Marca de tiempo relativa a las frases (1 = primera frase):
@@ -143,6 +144,8 @@ export type Elemento = Base & (
   | ElementoOkene
   // --- Short 19 v2 (apolo.tsx): cosmos · apolo · cabina_lm · buzon · filtros · tripulacion · control_mision · radio_houston · amerizaje
   | ElementoApolo
+  // --- Short 24 (alvarenga.tsx): atolon · puerto · mar_abierto · mapa_deriva · comida · calendario · regreso
+  | ElementoAlvarenga
   | ElementoLos33
 ) & {capa?: 'mundo' | 'pantalla'}; // mundo = se acerca con la cámara; pantalla = fijo (por defecto según el tipo)
 

@@ -98,6 +98,15 @@ def bip() -> np.ndarray:
     return 0.5 * np.concatenate([tono(1320, 0.07, d=0.06, arm=((1, 1),)), np.zeros(seg(0.03)), tono(1760, 0.07, d=0.06, arm=((1, 1),))])
 
 
+def fuera_borda(dur: float) -> np.ndarray:  # motor fuera borda: zumbido de dos tiempos con vaivén del oleaje
+    n = seg(dur)
+    t = np.arange(n) / SR
+    fr = 62 + 4 * np.sin(2 * np.pi * 0.6 * t)
+    x = filtro(np.sign(np.sin(2 * np.pi * np.cumsum(fr) / SR)), "lowpass", 700)
+    x = x + 0.3 * filtro(ruido(n, "marron"), "lowpass", 300)
+    return x * (0.8 + 0.2 * np.sin(2 * np.pi * 9 * t)) * env(n, 0.3, dur, 1.2)
+
+
 def retumbo(dur: float = 1.4) -> np.ndarray:  # temblor de tierra: ruido marrón muy grave con vaivén
     n = seg(dur)
     x = filtro(ruido(n, "marron"), "lowpass", 140, 4)
@@ -791,6 +800,64 @@ def main() -> None:
             poner(efx, 0.3 * pop(), t0)
             if e.get("tercera"):
                 poner(efx, 0.3 * bip(), T(e["tercera"]))
+        # alvarenga.tsx (Short 24)
+        elif tipo == "puerto" and e.get("zarpa"):
+            fin = T(e["hasta"]) if e.get("hasta") else T(e["zarpa"]) + 5
+            d = max(0.5, fin - T(e["zarpa"]))
+            poner(efx, 0.3 * fuera_borda(d), T(e["zarpa"]))
+            if e.get("aleta"):
+                poner(efx, 0.25 * CINE.chapoteo(), T(e["aleta"]) + 1.2)
+        elif tipo == "mar_abierto":
+            fin = T(e["hasta"]) if e.get("hasta") else t0 + 3
+            if e.get("motor_para"):
+                tp = T(e["motor_para"])
+                poner(efx, 0.28 * fuera_borda(max(0.3, tp - t0)), t0)
+                for k in range(3):  # tose y se para
+                    poner(efx, 0.35 * CINE.motor_viejo(0.28), tp + k * 0.3)
+                poner(efx, 0.4 * filtro(golpe_sordo(), "lowpass", 500, 2), tp + 0.95)
+            elif e.get("motor") == "va":
+                poner(efx, 0.28 * fuera_borda(max(0.3, fin - t0)), t0)
+        elif tipo == "atolon" and e.get("llega"):
+            poner(efx, 0.4 * chapuzon(), T(e["llega"]) + 0.4)
+            poner(efx, 0.3 * CINE.chapoteo(), T(e["llega"]) + 2.4)
+        elif tipo == "mapa_deriva":
+            poner(efx, 0.2 * pop(), t0)
+            if e.get("a", 0) > e.get("de", 0) and not e.get("tenue"):
+                poner(efx, 0.18 * barrido(300, 700, max(0.4, e.get("dur", 60) / 30), 0.8), t0 + 0.13)
+            if e.get("km"):
+                d = e.get("dur", 60) / 30
+                for k in range(int(d / 0.09)):
+                    poner(efx, 0.08 * tono(1400, 0.03, d=0.02, arm=((1, 1),)), t0 + 0.13 + k * 0.09)
+            if e.get("marshall"):
+                poner(efx, 0.35 * pop(), T(e["marshall"]))
+            if e.get("hawai"):
+                poner(efx, 0.3 * bip(), T(e["hawai"]))
+            if e.get("simula"):
+                for k in range(16):
+                    poner(efx, 0.06 * tono(900 + 40 * k, 0.05, d=0.04, arm=((1, 1),)), T(e["simula"]) + k * 2 / 30)
+            if e.get("encaja"):
+                poner(efx, 0.4 * CINE.brillo(0.8), T(e["encaja"]))
+                poner(efx, 0.3 * pop(), T(e["encaja"]))
+        elif tipo == "comida":
+            for m in [None, e.get("aves"), e.get("tortugas")]:
+                poner(efx, 0.3 * pop(), t0 if m is None else T(m))
+            if e.get("crudo"):
+                poner(efx, 0.45 * sello(), T(e["crudo"]))
+            if e.get("lluvia"):
+                fin = T(e["hasta"]) if e.get("hasta") else T(e["lluvia"]) + 3
+                poner(efx, 0.2 * siseo(max(0.6, fin - T(e["lluvia"]))), T(e["lluvia"]))
+                k = 0
+                while T(e["lluvia"]) + 0.5 + k * 0.33 < fin:
+                    poner(efx, 0.12 * plic(), T(e["lluvia"]) + 0.5 + k * 0.33)
+                    k += 1
+        elif tipo == "calendario":
+            fin = T(e["hasta"]) if e.get("hasta") else t0 + 4
+            paso = max(4.0, ((fin - t0) * 30 - 20) / 12)
+            for k in range(12):
+                poner(efx, 0.3 * S.papel(0.3), t0 + (8 + (k + 1) * paso) / 30)
+        elif tipo == "regreso" and e.get("modo") == "avion":
+            n = seg(3.6)
+            poner(efx, 0.35 * filtro(ruido(n), "bandpass", [300, 3000], 2) * env(n, 1.6, 3.6, 2), t0)
         if tipo == "mes" and e.get("tachar"):
             t1 = T(e["tacha_desde"]) if e.get("tacha_desde") else t0 + 40 / 30
             for k in range(e["tachar"][1] - e["tachar"][0] + 1):

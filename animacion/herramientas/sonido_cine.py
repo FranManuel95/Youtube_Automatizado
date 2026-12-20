@@ -222,6 +222,9 @@ def ambiente(lugar: str, dur: float) -> np.ndarray:
         "espacio": lambda: _espacio(n),  # Short 19: fuera de la nave
         "control_mision": lambda: _control_mision(n),  # Short 19: Houston, 1970
         "mar_amanecer": lambda: _olas(n) + 0.3 * _viento(n),  # Short 19: el amerizaje
+        "playa": lambda: _olas(n) + 0.25 * _viento(n),  # Short 24: el atolón
+        "playa_noche": lambda: 0.8 * _olas(n) + 0.4 * _insectos(n),
+        "mar_tormenta": lambda: _olas(n) + _lluvia(n, 1.0) + 0.6 * _viento(n),  # Short 24: la tormenta en alta mar
     }
     x = capas.get(lugar, capas["estudio"])()
     x = x / (np.max(np.abs(x)) + 1e-9)

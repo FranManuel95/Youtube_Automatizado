@@ -1,0 +1,15 @@
+{
+  "reparto": {
+    "chispa": {"x": 540, "movimientos": [{"t": "0-2", "x": 540, "y": 900, "dur": 1}]},
+    "topo": {"movimientos": []},
+    "bit": {"movimientos": []}
+  },
+  "acciones": {
+    "chispa": [{"t": "0", "accion": "sorpresa", "mira": [-0.8, -0.5]}],
+    "topo": [],
+    "bit": []
+  },
+  "vestuario": [{"t": "0", "quien": "chispa", "traje": "chubasquero", "poof": false}],
+  "tomas": [{"t": "0", "tam": "general", "pos": {"topo": {"oculto": true}, "bit": {"oculto": true}}}],
+  "luz": []
+}
