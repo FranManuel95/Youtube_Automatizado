@@ -26,9 +26,9 @@ La fila 1 es la que lee la subida. Todos los datos están en la tabla de verific
 
 ## 2. Portada
 
-**Hecha (v1):** `output/portadas/portada_20_los33_v1.jpg` (generador `portada.py`: fotograma 12 sin subtítulos + recorte de
+**Hecha (v1):** `output/portadas/portada_20_los33_v2.jpg` (generador `portada.py`: fotograma 12 sin subtítulos + recorte de
 Chispa minera). La sonda saliendo de noche con el papel y las letras rojas; «700 m / BAJO TIERRA» y sello rojo
-«¿Y ESTABAN VIVOS?». Subir con `--portada output/portadas/portada_20_los33_v1.jpg` y **reaplicarla al hacerlo público**.
+«¿Y ESTABAN VIVOS?». Subir con `--portada output/portadas/portada_20_los33_v2.jpg` y **reaplicarla al hacerlo público**.
 
 ## 3. Descripción
 

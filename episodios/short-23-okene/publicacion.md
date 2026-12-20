@@ -27,8 +27,8 @@ La fila 1 es la que lee la subida. Todos los datos están en la tabla de verific
 
 ## 2. Portada
 
-**Hecha (v1):** `output/portadas/portada_23_okene_v1.png` (generador `portada.py`; recorte de Chispa con `portada_personaje.json`).
-Subir con `--portada output/portadas/portada_23_okene_v1.png` y **reaplicarla al hacerlo público**.
+**Hecha (v1):** `output/portadas/portada_23_okene_v2.png` (generador `portada.py`; recorte de Chispa con `portada_personaje.json`).
+Subir con `--portada output/portadas/portada_23_okene_v2.png` y **reaplicarla al hacerlo público**.
 
 **Composición:** agua oscura, el haz de una linterna en diagonal y una mano abierta que sale de la sombra hacia la luz;
 Chispa con traje de buzo, asustada; «3 DÍAS / BAJO EL MAR» y sello rojo «¿Y SEGUÍA VIVO?».

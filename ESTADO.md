@@ -22,8 +22,8 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | 21 botella de luz (Moser) | `yFjm1AL2YmA` | público (el usuario lo publicó el 18-dic, con comentario). Portada v1 «1 BOTELLA ¿Y DA LUZ?». 19-dic: 1028 vistas, 2 likes |
 | 17 edificio Indiana Bell (v5 historia primero) | `LGYbzPk08ZQ` | público (el usuario lo publicó el 19-dic). Portada v3 «600 PERSONAS DENTRO» + flecha, **reaplicada tras publicar** (YouTube mostraba la automática, igual que en el 18). Comentario para pegar y fijar en `publicacion.md` §4 |
 | 22 Rjukan (espejos de sol) | `RZgGOMhbIzI` | público (lo publicó el usuario el 20-dic). Portada v1 «6 MESES SIN SOL» reaplicada tras publicar; comentario puesto por API |
-| 23 Okene (burbuja de aire) | `Mk05lEtrSZM` | público (lo publicó el usuario el 20-dic). Portada v1 «3 DÍAS BAJO EL MAR» reaplicada tras publicar; comentario puesto por API |
-| 20 v2 los 33 (la nota de la mina) | `ujsr3DrKxBo` | público (lo publicó el usuario el 20-dic). Portada v1 «700 m BAJO TIERRA» reaplicada tras publicar; comentario puesto por API |
+| 23 Okene (burbuja de aire) | `Mk05lEtrSZM` | público (lo publicó el usuario el 20-dic). Portada v2 «3 DÍAS BAJO EL MAR» (texto más abajo: la v1 salía cortada en la cuadrícula del canal); comentario puesto por API |
+| 20 v2 los 33 (la nota de la mina) | `ujsr3DrKxBo` | público (lo publicó el usuario el 20-dic). Portada v2 «700 m BAJO TIERRA» (texto más abajo: la v1 salía cortada en la cuadrícula del canal); comentario puesto por API |
 | 18 Koepcke (piloto de cine) | `AFXAfZxQYTk` | público (el usuario lo publicó el 18-dic). Portada «3 KM ¿Y SOBREVIVIÓ?» (`portada_18_koepcke_v2b.png`) reaplicada tras publicar (el canal mostraba un fotograma; ya sale bien). Comentario puesto a mano por el usuario |
 
 - **Al publicar, YouTube puede volver a la portada automática** (pasó con el 18 y el 17): en cuanto el usuario lo haga
