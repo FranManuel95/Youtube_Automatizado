@@ -82,7 +82,7 @@ Las URL de las fuentes están en `guion.md` § «Fuentes para la descripción» 
 
 ## 4. Lista antes de hacerlo público
 
-- [ ] Escuchar con auriculares estas frases. Rehacer una cuesta unos 15-50 créditos, y solo se hace con tu OK.
+- [x] Escuchar con auriculares estas frases (20-dic: el usuario las dio por buenas, no se rehace ninguna).
 
   | Frase | Segundo | Palabras dudosas | Qué oye Whisper |
   |---|---|---|---|
