@@ -164,7 +164,37 @@ def _mina(n: int) -> np.ndarray:
     return x
 
 
-_LARGO = {"ciudad": 8.0, "oficina": 8.0, "bajo_agua": 8.0, "mina": 8.0}  # lugares con sucesos sueltos: bucle más largo para que no se note
+def _cabina(n: int) -> np.ndarray:
+    """Cabina de nave (Short 19): ventiladores y bombas, zumbido eléctrico de 400 Hz muy bajo y algún relé que salta."""
+    t = np.arange(n) / SR
+    vent = filtro(ruido(n, "marron"), "bandpass", [80, 700]) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.31 * t))
+    x = vent / (np.max(np.abs(vent)) + 1e-9) + 0.05 * np.sin(2 * np.pi * 400 * t) + 0.03 * np.sin(2 * np.pi * 800 * t)
+    m = seg(0.02)
+    for tc in (0.9, 2.6, 3.3):
+        k = seg(tc)
+        x[k:k + m] += 0.25 * filtro(ruido(m), "highpass", 1500) * np.exp(-np.arange(m) / 60)
+    return x
+
+
+def _espacio(n: int) -> np.ndarray:
+    """Vacío (Short 19): no hay sonido; solo un rumor grave casi inaudible que da presencia."""
+    t = np.arange(n) / SR
+    return 0.5 * filtro(ruido(n, "marron"), "lowpass", 90) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.09 * t))
+
+
+def _control_mision(n: int) -> np.ndarray:
+    """Sala de control de 1970 (Short 19): murmullo de voces, aire acondicionado y algún pitido de consola."""
+    t = np.arange(n) / SR
+    voces = filtro(ruido(n), "bandpass", [250, 1300]) * (0.4 + 0.6 * np.abs(np.sin(2 * np.pi * 0.9 * t + np.sin(2 * np.pi * 0.27 * t))))
+    x = 0.35 * voces / (np.max(np.abs(voces)) + 1e-9) + 3.0 * _sala(n)
+    for tb in (1.1, 3.4, 6.2):
+        m = seg(0.12)
+        tt = np.arange(m) / SR
+        x[seg(tb):seg(tb) + m] += 0.04 * np.sin(2 * np.pi * 1450 * tt) * env(m, 0.005, 0.1)
+    return x
+
+
+_LARGO = {"ciudad": 8.0, "oficina": 8.0, "bajo_agua": 8.0, "mina": 8.0, "control_mision": 8.0}  # lugares con sucesos sueltos: bucle más largo para que no se note
 
 
 def ambiente(lugar: str, dur: float) -> np.ndarray:
@@ -188,6 +218,10 @@ def ambiente(lugar: str, dur: float) -> np.ndarray:
         "mar_noche": lambda: _olas(n) + 0.5 * _viento(n),  # Short 23: oleaje de madrugada
         "bajo_agua": lambda: _bajo_agua(n),  # Short 23: dentro del barco hundido
         "mina": lambda: _mina(n),  # Short 20: la mina San José, a 700 m
+        "cabina": lambda: _cabina(n),  # Short 19: módulo lunar
+        "espacio": lambda: _espacio(n),  # Short 19: fuera de la nave
+        "control_mision": lambda: _control_mision(n),  # Short 19: Houston, 1970
+        "mar_amanecer": lambda: _olas(n) + 0.3 * _viento(n),  # Short 19: el amerizaje
     }
     x = capas.get(lugar, capas["estudio"])()
     x = x / (np.max(np.abs(x)) + 1e-9)

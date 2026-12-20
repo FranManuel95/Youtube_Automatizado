@@ -39,15 +39,17 @@ def pitido_pantalla(f0: float = 1800, n_bips: int = 2) -> np.ndarray:
     return filtro(out, "lowpass", 6000, 2)
 
 
-def alarma(dur: float) -> np.ndarray:
-    """Sirena de nave/mina: dos tonos alternos cada medio segundo (como la Alarma visual, que late cada segundo)."""
+def alarma(dur: float, fase: float = 0.0) -> np.ndarray:
+    """Sirena de nave/mina: dos tonos alternos cada medio segundo (como la Alarma visual, que late cada segundo).
+    fase (s) = instante global de inicio + el adelanto de la MarcaLuz «fase»: suena a tope cuando el rojo está a tope."""
     n = seg(dur)
-    t = np.arange(n) / SR
+    t0 = np.arange(n) / SR
+    t = t0 + fase
     fr = np.where((t % 1.0) < 0.5, 880, 660)
-    fase = 2 * np.cumsum(np.pi * fr / SR)
-    x = 0.5 * np.sign(np.sin(fase)) + 0.3 * np.sin(fase * 2)
+    ph = 2 * np.cumsum(np.pi * fr / SR)
+    x = 0.5 * np.sign(np.sin(ph)) + 0.3 * np.sin(ph * 2)
     x = filtro(x, "lowpass", 3500, 2) * (0.6 + 0.4 * np.abs(np.sin(np.pi * t)))
-    x *= np.minimum(1, t / 0.15) * np.minimum(1, (dur - t) / 0.2)
+    x *= np.minimum(1, t0 / 0.15) * np.minimum(1, (dur - t0) / 0.2)
     return x * 0.22
 
 
@@ -89,7 +91,7 @@ def sonidos_vestuario(datos: dict, T, efx: np.ndarray, F=None) -> None:
         a = T(lz["t"])
         b = T(lz["hasta"]) if lz.get("hasta") else dur_total
         if lz["tipo"] == "alarma":
-            poner(efx, alarma(max(0.3, b - a)), a)
+            poner(efx, lz.get("vol", 1.0) * alarma(max(0.3, b - a), a + lz.get("fase", 0) / 30), a)  # fase global, como el latido visual  # vol: para que no tape la voz
         elif lz["tipo"] == "oscuro" and a > 0.05:
             poner(efx, 0.5 * filtro(ruido(seg(0.5), "marron"), "lowpass", 300, 2) * env(seg(0.5), 0.01, 0.3, 3), a)  # «clonc» del apagón
     for e in datos.get("estados", []):

@@ -1,0 +1,1154 @@
+{
+ "titulo": "El buzón del Apolo 13 (espacio, abril de 1970)",
+ "voz": "short-19/voz.wav",
+ "nombres": false,
+ "reparto": {
+  "bit": {
+   "x": 200,
+   "aparece": "0"
+  },
+  "chispa": {
+   "x": 330,
+   "aparece": "0"
+  },
+  "topo": {
+   "x": 450,
+   "aparece": "0"
+  }
+ },
+ "golpe_cada_turno": 0,
+ "golpes": [
+  {
+   "t": "4+34",
+   "fuerza": 0.8
+  },
+  {
+   "t": "9+33",
+   "fuerza": 0.5
+  },
+  {
+   "t": "11+104",
+   "fuerza": 0.5
+  },
+  {
+   "t": "16+30",
+   "fuerza": 0.6
+  }
+ ],
+ "noche": [],
+ "cola": 51,
+ "mundos": [
+  {
+   "t": "0",
+   "tipo": "espacio",
+   "luz": "noche"
+  }
+ ],
+ "bandas": [],
+ "sonido": {
+  "bips": [],
+  "musica_vol": 0.6,
+  "archivos": [],
+  "musica": {
+   "estilo": "tension",
+   "secciones": [
+    {
+     "t": "0",
+     "estilo": "tension",
+     "nivel": 0.5
+    },
+    {
+     "t": "3",
+     "estilo": "misterio",
+     "nivel": 0.45
+    },
+    {
+     "t": "4+34",
+     "estilo": "tension",
+     "nivel": 0.6
+    },
+    {
+     "t": "6",
+     "estilo": "misterio",
+     "nivel": 0.4
+    },
+    {
+     "t": "9",
+     "estilo": "tension",
+     "nivel": 0.5
+    },
+    {
+     "t": "11",
+     "estilo": "tension",
+     "nivel": 0.55
+    },
+    {
+     "t": "13",
+     "estilo": "aventura",
+     "nivel": 0.5
+    },
+    {
+     "t": "15+40",
+     "estilo": "epica",
+     "nivel": 0.6
+    },
+    {
+     "t": "16",
+     "estilo": "epica",
+     "nivel": 0.65
+    },
+    {
+     "t": "17",
+     "estilo": "misterio",
+     "nivel": 0.45
+    },
+    {
+     "t": "18>",
+     "estilo": "tension",
+     "nivel": 0.45
+    }
+   ]
+  },
+  "ambientes": [
+   {
+    "t": "0",
+    "lugar": "cabina",
+    "nivel": 0.8
+   },
+   {
+    "t": "3",
+    "lugar": "espacio",
+    "nivel": 0.7
+   },
+   {
+    "t": "6",
+    "lugar": "cabina",
+    "nivel": 0.7
+   },
+   {
+    "t": "13",
+    "lugar": "control_mision",
+    "nivel": 0.8
+   },
+   {
+    "t": "14",
+    "lugar": "espacio",
+    "nivel": 0.5
+   },
+   {
+    "t": "14+30",
+    "lugar": "cabina",
+    "nivel": 0.6
+   },
+   {
+    "t": "16",
+    "lugar": "mar_amanecer",
+    "nivel": 0.8
+   },
+   {
+    "t": "17",
+    "lugar": "cabina",
+    "nivel": 0.6
+   },
+   {
+    "t": "18",
+    "lugar": "espacio",
+    "nivel": 0.6
+   },
+   {
+    "t": "18>",
+    "lugar": "cabina",
+    "nivel": 0.8
+   }
+  ]
+ },
+ "acciones": {
+  "chispa": [
+   {
+    "t": "2",
+    "accion": "sorpresa",
+    "mira": [
+     0.8,
+     -0.6
+    ]
+   },
+   {
+    "t": "2>",
+    "accion": "reposo",
+    "mira": [
+     0.8,
+     -0.6
+    ]
+   },
+   {
+    "t": "10",
+    "accion": "reposo",
+    "mira": [
+     1,
+     -0.3
+    ]
+   },
+   {
+    "t": "17",
+    "accion": "reposo",
+    "mira": [
+     1,
+     -0.3
+    ]
+   }
+  ],
+  "topo": [
+   {
+    "t": "6",
+    "accion": "reposo",
+    "mira": [
+     1,
+     -0.4
+    ]
+   },
+   {
+    "t": "12",
+    "accion": "reposo",
+    "mira": [
+     0.8,
+     -0.6
+    ]
+   }
+  ],
+  "bit": []
+ },
+ "elementos": [
+  {
+   "tipo": "cabina_lm",
+   "alarma": true,
+   "co2": 0.85,
+   "buzon": true,
+   "fase": 15,
+   "desde": "0",
+   "hasta": "2"
+  },
+  {
+   "tipo": "cabina_lm",
+   "alarma": true,
+   "co2": 0.85,
+   "buzon": false,
+   "fase": 15,
+   "desde": "2",
+   "hasta": "3"
+  },
+  {
+   "tipo": "cifra",
+   "desde": "1+50",
+   "hasta": "2",
+   "texto": "3",
+   "sub": "ASTRONAUTAS",
+   "y": 300,
+   "size": 200
+  },
+  {
+   "tipo": "cosmos",
+   "desde": "3",
+   "hasta": "6",
+   "tierra": [
+    870,
+    1700,
+    280
+   ]
+  },
+  {
+   "tipo": "apolo",
+   "desde": "3",
+   "hasta": "4",
+   "de": [
+    1000,
+    1200
+   ],
+   "a": [
+    600,
+    1250
+   ],
+   "dur": 117,
+   "esc": 0.9,
+   "rotulo": "APOLO 13",
+   "rotulo_t": "3+63",
+   "rotulo_dy": 360
+  },
+  {
+   "tipo": "cartela",
+   "desde": "3",
+   "hasta": "3+58",
+   "texto": "ESPACIO · ABRIL 1970",
+   "sub": "rumbo a la Luna",
+   "y": 250
+  },
+  {
+   "tipo": "apolo",
+   "desde": "4",
+   "hasta": "5",
+   "de": [
+    560,
+    1250
+   ],
+   "a": [
+    540,
+    1256
+   ],
+   "dur": 90,
+   "explota": "4+34"
+  },
+  {
+   "tipo": "apolo",
+   "desde": "5",
+   "hasta": "6",
+   "x": 700,
+   "y": 1250,
+   "roto": true,
+   "luces": "lm",
+   "apaga": "5+4",
+   "traslado": "5+18"
+  },
+  {
+   "tipo": "cabina_lm",
+   "desde": "6",
+   "hasta": "7",
+   "luz": "encendida",
+   "co2": 0.25
+  },
+  {
+   "tipo": "filtros",
+   "desde": "7",
+   "hasta": "9",
+   "modo": "redondo",
+   "etiqueta": "FILTRO DEL MÓDULO LUNAR"
+  },
+  {
+   "tipo": "tripulacion",
+   "desde": "7+56",
+   "hasta": "8",
+   "n": 2,
+   "plazo": "≈ 30 h",
+   "icono": "reloj",
+   "plazo_t": "7+86"
+  },
+  {
+   "tipo": "tripulacion",
+   "desde": "8",
+   "hasta": "9",
+   "tercera": "8+8",
+   "aparece_t": "8-30",
+   "plazo": "4 DÍAS",
+   "icono": "calendario",
+   "plazo_t": "8+42"
+  },
+  {
+   "tipo": "cabina_lm",
+   "desde": "9",
+   "hasta": "11",
+   "co2": 0.45,
+   "co2_sube": "9+75",
+   "alarma_desde": "9+33"
+  },
+  {
+   "tipo": "cartela",
+   "desde": "9",
+   "hasta": "9+32",
+   "texto": "DÍA Y MEDIO DESPUÉS",
+   "y": 250
+  },
+  {
+   "tipo": "filtros",
+   "desde": "11",
+   "hasta": "11+87",
+   "modo": "cuadrados",
+   "etiqueta": "DE SOBRA EN LA NAVE GRANDE"
+  },
+  {
+   "tipo": "filtros",
+   "desde": "11+87",
+   "hasta": "13",
+   "modo": "encaje",
+   "choca": "11+88"
+  },
+  {
+   "tipo": "filtros",
+   "desde": "12",
+   "hasta": "13",
+   "modo": "icono",
+   "capa": "pantalla",
+   "y": 420
+  },
+  {
+   "tipo": "control_mision",
+   "desde": "13",
+   "hasta": "14",
+   "caen": [
+    "13+78",
+    "13+99",
+    "13+113",
+    "13+140"
+   ]
+  },
+  {
+   "tipo": "radio_houston",
+   "desde": "14",
+   "hasta": "14+30"
+  },
+  {
+   "tipo": "buzon",
+   "desde": "14+30",
+   "hasta": "15+40",
+   "pasos": [
+    "14+31",
+    "14+39",
+    "14+47",
+    "14+55"
+   ],
+   "rotulo": "EL BUZÓN",
+   "rotulo_t": "15+20"
+  },
+  {
+   "tipo": "cabina_lm",
+   "desde": "15+40",
+   "hasta": "16",
+   "alarma": true,
+   "alarma_fin": "15+52",
+   "co2": 1,
+   "co2_baja": "15+44",
+   "buzon": true,
+   "conectado": true,
+   "enciende": "15+56"
+  },
+  {
+   "tipo": "sello",
+   "desde": "15+56",
+   "hasta": "16",
+   "texto": "¡FUNCIONÓ!",
+   "y": 330
+  },
+  {
+   "tipo": "amerizaje",
+   "desde": "16",
+   "hasta": "17",
+   "cae": "16+30"
+  },
+  {
+   "tipo": "cartela",
+   "desde": "16",
+   "hasta": "16+60",
+   "texto": "PACÍFICO SUR · 17 ABR",
+   "sub": "1970",
+   "y": 250
+  },
+  {
+   "tipo": "tripulacion",
+   "desde": "16+72",
+   "hasta": "17",
+   "n": 3,
+   "verdes": true,
+   "plazo": "A SALVO",
+   "icono": "ninguno"
+  },
+  {
+   "tipo": "cabina_lm",
+   "desde": "17",
+   "hasta": "18",
+   "luz": "encendida",
+   "co2": 0.12
+  },
+  {
+   "tipo": "cosmos",
+   "desde": "18",
+   "hasta": "18>",
+   "tierra": [
+    560,
+    1720,
+    560
+   ],
+   "luna": null,
+   "deriva": 0.5
+  },
+  {
+   "tipo": "apolo",
+   "desde": "18",
+   "hasta": "18>",
+   "x": 820,
+   "y": 520,
+   "esc": 0.9,
+   "sin_servicio": true,
+   "separa": "18+46"
+  },
+  {
+   "tipo": "cabina_lm",
+   "alarma": true,
+   "co2": 0.85,
+   "buzon": true,
+   "fase": 15,
+   "desde": "18>",
+   "hasta": "18>+60"
+  }
+ ],
+ "subtitulos_sombra": true,
+ "vestuario": [
+  {
+   "t": "0",
+   "quien": "chispa",
+   "traje": "astronauta",
+   "poof": false
+  },
+  {
+   "t": "0",
+   "quien": "topo",
+   "traje": "astronauta",
+   "poof": false
+  }
+ ],
+ "estados": [],
+ "pantallas": [],
+ "luz": [
+  {
+   "t": "0",
+   "hasta": "3",
+   "tipo": "alarma",
+   "nivel": 0.6,
+   "vol": 0.5,
+   "fase": 15
+  },
+  {
+   "t": "9+33",
+   "hasta": "11",
+   "tipo": "alarma",
+   "nivel": 0.7,
+   "vol": 0.45
+  },
+  {
+   "t": "15+40",
+   "hasta": "15+52",
+   "tipo": "alarma",
+   "nivel": 0.6,
+   "vol": 0.4
+  },
+  {
+   "t": "18>",
+   "tipo": "alarma",
+   "nivel": 0.6,
+   "vol": 0.5,
+   "fase": 15
+  }
+ ],
+ "grado": [
+  {
+   "t": "0",
+   "preset": "frio",
+   "fundido": 0
+  },
+  {
+   "t": "13",
+   "preset": "calido",
+   "fundido": 0
+  },
+  {
+   "t": "14",
+   "preset": "frio",
+   "fundido": 0
+  },
+  {
+   "t": "16",
+   "preset": "calido",
+   "fundido": 0
+  },
+  {
+   "t": "17",
+   "preset": "frio",
+   "fundido": 0
+  }
+ ],
+ "tomas": [
+  {
+   "t": "0",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "1+45",
+   "tam": "medio",
+   "x": 540,
+   "y": 900,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "2",
+   "tam": "primer",
+   "quien": "chispa",
+   "pos": {
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "3",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "grua",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "3+60",
+   "tam": "medio",
+   "x": 600,
+   "y": 1060,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "4",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "4+28",
+   "tam": "detalle",
+   "x": 610,
+   "y": 1195,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "4+52",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "5",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "5+51",
+   "tam": "medio",
+   "x": 300,
+   "y": 1060,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "6",
+   "tam": "primer",
+   "quien": "topo",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "7",
+   "tam": "medio",
+   "x": 540,
+   "y": 1150,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "7+56",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "8",
+   "tam": "medio",
+   "x": 540,
+   "y": 1180,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "9",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "9+33",
+   "tam": "medio",
+   "x": 540,
+   "y": 420,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "9+84",
+   "tam": "detalle",
+   "x": 910,
+   "y": 1010,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "10",
+   "tam": "primer",
+   "quien": "chispa",
+   "pos": {
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "11",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "11+49",
+   "tam": "medio",
+   "x": 540,
+   "y": 1300,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "11+87",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "12",
+   "tam": "primer",
+   "quien": "topo",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "13",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "grua",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "13+44",
+   "tam": "medio",
+   "x": 420,
+   "y": 1330,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "13+113",
+   "tam": "medio",
+   "x": 700,
+   "y": 1330,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "14",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "14+30",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "15+40",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "16",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "grua",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "16+72",
+   "tam": "medio",
+   "x": 520,
+   "y": 1150,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "17",
+   "tam": "primer",
+   "quien": "chispa",
+   "pos": {
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "18",
+   "tam": "medio",
+   "x": 640,
+   "y": 830,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "18+46",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "18>",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  }
+ ]
+}

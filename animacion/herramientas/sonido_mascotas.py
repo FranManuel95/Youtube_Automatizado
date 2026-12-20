@@ -760,6 +760,37 @@ def main() -> None:
             poner(efx, 0.45 * timbre(), t0)
         elif tipo == "silueta" and e.get("pose") == "corre":
             poner(efx, 0.3 * galope(e.get("dur", 60) / 30), t0)
+        # apolo.tsx (Short 19 v2)
+        elif tipo == "apolo":
+            if e.get("explota"):  # en el vacío no hay estruendo: golpe amortiguado (lo que se oiría dentro) y la fuga
+                te = T(e["explota"])
+                poner(efx, 0.8 * filtro(golpe_sordo(), "lowpass", 400, 2), te)
+                poner(efx, 0.45 * retumbo(1.2), te)
+                poner(efx, 0.25 * siseo(2.0), te + 0.1)
+            if e.get("separa"):
+                poner(efx, 0.35 * filtro(clang(0.6), "lowpass", 1800, 2), T(e["separa"]))
+                poner(efx, 0.18 * siseo(0.5), T(e["separa"]) + 0.05)
+        elif tipo == "filtros" and e.get("choca"):
+            poner(efx, 0.6 * clang(0.9), T(e["choca"]) + 16 / 30)  # ¡clonc!
+            poner(efx, 0.4 * golpe_sordo(), T(e["choca"]) + 16 / 30)
+        elif tipo == "control_mision":
+            for k, m in enumerate(e.get("caen", [])):
+                poner(efx, (0.5 if k != 1 else 0.25) * golpe_sordo(), T(m) + 12 / 30)
+                if k in (1, 2):
+                    poner(efx, 0.35 * S.papel(0.3), T(m) + 12 / 30)
+        elif tipo == "radio_houston":  # tono de Quindar al abrir el micro y estática
+            poner(efx, 0.18 * tono(2525, 0.25, a=0.002, d=0.2, arm=((1, 1),)), t0)
+            poner(efx, 0.1 * chisporroteo(0.8), t0 + 0.25)
+        elif tipo == "buzon":
+            for m in e.get("pasos", []):  # cinta que se rasga en cada paso
+                n = seg(0.28)
+                poner(efx, 0.32 * filtro(ruido(n), "bandpass", [900, 5000], 2) * env(n, 0.01, 0.2, 2), T(m))
+        elif tipo == "amerizaje" and e.get("cae"):
+            poner(efx, 0.6 * chapuzon(), T(e["cae"]))
+        elif tipo == "tripulacion":
+            poner(efx, 0.3 * pop(), t0)
+            if e.get("tercera"):
+                poner(efx, 0.3 * bip(), T(e["tercera"]))
         if tipo == "mes" and e.get("tachar"):
             t1 = T(e["tacha_desde"]) if e.get("tacha_desde") else t0 + 40 / 30
             for k in range(e["tachar"][1] - e["tachar"][0] + 1):

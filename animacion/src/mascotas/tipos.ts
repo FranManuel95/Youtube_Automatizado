@@ -22,6 +22,7 @@ import type {ElementoSelva, MundoCine} from './selva';
 import type {ElementoBrasil, MundoBrasil} from './brasil';
 import type {ElementoRjukan} from './rjukan';
 import type {ElementoOkene} from './okene';
+import type {ElementoApolo} from './apolo';
 import type {ElementoLos33} from './los33';
 
 // Marca de tiempo relativa a las frases (1 = primera frase):
@@ -140,6 +141,8 @@ export type Elemento = Base & (
   // --- Short 22 (rjukan.tsx): valle · seccion_valle · boceto · espejos_cerca · plaza_cenital
   | ElementoRjukan
   | ElementoOkene
+  // --- Short 19 v2 (apolo.tsx): cosmos · apolo · cabina_lm · buzon · filtros · tripulacion · control_mision · radio_houston · amerizaje
+  | ElementoApolo
   | ElementoLos33
 ) & {capa?: 'mundo' | 'pantalla'}; // mundo = se acerca con la cámara; pantalla = fijo (por defecto según el tipo)
 
@@ -194,7 +197,7 @@ export type MarcaEstado = {t: Marca; quien: Quien; dur?: number} & EstadosEp;
 export type MarcaPantalla = {t: Marca; hasta?: Marca; quien?: Quien; modo: 'gps' | 'brujula' | 'radar' | 'co2' | 'dias' | 'senal'
   | 'fenix' | 'texto' | 'bateria' | 'ninguno'; valor?: number; texto?: string; dur?: number};
 export type MarcaLuz = {t: Marca; hasta?: Marca; tipo: 'oscuro' | 'alarma' | 'selva' | 'agua'; nivel?: number; fundido?: number;
-  ver?: number}; // ver = cuánto se ve a las mascotas fuera del haz en «oscuro» (0-1, por defecto 0.28)
+  ver?: number; fase?: number}; // fase (alarma) = adelanto del latido en fotogramas (15 → rojo a tope en su inicio); ver = cuánto se ve a las mascotas fuera del haz en «oscuro» (0-1, por defecto 0.28)
 export type MarcaEstudio = {t: Marca; hasta?: Marca; tema: 'selva' | 'nave' | 'mina' | 'mar' | 'nieve' | 'desierto' | 'ninguno'};
 
 export type PropsMascotas = {
