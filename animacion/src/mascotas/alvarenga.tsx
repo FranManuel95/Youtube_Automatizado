@@ -20,6 +20,8 @@ import React from 'react';
 import {Easing, interpolate, interpolateColors} from 'remotion';
 import {TINTA, cl} from './piezas';
 import type {Marca} from './tipos';
+import {Destellos, Grano, MataPrimerTermino, Neblina, Nube, RayosLuz, SombraSuelo} from './acabado';
+import {Persona, POSE_CABIZBAJO, POSE_PIE, POSE_SENTADO, POSE_SUJETADO, poseAnda, type CaraPersona, type P2, type Pose} from './persona';
 
 const lienzo = {position: 'absolute', inset: 0, overflow: 'visible'} as const;
 const fuente = {fontFamily: 'Inter', fontWeight: 900} as const;
@@ -60,106 +62,17 @@ const espuma = (y: number, amp: number, fase: number, k: number, f: number, vel:
   }).join(' ')} stroke={color} strokeWidth={6} fill="none" strokeLinecap="round" opacity={op} />
 );
 
-// ---------- personas: siluetas sin rasgos ----------
-type P2 = [number, number];
-type Pose = {cad: P2; hom: P2; cab: P2; bI: [P2, P2]; bD: [P2, P2]; pI: [P2, P2]; pD: [P2, P2]};
-const Trazo: React.FC<{pts: P2[]; w: number; color: string}> = ({pts, w, color}) => {
-  const d = `M${pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' L')}`;
-  return (
-    <g>
-      <path d={d} stroke={TINTA} strokeWidth={w + 9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={d} stroke={color} strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-    </g>
-  );
-};
-const POSE_PIE: Pose = {cad: [0, -122], hom: [0, -212], cab: [0, -246], bI: [[-28, -166], [-32, -118]], bD: [[28, -166], [32, -118]],
-  pI: [[-11, -62], [-14, 0]], pD: [[11, -62], [14, 0]]};
-const poseAnda = (fase: number, amp = 1, inclina = 0): Pose => {
-  const s = Math.sin(fase), c = Math.cos(fase);
-  return {cad: [0, -120 + Math.abs(s) * 4], hom: [-inclina, -210], cab: [-inclina * 1.4, -244],
-    bI: [[-22 + s * 12 * amp, -166], [-24 + s * 26 * amp, -120]], bD: [[22 - s * 12 * amp, -166], [24 - s * 26 * amp, -120]],
-    pI: [[-8 - s * 16 * amp, -62], [-10 - s * 32 * amp, Math.min(0, -c * 14 * amp)]],
-    pD: [[8 + s * 16 * amp, -62], [10 + s * 32 * amp, Math.min(0, c * 14 * amp)]]};
-};
-const POSE_SENTADO: Pose = {cad: [0, -40], hom: [-4, -128], cab: [-6, -162], bI: [[-30, -86], [-48, -62]], bD: [[22, -88], [-2, -64]],
-  pI: [[-48, -50], [-70, 0]], pD: [[-40, -46], [-62, 0]]};
-const POSE_CABIZBAJO: Pose = {cad: [0, -40], hom: [-14, -122], cab: [-34, -146], bI: [[-36, -82], [-50, -56]], bD: [[14, -84], [-14, -58]],
-  pI: [[-48, -50], [-70, 0]], pD: [[-40, -46], [-62, 0]]};
-const POSE_TUMBADO: Pose = {cad: [40, -22], hom: [-52, -26], cab: [-86, -30], bI: [[-20, -16], [14, -14]], bD: [[-14, -22], [20, -20]],
-  pI: [[90, -24], [136, -18]], pD: [[92, -18], [138, -12]]};
-const POSE_SUJETADO: Pose = {cad: [0, -116], hom: [-4, -206], cab: [-10, -236], bI: [[-62, -206], [-100, -214]], bD: [[58, -204], [96, -210]],
-  pI: [[-4, -58], [-18, 0]], pD: [[8, -58], [20, 0]]};
-
-type Pelo = 'naufrago' | 'corto' | 'gorra' | 'mono';
+// ---------- personas (persona.tsx: cuerpo con volumen, ropa, cara genérica, sombreado cel) ----------
+type Pelo = 'naufrago' | 'corto' | 'gorra' | 'mono' | 'rizado' | 'moño' | 'largo';
 const PIEL = '#8A5A3C', PIEL_C = '#A0704C';
+const semillaDe = (t: string) => Array.from(t).reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 997, 7);
 const Figura: React.FC<{x: number; y: number; esc?: number; pose: Pose; piel?: string; camisa?: string | null; pantalon?: string;
-  pelo?: Pelo; largo?: number; vestido?: string; op?: number; rot?: number; espejo?: boolean}> = (
-  {x, y, esc = 1, pose, piel = PIEL, camisa = null, pantalon = '#5B4A3A', pelo = 'corto', largo = 0, vestido, op = 1, rot = 0, espejo}) => {
-  const p = pose;
-  const hI: P2 = [p.cad[0] - 9, p.cad[1]], hD: P2 = [p.cad[0] + 9, p.cad[1]];
-  const sI: P2 = [p.hom[0] - 20, p.hom[1] + 4], sD: P2 = [p.hom[0] + 20, p.hom[1] + 4];
-  const mid = (a: P2, b: P2, t = 0.5): P2 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
-  const [cx, cy] = p.cab;
-  const L = largo;
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${(espejo ? -1 : 1) * esc} ${esc})`} opacity={op}>
-      {/* brazo de atrás */}
-      <Trazo pts={[sD, p.bD[0], p.bD[1]]} w={15} color={piel} />
-      {/* piernas */}
-      <Trazo pts={[hD, p.pD[0], p.pD[1]]} w={18} color={piel} />
-      <Trazo pts={[hI, p.pI[0], p.pI[1]]} w={18} color={piel} />
-      {vestido ? (
-        <path d={`M${p.hom[0] - 24},${p.hom[1] + 6} L${p.hom[0] + 24},${p.hom[1] + 6} L${p.cad[0] + 40},${p.cad[1] + 46} L${p.cad[0] - 40},${p.cad[1] + 46} Z`}
-          fill={vestido} stroke={TINTA} strokeWidth={6} strokeLinejoin="round" />
-      ) : (
-        <>
-          {/* pantalón corto */}
-          <Trazo pts={[hD, mid(hD, p.pD[0], 0.75)]} w={26} color={pantalon} />
-          <Trazo pts={[hI, mid(hI, p.pI[0], 0.75)]} w={26} color={pantalon} />
-          {/* torso */}
-          <Trazo pts={[mid(p.hom, p.cad, 0.08), mid(p.hom, p.cad, 0.95)]} w={38} color={camisa ?? piel} />
-        </>
-      )}
-      {/* brazo de delante */}
-      <Trazo pts={[sI, p.bI[0], p.bI[1]]} w={15} color={camisa && !vestido ? camisa : piel} />
-      <Trazo pts={[mid(sI, p.bI[0], 0.55), p.bI[0], p.bI[1]]} w={15} color={piel} />
-      {/* cuello y cabeza (sin rasgos) */}
-      <Trazo pts={[p.hom, [cx, cy + 10]]} w={14} color={piel} />
-      {pelo === 'naufrago' && L > 0.05 ? (
-        <path d={`M${cx - 26},${cy - 6} Q${cx - 30},${cy + 30 + 60 * L} ${cx - 8},${cy + 40 + 70 * L} L${cx + 14},${cy + 36 + 74 * L}
-          Q${cx + 34},${cy + 26 + 50 * L} ${cx + 26},${cy - 6} Z`} fill="#2A1E17" stroke={TINTA} strokeWidth={5} />
-      ) : null}
-      <circle cx={cx} cy={cy} r={24} fill={piel} stroke={TINTA} strokeWidth={6} />
-      {pelo === 'naufrago' ? (
-        <>
-          <path d={`M${cx - 26},${cy + 2} Q${cx - 28},${cy - 30} ${cx},${cy - 30} Q${cx + 28},${cy - 30} ${cx + 26},${cy + 2}
-            Q${cx + 14},${cy - 14 - 4 * L} ${cx},${cy - 14} Q${cx - 14},${cy - 14 - 4 * L} ${cx - 26},${cy + 2} Z`}
-            fill="#2A1E17" stroke={TINTA} strokeWidth={5} />
-          {/* barba: crece con «largo» */}
-          {L > 0.15 ? (
-            <path d={`M${cx - 22},${cy + 4} Q${cx - 20},${cy + 24 + 46 * L} ${cx - 4},${cy + 30 + 52 * L} Q${cx + 8},${cy + 22 + 40 * L}
-              ${cx + 14},${cy + 12} Q${cx - 2},${cy + 18} ${cx - 22},${cy + 4} Z`} fill="#2A1E17" stroke={TINTA} strokeWidth={4} />
-          ) : null}
-        </>
-      ) : pelo === 'gorra' ? (
-        <>
-          <path d={`M${cx - 25},${cy - 2} Q${cx - 24},${cy - 30} ${cx},${cy - 30} Q${cx + 24},${cy - 30} ${cx + 25},${cy - 2} Z`}
-            fill="#C8423A" stroke={TINTA} strokeWidth={5} />
-          <path d={`M${cx - 22},${cy - 4} L${cx - 52},${cy - 2}`} stroke={TINTA} strokeWidth={9} strokeLinecap="round" />
-        </>
-      ) : pelo === 'mono' ? (
-        <>
-          <path d={`M${cx - 26},${cy + 4} Q${cx - 28},${cy - 30} ${cx},${cy - 30} Q${cx + 28},${cy - 30} ${cx + 26},${cy + 4} Q${cx},${cy - 12} ${cx - 26},${cy + 4} Z`}
-            fill="#1F1712" stroke={TINTA} strokeWidth={5} />
-          <circle cx={cx + 20} cy={cy - 24} r={12} fill="#1F1712" stroke={TINTA} strokeWidth={5} />
-        </>
-      ) : (
-        <path d={`M${cx - 25},${cy} Q${cx - 26},${cy - 30} ${cx},${cy - 30} Q${cx + 26},${cy - 30} ${cx + 25},${cy} Q${cx},${cy - 16} ${cx - 25},${cy} Z`}
-          fill="#1F1712" stroke={TINTA} strokeWidth={5} />
-      )}
-    </g>
-  );
-};
+  pelo?: Pelo; largo?: number; vestido?: string; op?: number; rot?: number; espejo?: boolean; cara?: CaraPersona; manga?: 'corta' | 'larga' | 'tirantes'}> = (
+  {x, y, esc = 1, pose, piel = PIEL, camisa = null, pantalon = '#5B4A3A', pelo = 'corto', largo = 0, vestido, op = 1, rot = 0, espejo, cara, manga}) => (
+  <Persona x={x} y={y} esc={esc} pose={pose} piel={piel} camisa={camisa} pantalon={pantalon} pelo={pelo} largo={largo} vestido={vestido}
+    op={op} rot={rot} espejo={espejo} semilla={semillaDe(`${piel}${camisa}${pantalon}${pelo}`)} zapatos={pelo === 'naufrago' ? null : '#3A2E26'}
+    cara={cara ?? (pelo === 'naufrago' && largo > 0.6 ? 'cansada' : 'neutra')} manga={manga} />
+);
 
 // ---------- la lancha (proa a la izquierda; centro en 0,0; ~560 de largo) ----------
 const CASCO = 'M-282,-58 Q-212,-46 238,-50 L234,16 Q70,44 -150,36 Q-252,16 -282,-58 Z';
@@ -202,32 +115,32 @@ const Lancha: React.FC<{f: number; id: string; vieja?: boolean; motor?: 'va' | '
       {/* lapas y algas en el casco */}
       {lapas ? (
         <g>
-          {/* franja de verdín en la línea de flotación */}
+          {/* franja de verdín en la línea de flotación: mancha sólida e irregular, no burbujas */}
           <g clipPath={`url(#casco-${id})`}>
-            <path d="M-300,4 Q-120,-6 80,2 Q170,6 262,-2 L262,70 L-300,70 Z" fill="#5E7A4A" opacity={0.5} />
-            {Array.from({length: 14}, (_, k) => <circle key={`v${k}`} cx={-260 + k * 36 + rnd(k + 90) * 20} cy={-4 + rnd(k + 60) * 14}
-              r={8 + rnd(k + 33) * 10} fill="#6E8A52" opacity={0.45} />)}
+            <path d="M-300,6 Q-240,-8 -180,2 Q-120,-10 -60,0 Q0,-12 60,-2 Q120,-10 180,0 Q230,-8 262,-4 L262,70 L-300,70 Z" fill="#56704A" opacity={0.75} />
+            <path d="M-300,26 Q-150,18 0,24 Q130,30 262,16 L262,70 L-300,70 Z" fill="#46603C" opacity={0.7} />
           </g>
-          {Array.from({length: 44}, (_, k) => {
-            const u = rnd(k + 5), x = lerp(-235, 170, u);
-            const yb = x < -150 ? lerp(-18, 32, (x + 235) / 85) : 32 + Math.sin(u * 3) * 4;
-            const yy = yb - rnd(k + 41) * 34;
-            const r = 4 + rnd(k + 17) * 9;
-            const tono = ['#CFC7B3', '#B8AF99', '#DDD6C4'][k % 3];
+          {/* costra de percebes: pequeños, pegados unos a otros, del tono del casco sucio */}
+          {Array.from({length: 90}, (_, k) => {
+            const u = rnd(k + 5), x = lerp(-240, 200, u);
+            const yb = x < -150 ? lerp(-14, 30, (x + 240) / 90) : 30 + Math.sin(u * 3) * 4;
+            const yy = yb - Math.pow(rnd(k + 41), 1.6) * 30;
+            const r = 2.6 + rnd(k + 17) * 4.4;
+            const tono = ['#A89F88', '#BDB49C', '#948B74', '#B3A78C'][k % 4];
             return (
               <g key={k} transform={`translate(${x.toFixed(1)} ${yy.toFixed(1)})`}>
-                <path d={`M${-r},${r * 0.5} Q${-r * 0.8},${-r * 0.15} ${-r * 0.38},${-r * 0.6} L${r * 0.38},${-r * 0.6} Q${r * 0.8},${-r * 0.15} ${r},${r * 0.5} Z`}
-                  fill={tono} stroke={TINTA} strokeWidth={2.2} strokeLinejoin="round" />
-                <path d={`M${-r * 0.55},${r * 0.45} L${-r * 0.2},${-r * 0.55} M${r * 0.55},${r * 0.45} L${r * 0.2},${-r * 0.55}`} stroke="#8F866F"
-                  strokeWidth={1.6} />
-                <ellipse cx={0} cy={-r * 0.6} rx={r * 0.36} ry={r * 0.16} fill="#4A4234" />
+                <path d={`M${-r},${r * 0.45} Q${-r * 0.75},${-r * 0.2} ${-r * 0.3},${-r * 0.5} L${r * 0.3},${-r * 0.5} Q${r * 0.75},${-r * 0.2} ${r},${r * 0.45} Z`}
+                  fill={tono} stroke="#4E4636" strokeWidth={1.3} strokeLinejoin="round" />
+                <ellipse cx={0} cy={-r * 0.48} rx={r * 0.3} ry={r * 0.13} fill="#3E3628" />
+                <path d={`M${-r * 0.6},${r * 0.1} Q0,${-r * 0.1} ${r * 0.6},${r * 0.1}`} stroke="#FFFFFF" strokeWidth={0.9} opacity={0.35} fill="none" />
               </g>
             );
           })}
-          {Array.from({length: 9}, (_, k) => {
-            const x = -200 + k * 42 + rnd(k) * 16;
-            return <path key={`a${k}`} d={`M${x},22 q${6 + rnd(k + 3) * 6},14 0,26 q-6,10 2,22`} stroke="#4F7A3A" strokeWidth={6}
-              fill="none" strokeLinecap="round" opacity={0.85} />;
+          {/* algas cortas que cuelgan pegadas al casco */}
+          {Array.from({length: 12}, (_, k) => {
+            const x = -220 + k * 36 + rnd(k) * 14, l = 10 + rnd(k + 3) * 14;
+            return <path key={`a${k}`} d={`M${x},28 q${3 + rnd(k + 7) * 4},${l * 0.5} -1,${l}`} stroke="#3F6A32" strokeWidth={4.5}
+              fill="none" strokeLinecap="round" opacity={0.9} />;
           })}
         </g>
       ) : null}
@@ -281,23 +194,63 @@ const Etiqueta: React.FC<{x: number; y: number; t: number; texto: string; size?:
 // ---------- palmera (pie en 0,0) ----------
 const Palmera: React.FC<{f: number; alto: number; curva: number; fase?: number; oscura?: boolean}> = ({f, alto, curva, fase = 0, oscura}) => {
   const tx = curva, ty = -alto;
-  const tronco = oscura ? '#2E3345' : '#9A7048', hoja = oscura ? '#1F2A36' : '#3F9A4A', hojaC = oscura ? '#2A3646' : '#59B862';
+  const tronco = oscura ? '#2E3345' : '#A87A4E', troncoS = oscura ? '#232838' : '#7E5734';
+  const hoja = oscura ? '#1F2A36' : '#2F8A44', hojaC = oscura ? '#2A3646' : '#4FB05C', hojaS = oscura ? '#18212C' : '#22703A';
   const mece = Math.sin(f / 28 + fase) * 4;
+  // tronco: curva de la base a la copa, más ancho abajo
+  const B = (t: number): P2 => [curva * t * t, -alto * t];
+  const N = 12;
+  const izq = Array.from({length: N + 1}, (_, i) => { const t = i / N, [x, y] = B(t); return `${(x - lerp(24, 11, t)).toFixed(1)},${y.toFixed(1)}`; });
+  const der = Array.from({length: N + 1}, (_, i) => { const t = (N - i) / N, [x, y] = B(t); return `${(x + lerp(24, 11, t)).toFixed(1)},${y.toFixed(1)}`; });
+  const derS = Array.from({length: N + 1}, (_, i) => { const t = (N - i) / N, [x, y] = B(t); return `${(x + lerp(24, 11, t)).toFixed(1)},${y.toFixed(1)}`; });
+  const medS = Array.from({length: N + 1}, (_, i) => { const t = i / N, [x, y] = B(t); return `${(x + lerp(6, 3, t)).toFixed(1)},${y.toFixed(1)}`; });
+  const fronda = (largo: number, caida: number, k: number) => {
+    // raquis curvado y foliolos a los dos lados, más cortos hacia la punta
+    const R = (t: number): P2 => [largo * t, -largo * 0.42 * t * (1 - t) + caida * t * t];
+    const fol: React.ReactNode[] = [];
+    for (let i = 1; i <= 11; i++) {
+      const t = i / 12, [x, y] = R(t), [x2, y2] = R(t + 0.02);
+      const ang = Math.atan2(y2 - y, x2 - x);
+      const l = 64 * (1 - t * 0.75);
+      for (const lado of [-1, 1]) {
+        const a = ang + lado * 1.05 + 0.35;
+        const ex = x + Math.cos(a) * l, ey = y + Math.sin(a) * l;
+        fol.push(<path key={`${i}${lado}`} d={`M${x.toFixed(1)},${y.toFixed(1)} Q${((x + ex) / 2 + Math.cos(a + 1.57) * 7).toFixed(1)},${((y + ey) / 2 + Math.sin(a + 1.57) * 7).toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`
+          + ` Q${((x + ex) / 2 - Math.cos(a + 1.57) * 4).toFixed(1)},${((y + ey) / 2 - Math.sin(a + 1.57) * 4).toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)} Z`}
+          fill={lado > 0 ? hojaS : (k % 2 ? hoja : hojaC)} stroke={TINTA} strokeWidth={3} strokeLinejoin="round" />);
+      }
+    }
+    const pts = Array.from({length: 13}, (_, i) => R(i / 12));
+    return (
+      <g>
+        {fol}
+        <path d={`M${pts.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' L')}`} stroke={TINTA} strokeWidth={8} fill="none" strokeLinecap="round" />
+        <path d={`M${pts.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' L')}`} stroke={oscura ? '#3A4A3A' : '#8AB84A'} strokeWidth={3.5} fill="none" strokeLinecap="round" />
+      </g>
+    );
+  };
   return (
     <g>
-      <path d={`M-22,0 Q${curva * 0.15 - 20},${-alto * 0.5} ${tx - 10},${ty} L${tx + 10},${ty} Q${curva * 0.15 + 22},${-alto * 0.5} 22,0 Z`}
-        fill={tronco} stroke={TINTA} strokeWidth={6} />
-      {Array.from({length: 7}, (_, k) => (
-        <path key={k} d={`M${-curva * 0.12 + 4},${-alto * (0.12 + k * 0.12)} l${curva > 0 ? 30 : -30},4`} stroke={TINTA} strokeWidth={4} opacity={0.5} />
-      ))}
+      <SombraSuelo cx={0} cy={6} rx={150} ry={20} dx={-curva * 0.2 - 60} op={oscura ? 0.15 : 0.2} />
+      <path d={`M${izq.join(' L')} L${der.join(' L')} Z`} fill={tronco} stroke={TINTA} strokeWidth={6} strokeLinejoin="round" />
+      {/* lado en sombra */}
+      <path d={`M${medS.join(' L')} L${derS.join(' L')} Z`} fill={troncoS} opacity={0.75} />
+      {/* anillos del tronco */}
+      {Array.from({length: 14}, (_, i) => {
+        const t = 0.05 + i * 0.066, [x, y] = B(t), w = lerp(24, 11, t);
+        return <path key={i} d={`M${(x - w).toFixed(1)},${y.toFixed(1)} Q${x.toFixed(1)},${(y + 9).toFixed(1)} ${(x + w).toFixed(1)},${y.toFixed(1)}`}
+          stroke={TINTA} strokeWidth={3} fill="none" opacity={0.45} />;
+      })}
       <g transform={`translate(${tx} ${ty}) rotate(${mece})`}>
-        {[-160, -120, -75, -30, 15, 55, 100].map((a, k) => (
-          <g key={k} transform={`rotate(${a + Math.sin(f / 22 + k + fase) * 3})`}>
-            <path d="M0,0 Q110,-40 230,20 Q120,-6 0,10 Z" fill={k % 2 ? hoja : hojaC} stroke={TINTA} strokeWidth={5} strokeLinejoin="round" />
-            <path d="M20,2 Q120,-22 220,18" stroke={TINTA} strokeWidth={3} fill="none" opacity={0.6} />
+        {[-165, -125, -85, -40, 0, 40, 85, 130].map((a, k) => (
+          <g key={k} transform={`rotate(${a + Math.sin(f / 22 + k + fase) * 3})`}>{fronda(250 - Math.abs(a) * 0.3, 70 + Math.abs(a) * 0.4, k)}</g>
+        ))}
+        {[[-14, 14], [12, 18], [-2, 32]].map(([x, y], k) => (
+          <g key={k}>
+            <circle cx={x} cy={y} r={15} fill={oscura ? '#3A3226' : '#6E4E26'} stroke={TINTA} strokeWidth={4} />
+            <ellipse cx={x - 4} cy={y - 5} rx={5} ry={3} fill="#FFFFFF" opacity={0.3} />
           </g>
         ))}
-        {[[-14, 14], [10, 18], [-2, 30]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r={14} fill={oscura ? '#3A3226' : '#7A5A2E'} stroke={TINTA} strokeWidth={4} />)}
       </g>
     </g>
   );
@@ -335,14 +288,14 @@ const Atolon: React.FC<{e: Extract<ElementoAlvarenga, {tipo: 'atolon'}>; f: numb
         </>
       ) : (
         <>
-          <circle cx={860} cy={260} r={130} fill="#FFF6C8" opacity={0.35} />
-          <circle cx={860} cy={260} r={78} fill="#FFF2B0" />
-          {[[180, 300, 1], [620, 200, 0.8], [420, 420, 0.6]].map(([x, y, s], k) => (
-            <g key={k} transform={`translate(${x + ((f * 0.25 * (k + 1)) % 200)} ${y}) scale(${s})`} opacity={0.9}>
-              <ellipse cx={0} cy={0} rx={120} ry={34} fill="#FFFFFF" /><ellipse cx={-50} cy={-22} rx={60} ry={34} fill="#FFFFFF" />
-              <ellipse cx={40} cy={-26} rx={70} ry={40} fill="#FFFFFF" />
-            </g>
-          ))}
+          <RayosLuz cx={860} cy={260} f={f} op={0.13} largo={1300} />
+          <circle cx={860} cy={260} r={150} fill="#FFF6C8" opacity={0.3} />
+          <circle cx={860} cy={260} r={96} fill="#FFF6C8" opacity={0.45} />
+          <circle cx={860} cy={260} r={72} fill="#FFF4C0" stroke="#FFE38A" strokeWidth={6} />
+          <Nube x={180} y={330} esc={0.9} f={f} vel={0.18} semilla={2} />
+          <Nube x={640} y={190} esc={0.7} f={f} vel={0.12} semilla={5} op={0.95} />
+          <Nube x={420} y={560} esc={0.55} f={f} vel={0.25} semilla={8} op={0.9} />
+          <Nube x={1000} y={620} esc={0.45} f={f} vel={0.2} semilla={11} op={0.85} />
         </>
       )}
       {/* mar abierto y el resto del anillo del atolón en el horizonte */}
@@ -357,12 +310,27 @@ const Atolon: React.FC<{e: Extract<ElementoAlvarenga, {tipo: 'atolon'}>; f: numb
         </g>
       ))}
       {espuma(HOR + 40, 6, f / 30, 0.01, f, 0.6, 1, '#FFFFFF', 0.45)}
+      {!noche ? <Neblina y={HOR - 6} alto={70} op={0.45} /> : null}
+      {/* la laguna se aclara hacia la orilla */}
+      <rect y={HOR + 70} width={1080} height={70} fill={noche ? '#163659' : '#22A6C4'} opacity={0.55} />
+      <Destellos y0={HOR + 14} y1={1000} f={f} n={noche ? 10 : 26} semilla={4} color={noche ? '#BFD6FF' : '#FFFFFF'} tam={noche ? 0.6 : 1} />
       {/* rompiente y orilla */}
       <path d={ola(1010, 10, f / 16, 0.008)} fill={rompiente} />
       {espuma(1012, 10, f / 16, 0.008, f, 1.1, 2, '#FFFFFF', 0.85)}
       <path d={ola(1085 + Math.sin(f / 26) * 8, 8, f / 22, 0.006)} fill={mojada} />
       <path d={ola(1100 + Math.sin(f / 26) * 8, 6, f / 22 + 1, 0.006)} fill="url(#at-arena)" />
       {espuma(1092 + Math.sin(f / 26) * 8, 6, f / 22, 0.006, 0, 0, 3, '#FFFFFF', 0.8)}
+      <Grano y0={1110} y1={1960} semilla={7} claro={noche ? '#9A98B6' : '#FFF8E6'} oscuro={noche ? '#4E4C66' : '#CDB283'} />
+      {/* reflejo del cielo en la arena mojada */}
+      <path d={ola(1108 + Math.sin(f / 26) * 8, 5, f / 22 + 1, 0.006, 1130 + Math.sin(f / 26) * 8)} fill="#FFFFFF" opacity={noche ? 0.06 : 0.25} />
+      {/* restos en la playa: tronco a la deriva, coco y algas */}
+      <g transform="translate(860 1560) rotate(-8)">
+        <path d="M-120,-14 Q-130,10 -110,16 L110,12 Q126,0 112,-16 Z" fill={noche ? '#5A5470' : '#B08A60'} stroke={TINTA} strokeWidth={5} />
+        <path d="M-90,-4 L80,-6 M-60,6 L50,4" stroke={TINTA} strokeWidth={3} opacity={0.4} />
+        <ellipse cx={-112} cy={0} rx={9} ry={15} fill={noche ? '#3E3A52' : '#7E6040'} stroke={TINTA} strokeWidth={4} />
+      </g>
+      <circle cx={240} cy={1630} r={20} fill={noche ? '#3A3226' : '#6E4E26'} stroke={TINTA} strokeWidth={4} />
+      <path d="M150,1240 q20,-16 40,0 q20,16 40,0" stroke={noche ? '#3E5A4A' : '#4F7A3A'} strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.8} />
       {/* conchas y huellas */}
       {Array.from({length: 10}, (_, k) => (
         <path key={k} d="M-10,0 Q0,-14 10,0 Z" transform={`translate(${(k * 211 + 70) % 1040} ${1180 + ((k * 97) % 600)}) rotate(${k * 37})`}
@@ -374,6 +342,8 @@ const Atolon: React.FC<{e: Extract<ElementoAlvarenga, {tipo: 'atolon'}>; f: numb
       {/* palmeras */}
       <g transform="translate(70 1330)"><Palmera f={f} alto={800} curva={120} oscura={noche} /></g>
       <g transform="translate(1040 1260)"><Palmera f={f} alto={660} curva={-140} fase={2} oscura={noche} /></g>
+      {/* la barca varada: sombra en la arena */}
+      {e.barca !== false ? <SombraSuelo cx={bx - 40 * besc} cy={by + 48 * besc} rx={300 * besc} ry={26 * besc} op={u < 1 ? 0.08 : 0.22} /> : null}
       {/* la barca varada */}
       {e.barca !== false ? (
         <g transform={`translate(${bx} ${by}) rotate(${brot}) scale(${besc})`}>
@@ -398,11 +368,13 @@ const Atolon: React.FC<{e: Extract<ElementoAlvarenga, {tipo: 'atolon'}>; f: numb
         const tam = Math.sin(t / 10) * 3;
         return (
           <g>
-            <Figura x={x - 100} y={1470} esc={1.02} pose={{...poseAnda(fase + 1, 0.4), bD: [[30, -176], [74, -196]]}} piel="#7A4A2E" camisa="#3BB273"
-              pantalon="#2F3F5A" pelo="corto" />
-            <Figura x={x} y={1462} esc={1.05} pose={POSE_SUJETADO} rot={tam} camisa={null} pantalon="#5B4A3A" pelo="naufrago" largo={1} />
-            <Figura x={x + 100} y={1474} esc={1.0} pose={{...poseAnda(fase, 0.4), bI: [[-30, -176], [-74, -196]]}} piel="#6E4128" camisa="#E5484D"
-              pantalon="#3A3A3A" pelo="corto" />
+            {/* los vecinos le pasan el brazo por la espalda (queda detrás de él); él se apoya en sus hombros */}
+            <Figura x={x - 104} y={1470} esc={1.02} pose={{...poseAnda(fase + 1, 0.4), bD: [[40, -170], [98, -150]]}} piel="#7A4A2E" camisa="#3BB273"
+              pantalon="#2F3F5A" pelo="corto" cara="neutra" />
+            <Figura x={x + 104} y={1474} esc={1.0} pose={{...poseAnda(fase, 0.4), bI: [[-38, -170], [-96, -150]]}} piel="#6E4128" camisa="#E5484D"
+              pantalon="#3A3A3A" pelo="rizado" />
+            <Figura x={x} y={1462} esc={1.05} pose={{...POSE_SUJETADO, bI: [[-66, -210], [-90, -170]], bD: [[62, -210], [88, -168]]}} rot={tam}
+              camisa={null} pantalon="#5B4A3A" pelo="naufrago" largo={1} cara="cansada" />
           </g>
         );
       })() : null}
@@ -415,6 +387,8 @@ const Atolon: React.FC<{e: Extract<ElementoAlvarenga, {tipo: 'atolon'}>; f: numb
         return <Figura key={k} x={x} y={1478 + k * 14} esc={0.98} pose={pose} piel={k ? '#6E4128' : '#7A4A2E'}
           camisa={k ? '#E5484D' : '#3BB273'} pantalon={k ? '#3A3A3A' : '#2F3F5A'} pelo="corto" />;
       }) : null}
+      <MataPrimerTermino x={-30} y={1960} esc={0.9} f={f} color={noche ? '#141E2A' : '#2C5A34'} />
+      <MataPrimerTermino x={1110} y={1980} esc={0.7} f={f + 40} color={noche ? '#141E2A' : '#2C5A34'} espejo />
     </svg>
   );
 };
@@ -435,6 +409,9 @@ const Puerto: React.FC<{e: Extract<ElementoAlvarenga, {tipo: 'puerto'}>; f: numb
           <stop offset="1" stopColor="#1F4F78" /></linearGradient>
       </defs>
       <rect width={1080} height={1000} fill="url(#pu-cielo)" />
+      <RayosLuz cx={860} cy={930} f={f} op={0.12} largo={1100} color="#FFE2B0" />
+      <Nube x={240} y={520} esc={0.8} f={f} vel={0.1} tono="tarde" semilla={3} op={0.9} />
+      <Nube x={760} y={330} esc={0.6} f={f} vel={0.08} tono="tarde" semilla={6} op={0.85} />
       <circle cx={860} cy={930} r={150} fill="#FFE7B0" opacity={0.45} />
       <circle cx={860} cy={930} r={80} fill="#FFF0C8" />
       {[[200, 360], [330, 330], [560, 420]].map(([x, y], k) => (
@@ -447,6 +424,7 @@ const Puerto: React.FC<{e: Extract<ElementoAlvarenga, {tipo: 'puerto'}>; f: numb
       {Array.from({length: 9}, (_, k) => (
         <rect key={k} x={820 - k * 8 + Math.sin(f / 9 + k) * 14} y={1020 + k * 34} width={80 + k * 18} height={6} rx={3} fill="#FFE2B0" opacity={0.55 - k * 0.05} />
       ))}
+      <Destellos x0={700} x1={1060} y0={1010} y1={1330} f={f} n={22} semilla={9} color="#FFF2CC" />
       <path d={ola(1160, 8, f / 18, 0.01)} fill="#2B5E8A" opacity={0.6} />
       {espuma(1180, 8, f / 18, 0.01, f, 0.5, 5, '#FFE9CF', 0.45)}
       {/* muelle de madera */}
@@ -461,6 +439,7 @@ const Puerto: React.FC<{e: Extract<ElementoAlvarenga, {tipo: 'puerto'}>; f: numb
       {u > 0 && u < 1 ? (
         <path d={`M${bx + 260},${by + 20} Q${bx + 420},${by + 30} ${bx + 600},${by + 14}`} stroke="#FFFFFF" strokeWidth={10} fill="none" opacity={0.6} strokeLinecap="round" />
       ) : null}
+      <ellipse cx={bx - 10} cy={by + 40} rx={300} ry={24} fill="#0E2A44" opacity={0.3} />
       <g transform={`translate(${bx} ${by}) rotate(${Math.sin(f / 13) * 2}) scale(0.95)`}>
         <Lancha f={f} id="pu-a" motor={u > 0 ? 'va' : 'parado'} dentro={<Tripulantes dos pelo={0} f={f} />} />
       </g>
@@ -528,7 +507,16 @@ const MarAbierto: React.FC<{e: Extract<ElementoAlvarenga, {tipo: 'mar_abierto'}>
           <circle cx={540 + Math.sin(ang) * 420} cy={980 + Math.cos(ang) * 620} r={56} fill="#F4F1EA" />
         </>
       ) : null}
-      {modo === 'dia' ? <circle cx={830} cy={330} r={74} fill="#FFF3B8" /> : null}
+      {modo === 'dia' ? (
+        <>
+          <RayosLuz cx={830} cy={330} f={f} op={0.1} largo={1200} />
+          <circle cx={830} cy={330} r={120} fill="#FFF6C8" opacity={0.35} />
+          <circle cx={830} cy={330} r={74} fill="#FFF3B8" stroke="#FFE38A" strokeWidth={6} />
+          <Nube x={220} y={420} esc={0.85} f={f} vel={0.3} semilla={4} />
+          <Nube x={700} y={640} esc={0.6} f={f} vel={0.22} semilla={7} op={0.9} />
+        </>
+      ) : null}
+      {modo === 'noche' ? <Nube x={760} y={520} esc={0.7} f={f} vel={0.15} tono="noche" semilla={5} op={0.8} /> : null}
       {storm ? (
         <>
           {[[160, 220], [520, 160], [880, 250], [340, 380], [760, 420]].map(([x, y], k) => (
@@ -547,6 +535,16 @@ const MarAbierto: React.FC<{e: Extract<ElementoAlvarenga, {tipo: 'mar_abierto'}>
       <path d={ola(990, 30 * A, f / 26 * vel, 0.006)} fill={col('m0')} />
       <path d={ola(1060, 60 * A, f / 18 * vel + 1, 0.007)} fill={col('m1')} />
       {espuma(1060, 60 * A, f / 18 * vel + 1, 0.007, f, 1.4 * vel, 6, '#FFFFFF', storm ? 0.8 : 0.4)}
+      {modo === 'dia' ? <Destellos y0={1000} y1={1500} f={f} n={30} semilla={2} /> : null}
+      {modo === 'noche' ? (
+        <>
+          {/* reflejo de la luna en el agua */}
+          {Array.from({length: 9}, (_, k) => (
+            <rect key={k} x={230 - 30 - k * 6 + Math.sin(f / 9 + k) * 12} y={1010 + k * 38} width={60 + k * 12} height={6} rx={3} fill="#E8EEFF" opacity={0.45 - k * 0.04} />
+          ))}
+        </>
+      ) : null}
+      {!storm ? <ellipse cx={bx - 10} cy={by + 40 * esc} rx={300 * esc} ry={22 * esc} fill="#0A1E33" opacity={0.28} /> : null}
       <g transform={`translate(${bx} ${by}) rotate(${brot}) scale(${esc})`}>
         <Lancha f={f} id={`ma-${en}`} motor={motor} humo={tp} vieja={pelo > 0.5}
           dentro={<Tripulantes dos={(e.figuras ?? 1) === 2} pelo={pelo} f={f} ezTumbado={!!e.muere}
@@ -766,6 +764,9 @@ const Comida: React.FC<{e: Extract<ElementoAlvarenga, {tipo: 'comida'}>; f: numb
       {Array.from({length: 7}, (_, k) => (
         <path key={k} d={ola(300 + k * 220, 10, f / 30 + k, 0.01, 300 + k * 220 + 6)} fill="none" stroke="#FFFFFF" strokeWidth={3} opacity={0.06} />
       ))}
+      {/* luz que entra desde la superficie y motas en suspensión: da fondo a la infografía */}
+      <RayosLuz cx={540} cy={-260} f={f} n={20} op={0.09} largo={2400} color="#9FD3F5" abre={3.5} />
+      <Destellos x0={60} x1={1020} y0={200} y1={1800} f={f} n={14} semilla={31} color="#CFE8FF" tam={2.5} />
       {/* peces, aves y tortugas */}
       <g transform={`translate(0 ${sale * 700})`} opacity={1 - sale}>
         {[0, 1, 2].map((k) => {
@@ -854,6 +855,41 @@ const Calendario: React.FC<{e: Extract<ElementoAlvarenga, {tipo: 'calendario'}>;
 };
 
 // ---------- REGRESO (mundo) ----------
+const Casa: React.FC<{x: number; y: number; esc?: number; pared?: string; teja?: string; neblina?: number}> = ({x, y, esc = 1, pared = '#EAD3B0', teja = '#B5523A', neblina = 0}) => (
+  <g transform={`translate(${x} ${y}) scale(${esc})`}>
+    <rect x={-120} y={-170} width={240} height={170} fill={pared} stroke={TINTA} strokeWidth={6} />
+    <rect x={20} y={-170} width={100} height={170} fill="#000000" opacity={0.1} />
+    <path d="M-150,-160 L0,-262 L150,-160 Z" fill={teja} stroke={TINTA} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M0,-262 L150,-160 L60,-160 Z" fill="#000000" opacity={0.15} />
+    {[-110, -60, -10, 40, 90].map((tx) => <path key={tx} d={`M${tx},-162 L${tx * 0.25},-240`} stroke={TINTA} strokeWidth={3} opacity={0.35} />)}
+    <rect x={-28} y={-104} width={56} height={104} fill="#6B4A32" stroke={TINTA} strokeWidth={5} />
+    <circle cx={16} cy={-52} r={4} fill={TINTA} />
+    <rect x={-100} y={-120} width={44} height={40} fill="#3A5A7A" stroke={TINTA} strokeWidth={5} />
+    <path d="M-78,-120 L-78,-80 M-100,-100 L-56,-100" stroke={TINTA} strokeWidth={3} />
+    <rect x={52} y={-120} width={44} height={40} fill="#3A5A7A" stroke={TINTA} strokeWidth={5} />
+    <path d="M74,-120 L74,-80 M52,-100 L96,-100" stroke={TINTA} strokeWidth={3} />
+    {neblina > 0 ? <rect x={-160} y={-270} width={320} height={272} fill="#F4C9A8" opacity={neblina} /> : null}
+  </g>
+);
+const Arbol: React.FC<{x: number; y: number; esc?: number; f: number}> = ({x, y, esc = 1, f}) => (
+  <g transform={`translate(${x} ${y}) scale(${esc})`}>
+    <SombraSuelo cx={0} cy={4} rx={150} ry={18} dx={-60} />
+    <path d="M-18,0 Q-12,-140 -8,-250 L8,-250 Q14,-140 20,0 Z" fill="#7A5A3A" stroke={TINTA} strokeWidth={6} />
+    <path d="M4,-10 Q8,-140 6,-246 L8,-250 Q14,-140 20,0 Z" fill="#5A4028" opacity={0.6} />
+    <g transform={`rotate(${Math.sin(f / 30) * 1.5} 0 -250)`}>
+      {[[-70, -260, 80], [60, -280, 90], [0, -340, 110], [-40, -400, 80], [50, -400, 70]].map(([cx, cy, r], k) => (
+        <circle key={`t${k}`} cx={cx} cy={cy} r={r + 6} fill={TINTA} />
+      ))}
+      {[[-70, -260, 80], [60, -280, 90], [0, -340, 110], [-40, -400, 80], [50, -400, 70]].map(([cx, cy, r], k) => (
+        <g key={k}>
+          <circle cx={cx} cy={cy} r={r} fill={k % 2 ? '#4E8A3E' : '#5A9A48'} />
+          <circle cx={cx - r * 0.3} cy={cy - r * 0.35} r={r * 0.45} fill="#7CBF5A" opacity={0.6} />
+        </g>
+      ))}
+    </g>
+  </g>
+);
+
 const Regreso: React.FC<{e: Extract<ElementoAlvarenga, {tipo: 'regreso'}>; f: number; en: number; c: CtxAlvarenga}> = ({e, f, en, c}) => {
   const t = f - en;
   if (e.modo === 'avion') {
@@ -866,24 +902,31 @@ const Regreso: React.FC<{e: Extract<ElementoAlvarenga, {tipo: 'regreso'}>; f: nu
             <stop offset="1" stopColor="#FCE6C6" /></linearGradient>
         </defs>
         <rect width={1080} height={1920} fill="url(#re-cielo)" />
-        {[[200, 380, 1], [760, 300, 0.8], [520, 820, 0.7]].map(([x, y, s], k) => (
-          <g key={k} transform={`translate(${x - ((f * 0.6 * (k + 1)) % 160)} ${y}) scale(${s})`} opacity={0.85}>
-            <ellipse cx={0} cy={0} rx={130} ry={36} fill="#FFFFFF" /><ellipse cx={-50} cy={-24} rx={64} ry={36} fill="#FFFFFF" />
-            <ellipse cx={46} cy={-28} rx={74} ry={42} fill="#FFFFFF" />
-          </g>
-        ))}
-        {/* costa con volcanes */}
-        <path d="M-20,1330 L160,1200 L250,1250 L420,1060 L560,1230 L700,1170 L840,1240 L960,1130 L1100,1250 L1100,1500 L-20,1500 Z" fill="#5E8A5A" stroke={TINTA} strokeWidth={6} />
-        <path d="M400,1078 L420,1060 L440,1078 Q420,1090 400,1078 Z" fill="#8A6A55" />
-        <path d="M-20,1380 Q300,1330 600,1370 Q860,1400 1100,1350 L1100,1520 L-20,1520 Z" fill="#3F7A48" stroke={TINTA} strokeWidth={6} />
+        <RayosLuz cx={900} cy={1000} f={f} op={0.12} largo={1300} color="#FFE6B8" />
+        <circle cx={900} cy={1000} r={110} fill="#FFF0C8" opacity={0.6} />
+        <Nube x={200} y={380} esc={1} f={f} vel={-0.6} tono="tarde" semilla={3} />
+        <Nube x={760} y={300} esc={0.8} f={f} vel={-0.45} tono="tarde" semilla={8} />
+        <Nube x={520} y={860} esc={0.7} f={f} vel={-0.8} tono="tarde" semilla={12} op={0.9} />
+        {/* estela del avión */}
+        {u > 0 ? <path d={`M${ax - 170},${ay + 4} L${Math.max(-60, ax - 900)},${ay + 60}`} stroke="#FFFFFF" strokeWidth={10} opacity={0.5} strokeLinecap="round" /> : null}
+        {/* costa con volcanes, por capas con aire entre ellas */}
+        <path d="M-20,1300 L120,1150 L230,1220 L420,1010 L600,1200 L760,1120 L900,1210 L1100,1090 L1100,1500 L-20,1500 Z" fill="#8FA88A" stroke={TINTA} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M420,1010 L600,1200 L470,1200 Z M1100,1090 L1100,1260 L980,1200 Z" fill="#000000" opacity={0.1} />
+        <path d="M398,1032 L420,1010 L444,1034 Q420,1046 398,1032 Z" fill="#8A6A55" />
+        <Neblina y={1250} alto={200} color="#FCE6C6" op={0.5} />
+        <path d="M-20,1380 Q300,1320 600,1360 Q860,1396 1100,1340 L1100,1520 L-20,1520 Z" fill="#4F8A50" stroke={TINTA} strokeWidth={6} />
+        {Array.from({length: 14}, (_, k) => <circle key={k} cx={20 + k * 80 + (k % 3) * 10} cy={1370 + Math.sin(k) * 14} r={26 + (k % 3) * 8} fill="#3F7A44" stroke={TINTA} strokeWidth={4} />)}
         <rect y={1500} width={1080} height={420} fill="#2B6A93" />
+        <Destellos y0={1510} y1={1900} f={f} n={20} semilla={6} color="#FFF0C8" />
         {espuma(1505, 4, f / 20, 0.01, f, 0.6, 9, '#FFFFFF', 0.6)}
         {/* avión */}
         <g transform={`translate(${ax} ${ay}) rotate(-5)`}>
           <path d="M-170,0 Q-150,-26 -90,-28 L150,-24 Q190,-20 200,0 Q190,20 150,22 L-90,26 Q-150,26 -170,0 Z" fill="#F4F6F8" stroke={TINTA} strokeWidth={7} />
+          <path d="M-160,8 Q-120,22 150,18 Q180,14 196,4 Q190,20 150,22 L-90,26 Q-150,26 -160,8 Z" fill="#C9D2DC" />
           <path d="M-20,-10 L-90,-110 L-50,-110 L50,-10 Z M-10,14 L-70,90 L-34,90 L40,14 Z M-150,-6 L-190,-70 L-160,-70 L-120,-8 Z"
             fill="#2F6FB0" stroke={TINTA} strokeWidth={6} strokeLinejoin="round" />
           {Array.from({length: 7}, (_, k) => <circle key={k} cx={-60 + k * 30} cy={-6} r={6} fill="#2B3A52" />)}
+          <path d="M160,-14 Q180,-12 186,-2 L162,-2 Z" fill="#2B3A52" />
         </g>
       </svg>
     );
@@ -894,6 +937,7 @@ const Regreso: React.FC<{e: Extract<ElementoAlvarenga, {tipo: 'regreso'}>; f: nu
   const junto = ta >= 34;
   const sol = interpolate(ta, [0, 80], [0, 1], cl);
   const hx = lerp(-120, 470, llega);
+  const sy = 1190 - sol * 120;
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={lienzo}>
       <defs>
@@ -902,38 +946,45 @@ const Regreso: React.FC<{e: Extract<ElementoAlvarenga, {tipo: 'regreso'}>; f: nu
           <stop offset="1" stopColor={interpolateColors(sol, [0, 1], ['#E9A98A', '#FFE4B0'])} />
         </linearGradient>
         <radialGradient id="re-sol"><stop offset="0" stopColor="#FFF4CC" stopOpacity={1} /><stop offset="1" stopColor="#FFD08A" stopOpacity={0} /></radialGradient>
+        <linearGradient id="re-suelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#C99A64" /><stop offset="1" stopColor="#A8784A" /></linearGradient>
       </defs>
       <rect width={1080} height={1920} fill="url(#re-tarde)" />
-      <circle cx={600} cy={1190 - sol * 120} r={260 + sol * 120} fill="url(#re-sol)" opacity={0.4 + sol * 0.6} />
-      <circle cx={600} cy={1190 - sol * 120} r={84} fill="#FFF0C0" opacity={0.6 + sol * 0.4} />
-      {/* pueblo: casa de tejas y árbol */}
-      <g transform="translate(140 1330)">
-        <rect x={-110} y={-170} width={240} height={170} fill="#E9D2B0" stroke={TINTA} strokeWidth={6} />
-        <path d="M-140,-160 L10,-260 L160,-160 Z" fill="#B5523A" stroke={TINTA} strokeWidth={6} strokeLinejoin="round" />
-        <rect x={-30} y={-100} width={60} height={100} fill="#6B4A32" stroke={TINTA} strokeWidth={5} />
-      </g>
-      <g transform="translate(960 1320)">
-        <rect x={-16} y={-260} width={32} height={260} fill="#7A5A3A" stroke={TINTA} strokeWidth={6} />
-        <circle cx={0} cy={-300} r={120} fill="#4E8A3E" stroke={TINTA} strokeWidth={6} />
-        <circle cx={-70} cy={-250} r={70} fill="#5A9A48" stroke={TINTA} strokeWidth={6} />
-      </g>
-      <rect y={1320} width={1080} height={600} fill="#B98A5A" />
+      <RayosLuz cx={600} cy={sy} f={f} op={0.05 + sol * 0.14} largo={1400} color="#FFF0C0" />
+      <circle cx={600} cy={sy} r={260 + sol * 120} fill="url(#re-sol)" opacity={0.4 + sol * 0.6} />
+      <circle cx={600} cy={sy} r={84} fill="#FFF0C0" opacity={0.6 + sol * 0.4} />
+      <Nube x={240} y={520} esc={0.8} f={f} vel={0.1} tono="tarde" semilla={4} op={0.8} />
+      <Nube x={820} y={420} esc={0.6} f={f} vel={0.08} tono="tarde" semilla={9} op={0.75} />
+      {/* colinas lejanas con aire */}
+      <path d="M-20,1240 Q180,1120 380,1200 Q560,1260 760,1150 Q920,1080 1100,1180 L1100,1330 L-20,1330 Z" fill="#9A8AA0" opacity={0.75} />
+      <path d="M-20,1290 Q240,1220 480,1270 Q720,1310 1100,1250 L1100,1330 L-20,1330 Z" fill="#7E8A6A" opacity={0.85} />
+      <Neblina y={1270} alto={120} color="#FFE0C0" op={0.4} />
+      {/* el pueblo: casas al fondo y la casa de la familia */}
+      <Casa x={760} y={1300} esc={0.45} pared="#E4C8A8" teja="#A04A36" neblina={0.35} />
+      <Casa x={430} y={1305} esc={0.38} pared="#EBD8BE" teja="#B85E42" neblina={0.4} />
+      <Casa x={140} y={1330} />
+      <Arbol x={960} y={1320} f={f} />
+      <rect y={1320} width={1080} height={600} fill="url(#re-suelo)" />
+      <Grano y0={1330} y1={1960} semilla={21} claro="#E6C08C" oscuro="#8E6440" ondas={false} n={120} />
       <path d="M0,1320 Q540,1290 1080,1320" stroke={TINTA} strokeWidth={6} fill="none" />
+      {/* valla de madera */}
+      {Array.from({length: 6}, (_, k) => <rect key={k} x={262 + k * 46} y={1250} width={12} height={80} fill="#8A6A48" stroke={TINTA} strokeWidth={4} />)}
+      <path d="M256,1272 L500,1272 M256,1300 L500,1300" stroke={TINTA} strokeWidth={9} />
+      <path d="M256,1272 L500,1272 M256,1300 L500,1300" stroke="#9A7A55" strokeWidth={4} />
       {/* la familia */}
       <Figura x={820} y={1480} esc={1.02} pose={POSE_PIE} piel="#8A5A3C" camisa="#F4F1EA" pantalon="#3A3A3A" pelo="corto" />
-      <Figura x={700} y={1488} esc={0.7} pose={POSE_PIE} piel={PIEL_C} vestido="#E9A23B" pelo="mono" />
-      <Figura x={910} y={1492} esc={0.96} pose={POSE_PIE} piel="#7A4A2E" camisa="#5B8DEF" pantalon="#2F3F5A" pelo="corto" />
+      <Figura x={700} y={1488} esc={0.7} pose={POSE_PIE} piel={PIEL_C} vestido="#E9A23B" pelo="moño" />
+      <Figura x={910} y={1492} esc={0.96} pose={POSE_PIE} piel="#7A4A2E" camisa="#5B8DEF" pantalon="#2F3F5A" pelo="rizado" />
       {/* la madre y el hijo */}
       {junto ? (
         <g>
           <Figura x={548} y={1476} esc={1.04} pose={{...POSE_PIE, cab: [-14, -244], bI: [[-40, -196], [-74, -186]], bD: [[-24, -176], [-66, -168]]}}
-            camisa="#D9DDE3" pantalon="#3A3A3A" pelo="naufrago" largo={0.45} />
-          <Figura x={470} y={1480} esc={0.9} pose={{...POSE_PIE, cab: [10, -246], bI: [[40, -190], [78, -186]], bD: [[34, -176], [70, -168]]}}
-            piel={PIEL_C} vestido="#B07CD8" pelo="mono" />
+            camisa="#D9DDE3" pantalon="#3A3A3A" pelo="naufrago" largo={0.45} cara="cerrados" />
+          <Figura x={470} y={1480} esc={0.9} pose={{...POSE_PIE, cab: [-10, -246], bI: [[-40, -190], [-78, -186]], bD: [[-34, -176], [-70, -168]]}}
+            piel={PIEL_C} vestido="#B07CD8" pelo="moño" espejo cara="cerrados" />
         </g>
       ) : (
         <g>
-          <Figura x={560} y={1480} esc={0.9} pose={POSE_PIE} piel={PIEL_C} vestido="#B07CD8" pelo="mono" />
+          <Figura x={560} y={1480} esc={0.9} pose={POSE_PIE} piel={PIEL_C} vestido="#B07CD8" pelo="moño" cara={ta >= 0 ? 'sorpresa' : 'triste'} />
           {ta >= 0 ? <Figura x={hx} y={1476} esc={1.04} pose={poseAnda(ta * 0.35, 0.8, 4)} espejo camisa="#D9DDE3" pantalon="#3A3A3A"
             pelo="naufrago" largo={0.45} /> : null}
         </g>

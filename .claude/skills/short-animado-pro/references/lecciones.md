@@ -331,3 +331,18 @@ Regla nueva (en prueba con el 17 v5; si funciona, pasa a CLAUDE.md regla 10 y a 
   fotograma 0 para el bucle;
 - Bit narra; Chispa pregunta lo que se preguntaría el espectador; Topo, como mucho una pregunta seria;
 - render con `SIN_AUDITAR_GAGS=1` (la regla de ≥ 2 gags propios no aplica a este formato).
+
+## Personas y acabado de decorados (20-dic-2026 · Short 24)
+Usuario (literal): «Hay q mejorar más los gráficos de personas y en general tdo».
+Causa real: las personas eran palotes (cápsulas sin cara ni manos, cabeza-círculo) y los decorados, planos de color
+sin luz, sombra ni textura; al lado de las mascotas, muy trabajadas, se notaba la diferencia.
+Regla nueva (aplica a toda historia):
+- **personas** solo con `src/mascotas/persona.tsx` (`Persona` + poses `POSE_PIE`, `poseAnda`, `POSE_SENTADO`,
+  `POSE_CABIZBAJO`, `POSE_SUJETADO`, `POSE_ABRAZA`…): contorno único por grupo, sombreado cel, cara genérica con
+  expresión y parpadeo, pelo, ropa y calzado. Cara genérica, nunca un retrato de la persona real;
+- **decorados** con `src/mascotas/acabado.tsx`: `Nube`, `RayosLuz`, `Destellos`, `Grano`, `Neblina`, `SombraSuelo` y
+  `MataPrimerTermino`, para que todo plano tenga luz, sombra en el suelo, textura y al menos dos capas de profundidad;
+- la figura por defecto mira a la IZQUIERDA; con `espejo`, las x de la pose se invierten: en un abrazo, la figura en
+  espejo también lleva los brazos en x negativa (en el 24 la madre abrazaba al aire);
+- texturas pequeñas: con plano detalle (×3,3) todo se triplica (los percebes de 9 px parecían setas). Revisa los
+  planos detalle a escala 1 antes del render.

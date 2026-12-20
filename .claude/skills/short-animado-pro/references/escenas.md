@@ -32,6 +32,16 @@ Patrones reutilizables para otros temas: *objeto técnico que falla*
 persona), *calendario* (cualquier fecha), *mapa con mancha que se expande*
 (inundación, incendio, epidemia).
 
+### Personas y acabado (dic-2026) · `src/mascotas/persona.tsx` y `src/mascotas/acabado.tsx`
+- `Persona({x, y, esc, pose, piel, pelo, colorPelo, largo, barba, camisa, manga, pantalon, pantalonLargo, vestido,
+  zapatos, gorra, cara, espejo, rot, op, luz, cabezaEsc})`: esqueleto `Pose` (cadera, hombros, cabeza, brazos y
+  piernas [codo/rodilla, mano/pie]); origen en los pies, y hacia arriba negativo, mira a la izquierda. Pelo: corto,
+  rizado, naufrago, gorra, mono, largo, calvo, moño. Caras: neutra, triste, alegre, cansada, sorpresa, cerrados.
+- Poses: `POSE_PIE`, `poseAnda(fase, amp, inclina)`, `POSE_SENTADO`, `POSE_CABIZBAJO`, `POSE_TUMBADO`,
+  `POSE_SUJETADO`, `POSE_ABRAZA`, `POSE_LLAMA`.
+- Acabado: `Nube` (dia/tarde/noche, deriva y da la vuelta), `RayosLuz`, `Destellos`, `Grano` (arena o tierra),
+  `MataPrimerTermino`, `SombraSuelo`, `Neblina`. Ejemplo completo de uso: `alvarenga.tsx` (atolón, puerto, regreso).
+
 ## Herramientas (`animacion/herramientas/`)
 
 `voz_frases.py` (Chatterbox + caché por frase) · `mapa_grabado.py` (OSM →
