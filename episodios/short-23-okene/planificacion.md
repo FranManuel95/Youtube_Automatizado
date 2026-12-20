@@ -6,8 +6,8 @@ Okene es una silueta sin rasgos. El último plano vuelve al pasillo oscuro del f
 | Marca | Toma | Qué se ve |
 |---|---|---|
 | `0` | general | 1 · fotograma 0: pasillo del barco hundido a oscuras; la linterna del buzo barre · «−30 m» |
-| `1+60` | medio | 1 · «…y una mano»: la luz se queda en una mano que sale de una puerta |
-| `1+105` | detalle | 1 · detalle: la mano agarra el guante del buzo |
+| `1+60` | general | 1 · «…y una mano»: la luz se queda en una mano que sale de una puerta |
+| `1+105` | general | 1 · primer plano (cámara 3D): la mano agarra la muñeca del buzo |
 | `2` | primer · chispa | 2 · Chispa (traje de buzo), en el pasillo: «¿¡Una mano!?» |
 | `3` | gran_general | 3 · flashback: el remolcador en el oleaje de madrugada · NIGERIA · 2013 |
 | `3+80` | medio | 3 · «…vuelca»: da la vuelta y se hunde |
@@ -21,9 +21,9 @@ Okene es una silueta sin rasgos. El último plano vuelve al pasillo oscuro del f
 | `10` | medio | 10 · la bolsa de aire en la oscuridad · contador 0 → 60 HORAS |
 | `11` | general | 11 · de día: el barco de buzos arriba; dos buzos bajan por el cabo |
 | `12` | general | 12 · el pasillo: la linterna barre… |
-| `12+70` | medio | 12 · «…vio una mano»: la luz se queda en la mano |
+| `12+70` | general | 12 · «…vio una mano»: la luz se queda en la mano |
 | `13` | primer · chispa | 13 · Chispa, en susurro: «Y la mano se movió…» |
-| `14` | detalle | 14 · CLÍMAX: la mano agarra al buzo (rima con el fotograma 0) · ¡VIVO! |
+| `14+5` | general | 14 · CLÍMAX (primer plano, cámara 3D): la mano agarra al buzo (rima con el fotograma 0) · ¡VIVO! |
 | `15` | primer · topo | 15 · Topo: «¡Tres días en el fondo del mar!» |
 | `16` | general | 16 · inserto: la cámara de descompresión, el manómetro baja · «≈ 60 h» |
 | `17` | general | 17 · el barco en el fondo con la burbuja encendida · «1 DE 12» |

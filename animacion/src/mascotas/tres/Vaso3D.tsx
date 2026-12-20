@@ -38,23 +38,23 @@ const Escena: React.FC<{f: number; t: number}> = ({f, t}) => {
   const dentro = Math.min(0, boca + 0.004 + 0.02 * Math.max(0, -boca) / 0.125); // nivel del agua dentro: apenas sube
   const ola = (x: number) => Math.sin(f / 6 + x * 40) * 0.002 * (0.4 + baja);
   const lathe = useMemo(() => new THREE.LatheGeometry(perfil(), 64), []);
-  const cristal = useMemo(() => new THREE.MeshToonMaterial({color: '#F4FCFF', emissive: '#6F8E99', transparent: true, opacity: 0.28, gradientMap: rampaToon(), depthWrite: false, side: THREE.DoubleSide}), []);
+  const cristal = useMemo(() => Object.assign(new THREE.MeshBasicMaterial({color: '#E8F7FC', transparent: true, opacity: 0.22, depthWrite: false, side: THREE.FrontSide}), {userData: SIN_CONTORNO}), []);
   const agua = useMemo(() => {
-    const m = new THREE.MeshToonMaterial({color: '#2F93CB', transparent: true, opacity: 0.72, gradientMap: rampaToon(), depthWrite: false});
+    const m = new THREE.MeshToonMaterial({color: '#2E8FCC', transparent: true, opacity: 0.82, gradientMap: rampaToon(), depthWrite: false});
     m.userData = SIN_CONTORNO;
     return m;
   }, []);
   const aire = useMemo(() => {
-    const m = new THREE.MeshBasicMaterial({color: '#F4FBFF', transparent: true, opacity: 0.9, depthWrite: false});
+    const m = new THREE.MeshBasicMaterial({color: '#FFFFFF', transparent: true, opacity: 0.88, depthWrite: false, depthTest: false});
     m.userData = SIN_CONTORNO;
     return m;
   }, []);
   // la mano agarra el vaso cerca del culo (queda fuera del agua)
-  const agarre = V(R_CULO + 0.004, boca + ALTO * 0.78, 0);
+  const munecaH = V(0.004, boca + ALTO + 0.038, -0.05); // la muñeca, encima y detrás del culo del vaso
   const presion = baja > 0 && baja < 1 ? 0.15 : 0.05;
   return (
     <>
-      <Camara pos={V(-0.03, 0.12, 0.85)} mira={V(0.02, -0.06, 0)} />
+      <Camara pos={V(0, 0.15, 1.0)} mira={V(0, -0.02, 0)} />
       <ambientLight intensity={1.6} color="#FFF4E0" />
       <directionalLight position={[0.6, 1.2, 0.9]} intensity={2.2} color="#FFFFFF" />
       <directionalLight position={[-0.8, 0.3, -0.4]} intensity={0.6} color="#BFE3FF" />
@@ -62,7 +62,7 @@ const Escena: React.FC<{f: number; t: number}> = ({f, t}) => {
       <mesh position={[0, 0.2, -0.45]}><planeGeometry args={[3, 2]} /><meshToonMaterial color="#EFD9B4" gradientMap={rampaToon()} /></mesh>
       <mesh position={[0, -0.36, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[3, 2]} /><meshToonMaterial color="#B98C5E" gradientMap={rampaToon()} /></mesh>
       {/* la pecera: cristal y agua */}
-      <mesh position={[0, -0.155, 0]}><boxGeometry args={[0.52, 0.41, 0.3]} /><meshToonMaterial color="#E6F6FB" transparent opacity={0.18} depthWrite={false} gradientMap={rampaToon()} /></mesh>
+      <mesh position={[0, -0.155, 0]}><boxGeometry args={[0.52, 0.41, 0.3]} /><meshBasicMaterial color="#E6F6FB" transparent opacity={0.12} depthWrite={false} userData={SIN_CONTORNO} /></mesh>
       <mesh position={[0, -0.18, 0]} material={agua} renderOrder={1}><boxGeometry args={[0.5, 0.36, 0.28]} /></mesh>
       <mesh position={[0, ola(0), 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
         <planeGeometry args={[0.5, 0.28, 24, 1]} />
@@ -70,37 +70,53 @@ const Escena: React.FC<{f: number; t: number}> = ({f, t}) => {
       </mesh>
       {/* el aire atrapado dentro del vaso (por debajo de la superficie) */}
       {boca + ALTO > dentro && boca < 0 ? (
-        <mesh position={[0, (Math.min(0, boca + ALTO - 0.012) + dentro) / 2, 0]} material={aire} renderOrder={3}>
+        <mesh position={[0, (Math.min(0, boca + ALTO - 0.012) + dentro) / 2, 0]} material={aire} renderOrder={7}>
           <cylinderGeometry args={[R_CULO - GROSOR, R_BOCA - GROSOR, Math.max(0.001, Math.min(0, boca + ALTO - 0.012) - dentro), 48]} />
         </mesh>) : null}
       {/* la línea del agua dentro del vaso */}
       {boca < 0 ? (
-        <mesh position={[0, dentro + ola(1), 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={4}>
+        <mesh position={[0, dentro + ola(1), 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={8}>
           <circleGeometry args={[R_BOCA - GROSOR - 0.002, 48]} />
           <meshBasicMaterial color="#7CC3E2" transparent opacity={0.9} depthWrite={false} userData={SIN_CONTORNO} />
         </mesh>) : null}
       {/* el vaso */}
-      <mesh geometry={lathe} material={cristal} position={[0, boca, 0]} renderOrder={5} />
-      <mesh position={[-0.03, boca + ALTO * 0.55, R_BOCA - 0.006]} rotation={[0, 0, 0.06]} renderOrder={6}>
+      <mesh geometry={lathe} material={cristal} position={[0, boca, 0]} renderOrder={9} />
+      <mesh position={[-0.03, boca + ALTO * 0.55, R_BOCA - 0.006]} rotation={[0, 0, 0.06]} renderOrder={10}>
         <planeGeometry args={[0.008, ALTO * 0.7]} />
         <meshBasicMaterial color="#FFFFFF" transparent opacity={0.75} depthWrite={false} userData={SIN_CONTORNO} />
       </mesh>
-      {/* la mano agarra el vaso por el lado derecho: el pulgar por delante, los dedos rodeándolo por detrás
-          (se ven a través del cristal); el antebrazo sube hacia la derecha, fuera de cuadro */}
-      <mesh position={agarre.clone().add(V(0.2, 0.2, -0.02))} quaternion={new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), V(0.62, 0.78, -0.05).normalize())}>
-        <cylinderGeometry args={[0.04, 0.046, 0.36, 24]} /><meshToonMaterial color="#2F6E9B" gradientMap={rampaToon()} />
+      {/* la mano sujeta el vaso desde arriba: la palma sobre el culo, los dedos bajan por delante y lo empujan
+          hacia el agua; el antebrazo sube hacia atrás, fuera de cuadro */}
+      <mesh position={munecaH.clone().add(V(0.03, 0.16, -0.17))} quaternion={new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), V(0.15, 0.68, -0.72).normalize())}>
+        <cylinderGeometry args={[0.04, 0.047, 0.4, 24]} /><meshToonMaterial color="#2F6E9B" gradientMap={rampaToon()} />
       </mesh>
-      <ManoEn lado="right" color="#E7B48C" escala={1.08}
-        muneca={agarre.clone().add(V(0.032, 0.015, 0.055))}
-        palma={V(-1, -0.1, 0)} dedos={V(-0.25, -0.15, -1)}
-        pose={{dedos: [0.55 + presion, 0.6 + presion, 0.62 + presion, 0.66 + presion], pulgar: 0.55, oposicion: 0.7}} />
+      <ManoEn lado="right" color="#E7B48C" escala={1.08} muneca={munecaH}
+        palma={V(0, -1, 0.12)} dedos={V(0.05, -0.3, 1)}
+        pose={{dedos: [0.5 + presion, 0.55 + presion, 0.58 + presion, 0.62 + presion], pulgar: 0.5, oposicion: 0.3, abre: 0.5}} />
     </>
   );
 };
 
-export const Vaso3D: React.FC<{f: number; t: number}> = (p) => (
-  <ThreeCanvas width={1080} height={1920} style={{position: 'absolute', inset: 0}} gl={{antialias: true}}>
-    <Escena {...p} />
-    <Contorno grosor={0.003} />
-  </ThreeCanvas>
+// rótulos: aparecen cuando el vaso ya está dentro (posiciones medidas sobre el encuadre de la cámara)
+const Rotulo: React.FC<{x: number; y: number; texto: string; fondo: string; tinta: string; op: number}> = ({x, y, texto, fondo, tinta, op}) => (
+  <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) scale(${0.8 + 0.2 * op})`, opacity: op,
+    background: fondo, color: tinta, border: '6px solid #1B1531', borderRadius: 22, padding: '6px 26px',
+    fontFamily: 'Inter', fontWeight: 900, fontSize: 60}}>{texto}</div>
 );
+
+export const Vaso3D: React.FC<{f: number; t: number}> = (p) => {
+  const op = interpolate(p.t, [44, 56], [0, 1], cl);
+  return (
+    <>
+      <ThreeCanvas width={1080} height={1920} style={{position: 'absolute', inset: 0}} gl={{antialias: true}}>
+        <Escena {...p} />
+        <Contorno grosor={0.003} />
+      </ThreeCanvas>
+      {op > 0 ? (
+        <>
+          <Rotulo x={540} y={1150} texto="AIRE" fondo="#FFE75A" tinta="#1B1531" op={op} />
+          <Rotulo x={830} y={1500} texto="AGUA" fondo="#FFFFFF" tinta="#2F6E9B" op={op} />
+        </>) : null}
+    </>
+  );
+};

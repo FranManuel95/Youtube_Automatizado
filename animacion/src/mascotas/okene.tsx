@@ -15,6 +15,7 @@ import {Easing, interpolate} from 'remotion';
 import {cl} from './piezas';
 import type {Marca} from './tipos';
 import {Pasillo3D} from './tres/Pasillo3D';
+import {Vaso3D} from './tres/Vaso3D';
 
 const lienzo = {position: 'absolute', inset: 0, overflow: 'visible'} as const;
 const fuente = {fontFamily: 'Inter', fontWeight: 900} as const;
@@ -226,50 +227,12 @@ const CorteBarco: React.FC<{e: Extract<ElementoOkene, {tipo: 'corte_barco'}>; f:
 };
 
 // ---------- el vaso boca abajo (pantalla, a sangre) ----------
-const Vaso: React.FC<{f: number; en: number; mete?: number}> = ({f, en, mete}) => {
-  const op = interpolate(f - en, [0, 6], [0, 1], cl);
-  const t = mete === undefined ? f - en - 10 : f - mete;
-  const baja = interpolate(t, [0, 40], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)});
-  const sup = 980; // superficie del agua en el cubo
-  const vy = lerp(560, 1180, baja); // borde de la boca del vaso
-  const dentro = Math.max(sup, vy - 330 + 60 * baja); // nivel del agua dentro del vaso: apenas sube
-  const etiqueta = interpolate(t, [44, 56], [0, 1], cl);
-  return (
-    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{...lienzo, opacity: op}}>
-      <g transform={`translate(540 960) scale(${1 + (f - en) * 0.0008}) translate(-540 -960)`}>
-        <rect width={1080} height={1920} fill="#F6EFDF" />
-        <rect x={0} y={1640} width={1080} height={280} fill="#C9A77E" />
-        {/* el cubo de cristal */}
-        <rect x={150} y={720} width={780} height={920} rx={20} fill="#EAF6FB" stroke={TINTA} strokeWidth={8} />
-        <rect x={158} y={sup} width={764} height={652} fill="#5FB3D6" />
-        <path d={`M158,${sup} ${Array.from({length: 20}, (_, i) => `L${158 + i * 40},${sup + Math.sin(f / 6 + i) * 5}`).join(' ')} L922,${sup}`} stroke="#E4F6FC" strokeWidth={5} fill="none" />
-        {/* el vaso: boca abajo */}
-        <g>
-          <path d={`M400,${vy - 420} L680,${vy - 420} L700,${vy} L380,${vy} Z`} fill="#FFFFFF" opacity={0.35} />
-          <rect x={386} y={dentro} width={308} height={Math.max(0, vy - dentro)} fill="#5FB3D6" />
-          <path d={`M400,${vy - 420} L680,${vy - 420} L700,${vy} L380,${vy} Z`} fill="none" stroke={TINTA} strokeWidth={8} />
-          <path d={`M425,${vy - 390} L440,${vy - 120}`} stroke="#FFFFFF" strokeWidth={10} strokeLinecap="round" opacity={0.8} />
-        </g>
-        {/* la mano que lo empuja */}
-        <g transform={`translate(540 ${vy - 470})`}>
-          <rect x={-90} y={-60} width={180} height={70} rx={30} fill="#F2C9A0" stroke={TINTA} strokeWidth={6} />
-          <rect x={-60} y={-260} width={120} height={210} fill="#2F6E9B" stroke={TINTA} strokeWidth={6} />
-        </g>
-        {etiqueta > 0 ? (
-          <g opacity={etiqueta}>
-            <g transform={`translate(540 ${(vy - 420 + dentro) / 2})`}>
-              <rect x={-110} y={-48} width={220} height={86} rx={20} fill="#FFE75A" stroke={TINTA} strokeWidth={6} />
-              <text x={0} y={18} textAnchor="middle" style={{...fuente, fontSize: 56}} fill={TINTA}>AIRE</text>
-            </g>
-            <g transform="translate(820 1480)">
-              <rect x={-110} y={-44} width={220} height={78} rx={18} fill="#FFFFFF" stroke={TINTA} strokeWidth={5} />
-              <text x={0} y={14} textAnchor="middle" style={{...fuente, fontSize: 46}} fill="#2F6E9B">AGUA</text>
-            </g>
-          </g>) : null}
-      </g>
-    </svg>
-  );
-};
+// el vaso es una escena 3D (tres/Vaso3D.tsx): la mano lo hunde y el aire se queda dentro
+const Vaso: React.FC<{f: number; en: number; mete?: number}> = ({f, en, mete}) => (
+  <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, opacity: interpolate(f - en, [0, 6], [0, 1], cl)}}>
+    <Vaso3D f={f} t={mete === undefined ? f - en - 10 : f - mete} />
+  </div>
+);
 
 // ---------- el fondo del mar (mundo) ----------
 const FondoMar: React.FC<{e: Extract<ElementoOkene, {tipo: 'fondo_mar'}>; f: number; c: CtxOkene}> = ({e, f, c}) => {

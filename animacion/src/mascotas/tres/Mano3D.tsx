@@ -49,10 +49,10 @@ const aplicarPose = (huesos: Map<string, THREE.Object3D>, reposo: Reposo, lado: 
   const P = new Map<string, THREE.Vector3>();
   const Q = new Map<string, THREE.Quaternion>();
   for (const [n, r] of reposo) { P.set(n, r.p.clone()); Q.set(n, r.q.clone()); }
-  const palma = V3(lado === 'right' ? 1 : -1, 0, 0);
-  const doblar = (cadena: string[], desde: number, angulos: number[], abre = 0) => {
+  const palma = V3(lado === 'right' ? -1 : 1, 0, 0); // la palma: −X en la derecha (el dorso es el +Y local de la muñeca)
+  const doblar = (cadena: string[], desde: number, angulos: number[], abre = 0, hacia = palma) => {
     const b0 = P.get(cadena[desde + 1])!.clone().sub(P.get(cadena[desde])!).normalize();
-    const eje = new THREE.Vector3().crossVectors(b0, palma).normalize();
+    const eje = new THREE.Vector3().crossVectors(b0, hacia).normalize();
     for (let k = desde; k < cadena.length - 1; k++) {
       let R = new THREE.Quaternion().setFromAxisAngle(eje, angulos[k - desde] ?? 0);
       if (k === desde && abre) R = new THREE.Quaternion().setFromAxisAngle(palma, abre).multiply(R);
@@ -64,14 +64,15 @@ const aplicarPose = (huesos: Map<string, THREE.Object3D>, reposo: Reposo, lado: 
       }
     }
   };
-  const lado1 = lado === 'right' ? 1 : -1;
+  const lado1 = lado === 'right' ? -1 : 1;
   DEDOS.forEach((d, i) => {
     const f = Math.min(1, Math.max(0, pose.dedos[i]));
     // la falange distal sigue a la media (como en una mano real: PIP y DIP van acopladas)
     doblar(FALANGES.map((x) => `${d}-${x}`), 1, [MAX[0] * f, MAX[1] * f, MAX[2] * f * 0.9], (pose.abre ?? 0) * (i - 1.5) * 0.1 * lado1);
   });
   const t = Math.min(1, Math.max(0, pose.pulgar));
-  doblar(PULGAR, 0, [0.25 * t + 0.45 * (pose.oposicion ?? 0), 0.55 * t, 0.75 * t]);
+  // el pulgar se cierra hacia la palma y cruzando hacia el meñique (+Z en el modelo), por encima de los dedos
+  doblar(PULGAR, 0, [0.25 * t + 0.45 * (pose.oposicion ?? 0), 0.55 * t, 0.75 * t], 0, palma.clone().multiplyScalar(0.55).add(V3(0, 0, 1)).normalize());
   for (const [n, h] of huesos) {
     const p = P.get(n), q = Q.get(n);
     if (p && q) { h.position.copy(p); h.quaternion.copy(q); }
@@ -89,9 +90,9 @@ export const useMano = (lado: Lado) => {
 };
 
 // orientación a partir de hacia dónde mira la palma y hacia dónde apuntan los dedos (en el modelo: la palma
-// de la derecha mira a +X, la de la izquierda a −X; los dedos apuntan a −Y; el índice queda hacia −Z)
+// de la derecha mira a −X y la de la izquierda a +X —el pulgar queda de ese lado—; los dedos apuntan a −Y; el índice queda hacia −Z)
 export const orientacion = (lado: Lado, palma: THREE.Vector3, dedos: THREE.Vector3) => {
-  const ex = palma.clone().normalize().multiplyScalar(lado === 'right' ? 1 : -1);
+  const ex = palma.clone().normalize().multiplyScalar(lado === 'right' ? -1 : 1);
   const ey = dedos.clone().negate();
   ey.sub(ex.clone().multiplyScalar(ey.dot(ex))).normalize();
   const ez = new THREE.Vector3().crossVectors(ex, ey);

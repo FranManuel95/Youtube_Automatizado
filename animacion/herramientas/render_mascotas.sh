@@ -44,7 +44,7 @@ CALIDAD="--crf=23 --x264-preset=medium --max-rate=8M --buffer-size=16M" # tope: 
 [ -n "${BORRADOR:-}" ] && CALIDAD="--scale=0.5 --crf=28 --x264-preset=veryfast"
 LOG=error; [ -n "${PERFIL:-}" ] && LOG=verbose
 npx remotion render "$TMP/bundle" Mascotas "$TMP/video.mp4" --props="{\"episodio\":\"$EP\"}" \
-  $NAV --concurrency="$(nproc)" $CALIDAD --muted --log=$LOG > "$TMP/render.log" 2>&1 || { tail -30 "$TMP/render.log"; exit 1; }
+  $NAV ${GL:+--gl=$GL} --concurrency="$(nproc)" $CALIDAD --muted --log=$LOG > "$TMP/render.log" 2>&1 || { tail -30 "$TMP/render.log"; exit 1; }
 [ -n "${PERFIL:-}" ] && grep -A11 "Slowest frames" "$TMP/render.log" || true
 # la mezcla ya pega el audio con -c:v copy y +faststart: sin segunda codificación (ahorra ~30 s por Short)
 bash herramientas/mezclar_short.sh "public/$EP/voz.wav" "$TMP/son/musica.wav" "$TMP/son/efectos.wav" "$TMP/video.mp4" "$OUT"
