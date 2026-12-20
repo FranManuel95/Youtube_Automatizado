@@ -20,7 +20,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "animacion/herramientas"))
 import portada_kit as K  # noqa: E402
 
-SALIDA = Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "output/portadas/portada_23_okene_v1.png"
+SALIDA = Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "output/portadas/portada_23_okene_v2.png"
 CIFRA = sys.argv[2] if len(sys.argv) > 2 else "3 DÍAS"
 LINEA = sys.argv[3] if len(sys.argv) > 3 else "BAJO EL MAR"
 SUB = sys.argv[4] if len(sys.argv) > 4 else "¿Y SEGUÍA VIVO?"
@@ -90,8 +90,8 @@ def main() -> None:
     haz(img)
     mano(img)
     K.pegar_figura(img, Image.open(RECORTE), 770, 1560, 560, rot=-5)
-    K.texto_contorno(img, CIFRA, K.W / 2, 200, 200, rot=-3)
-    K.texto_contorno(img, LINEA, K.W / 2, 390, 120, relleno=(255, 255, 255), rot=-3)
+    K.texto_contorno(img, CIFRA, K.W / 2, 330, 200, rot=-3)
+    K.texto_contorno(img, LINEA, K.W / 2, 510, 120, relleno=(255, 255, 255), rot=-3)
     K.sello(img, SUB, K.W / 2, 1215, 90, rot=-4)
     K.guardar(img, SALIDA)
 

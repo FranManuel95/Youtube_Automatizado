@@ -93,6 +93,11 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   fotograma 0, frase 1 de ≤ 2,5 s (≤ 9 palabras) sin presentación, y un corte de plano antes del segundo 3. El 23 tenía
   7,6 s sin corte desde el 4,6: evitarlo.
 
+- **Portadas: margen arriba (20-dic).** En la cuadrícula de Shorts del canal, el texto de arriba de las portadas del 20 y
+  el 23 salía cortado (cifra a y = 190-200 px). No sé exactamente cómo recorta YouTube: el 22, con el texto a la misma
+  altura, se veía bien. Regla práctica: la cifra a **y ≥ 330** y la segunda línea a ~510 (como el «3 KM» del 18, que
+  sale entero). Aplicado en `portada_20_los33_v2.jpg` y `portada_23_okene_v2.png`, ya puestas en YouTube.
+
 ## 7. Próxima tanda: ingenio y supervivencia → [ideas verificadas](output/canales/ideas_ingenio_supervivencia_20261217.md)
 - **Orden propuesto:** Koepcke (Perú 1971) → buzón del Apolo 13 → los 33 de Atacama → edificio de Indiana Bell que giró → Okene (burbuja de aire) → Alvarenga (náufrago).
 - **Hechos (20-dic):** Koepcke (18), edificio que giró (17), Rjukan (22, extra), Okene (23) y los 33 (20 v2). **Quedan:** Apolo 13 (19, guion viejo por rehacer) y Alvarenga.
