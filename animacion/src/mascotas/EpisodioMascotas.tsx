@@ -41,12 +41,18 @@ import {AtmosferaDelante, AtmosferaFondo, Borroso, CapaGrado, CapaLuz, CapaRelam
 import type {Cam} from './camara_cine';
 import {CieloTormenta, MUNDO_SELVA, PiezaSelva, SelvaAmazonica, TIPOS_SELVA} from './selva';
 import {BarrioBrasil, CasaBrasil, MUNDO_BRASIL, PiezaBrasil, TIPOS_BRASIL, fuentesBrasil} from './brasil';
+import {MUNDO_RJUKAN, PiezaRjukan, TIPOS_RJUKAN} from './rjukan';
+import {MUNDO_OKENE, PiezaOkene, TIPOS_OKENE} from './okene';
+import type {ElementoOkene} from './okene';
+import {MUNDO_LOS33, PiezaLos33, TIPOS_LOS33} from './los33';
+import type {ElementoLos33} from './los33';
+import type {ElementoRjukan} from './rjukan';
 import type {ElementoBrasil} from './brasil';
 import type {ElementoSelva} from './selva';
 import {Alarma, EstudioVestido, FuenteLuz, LuzAgua, LuzSelva, OscuridadFocos, TemaEstudio, VestEp, lucesDe, opLuz, vestuarioDe} from './vestuario_episodio';
 
 // tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
-const MUNDO = new Set(['interaccion', 'cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU, ...MUNDO_VALDIVIA, ...MUNDO_SKYLAB, ...MUNDO_INDIANA, ...MUNDO_ESCENA, ...MUNDO_RECURSOS, ...MUNDO_BIB, ...MUNDO_SELVA, ...MUNDO_BRASIL]);
+const MUNDO = new Set(['interaccion', 'cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU, ...MUNDO_VALDIVIA, ...MUNDO_SKYLAB, ...MUNDO_INDIANA, ...MUNDO_ESCENA, ...MUNDO_RECURSOS, ...MUNDO_BIB, ...MUNDO_SELVA, ...MUNDO_BRASIL, ...MUNDO_RJUKAN, ...MUNDO_OKENE, ...MUNDO_LOS33]);
 const DELANTE = new Set(['efecto', 'camion', 'ametralladora', 'chamusca', 'interaccion']); // se pintan delante de las mascotas
 type Pos = {x: number; cab: number; esc: number};
 
@@ -143,6 +149,9 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}>
     }
     default:
       if (TIPOS_SELVA.has(e.tipo)) return <PiezaSelva e={e as ElementoSelva} f={f} en={en} fin={fin} c={c} />;
+      if (TIPOS_LOS33.has(e.tipo)) return <PiezaLos33 e={e as ElementoLos33} f={f} en={en} fin={fin} c={c} />;
+      if (TIPOS_OKENE.has(e.tipo)) return <PiezaOkene e={e as ElementoOkene} f={f} en={en} fin={fin} c={c} />;
+      if (TIPOS_RJUKAN.has(e.tipo)) return <PiezaRjukan e={e as ElementoRjukan} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_BRASIL.has(e.tipo)) return <PiezaBrasil e={e as ElementoBrasil} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_BIB.has(e.tipo)) return <PiezaBiblioteca e={e as ElementoBiblioteca} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_VALDIVIA.has(e.tipo)) return <PiezaValdivia e={e as ElementoValdivia} f={f} en={en} fin={fin} c={c} />;
@@ -307,7 +316,7 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
     if (mv.includes('mano') || toma?.angulo === 'subjetivo' || toma?.angulo === 'hombro') mano = camaraEnMano(f, toma?.amplitud ?? 1);
   }
   const camara = `translate(${540 - cam.z * cam.cx}px, ${960 - cam.z * cam.cy}px) scale(${cam.z})`;
-  const temblor = `translate(${sacudida.x + latigo.x + mano.x}px, ${sacudida.y + mano.y}px) scale(${sacudida.s})${mano.r ? ` rotate(${mano.r}deg)` : ''}`;
+  const temblor = `translate(${sacudida.x + latigo.x + mano.x}px, ${sacudida.y + mano.y}px) scale(${sacudida.s * (mano.x || mano.y ? 1 + 0.03 * (toma?.amplitud ?? 1) : 1)})${mano.r ? ` rotate(${mano.r}deg)` : ''}`;
   // luz, atmósfera, etalonaje y relámpagos (solo si el episodio los declara)
   const grado = gradoEn(datos.grado, R, f);
   const relampago = relampagoEn(datos.relampagos, R, f);

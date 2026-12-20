@@ -11,7 +11,10 @@ GRAFO="[0:a]aformat=channel_layouts=stereo,asplit=2[v][sc];[1:a]volume=0.32[m];\
 ffmpeg -loglevel error -y -i "$VOZ" -i "$MUS" -i "$EFX" -filter_complex "$GRAFO" -ar 48000 "$TMP/pre.wav"
 I=$(ffmpeg -hide_banner -i "$TMP/pre.wav" -af ebur128 -f null - 2>&1 | grep -E '^\s+I:' | tail -1 | awk '{print $2}')
 G=$(python3 -c "print(round(-14-($I),2))")
-ffmpeg -loglevel error -y -i "$TMP/pre.wav" -af "volume=${G}dB,alimiter=limit=0.66:level=false" "$TMP/mezcla.wav"
+# fundido de salida de 0.5 s al final del vídeo: la música/ambiente no se corta en seco
+D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$VID")
+FIN=$(python3 -c "print(max(0, round($D - 0.5, 3)))")
+ffmpeg -loglevel error -y -i "$TMP/pre.wav" -af "volume=${G}dB,alimiter=limit=0.66:level=false,afade=t=out:st=${FIN}:d=0.5" "$TMP/mezcla.wav"
 ffmpeg -loglevel error -y -i "$VID" -i "$TMP/mezcla.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k \
   -shortest -movflags +faststart "$OUT"
 rm -rf "$TMP"

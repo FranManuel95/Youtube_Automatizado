@@ -1,31 +1,34 @@
-# Guion · Short 20 «Nadie sabía si estaban VIVOS… y 17 días después subió una nota ⛏️»
+# Short 20 v2 — La nota de los 33 (Chile 2010)
 
-**Estado:** guion verificado (fase 1). **Sin voces generadas** (esperan tu OK al coste). 16 frases · 121 palabras ·
-duración estimada ≈42-44 s a tempo 1.1 · 686 caracteres sin etiquetas / 750 con etiquetas →
-≈375 créditos ElevenLabs (≈0,5/carácter con el descuento MCP; 750 a precio completo).
+Formato «historia primero» (como el 17, el 22 y el 23): sin estudio, sin portal, sin gags. Sustituye al guion v1 (estudio + «Bip. Ya pasó.»).
 
-| # | Quién | Texto |
-|---|---|---|
-| 1 | Topo | [panicking] ¡El suelo se hunde! ¡Bit, agárrate! |
-| 2 | Bit | Bip. Ya pasó. |
-| 3 | Chispa | [whispers] ¿Quién se quedó abajo? |
-| 4 | Bit | Treinta y tres mineros. A unos setecientos metros bajo tierra. |
-| 5 | Topo | [proudly] Fácil: piden una pizza. |
-| 6 | Bit | Error. Comían dos cucharadas de atún… cada dos días. |
-| 7 | Chispa | [sad] ¿Y arriba qué sabían? |
-| 8 | Bit | Nada. Perforaban buscándolos. Diecisiete días sin noticias. |
-| 9 | Topo | [scoffs] Esos ya no salen. |
-| 10 | Bit | Error. La sonda número ocho subió con una nota escrita en rojo. |
-| 11 | Chispa | [gasps] «Estamos bien en el refugio, los 33.» |
-| 12 | Bit | Para sacarlos, una cápsula de cincuenta y tres centímetros de ancho: la Fénix. |
-| 13 | Topo | [gulps] Yo ahí no quepo. |
-| 14 | Bit | Cabían justo. Subían de uno en uno: entre diez y quince minutos de viaje. |
-| 15 | Bit | Sesenta y nueve días después, salieron los treinta y tres. |
-| 16 | Chispa | ¿Y tú qué habrías escrito en esa nota? Cuéntanoslo abajo. |
+**Gancho reforzado (recomendación de YouTube del 20-dic):** la retención aguanta bien hasta el segundo 35, pero se pierde
+gente al principio. Por eso:
+- el misterio está en el fotograma 0: la sonda sale de la tierra con un papel doblado, con letras rojas a medio ver;
+- la frase 1 dura unos 2,5 s (8 palabras) y no hay presentación ni cartela antes;
+- hay un corte de plano antes del segundo 3 (Chispa) y otro antes del 5 (Chile, 2010);
+- el final vuelve a la nota (bucle con el inicio).
 
-Etiquetas eleven_v3 entre corchetes (no se leen). Frase 2 = «Bip. Ya pasó.» exacta; el lugar y el año van en cartela, no se dicen.
+## Guion (frases.json) · 15 frases · 143 palabras · ≈48-52 s · 843 caracteres ≈ 420 créditos
+| # | Quién | Texto | Qué se ve |
+|---|---|---|---|
+| 1 | Bit | Esta nota subió desde setecientos metros bajo tierra. | F0: la punta de la sonda sale del agujero con un papel atado; letras rojas a medio ver. Cota «700 m» |
+| 2 | Chispa | ¿Quién está ahí abajo? | Primer plano de Chispa con casco de minero |
+| 3 | Bit | Chile, agosto de 2010. Una mina se derrumba con 33 mineros dentro. | Desierto de Atacama; corte de la montaña, el túnel se viene abajo. Cartela CHILE · 2010 |
+| 4 | Bit | Quedan atrapados a unos 700 m. Sin ninguna forma de avisar. | Gran general: corte vertical, el refugio muy abajo, polvo |
+| 5 | Topo | ¿Y qué comían? | Primer plano de Topo |
+| 6 | Bit | Dos cucharadas de atún… cada dos días. | Detalle: lata abierta, cuchara |
+| 7 | Bit | Arriba perforaban a ciegas, buscándolos. Pasaron 17 días sin una sola noticia. | Varias sondas bajando por la tierra, fallando; contador de días 1 → 17 |
+| 8 | Chispa | ¿Y si ya no estaban vivos? | Primer plano de Chispa (susurro) |
+| 9 | Bit | Hasta que la sonda número ocho llegó a su refugio… y subió con esta nota, escrita en rojo. | La sonda 8 atraviesa el techo del refugio; manos atan el papel; sube (rima con F0) |
+| 10 | Chispa | «Estamos bien en el refugio, los 33.» | Detalle: la nota desplegada, letras rojas |
+| 11 | Topo | ¿Y cómo los sacas de ahí? | Primer plano de Topo |
+| 12 | Bit | Con una cápsula de 53 cm de ancho: la Fénix. | Cápsula Fénix con cota «53 cm» |
+| 13 | Bit | Subían de uno en uno. Entre diez y quince minutos cada viaje. | La cápsula sube por el pozo; contador 1 → 33 |
+| 14 | Bit | Sesenta y nueve días después del derrumbe, salieron los 33. | Salida a la superficie de noche, focos. Sello «69 DÍAS» |
+| 15 | Chispa | ¿Qué habrías escrito tú en esa nota? | La nota en blanco (bucle con F0) |
 
-**CTA visual:** Cierre con pregunta al espectador (Chispa, frase 16) + cartel «¿QUÉ HABRÍAS ESCRITO TÚ? ¡CUÉNTANOS ABAJO!».
+**No decir:** «los dieron por muertos» (no es oficial), el autor de la nota, que la frase tiene 33 letras.
 
 ## Verificación (skill fact-check-datos)
 

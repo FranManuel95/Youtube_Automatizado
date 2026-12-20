@@ -1,0 +1,791 @@
+{
+ "titulo": "La burbuja de aire (Harrison Okene, Nigeria 2013)",
+ "voz": "short-23/voz.wav",
+ "nombres": false,
+ "reparto": {
+  "bit": {
+   "x": 200,
+   "aparece": "0"
+  },
+  "chispa": {
+   "x": 330,
+   "aparece": "0"
+  },
+  "topo": {
+   "x": 450,
+   "aparece": "0"
+  }
+ },
+ "golpe_cada_turno": 0,
+ "golpes": [
+  {
+   "t": "1+105",
+   "fuerza": 0.5
+  },
+  {
+   "t": "3+88",
+   "fuerza": 0.6
+  },
+  {
+   "t": "14+5",
+   "fuerza": 0.7
+  }
+ ],
+ "noche": [],
+ "cola": 51,
+ "mundos": [
+  {
+   "t": "0",
+   "tipo": "mar",
+   "luz": "noche"
+  }
+ ],
+ "bandas": [],
+ "sonido": {
+  "bips": [],
+  "musica_vol": 0.6,
+  "archivos": [],
+  "musica": {
+   "estilo": "misterio",
+   "secciones": [
+    {
+     "t": "0",
+     "estilo": "misterio",
+     "nivel": 0.5
+    },
+    {
+     "t": "3",
+     "estilo": "tension",
+     "nivel": 0.5
+    },
+    {
+     "t": "4+88",
+     "estilo": "tension",
+     "nivel": 0.6
+    },
+    {
+     "t": "6",
+     "estilo": "misterio",
+     "nivel": 0.4
+    },
+    {
+     "t": "8",
+     "estilo": "misterio",
+     "nivel": 0.45
+    },
+    {
+     "t": "10",
+     "estilo": "tension",
+     "nivel": 0.45
+    },
+    {
+     "t": "12",
+     "estilo": "tension",
+     "nivel": 0.55
+    },
+    {
+     "t": "14",
+     "estilo": "epica",
+     "nivel": 0.7
+    },
+    {
+     "t": "16",
+     "estilo": "aventura",
+     "nivel": 0.45
+    },
+    {
+     "t": "17",
+     "estilo": "misterio",
+     "nivel": 0.5
+    }
+   ]
+  },
+  "ambientes": [
+   {
+    "t": "0",
+    "lugar": "bajo_agua",
+    "nivel": 0.8
+   },
+   {
+    "t": "3",
+    "lugar": "mar_noche",
+    "nivel": 0.8
+   },
+   {
+    "t": "4+88",
+    "lugar": "bajo_agua",
+    "nivel": 0.8
+   },
+   {
+    "t": "7",
+    "lugar": "estudio",
+    "nivel": 0.6
+   },
+   {
+    "t": "8",
+    "lugar": "bajo_agua",
+    "nivel": 0.8
+   },
+   {
+    "t": "16",
+    "lugar": "estudio",
+    "nivel": 0.6
+   },
+   {
+    "t": "17",
+    "lugar": "bajo_agua",
+    "nivel": 0.8
+   }
+  ]
+ },
+ "acciones": {
+  "chispa": [
+   {
+    "t": "2",
+    "accion": "sorpresa",
+    "mira": [
+     0.8,
+     -0.6
+    ]
+   },
+   {
+    "t": "2>",
+    "accion": "reposo",
+    "mira": [
+     0.8,
+     -0.6
+    ]
+   },
+   {
+    "t": "9",
+    "accion": "reposo",
+    "mira": [
+     1,
+     -0.3
+    ]
+   },
+   {
+    "t": "13",
+    "accion": "reposo",
+    "mira": [
+     1,
+     -0.2
+    ]
+   }
+  ],
+  "topo": [
+   {
+    "t": "6",
+    "accion": "reposo",
+    "mira": [
+     1,
+     -0.4
+    ]
+   },
+   {
+    "t": "15",
+    "accion": "sorpresa",
+    "mira": [
+     0.6,
+     -1
+    ]
+   }
+  ],
+  "bit": []
+ },
+ "elementos": [
+  {
+   "tipo": "pasillo",
+   "desde": "0",
+   "hasta": "3",
+   "mano": "1+70",
+   "agarra": "1+105"
+  },
+  {
+   "tipo": "cifra",
+   "desde": "1-8",
+   "hasta": "1+60",
+   "texto": "−30 m",
+   "sub": "DENTRO DE UN BARCO HUNDIDO",
+   "y": 300,
+   "size": 150
+  },
+  {
+   "tipo": "mar_noche",
+   "desde": "3",
+   "hasta": "4",
+   "vuelca": "3+88"
+  },
+  {
+   "tipo": "cartela",
+   "desde": "3",
+   "hasta": "3+80",
+   "texto": "NIGERIA · 2013",
+   "sub": "de madrugada",
+   "y": 250
+  },
+  {
+   "tipo": "corte_barco",
+   "desde": "4",
+   "hasta": "6",
+   "gira": "4+88",
+   "agua": "5+10"
+  },
+  {
+   "tipo": "fondo_mar",
+   "desde": "6",
+   "hasta": "7",
+   "burbuja": true
+  },
+  {
+   "tipo": "vaso",
+   "desde": "7",
+   "hasta": "8",
+   "mete": "7+5"
+  },
+  {
+   "tipo": "fondo_mar",
+   "desde": "8",
+   "hasta": "10",
+   "burbuja": true,
+   "cota": "8+30"
+  },
+  {
+   "tipo": "corte_barco",
+   "desde": "10",
+   "hasta": "11",
+   "volcado": true
+  },
+  {
+   "tipo": "contador",
+   "desde": "10",
+   "hasta": "11",
+   "hasta_valor": 60,
+   "etiqueta": "HORAS",
+   "y": 250,
+   "dur": 110,
+   "color": "#FFE75A"
+  },
+  {
+   "tipo": "fondo_mar",
+   "desde": "11",
+   "hasta": "12",
+   "burbuja": true,
+   "superficie": true,
+   "dia": true,
+   "buzos": "11"
+  },
+  {
+   "tipo": "pasillo",
+   "desde": "12",
+   "hasta": "15",
+   "mano": "12+80",
+   "agarra": "14+5"
+  },
+  {
+   "tipo": "sello",
+   "desde": "14+25",
+   "hasta": "15",
+   "texto": "¡VIVO!",
+   "y": 330
+  },
+  {
+   "tipo": "fondo_mar",
+   "desde": "15",
+   "hasta": "16",
+   "burbuja": true,
+   "superficie": true,
+   "dia": true
+  },
+  {
+   "tipo": "camara_deco",
+   "desde": "16",
+   "hasta": "17",
+   "baja": "16"
+  },
+  {
+   "tipo": "cifra",
+   "desde": "16+10",
+   "hasta": "17",
+   "texto": "≈ 60 h",
+   "sub": "PARA VOLVER A LA PRESIÓN NORMAL",
+   "y": 250,
+   "size": 130
+  },
+  {
+   "tipo": "fondo_mar",
+   "desde": "17",
+   "hasta": "17>",
+   "burbuja": true
+  },
+  {
+   "tipo": "cifra",
+   "desde": "17+60",
+   "hasta": "17>",
+   "texto": "1 DE 12",
+   "sub": "EL ÚNICO SUPERVIVIENTE",
+   "y": 300,
+   "size": 140
+  },
+  {
+   "tipo": "pasillo",
+   "desde": "17>",
+   "hasta": "17>+60"
+  }
+ ],
+ "subtitulos_sombra": true,
+ "vestuario": [
+  {
+   "t": "0",
+   "quien": "chispa",
+   "traje": "buzo",
+   "poof": false
+  },
+  {
+   "t": "0",
+   "quien": "topo",
+   "traje": "buzo",
+   "poof": false
+  }
+ ],
+ "estados": [],
+ "pantallas": [],
+ "grado": [
+  {
+   "t": "0",
+   "preset": "frio",
+   "fundido": 0
+  },
+  {
+   "t": "3",
+   "preset": "noche",
+   "fundido": 0
+  },
+  {
+   "t": "4",
+   "preset": "frio",
+   "fundido": 0
+  },
+  {
+   "t": "7",
+   "preset": "neutro",
+   "fundido": 0
+  },
+  {
+   "t": "8",
+   "preset": "frio",
+   "fundido": 0
+  },
+  {
+   "t": "11",
+   "preset": "neutro",
+   "fundido": 0
+  },
+  {
+   "t": "12",
+   "preset": "frio",
+   "fundido": 0
+  },
+  {
+   "t": "15",
+   "preset": "neutro",
+   "fundido": 0
+  },
+  {
+   "t": "17",
+   "preset": "frio",
+   "fundido": 0
+  }
+ ],
+ "tomas": [
+  {
+   "t": "0",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "1+60",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "1+105",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "2",
+   "tam": "primer",
+   "quien": "chispa",
+   "pos": {
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "3",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "grua",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "3+80",
+   "tam": "medio",
+   "x": 540,
+   "y": 1000,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "4",
+   "tam": "general",
+   "x": 540,
+   "y": 1000,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "5",
+   "tam": "general",
+   "x": 540,
+   "y": 1000,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "5+60",
+   "tam": "detalle",
+   "x": 340,
+   "y": 990,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "6",
+   "tam": "primer",
+   "quien": "topo",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "7",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "8",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "grua",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "9",
+   "tam": "primer",
+   "quien": "chispa",
+   "pos": {
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "10",
+   "tam": "medio",
+   "x": 340,
+   "y": 1000,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "11",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "grua",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "12",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "12+70",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "13",
+   "tam": "primer",
+   "quien": "chispa",
+   "pos": {
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "14+5",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "15",
+   "tam": "primer",
+   "quien": "topo",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "16",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "17",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "17>",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  }
+ ]
+}

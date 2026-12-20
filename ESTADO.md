@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión)
 
-Última actualización: 2026-12-19 · Todo está en `main`. Para trabajar, crea una rama de feature desde `main`.
+Última actualización: 2026-12-20 · Todo está en `main` (Shorts 22, 23 y 20 v2 incluidos). Para trabajar, crea una rama de feature desde `main`.
 
 **Memoria del proyecto (competencia, temas, decisiones, próxima tanda): `MEMORIA.md`.**
 
@@ -21,6 +21,9 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | 10 Kalachi (prueba) | `2MOjiR_OYOc` | público |
 | 21 botella de luz (Moser) | `yFjm1AL2YmA` | público (el usuario lo publicó el 18-dic, con comentario). Portada v1 «1 BOTELLA ¿Y DA LUZ?». 19-dic: 1028 vistas, 2 likes |
 | 17 edificio Indiana Bell (v5 historia primero) | `LGYbzPk08ZQ` | público (el usuario lo publicó el 19-dic). Portada v3 «600 PERSONAS DENTRO» + flecha, **reaplicada tras publicar** (YouTube mostraba la automática, igual que en el 18). Comentario para pegar y fijar en `publicacion.md` §4 |
+| 22 Rjukan (espejos de sol) | `RZgGOMhbIzI` | público (lo publicó el usuario el 20-dic). Portada v1 «6 MESES SIN SOL» reaplicada tras publicar; comentario puesto por API |
+| 23 Okene (burbuja de aire) | `Mk05lEtrSZM` | público (lo publicó el usuario el 20-dic). Portada v1 «3 DÍAS BAJO EL MAR» reaplicada tras publicar; comentario puesto por API |
+| 20 v2 los 33 (la nota de la mina) | `ujsr3DrKxBo` | público (lo publicó el usuario el 20-dic). Portada v1 «700 m BAJO TIERRA» reaplicada tras publicar; comentario puesto por API |
 | 18 Koepcke (piloto de cine) | `AFXAfZxQYTk` | público (el usuario lo publicó el 18-dic). Portada «3 KM ¿Y SOBREVIVIÓ?» (`portada_18_koepcke_v2b.png`) reaplicada tras publicar (el canal mostraba un fotograma; ya sale bien). Comentario puesto a mano por el usuario |
 
 - **Al publicar, YouTube puede volver a la portada automática** (pasó con el 18 y el 17): en cuanto el usuario lo haga
@@ -71,6 +74,9 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | 14 Sau | 42,7 s | verificar «< 7 %» (abr-2023) y «tapada otra vez en 2025» (ACA) |
 | 09 lotería | 44,4 s | confirmar 58268 / 400.000 € en loteriasyapuestas.es (host permitido) |
 | **21 botella de luz** (Moser, Brasil 2002) | 53,1 s | YA SUBIDO en privado (`yFjm1AL2YmA`). Falta que el usuario escuche las frases 08/10/14/17 (Whisper oye «lefía», «entufe», «costado», «Sería»; rehacerlas ≈143 créditos, solo con su OK) y elija título y portada (`portada_21_botella_v1/v2.png`) |
+| **22 Rjukan** (espejos de sol, Noruega 2013) | 63,0 s | «historia primero», 1.ª prueba de 60-75 s. Voces 531 créditos. Portada v1 «6 MESES SIN SOL / ¿Y CON ESPEJOS?». Final con 1,7 s de cola y fundido. **Público (lo publicó el usuario el 20-dic): `RZgGOMhbIzI`**. Portada v1 reaplicada tras publicar y comentario del canal puesto (falta que lo fije él en Studio). Rama `claude/short22-rjukan` |
+| **20 v2 los 33** (la nota de la mina, Chile 2010) | 50,3 s | «historia primero» con el **gancho reforzado** (regla del 20-dic en MEMORIA: misterio en el fotograma 0, frase 1 de 2,9 s, corte en el 3,3 s). Voces 422 créditos. Piezas nuevas en `los33.tsx` (sonda con nota, corte de mina, galería, nota, atún, Fénix, rescate) y ambiente «mina». Portada v1 «700 m BAJO TIERRA / ¿Y ESTABAN VIVOS?». **Público (`ujsr3DrKxBo`, 20-dic)**, portada reaplicada y comentario puesto. Rama `claude/short20-los33-v2` |
+| **23 Okene** (burbuja de aire, Nigeria 2013) | 63,8 s | «historia primero», tono serio. Voces 529 créditos. Portada v1 «3 DÍAS BAJO EL MAR / ¿Y SEGUÍA VIVO?». Público (`Mk05lEtrSZM`, 20-dic). Rama `claude/short23-okene`. **20-dic:** pasillo y vaso rehechos en 3D sin IA (`animacion/src/mascotas/tres/`: manos con esqueleto WebXR MIT, cel shading, linterna con luz real; dedos corregidos). Palma corregida (dedos doblan hacia la palma). Re-render hecho (`short23_final.mp4`, 63,8 s, −14,2 LUFS, apto) y enviado al usuario. Mojulo probado y descartado: sus manos son de pocos polígonos y se ven peor en primer plano |
 
 - Portadas: `output/portadas/portada_XX_*.png`. **Desde el 18 se hacen DESDE CERO** (decisión del usuario, 18-dic): mascota
   en pose extrema recortada (`portada_personaje.py`) + fondo propio luminoso + cifra gigante + sello rojo (`portada_kit.py`).
@@ -154,6 +160,17 @@ concreta, gancho con número en los 2 primeros segundos, y probar píldoras de 2
 Hipótesis: la caída llega hacia los 22-23 s, justo antes de la vista desde arriba (el AVISO de 4,3 s sin corte).
 Comprobar con la curva (API, a partir del 21-22 dic): 1) ¿desaparece la caída de los 4-9 s? 2) ¿dónde se va la gente?
 3) ¿pasa de ~1.400 vistas (segundo empujón del feed) o se queda como los demás?
+
+## Siguiente paso (20-dic)
+1. **Próxima historia**, en formato «historia primero» con el gancho reforzado (`MEMORIA.md` §6):
+   - **Apolo 13** (`episodios/short-19-apolo13`): el guion es del formato viejo (estudio + «Bip. Ya pasó.»). Rehacerlo
+     como el 20 v2; los datos ya están verificados en su `guion.md`. Sus voces viejas también sobran: muévelas a
+     `output/archivo/` como se hizo con las del 20.
+   - **Alvarenga** (náufrago 2012-2014): ficha S3 en `output/canales/ideas_ingenio_supervivencia_20261217.md`. Falta
+     verificarla con fuentes primarias.
+2. **Medir el gancho:** en Analytics, el porcentaje de vistos frente a deslizados del 20 v2 (gancho de 2,9 s) comparado
+   con el 23 (gancho de 4,6 s), cuando haya datos (1-2 días).
+3. Fijar en Studio los comentarios del 20 y el 23 (eso lo hace el usuario).
 
 ## Ideas de la competencia, pendientes de probar
 - Constancia: 1 Short al día.

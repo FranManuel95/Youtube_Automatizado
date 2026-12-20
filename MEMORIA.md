@@ -88,8 +88,14 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   - una prueba de 55-75 s;
   - una serie en 2 partes.
 
+- **Gancho de los 2-3 primeros segundos (20-dic, recomendación de YouTube Analytics que pasó el usuario):** el ritmo del
+  cuerpo funciona (retiene hasta el segundo ~35), pero se desliza al principio. En cada Short nuevo: el misterio en el
+  fotograma 0, frase 1 de ≤ 2,5 s (≤ 9 palabras) sin presentación, y un corte de plano antes del segundo 3. El 23 tenía
+  7,6 s sin corte desde el 4,6: evitarlo.
+
 ## 7. Próxima tanda: ingenio y supervivencia → [ideas verificadas](output/canales/ideas_ingenio_supervivencia_20261217.md)
 - **Orden propuesto:** Koepcke (Perú 1971) → buzón del Apolo 13 → los 33 de Atacama → edificio de Indiana Bell que giró → Okene (burbuja de aire) → Alvarenga (náufrago).
+- **Hechos (20-dic):** Koepcke (18), edificio que giró (17), Rjukan (22, extra), Okene (23) y los 33 (20 v2). **Quedan:** Apolo 13 (19, guion viejo por rehacer) y Alvarenga.
 - **Reserva:** Citigroup Center, la elevación de Chicago, la Torre de Pisa.
 - **El 17-dic quedó esperando a que el usuario elija** con cuál empezar. Cada ficha marca con ⚠️ las cifras que no hay que decir.
 
