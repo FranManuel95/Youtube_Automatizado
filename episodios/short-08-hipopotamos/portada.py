@@ -148,8 +148,8 @@ def main() -> None:
     agua_delante(img, 720, 1500)
     orilla(img)
     K.pegar_figura(img, Image.open(CHISPA), 910, 1680, 330, rot=-8)
-    K.texto_contorno(img, "DE 4 A 260", K.W / 2, 200, 190, rot=-3)
-    K.texto_contorno(img, "HIPOPÓTAMOS", K.W / 2, 385, 116, relleno=(255, 255, 255), rot=-3)
+    K.texto_contorno(img, "DE 4 A 260", K.W / 2, 294, 190, rot=-3)
+    K.texto_contorno(img, "HIPOPÓTAMOS", K.W / 2, 479, 116, relleno=(255, 255, 255), rot=-3)
     K.sello(img, "¿EN COLOMBIA?", K.W / 2, 800, 100, rot=-4)
     K.guardar(img, SALIDA)
 

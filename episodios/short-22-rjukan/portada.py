@@ -97,8 +97,8 @@ def main() -> None:
     valle(img)
     haz(img)
     K.pegar_figura(img, Image.open(RECORTE), 470, 1430, 560, rot=4)
-    K.texto_contorno(img, CIFRA, K.W / 2, 200, 190 if len(CIFRA) <= 7 else 160, rot=-3)
-    K.texto_contorno(img, LINEA, K.W / 2, 385, 130, relleno=(255, 255, 255), rot=-3)
+    K.texto_contorno(img, CIFRA, K.W / 2, 306, 190 if len(CIFRA) <= 7 else 160, rot=-3)
+    K.texto_contorno(img, LINEA, K.W / 2, 491, 130, relleno=(255, 255, 255), rot=-3)
     K.sello(img, SUB, K.W / 2, 1030, 92, rot=-4)
     K.guardar(img, SALIDA)
 

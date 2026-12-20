@@ -56,8 +56,8 @@ def main() -> None:
     img.alpha_composite(K.lineas_velocidad(cx, cy - alto_girado / 2 + 120, 900))
     K.pegar_figura(img, topo, cx, cy, ancho, rot=-9)
     img.alpha_composite(K.nubes([(-60, 1830, 170), (1150, 1860, 190)], desenfoque=10, alfa=240))
-    K.texto_contorno(img, "3 KM", K.W / 2, 330, 330)
-    K.sello(img, SUB, K.W / 2, 575, 112, rot=-4)
+    K.texto_contorno(img, "3 KM", K.W / 2, 338, 330)
+    K.sello(img, SUB, K.W / 2, 583, 112, rot=-4)
     K.guardar(img, SALIDA)
 
 

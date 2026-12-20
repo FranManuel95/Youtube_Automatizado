@@ -30,6 +30,15 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
   **06 y 08 con portada nueva desde cero (19-dic, pedido del usuario), ya puestas en YouTube:**
   `portada_06_melaza_v2.png` («8,7 MILLONES DE LITROS ¿DE MELAZA?», ola rizada y Topo huyendo) y
   `portada_08_hipopotamos_v2.png` («DE 4 A 260 HIPOPÓTAMOS ¿EN COLOMBIA?», hipopótamo saliendo del río y Chispa huyendo).
+- **20-dic: letras cortadas en la cuadrícula del canal** (lo vio el usuario).
+  - Causa: el canal hace zoom y quita ~150 px arriba y abajo y ~55 por lado.
+  - Kit corregido (`ZONA_SEGURA` + avisos + `vista_canal/`).
+  - Portadas rehechas y ya puestas en YouTube: `portada_06_melaza_v3`, `portada_08_hipopotamos_v3`,
+    `portada_17_edificio_v4`, `portada_18_koepcke_v3`, `portada_21_botella_v3` y `portada_22_rjukan_v2`.
+  - **Pendiente:** 07 (rayo; «7 RAYOS» cortado y un trozo de subtítulo) y 10 (el «?» toca el borde). Son
+    fotogramas: rehacerlas desde cero si el usuario quiere.
+  - **El Short 23 (rama `claude/short23-okene`) tiene la cifra en y=200:** al fusionar, regenerar su portada con el
+    kit nuevo y mirar el `AVISO`.
 - **Comentarios:** los 6 tienen un comentario-pregunta del canal (puesto por API). **El usuario tiene que fijarlos en Studio**: la API no puede fijar.
 - **Short 10 = prueba de interacción.** Lleva:
   - cartel final «¿Y TÚ, QUÉ HABRÍAS HECHO? ¡CUÉNTANOS ABAJO!»;

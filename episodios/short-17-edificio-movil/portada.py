@@ -160,9 +160,9 @@ def main() -> None:
     if FLECHA:
         flecha_giro(img)
     K.pegar_figura(img, Image.open(RECORTE), 790, 1570, 540, rot=-6)
-    tam = 250 if len(CIFRA) <= 4 else 210
-    K.texto_contorno(img, CIFRA, K.W / 2, 205, tam, rot=-3)
-    K.texto_contorno(img, LINEA, K.W / 2, 395, 112 if len(LINEA) <= 11 else 92, relleno=(255, 255, 255), rot=-3)
+    tam = 228 if len(CIFRA) <= 4 else 200
+    K.texto_contorno(img, CIFRA, K.W / 2, 308, tam, rot=-3)
+    K.texto_contorno(img, LINEA, K.W / 2, 470, 112 if len(LINEA) <= 11 else 92, relleno=(255, 255, 255), rot=-3)
     K.sello(img, SUB, K.W / 2, 1180, 98, rot=-4)
     K.guardar(img, SALIDA)
 

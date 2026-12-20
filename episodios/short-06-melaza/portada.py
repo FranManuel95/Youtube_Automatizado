@@ -154,8 +154,8 @@ def main() -> None:
     ola(img)
     estela(img, 800, 1500)
     K.pegar_figura(img, Image.open(RECORTE), 800, 1500, 540, rot=-7)
-    K.texto_contorno(img, "8,7 MILLONES", K.W / 2, 190, 150, rot=-3)
-    K.texto_contorno(img, "DE LITROS", K.W / 2, 350, 118, relleno=(255, 255, 255), rot=-3)
+    K.texto_contorno(img, "8,7 MILLONES", K.W / 2, 292, 150, rot=-3)
+    K.texto_contorno(img, "DE LITROS", K.W / 2, 452, 118, relleno=(255, 255, 255), rot=-3)
     K.sello(img, "¿DE MELAZA?", K.W / 2, 1110, 104, rot=-5)
     K.guardar(img, SALIDA)
 
