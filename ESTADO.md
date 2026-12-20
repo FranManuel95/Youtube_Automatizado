@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión)
 
-Última actualización: 2026-12-19 · Todo está en `main`. Para trabajar, crea una rama de feature desde `main`.
+Última actualización: 2026-12-20 · Todo está en `main` (Shorts 22, 23 y 20 v2 incluidos). Para trabajar, crea una rama de feature desde `main`.
 
 **Memoria del proyecto (competencia, temas, decisiones, próxima tanda): `MEMORIA.md`.**
 
@@ -160,6 +160,17 @@ concreta, gancho con número en los 2 primeros segundos, y probar píldoras de 2
 Hipótesis: la caída llega hacia los 22-23 s, justo antes de la vista desde arriba (el AVISO de 4,3 s sin corte).
 Comprobar con la curva (API, a partir del 21-22 dic): 1) ¿desaparece la caída de los 4-9 s? 2) ¿dónde se va la gente?
 3) ¿pasa de ~1.400 vistas (segundo empujón del feed) o se queda como los demás?
+
+## Siguiente paso (20-dic)
+1. **Próxima historia**, en formato «historia primero» con el gancho reforzado (`MEMORIA.md` §6):
+   - **Apolo 13** (`episodios/short-19-apolo13`): el guion es del formato viejo (estudio + «Bip. Ya pasó.»). Rehacerlo
+     como el 20 v2; los datos ya están verificados en su `guion.md`. Sus voces viejas también sobran: muévelas a
+     `output/archivo/` como se hizo con las del 20.
+   - **Alvarenga** (náufrago 2012-2014): ficha S3 en `output/canales/ideas_ingenio_supervivencia_20261217.md`. Falta
+     verificarla con fuentes primarias.
+2. **Medir el gancho:** en Analytics, el porcentaje de vistos frente a deslizados del 20 v2 (gancho de 2,9 s) comparado
+   con el 23 (gancho de 4,6 s), cuando haya datos (1-2 días).
+3. Fijar en Studio los comentarios del 20 y el 23 (eso lo hace el usuario).
 
 ## Ideas de la competencia, pendientes de probar
 - Constancia: 1 Short al día.

@@ -95,6 +95,7 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
 
 ## 7. Próxima tanda: ingenio y supervivencia → [ideas verificadas](output/canales/ideas_ingenio_supervivencia_20261217.md)
 - **Orden propuesto:** Koepcke (Perú 1971) → buzón del Apolo 13 → los 33 de Atacama → edificio de Indiana Bell que giró → Okene (burbuja de aire) → Alvarenga (náufrago).
+- **Hechos (20-dic):** Koepcke (18), edificio que giró (17), Rjukan (22, extra), Okene (23) y los 33 (20 v2). **Quedan:** Apolo 13 (19, guion viejo por rehacer) y Alvarenga.
 - **Reserva:** Citigroup Center, la elevación de Chicago, la Torre de Pisa.
 - **El 17-dic quedó esperando a que el usuario elija** con cuál empezar. Cada ficha marca con ⚠️ las cifras que no hay que decir.
 

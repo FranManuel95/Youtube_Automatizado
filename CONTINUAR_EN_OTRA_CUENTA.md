@@ -7,42 +7,37 @@ Lo que vive en git viaja solo (código, guiones, `ESTADO.md`, lecciones). Lo que
 | Repo | claude.ai/code → nueva sesión | Conectar GitHub con acceso a `FranManuel95/Youtube_Automatizado` (push incluido) y elegir la rama de trabajo (o `main` si ya está fusionada). |
 | Entorno de red | Ajustes del entorno (Claude Code en la nube) | Red **limitada** con gestores de paquetes y MCP permitidos, y estos hosts: `api.us.elevenlabs.io`, `elevenlabsusercontent.com`, `www.googleapis.com`, `www.remotion.dev`, `overpass-api.de`, `api.openstreetmap.org`, `commons.wikimedia.org`, `upload.wikimedia.org`, `elevation-tiles-prod.s3.amazonaws.com`, `huggingface.co`, `cdn-lfs.huggingface.co`, `cas-bridge.xethub.hf.co`, `cas-server.xethub.hf.co`, `cdn.hf.co`, `us.aws.cdn.hf.co`. El agente puede proponerlo él mismo si se le pide «configura el entorno». |
 | Dependencias | Nada | El hook `.claude/hooks/session-start.sh` instala Python, `.venv-voz`, ffmpeg y Remotion al abrir. |
-| Voces | Conector **ElevenLabs** de claude.ai | Conectarlo a la **misma cuenta de ElevenLabs** (las voces de Chispa, Topo y Bit viven allí; IDs en `animacion/public/personajes/voces_mascotas.json`). Con otra cuenta de ElevenLabs las voces cambian. |
+| Voces | Conector **ElevenLabs** de claude.ai | Conectarlo a la **misma cuenta de ElevenLabs** (las voces de Chispa, Topo y Bit viven allí; IDs en `animacion/public/personajes/voces_mascotas.json`). Con otra cuenta de ElevenLabs las voces cambian. Sin `ELEVENLABS_API_KEY` en el entorno, se generan con la herramienta `creative_generate_speech` del conector (modelo `eleven_v3`, 1 toma por frase, todas en un mismo flujo) y se descargan a `animacion/public/short-XX/frases/NN.mp3`; luego `armar_dialogo.py`. ~0,5 créditos por carácter. |
 | Clave YouTube (radar) | Secreto de red del entorno | Host `www.googleapis.com`, cabecera `X-Goog-Api-Key`. Nunca en el chat. |
 | Subida a YouTube | Adjuntar el archivo en el chat | Subir `client_secret_….json` (OAuth de escritorio) como adjunto y pedir «autoriza la subida»: el agente usa `uploader.autorizar_sin_navegador` (enlace → pegas la dirección `http://localhost/?…`). `token.json` no viaja: se re-autoriza en cada sesión nueva. |
-| Binarios (mp3/wav/mp4) | No hace falta | Fuera de git. Para re-renderizar un Short viejo sin pagar voces otra vez, guarda tú las carpetas `animacion/public/short-0X/frases/`. |
+| Binarios (mp3/wav/mp4/png) | Nada | Desde el 18-dic el usuario pidió versionarlos con `git add -f`: voces, `shortXX_final.mp4` y portadas viajan en git. Nunca `token.json`, `client_secret.json` ni `output/_oauth_estado.json`. |
 
 ## Primer mensaje recomendado en la nueva cuenta
 
-> Lee ESTADO.md, MEMORIA.md y CONTINUAR_EN_OTRA_CUENTA.md. Trabaja en segundo plano. Siguiente: el Short que toque, al
-> nivel de los Shorts 04, 05 v2 y 07 (apertura en frío), sin gastar créditos sin decirme el coste.
+> Lee ESTADO.md, MEMORIA.md y CONTINUAR_EN_OTRA_CUENTA.md. Trabaja en segundo plano. Siguiente: la próxima historia en
+> formato «historia primero» con el gancho reforzado, sin gastar créditos sin decirme el coste.
 
-## Listón de calidad (no bajar de aquí)
-- Referencias: **Short 04** (emús), **Short 05 v2** (volcán) y **Short 07** (rayo). Lecciones en
-  `.claude/skills/short-animado-pro/references/lecciones.md`.
-- **Estructura fija** (como los Shorts 01-04): empieza en el **estudio de fondo de color** → portal → la historia →
-  portal de vuelta al estudio. Nunca empezar en el lugar de la historia (es incongruente).
-- **Gancho**: el suceso **irrumpe en el estudio** desde el fotograma 0 (un rayo cae en el estudio sobre Topo, un
-  hipopótamo entra intentando comérselos…), entendible sin sonido, con cifra grande.
-- Las tres mascotas desde la frase 1; nada de mascotas en fila mirando (> 3 s); gags físicos sobre Topo;
-  persecución/carrera; primeros planos; cifras grandes con golpe; cierre en bucle con «¡CORRE!».
-- **Portada** (`output/portadas/portada_NN_tema.png`, fotograma del propio vídeo): el objeto del suceso (volcán, ola,
-  nube de rayos, emús, edificio) + la cifra grande + las mascotas reaccionando; nunca el estudio vacío, el portal
-  ni un primer plano sin contexto. Referencias aprobadas: 05 volcán, 06 melaza, 07 rayo.
-- **Plantilla de retención (dic-2026, obligatoria):**
-  1. **Fotograma 0 lleno**: el suceso ya está ocurriendo en el estudio (marcas negativas `"1-30"`) y la pregunta o
-     cifra grande ya está en pantalla (`cifra` «7 RAYOS · ¿A LA MISMA PERSONA?»). Nada de fondo vacío ni mascotas entrando.
-  2. **Sin tramo muerto**: Bit solo dice «Bip. Ya pasó.» y el portal se los traga al acabar (`absorbe: "2>"`);
-     lugar y año en `cartela` al llegar. Para aprovechar una voz ya generada: `animacion/herramientas/recortar_frase.py`.
-  3. **Bucle abierto** hacia el s 7-9: `rotulo` sin voz que adelanta lo más loco («ESPERA… LLEGÓ HASTA JAPÓN»).
-  4. **Un golpe cada 6-8 s** (cifra gigante, gag sobre Topo o cambio de plano); nunca dos explicaciones de Bit
-     seguidas en plano fijo.
-  5. **40-45 s**, cierre en bucle con «¡CORRE!» y «¿La próxima? Síguenos».
-- **Anti-repetición (dic-2026, obligatoria):** reacciones de la **biblioteca de gags** (`{"tipo": "gag", …}`, tabla en
-  `references/mascotas.md`, muestra en `output/gags_muestra.png`) en vez de `golpeado` + `estrellas` siempre. Por vídeo:
-  ninguna reacción/efecto/gag > 2 veces, **≥ 2 gags exclusivos de la historia** (`"propio": true`) y nada sobreusado
-  (≥ 3 de los 5 episodios anteriores). Chispa y Bit con reacciones propias (`erizada`, `ojos_tapados`, `error404`,
-  `antena_chispas`). Lo vigila `scripts/auditar_gags.py` (lo lanza `render_mascotas.sh`).
+## Listón de calidad (no bajar de aquí) · actualizado 20-dic
+
+- **Formato vigente: «historia primero»** (decisión del usuario del 19-dic, sustituye a la regla 10 de CLAUDE.md): sin
+  estudio, sin portales y sin gags; la historia desde el fotograma 0 y bucle al final con el primer plano.
+  Referencias: **Short 22** (Rjukan), **Short 23** (Okene) y **Short 20 v2** (los 33).
+  Generador por episodio: `episodios/short-XX-*/generar_episodio.py` (tomas + elementos + sonido) y piezas propias en
+  `animacion/src/mascotas/<tema>.tsx` (`rjukan.tsx`, `okene.tsx`, `los33.tsx`).
+- **Gancho reforzado (20-dic, recomendación de YouTube Analytics):** el cuerpo retiene hasta ~35 s, pero se desliza al
+  principio. Misterio en el fotograma 0; frase 1 de ≤ 2,5-3 s (≤ 9 palabras) sin presentación; corte de plano antes
+  del segundo 3. Título #1 = la frase del gancho.
+- **Mascotas:** solo en primeros planos cuando preguntan, con el traje del tema (buzo, minero…); Bit narra.
+  Personas reales = siluetas sin rasgos.
+- **Gráficos sin IA** (el usuario la rechazó: «en los videojuegos se ha hecho siempre sin IA»): vectores SVG a mano y,
+  para manos y primeros planos difíciles, **3D por código** en `animacion/src/mascotas/tres/` (Three.js con
+  `@remotion/three`, manos WebXR con esqueleto, licencia MIT, en `animacion/public/modelos/manos/`, cel shading y
+  contorno). Ojo: en esas manos la palma es −X (derecha) / +X (izquierda): los dedos se doblan hacia la palma.
+  Render con `GL=angle`. Mojulo (npm, personajes procedurales) se probó y se descartó: manos de pocos polígonos.
+- **Portada:** fotograma del propio vídeo sin subtítulos + recorte de la mascota + cifra grande + sello rojo
+  (`episodios/short-XX-*/portada.py`, `animacion/herramientas/portada_kit.py`). Al hacerse público, **reaplicarla**
+  con `poner_portada` y poner el comentario con `yt-auto publish comentar` (no funciona en privado).
+- `render_mascotas.sh` exige al menos un plano `detalle` (auditar_cine).
 - Auditoría: ≤ 60 s, −14 ± 1,5 LUFS, pico ≤ −1 dBTP, ningún hueco sin cambio fuerte > 3,0 s.
 - **No subir nada a YouTube sin permiso explícito del usuario para ese vídeo concreto.**
 - Datos verificados con fuente primaria (skill `fact-check-datos`); revisión humana registrada antes de publicar.
