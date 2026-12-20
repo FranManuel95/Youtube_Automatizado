@@ -3,7 +3,7 @@
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
-Archivo: `short20_final.mp4` (raíz del repo). **Sin subir.**
+Archivo: `short20_final.mp4` (raíz del repo). **Sin subir.** Auditoría: 50,3 s · −14,3 LUFS · pico −3,4 dBTP · 20 tomas · cine APTA · aviso: 4,2 s sin corte fuerte desde el 39,0 s.
 - **Formato:** «historia primero» (como el 17 v5, el 22 y el 23): sin estudio, sin portal, sin gags.
 - **Gancho reforzado** (recomendación de YouTube del 20-dic): la nota sale de la tierra en el fotograma 0, la frase 1
   dura 2,9 s y hay corte de plano en el 3,3 s.
@@ -26,8 +26,9 @@ La fila 1 es la que lee la subida. Todos los datos están en la tabla de verific
 
 ## 2. Portada
 
-Pendiente (generador `portada.py`, como en el 22 y el 23): la sonda saliendo de la tierra de noche con el papel atado y
-las letras rojas; Chispa con casco de minero, asustada; «700 m / BAJO TIERRA» y sello rojo «¿Y ESTABAN VIVOS?».
+**Hecha (v1):** `output/portadas/portada_20_los33_v1.jpg` (generador `portada.py`: fotograma 12 sin subtítulos + recorte de
+Chispa minera). La sonda saliendo de noche con el papel y las letras rojas; «700 m / BAJO TIERRA» y sello rojo
+«¿Y ESTABAN VIVOS?». Subir con `--portada output/portadas/portada_20_los33_v1.jpg` y **reaplicarla al hacerlo público**.
 
 ## 3. Descripción
 
