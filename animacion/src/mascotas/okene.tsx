@@ -14,6 +14,7 @@ import React from 'react';
 import {Easing, interpolate} from 'remotion';
 import {cl} from './piezas';
 import type {Marca} from './tipos';
+import {Pasillo3D} from './tres/Pasillo3D';
 
 const lienzo = {position: 'absolute', inset: 0, overflow: 'visible'} as const;
 const fuente = {fontFamily: 'Inter', fontWeight: 900} as const;
@@ -48,8 +49,6 @@ const Motas: React.FC<{f: number; n: number; color: string; op: number; semilla?
 
 // ---------- el pasillo a oscuras con la linterna (mundo) ----------
 type P = {x: number; y: number};
-const rad = (d: number) => (d * Math.PI) / 180;
-const avanza = (o: P, a: number, r: number): P => ({x: o.x + Math.cos(a) * r, y: o.y + Math.sin(a) * r});
 const PIEL_C = '#9A6142';
 
 // trazo con contorno (dos pasadas): para dedos y brazos de dibujo animado
@@ -65,149 +64,12 @@ const Trazo: React.FC<{pts: P[]; w: number; color: string; borde?: number}> = ({
 
 // mano de Okene en coordenadas locales: muñeca en el origen, dedos hacia +x.
 // cierre 0 = abierta y estirada hacia la luz; 1 = cerrada (agarra)
-const ManoOkene: React.FC<{cierre: number}> = ({cierre}) => {
-  const dedos = [
-    {y: -30, l1: 50, l2: 38, abre: -14},
-    {y: -10, l1: 56, l2: 42, abre: -5},
-    {y: 10, l1: 54, l2: 40, abre: 4},
-    {y: 29, l1: 44, l2: 32, abre: 13},
-  ];
-  const curva = (i: number) => {
-    const d = dedos[i];
-    const b = {x: 82, y: d.y};
-    const a1 = rad(d.abre * (1 - cierre) + 60 * cierre);
-    const p1 = avanza(b, a1, d.l1);
-    const p2 = avanza(p1, a1 + rad(12 + 95 * cierre), d.l2);
-    return [b, p1, p2];
-  };
-  const ap = rad(-62 + 55 * cierre);
-  const t0 = {x: 34, y: -34};
-  const t1 = avanza(t0, ap, 40);
-  const t2 = avanza(t1, ap + rad(18 + 45 * cierre), 32);
-  return (
-    <g>
-      {[3, 2, 1, 0].map((i) => <Trazo key={i} pts={curva(i)} w={24} color={PIEL_C} />)}
-      <rect x={-8} y={-44} width={100} height={88} rx={36} fill={PIEL_C} stroke={TINTA} strokeWidth={7} />
-      <path d="M30,-18 Q55,-8 70,-22 M34,14 Q58,22 72,10" stroke="#6E3F25" strokeWidth={4} fill="none" opacity={0.7} />
-      <Trazo pts={[t0, t1, t2]} w={26} color={PIEL_C} />
-      {[0, 1, 2, 3].map((i) => {
-        const [, , p2] = curva(i);
-        return <circle key={i} cx={p2.x} cy={p2.y} r={5} fill="#E9C9B0" opacity={0.8} />;
-      })}
-    </g>
-  );
-};
-
-const Pasillo: React.FC<{e: Extract<ElementoOkene, {tipo: 'pasillo'}>; f: number; c: CtxOkene}> = ({e, f, c}) => {
-  const tm = e.mano ? f - c.R(e.mano) : -1;
-  const ta = e.agarra ? f - c.R(e.agarra) : -1;
-  // el buzo: hombro fuera de cuadro abajo a la izquierda; el brazo, la linterna y el haz son UNA pieza rígida
-  const S = {x: -180, y: 2120};
-  const fija = tm < 0 ? 0 : interpolate(tm, [0, 14], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)});
-  const acerca = tm < 0 ? 0 : interpolate(tm, [0, 40], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
-  const busca = e.quieto ? -52 : -53 + 11 * Math.sin(f / 24) + 3 * Math.sin(f / 9);
-  const ang = rad(lerp(busca, -50, fija));
-  const L = lerp(960, 1150, acerca) + Math.sin(f / 13) * 6; // el buzo avanza hacia la mano
-  const W = avanza(S, ang, L); // la muñeca (guante)
-  const lente = avanza(W, ang, 250);
-  const n = {x: -Math.sin(ang), y: Math.cos(ang)}; // perpendicular al brazo
-  const abre = 0.2, largo = 1500;
-  const c1 = avanza(lente, ang - abre, largo), c2 = avanza(lente, ang + abre, largo);
-  const cono = `M${lente.x + n.x * 30},${lente.y + n.y * 30} L${c2.x},${c2.y} L${c1.x},${c1.y} L${lente.x - n.x * 30},${lente.y - n.y * 30} Z`;
-  // la mano de Okene: espera en la puerta oscura de la derecha, entra en la luz y se cierra en la muñeca del buzo
-  const angF = rad(-50);
-  const Wf = avanza(S, angF, 1150);
-  const H0 = avanza(avanza(Wf, angF, 250), angF, 200); // en el haz, un poco más allá de la lente
-  const R = {x: 1110, y: 860}; // el brazo sale de la puerta
-  const muneca = avanza(Wf, angF, 60); // donde se cierra la mano: la palma (no la muñeca de Okene) cae aquí
-  const angG = Math.atan2(muneca.y - R.y, muneca.x - R.x);
-  const G = avanza(muneca, angG, -120);
-  const oculta = {x: 1010, y: 900};
-  const sale = tm < 0 ? 0 : interpolate(tm, [6, 26], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
-  const lanza = ta < 0 ? 0 : interpolate(ta, [0, 7], [0, 1], {...cl, easing: Easing.out(Easing.back(1.4))});
-  const cierre = ta < 0 ? 0.05 : interpolate(ta, [4, 11], [0.05, 1], cl);
-  const temb = ta >= 0 ? Math.sin(f * 1.9) * 2.5 : 0;
-  const H = {x: lerp(lerp(oculta.x, H0.x, sale), G.x, lanza) + temb, y: lerp(lerp(oculta.y, H0.y, sale), G.y, lanza) + Math.sin(f / 7) * 4 * (1 - lanza)};
-  const angH = Math.atan2(H.y - R.y, H.x - R.x);
-  const codo = {x: (R.x + H.x) / 2 + 20, y: (R.y + H.y) / 2 + 40};
-  const burbujas = Array.from({length: 9}, (_, i) => {
-    const t = ((f * 2.2 + i * 37) % 260) / 260;
-    return {x: 120 + i * 12 + Math.sin(f / 6 + i) * 14 + t * 60, y: 1900 - t * 1400, r: 6 + (i % 4) * 4, op: 1 - t};
-  });
-  return (
-    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={lienzo}>
-      <defs>
-        <filter id="ok-suave" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="38" /></filter>
-        <mask id="ok-oscuro" maskUnits="userSpaceOnUse" x={0} y={0} width={1080} height={1920}>
-          <rect width={1080} height={1920} fill="#FFFFFF" />
-          <g filter="url(#ok-suave)">
-            <path d={cono} fill="#000000" />
-            <circle cx={W.x} cy={W.y} r={230} fill="#000000" />
-          </g>
-        </mask>
-        <linearGradient id="ok-haz" gradientUnits="userSpaceOnUse" x1={lente.x} y1={lente.y} x2={avanza(lente, ang, 1300).x} y2={avanza(lente, ang, 1300).y}>
-          <stop offset="0" stopColor="#FFF8DA" stopOpacity="0.55" /><stop offset="0.45" stopColor="#D8F0F7" stopOpacity="0.18" /><stop offset="1" stopColor="#D8F0F7" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {/* el pasillo, boca abajo: arriba el suelo (rejilla), abajo el techo (lámparas); al fondo, la oscuridad */}
-      <rect width={1080} height={1920} fill="#4C7884" />
-      <path d="M0,0 L1080,0 L690,720 L390,720 Z" fill="#3B6370" stroke={TINTA} strokeWidth={5} />
-      {[0, 1, 2, 3, 4, 5].map((k) => <line key={k} x1={k * 216} y1={0} x2={390 + k * 60} y2={720} stroke="#2C4C57" strokeWidth={6} />)}
-      {[160, 330, 470, 600].map((y, k) => <line key={y} x1={y * 0.54} y1={y} x2={1080 - y * 0.54} y2={y} stroke="#2C4C57" strokeWidth={4 + (3 - k)} />)}
-      <path d="M0,1920 L1080,1920 L690,1080 L390,1080 Z" fill="#628F9A" stroke={TINTA} strokeWidth={5} />
-      <path d="M470,1150 L610,1150 L630,1195 L450,1195 Z" fill="#E8F1E8" stroke={TINTA} strokeWidth={4} />
-      <path d="M380,1420 L700,1420 L740,1520 L340,1520 Z" fill="#E8F1E8" stroke={TINTA} strokeWidth={5} />
-      <path d="M0,0 L390,720 L390,1080 L0,1920 Z" fill="#557F8B" stroke={TINTA} strokeWidth={5} />
-      <path d="M1080,0 L690,720 L690,1080 L1080,1920 Z" fill="#4F7884" stroke={TINTA} strokeWidth={5} />
-      <rect x={390} y={720} width={300} height={360} fill="#16303A" stroke={TINTA} strokeWidth={5} />
-      {/* tuberías por la esquina techo-pared */}
-      <path d="M0,1700 L390,1060" stroke="#8E6E4E" strokeWidth={26} strokeLinecap="round" />
-      <path d="M0,1780 L390,1075" stroke="#6E7E86" strokeWidth={18} strokeLinecap="round" />
-      {/* puerta con ojo de buey (izquierda) y cartel de salida boca abajo */}
-      <path d="M120,470 L300,690 L300,1130 L120,1430 Z" fill="#6E8F98" stroke={TINTA} strokeWidth={6} />
-      <ellipse cx={210} cy={850} rx={44} ry={64} fill="#1B3440" stroke={TINTA} strokeWidth={8} />
-      <circle cx={275} cy={950} r={13} fill="#C9A43A" stroke={TINTA} strokeWidth={4} />
-      <g transform="translate(250 380) rotate(180) skewY(-28)">
-        <rect x={-70} y={-30} width={140} height={60} rx={8} fill="#2E9E5B" stroke={TINTA} strokeWidth={5} />
-        <path d="M-40,0 L30,0 M10,-16 L30,0 L10,16" stroke="#FFFFFF" strokeWidth={9} fill="none" strokeLinecap="round" />
-      </g>
-      {/* la puerta abierta de la derecha: negra */}
-      <path d="M745,640 L1010,420 L1010,1520 L745,1200 Z" fill="#071018" stroke={TINTA} strokeWidth={6} />
-      {/* una silla flotando boca abajo */}
-      <g transform={`translate(540 ${880 + Math.sin(f / 30) * 14}) rotate(${172 + Math.sin(f / 40) * 8}) scale(0.8)`}>
-        <rect x={-50} y={-10} width={100} height={18} fill="#A5793E" stroke={TINTA} strokeWidth={5} />
-        <rect x={-50} y={-90} width={16} height={80} fill="#A5793E" stroke={TINTA} strokeWidth={5} />
-        <path d="M-42,8 L-42,70 M42,8 L42,70" stroke={TINTA} strokeWidth={9} />
-      </g>
-      {/* el brazo y la mano de Okene */}
-      {sale > 0 ? (
-        <g>
-          <Trazo pts={[R, codo, {x: H.x - Math.cos(angH) * 10, y: H.y - Math.sin(angH) * 10}]} w={58} color={PIEL_C} borde={7} />
-          <g transform={`translate(${H.x} ${H.y}) rotate(${(angH * 180) / Math.PI}) scale(1.25)`}><ManoOkene cierre={cierre} /></g>
-        </g>) : null}
-      {/* la oscuridad: todo negro salvo el haz y el halo de la linterna */}
-      <rect width={1080} height={1920} fill="#02060C" opacity={0.8} mask="url(#ok-oscuro)" />
-      <path d={cono} fill="url(#ok-haz)" style={{mixBlendMode: 'screen'}} />
-      <Motas f={f} n={46} color="#CFEAF5" op={0.45} />
-      {burbujas.map((b, i) => <circle key={i} cx={b.x} cy={b.y} r={b.r} fill="none" stroke="#BFE3EE" strokeWidth={3} opacity={0.55 * b.op} />)}
-      {/* el brazo del buzo: manga de neopreno, guante amarillo agarrando la linterna; el haz sale de la lente */}
-      <path d={`M${S.x + n.x * 120},${S.y + n.y * 120} L${W.x + n.x * 58},${W.y + n.y * 58} L${W.x - n.x * 58},${W.y - n.y * 58} L${S.x - n.x * 120},${S.y - n.y * 120} Z`}
-        fill="#16191F" stroke={TINTA} strokeWidth={7} />
-      <path d={`M${S.x + n.x * 30},${S.y + n.y * 30} L${W.x + n.x * 14},${W.y + n.y * 14}`} stroke="#2F6E9B" strokeWidth={14} />
-      <Trazo pts={[avanza(W, ang, -30), avanza(W, ang, 200)]} w={58} color="#3A404B" borde={7} />
-      <Trazo pts={[avanza(W, ang, 190), avanza(W, ang, 240)]} w={86} color="#1D2026" borde={7} />
-      <ellipse cx={lente.x} cy={lente.y} rx={14} ry={40} transform={`rotate(${(ang * 180) / Math.PI} ${lente.x} ${lente.y})`} fill="#FFF6C8" stroke={TINTA} strokeWidth={5} />
-      <circle cx={lente.x} cy={lente.y} r={70} fill="#FFF6C8" opacity={0.25} />
-      <g transform={`translate(${W.x} ${W.y}) rotate(${(ang * 180) / Math.PI})`}>
-        <rect x={-62} y={-64} width={112} height={128} rx={44} fill="#E1B23E" stroke={TINTA} strokeWidth={7} />
-        {[-36, -12, 12, 36].map((x) => <path key={x} d={`M${x},-60 Q${x + 8},0 ${x},60`} stroke="#B9871F" strokeWidth={5} fill="none" />)}
-      </g>
-      {/* si la mano ya agarró, va por encima del guante */}
-      {lanza > 0.6 ? (
-        <g transform={`translate(${H.x} ${H.y}) rotate(${(angH * 180) / Math.PI}) scale(1.25)`}><ManoOkene cierre={cierre} /></g>) : null}
-    </svg>
-  );
-};
+// el pasillo es una escena 3D (tres/Pasillo3D.tsx): linterna con luz de foco real, guante y mano con esqueleto
+const Pasillo: React.FC<{e: Extract<ElementoOkene, {tipo: 'pasillo'}>; f: number; c: CtxOkene}> = ({e, f, c}) => (
+  <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920}}>
+    <Pasillo3D f={f} tm={e.mano ? f - c.R(e.mano) : -1} ta={e.agarra ? f - c.R(e.agarra) : -1} quieto={e.quieto} />
+  </div>
+);
 
 // ---------- el remolcador en el oleaje (mundo) ----------
 const Remolcador: React.FC<{luces?: boolean}> = ({luces = true}) => (

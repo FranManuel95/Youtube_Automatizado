@@ -1,5 +1,6 @@
 import React from 'react';
 import {Composition, Still} from 'remotion';
+import {PruebaManos, PruebaPasillo3D, PruebaVaso3D} from './mascotas/tres/PruebaManos';
 import {Episodio, LineaTiempo, duracionEpisodio} from './Episodio';
 import {Tinto} from './Tinto';
 import lt01 from '../public/piloto-01/linea_tiempo.json';
@@ -99,6 +100,9 @@ export const Root: React.FC = () => (
         </div>
       )}
     />
+    <Composition id="PruebaManos" component={PruebaManos} defaultProps={{signo: 1}} durationInFrames={60} fps={30} width={1080} height={1920} />
+    <Composition id="PruebaPasillo3D" component={PruebaPasillo3D} durationInFrames={130} fps={30} width={1080} height={1920} />
+    <Composition id="PruebaVaso3D" component={PruebaVaso3D} durationInFrames={90} fps={30} width={1080} height={1920} />
     <Composition id="PruebaTopo" component={PruebaTopo} durationInFrames={210} fps={30} width={1080} height={1920} />
     <Composition id="Casting" component={Casting} durationInFrames={480} fps={30} width={1080} height={1920} />
     {/* plantilla de episodios con mascotas: --props='{"episodio":"short-04"}' (lee public/<episodio>/episodio.json) */}
