@@ -132,6 +132,22 @@ def pegar_figura(img: Image.Image, fig: Image.Image, cx: float, cy: float, ancho
     img.alpha_composite(fig, (x, y))
 
 
+# Zona segura de las portadas (regla del usuario, 20-dic): la cuadrícula de Shorts del canal recorta arriba y abajo, y
+# un cartel que se sale por un lado pierde letras. Todo texto debe quedar ENTERO dentro de esta caja; si no cabe, el kit
+# lo encoge y lo recoloca solo y avisa por consola.
+MARGEN_LADO, ZONA_SUP, ZONA_INF = 40, 150, 1920 - 150  # 150: la caja del texto incluye 30 px de holgura
+
+
+def _colocar(img: Image.Image, tmp: Image.Image, cx: float, cy: float, que: str) -> None:
+    x = cx - tmp.width / 2
+    y = cy - tmp.height / 2
+    x2 = min(max(x, MARGEN_LADO), W - MARGEN_LADO - tmp.width)
+    y2 = min(max(y, ZONA_SUP), ZONA_INF - tmp.height)
+    if (int(x2), int(y2)) != (int(x), int(y)):
+        print(f"aviso portada: «{que}» se salía de la zona segura; recolocado ({int(x)},{int(y)}) → ({int(x2)},{int(y2)})")
+    img.alpha_composite(tmp, (int(x2), int(y2)))
+
+
 def texto_contorno(img: Image.Image, txt: str, cx: float, cy: float, tam: int, relleno=AMARILLO, borde=TINTA,
                    grosor: int = 18, sombra: int = 16, rot: float = 0) -> None:
     """Texto gordo con contorno y sombra desplazada (la cifra gigante de las portadas)."""
@@ -145,7 +161,11 @@ def texto_contorno(img: Image.Image, txt: str, cx: float, cy: float, tam: int, r
     d.text((ox, oy), txt, font=f, fill=relleno, stroke_width=grosor, stroke_fill=borde)
     if rot:
         tmp = tmp.rotate(rot, resample=Image.BICUBIC, expand=True)
-    img.alpha_composite(tmp, (int(cx - tmp.width / 2), int(cy - tmp.height / 2)))
+    if tmp.width > W - 2 * MARGEN_LADO and tam > 40:
+        print(f"aviso portada: «{txt}» no cabe a {tam}; se encoge")
+        texto_contorno(img, txt, cx, cy, int(tam * 0.92), relleno, borde, grosor, sombra, rot)
+        return
+    _colocar(img, tmp, cx, cy, txt)
 
 
 def sello(img: Image.Image, txt: str, cx: float, cy: float, tam: int = 112, rot: float = -4, fondo=ROJO,
@@ -161,7 +181,11 @@ def sello(img: Image.Image, txt: str, cx: float, cy: float, tam: int = 112, rot:
     d.rounded_rectangle([20, 20, 20 + pw, 20 + ph], radius=34, fill=fondo, outline=TINTA, width=10)
     d.text((20 + pw / 2 - tw / 2 - bb[0], 20 + ph / 2 - th / 2 - bb[1]), txt, font=f, fill=color)
     tmp = tmp.rotate(rot, resample=Image.BICUBIC, expand=True)
-    img.alpha_composite(tmp, (int(cx - tmp.width / 2), int(cy - tmp.height / 2)))
+    if tmp.width > W - 2 * MARGEN_LADO and tam > 40:
+        print(f"aviso portada: sello «{txt}» no cabe a {tam}; se encoge")
+        sello(img, txt, cx, cy, int(tam * 0.92), rot, fondo, color)
+        return
+    _colocar(img, tmp, cx, cy, txt)
 
 
 def guardar(img: Image.Image, salida: Path) -> None:

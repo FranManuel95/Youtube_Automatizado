@@ -37,6 +37,7 @@ Lo que vive en git viaja solo (código, guiones, `ESTADO.md`, lecciones). Lo que
 - **Portada:** fotograma del propio vídeo sin subtítulos + recorte de la mascota + cifra grande + sello rojo
   (`episodios/short-XX-*/portada.py`, `animacion/herramientas/portada_kit.py`). Al hacerse público, **reaplicarla**
   con `poner_portada` y poner el comentario con `yt-auto publish comentar` (no funciona en privado).
+  **Zona segura obligatoria** (regla 11 de `CLAUDE.md`): cifra a ≥ 330 px de arriba, sello rojo centrado; el kit avisa.
 - `render_mascotas.sh` exige al menos un plano `detalle` (auditar_cine).
 - Auditoría: ≤ 60 s, −14 ± 1,5 LUFS, pico ≤ −1 dBTP, ningún hueco sin cambio fuerte > 3,0 s.
 - **No subir nada a YouTube sin permiso explícito del usuario para ese vídeo concreto.**
