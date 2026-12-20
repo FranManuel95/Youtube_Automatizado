@@ -3,7 +3,7 @@
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
-Archivo: `short23_final.mp4` (raíz del repo). **Subido en PRIVADO el 20-dic: `Mk05lEtrSZM`** (título #1, portada v1).
+Archivo: `short23_final.mp4` (raíz del repo). **Público desde el 20-dic: `Mk05lEtrSZM`** (título #1, portada v1 reaplicada, comentario del canal puesto).
 - **Formato:** «historia primero», como el 17 v5 y el 22. Sin estudio, sin portales y sin gags. **Tono serio:** murieron 11 personas.
   Bit narra; Chispa y Topo, con traje de buzo, preguntan. Okene sale como silueta sin rasgos.
 - **Voces:** 17 frases, 529 créditos.
