@@ -85,7 +85,7 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | **22 Rjukan** (espejos de sol, Noruega 2013) | 63,0 s | «historia primero», 1.ª prueba de 60-75 s. Voces 531 créditos. Portada v1 «6 MESES SIN SOL / ¿Y CON ESPEJOS?». Final con 1,7 s de cola y fundido. **Público (lo publicó el usuario el 20-dic): `RZgGOMhbIzI`**. Portada v1 reaplicada tras publicar y comentario del canal puesto (falta que lo fije él en Studio). Rama `claude/short22-rjukan` |
 | **20 v2 los 33** (la nota de la mina, Chile 2010) | 50,3 s | «historia primero» con el **gancho reforzado** (regla del 20-dic en MEMORIA: misterio en el fotograma 0, frase 1 de 2,9 s, corte en el 3,3 s). Voces 422 créditos. Piezas nuevas en `los33.tsx` (sonda con nota, corte de mina, galería, nota, atún, Fénix, rescate) y ambiente «mina». Portada v1 «700 m BAJO TIERRA / ¿Y ESTABAN VIVOS?». **Público (`ujsr3DrKxBo`, 20-dic)**, portada reaplicada y comentario puesto. Rama `claude/short20-los33-v2` |
 | **23 Okene** (burbuja de aire, Nigeria 2013) | 63,8 s | «historia primero», tono serio. Voces 529 créditos. Portada v1 «3 DÍAS BAJO EL MAR / ¿Y SEGUÍA VIVO?». Público (`Mk05lEtrSZM`, 20-dic). Rama `claude/short23-okene`. **20-dic:** pasillo y vaso rehechos en 3D sin IA (`animacion/src/mascotas/tres/`: manos con esqueleto WebXR MIT, cel shading, linterna con luz real; dedos corregidos). Palma corregida (dedos doblan hacia la palma). Re-render hecho (`short23_final.mp4`, 63,8 s, −14,2 LUFS, apto) y enviado al usuario. Mojulo probado y descartado: sus manos son de pocos polígonos y se ven peor en primer plano |
-| **19 v2 Apolo 13** (el «buzón» de cinta, 1970) | 59,5 s | «historia primero» con gancho reforzado (F0: la caja flota en la cabina con la alarma roja a tope; frase 1 de 2,8 s; cortes en el 1,6 y el 3,2 s). Voces 459 créditos. Piezas SVG sin IA en `apolo.tsx`. Auditoría: −14,3 LUFS · −3,1 dBTP · 26 cortes · cine APTA; aviso: 4,6 s sin corte fuerte desde el 24,8 s. Portada v1 «3 VIDAS / CON CINTA / ¿EN EL ESPACIO?» (`portada_19_apolo13_v1.jpg`). **SIN SUBIR**: falta que el usuario lo vea, escuche las frases 03 («Abril»→«Abil») y 13 («había», «cinta») —rehacerlas ≈ 80 créditos, solo con su OK— y pida subirlo |
+| **19 v2 Apolo 13** (el «buzón» de cinta, 1970) | 59,5 s | «historia primero» con gancho reforzado (F0: la caja flota en la cabina con la alarma roja a tope; frase 1 de 2,8 s; cortes en el 1,6 y el 3,2 s). Voces 459 créditos. Piezas SVG sin IA en `apolo.tsx`. Auditoría: −14,3 LUFS · −3,1 dBTP · 26 cortes · cine APTA; aviso: 4,6 s sin corte fuerte desde el 24,8 s. Portada v1 «3 VIDAS / CON CINTA / ¿EN EL ESPACIO?» (`portada_19_apolo13_v1.jpg`). **SIN SUBIR**: el usuario lo vio el 20-dic y dio por buenas las frases 03 y 13 («si suena bien»); falta que pida subirlo |
 
 - Portadas: `output/portadas/portada_XX_*.png`. **Desde el 18 se hacen DESDE CERO** (decisión del usuario, 18-dic): mascota
   en pose extrema recortada (`portada_personaje.py`) + fondo propio luminoso + cifra gigante + sello rojo (`portada_kit.py`).
@@ -176,8 +176,9 @@ Comprobar con la curva (API, a partir del 21-22 dic): 1) ¿desaparece la caída 
      Espera la revisión del usuario; no se sube sin su permiso (en privado y marcado como sintético).
      Novedades del motor: `MarcaLuz.fase` (y `fase` en `cabina_lm`): la alarma roja a tope en el fotograma 0; la sirena
      sigue la fase global del latido.
-   - **Alvarenga** (náufrago 2012-2014): ficha S3 en `output/canales/ideas_ingenio_supervivencia_20261217.md`. Falta
-     verificarla con fuentes primarias.
+   - **Alvarenga** (náufrago 2012-2014, `episodios/short-24-alvarenga`): **datos verificados y guion escrito (20-dic)**
+     (18 frases, ≈ 460-480 créditos). Lo siguiente es el OK del usuario para las voces y después las piezas SVG en
+     `alvarenga.tsx` (`storyboard.md`).
 2. **Medir el gancho:** en Analytics, el porcentaje de vistos frente a deslizados del 20 v2 (gancho de 2,9 s) comparado
    con el 23 (gancho de 4,6 s), cuando haya datos (1-2 días).
 3. Fijar en Studio los comentarios del 20 y el 23 (eso lo hace el usuario).
