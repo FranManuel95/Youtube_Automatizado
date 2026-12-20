@@ -44,13 +44,15 @@ import {BarrioBrasil, CasaBrasil, MUNDO_BRASIL, PiezaBrasil, TIPOS_BRASIL, fuent
 import {MUNDO_RJUKAN, PiezaRjukan, TIPOS_RJUKAN} from './rjukan';
 import {MUNDO_OKENE, PiezaOkene, TIPOS_OKENE} from './okene';
 import type {ElementoOkene} from './okene';
+import {MUNDO_LOS33, PiezaLos33, TIPOS_LOS33} from './los33';
+import type {ElementoLos33} from './los33';
 import type {ElementoRjukan} from './rjukan';
 import type {ElementoBrasil} from './brasil';
 import type {ElementoSelva} from './selva';
 import {Alarma, EstudioVestido, FuenteLuz, LuzAgua, LuzSelva, OscuridadFocos, TemaEstudio, VestEp, lucesDe, opLuz, vestuarioDe} from './vestuario_episodio';
 
 // tipos que por defecto viven «en el mundo» (se acercan con la cámara); el resto es grafismo fijo en pantalla
-const MUNDO = new Set(['interaccion', 'cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU, ...MUNDO_VALDIVIA, ...MUNDO_SKYLAB, ...MUNDO_INDIANA, ...MUNDO_ESCENA, ...MUNDO_RECURSOS, ...MUNDO_BIB, ...MUNDO_SELVA, ...MUNDO_BRASIL, ...MUNDO_RJUKAN, ...MUNDO_OKENE]);
+const MUNDO = new Set(['interaccion', 'cartel', 'bocadillo', 'zzz', 'efecto', 'emu', 'bandada', 'portal', 'camion', 'ametralladora', 'particulas', 'volcan', 'edificio', 'torre', 'jinete', 'tanque', 'ola', 'elevado', 'rascacielos', 'torre_vigia', 'silueta', 'rayo', 'chamusca', 'hipopotamo', 'manada', 'verja', 'sedal', 'bicho', ...MUNDO_PUEBLO, ...MUNDO_CIUDAD, ...MUNDO_SAU, ...MUNDO_VALDIVIA, ...MUNDO_SKYLAB, ...MUNDO_INDIANA, ...MUNDO_ESCENA, ...MUNDO_RECURSOS, ...MUNDO_BIB, ...MUNDO_SELVA, ...MUNDO_BRASIL, ...MUNDO_RJUKAN, ...MUNDO_OKENE, ...MUNDO_LOS33]);
 const DELANTE = new Set(['efecto', 'camion', 'ametralladora', 'chamusca', 'interaccion']); // se pintan delante de las mascotas
 type Pos = {x: number; cab: number; esc: number};
 
@@ -147,6 +149,7 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}>
     }
     default:
       if (TIPOS_SELVA.has(e.tipo)) return <PiezaSelva e={e as ElementoSelva} f={f} en={en} fin={fin} c={c} />;
+      if (TIPOS_LOS33.has(e.tipo)) return <PiezaLos33 e={e as ElementoLos33} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_OKENE.has(e.tipo)) return <PiezaOkene e={e as ElementoOkene} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_RJUKAN.has(e.tipo)) return <PiezaRjukan e={e as ElementoRjukan} f={f} en={en} fin={fin} c={c} />;
       if (TIPOS_BRASIL.has(e.tipo)) return <PiezaBrasil e={e as ElementoBrasil} f={f} en={en} fin={fin} c={c} />;

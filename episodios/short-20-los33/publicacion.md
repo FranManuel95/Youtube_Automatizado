@@ -1,27 +1,33 @@
-# Paquete de publicación · Short 20 «Nadie sabía si estaban VIVOS… y 17 días después subió una nota ⛏️»
+# Paquete de publicación · Short 20 v2 «Esta nota subió desde 700 METROS bajo tierra… ⛏️»
 
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
-Archivo: `short20_final.mp4` (aún no existe: **fase 1 = guion verificado**; voces sin generar, esperan tu OK al coste).
-Estructura (regla 10): estudio vestido con el tema y el suceso del gancho en el fotograma 0 → «Bip. Ya pasó.» y portal →
-historia → portal → estudio (bucle con el inicio). Detalle en `storyboard.md`.
+Archivo: `short20_final.mp4` (raíz del repo). **Sin subir.**
+- **Formato:** «historia primero» (como el 17 v5, el 22 y el 23): sin estudio, sin portal, sin gags.
+- **Gancho reforzado** (recomendación de YouTube del 20-dic): la nota sale de la tierra en el fotograma 0, la frase 1
+  dura 2,9 s y hay corte de plano en el 3,3 s.
+- **Voces:** 15 frases, 422 créditos. 49,1 s de voz.
+
+**Qué medir tras publicarlo:** el porcentaje de «vistos frente a deslizados» comparado con el 23 (mismo formato, gancho
+más lento) y la retención en los primeros 3 s.
 
 ## 1. Títulos para el A/B
 
-La fila 1 es la que lee la subida. Títulos con paradoja de acción, sin «Ya pasó», todos ciertos.
+La fila 1 es la que lee la subida. Todos los datos están en la tabla de verificación de `guion.md`.
 
-| # | Estilo | Título | Car. | Riesgo clickbait |
-|---|---|---|---|---|
-| 1 | Paradoja (acción) | Nadie sabía si estaban VIVOS… y 17 días después subió una nota ⛏️ | 65 | bajo |
-| 2 | Cifra | Atrapados a 700 M bajo tierra… y salieron los 33 ⛏️ | 51 | bajo |
-| 3 | Paradoja (supervivencia) | Comían 2 cucharadas de atún cada 2 días… y AGUANTARON 69 días | 61 | bajo |
+| # | Estilo | Título | Por qué |
+|---|---|---|---|
+| 1 | Gancho visual | Esta nota subió desde 700 METROS bajo tierra… ⛏️ | Es la primera frase del vídeo: título y gancho coinciden |
+| 2 | Paradoja | Nadie sabía si estaban VIVOS… y 17 días después subió una nota ⛏️ | Misterio con cifra |
+| 3 | Supervivencia | 2 cucharadas de atún cada 2 días… y aguantaron 69 DÍAS bajo tierra | Cifra concreta |
 
-**A/B recomendado**: 1 · 2.
+**A/B recomendado:** 1 · 2.
 
 ## 2. Portada
 
-Propuesta (la haces tú en Studio): Nota de papel con letras rojas «ESTAMOS BIEN EN EL REFUGIO LOS 33» atada a una broca, iluminada por el haz de un casco en la oscuridad; cifra **«17 DÍAS»** arriba; Topo tiznado y con barba de días, boquiabierto; Chispa con casco minero. Momento: frase 11.
+Pendiente (generador `portada.py`, como en el 22 y el 23): la sonda saliendo de la tierra de noche con el papel atado y
+las letras rojas; Chispa con casco de minero, asustada; «700 m / BAJO TIERRA» y sello rojo «¿Y ESTABAN VIVOS?».
 
 ## 3. Descripción
 
@@ -49,16 +55,18 @@ cápsula Fénix, de unos 53 cm de ancho, que se diseñó con ayuda de la NASA. E
 
 - [ ] Abrir a mano las fuentes del guion (`guion.md`).
 - [ ] Escuchar con auriculares «setecientos», «Fénix» y la cita de la nota.
-- [ ] Revisar que la apertura en frío se entiende sin sonido (fotogramas 0-30).
+- [ ] Revisar que el fotograma 0 se entiende sin sonido (la sonda con la nota).
 - [ ] YouTube Studio → «Contenido alterado o sintético»: **Sí**.
 - [ ] Elegir título y portada; hacer al menos un cambio propio.
 - [ ] Registrar tu revisión (sección 5).
+- [ ] Ya público: comentario del canal (se puede poner por API) y fijarlo en Studio.
+  - **Comentario propuesto:** Si tuvieras que mandar UNA nota desde 700 metros bajo tierra… ¿qué escribirías? 👇
 
 ## 5. Registro de revisión humana (CLAUDE.md, regla 1) — lo completas tú
 
 ```bash
 yt-auto publish review short-20-los33 --stage script --minutes <N> --notes "Aprobé guion y verificación"
-yt-auto publish review short-20-los33 --stage audio --minutes <N> --notes "Escuché las 16 frases"
+yt-auto publish review short-20-los33 --stage audio --minutes <N> --notes "Escuché las 15 frases"
 yt-auto publish review short-20-los33 --stage editing --minutes <N> --notes "Revisé el montaje: <qué cambié>"
 yt-auto publish review short-20-los33 --stage publishing --minutes <N> --notes "Título <x>, portada <y>, casilla IA"
 ```

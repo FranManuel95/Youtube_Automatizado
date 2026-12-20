@@ -146,7 +146,25 @@ def _olas(n: int) -> np.ndarray:
     return filtro(ruido(n), "bandpass", [200, 2200]) * (0.25 + 0.75 * np.sin(np.pi * t / 2.0) ** 4)
 
 
-_LARGO = {"ciudad": 8.0, "oficina": 8.0, "bajo_agua": 8.0}  # lugares con sucesos sueltos: bucle más largo para que no se note
+def _mina(n: int) -> np.ndarray:
+    """Galería de mina: rumor grave de la roca, goteo con eco y algún crujido lejano."""
+    t = np.arange(n) / SR
+    x = filtro(ruido(n, "marron"), "lowpass", 120) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.07 * t))
+    x = x / (np.max(np.abs(x)) + 1e-9)
+    g = seg(0.25)
+    tt = np.arange(g) / SR
+    tg = 0.4
+    while tg < n / SR - 0.4:
+        f0 = rng.uniform(900, 1600)
+        gota = np.sin(2 * np.pi * np.cumsum(f0 * (1 - 0.5 * tt)) / SR) * np.exp(-tt * 30)
+        k = seg(tg)
+        x[k:k + g] += 0.35 * gota
+        x[k + seg(0.11):k + seg(0.11) + g] += 0.12 * gota[: max(0, min(g, n - k - seg(0.11)))]
+        tg += rng.uniform(0.7, 1.9)
+    return x
+
+
+_LARGO = {"ciudad": 8.0, "oficina": 8.0, "bajo_agua": 8.0, "mina": 8.0}  # lugares con sucesos sueltos: bucle más largo para que no se note
 
 
 def ambiente(lugar: str, dur: float) -> np.ndarray:
@@ -169,6 +187,7 @@ def ambiente(lugar: str, dur: float) -> np.ndarray:
         "valle_invierno": lambda: 0.7 * _viento(n) + 0.3 * _rio(n),  # Short 22: viento de montaña y la cascada
         "mar_noche": lambda: _olas(n) + 0.5 * _viento(n),  # Short 23: oleaje de madrugada
         "bajo_agua": lambda: _bajo_agua(n),  # Short 23: dentro del barco hundido
+        "mina": lambda: _mina(n),  # Short 20: la mina San José, a 700 m
     }
     x = capas.get(lugar, capas["estudio"])()
     x = x / (np.max(np.abs(x)) + 1e-9)
