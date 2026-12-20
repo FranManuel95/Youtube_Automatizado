@@ -175,7 +175,10 @@ const ModuloServicio: React.FC<{roto: boolean}> = ({roto}) => (
     <rect x={-88} y={-95} width={273} height={190} fill="url(#ap-plata)" stroke={TINTA} strokeWidth={6} />
     {[-50, -10, 130, 160].map((x) => <rect key={x} x={x} y={-95} width={14} height={190} fill="#E9ECF0" stroke="#9AA1AB" strokeWidth={2} />)}
     {[-1, 1].map((s) => <path key={s} d={`M-40,${s * 95} L-40,${s * 118} M-54,${s * 110} L-26,${s * 110}`} stroke={TINTA} strokeWidth={5} />)}
-    <path d="M150,95 L172,150" stroke={TINTA} strokeWidth={5} />
+    {/* antena de alta ganancia: brazo y cuatro platos sobre su placa */}
+    <path d="M150,95 L172,148" stroke={TINTA} strokeWidth={11} strokeLinecap="round" />
+    <path d="M150,95 L172,148" stroke="#C3C8CF" strokeWidth={5} strokeLinecap="round" />
+    <rect x={143} y={136} width={58} height={50} rx={8} fill="#5A616B" stroke={TINTA} strokeWidth={4} />
     {[[160, 150], [184, 150], [160, 172], [184, 172]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={11} fill="#E3E6EA" stroke={TINTA} strokeWidth={3} />)}
     {roto
       ? <g>

@@ -10,7 +10,7 @@ del fotograma 0 (bucle).
 | `1+45` | medio | 1 · «…de cinta»: más cerca de la caja (cinta gris, bolsa, cartón) · «3 ASTRONAUTAS» |
 | `2` | primer · chispa | 2 · Chispa (casco), con la alarma: «¿Con cinta… en el espacio?» |
 | `3` | gran_general | 3 · la nave cruza las estrellas, con la Tierra y la Luna · ESPACIO · ABRIL 1970 |
-| `3+60` | medio | 3 · «El Apolo 13…»: más cerca de la nave · rótulo APOLO 13 |
+| `3+60` | primer | 3 · «El Apolo 13…»: el casco de la nave llena la pantalla (corte fuerte) · rótulo APOLO 13 |
 | `4` | general | 4 · «Y de repente…»: la nave sigue su camino |
 | `4+28` | detalle | 4 · detalle: salta el panel del módulo de servicio; nube de gas sin fuego, temblor |
 | `4+52` | general | 4 · la nave da tumbos y pierde oxígeno por el boquete |
