@@ -3,7 +3,7 @@
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
-Archivo: `short20_final.mp4` (raíz del repo). **Subido en PRIVADO el 20-dic: `ujsr3DrKxBo`** (título #1, portada v1). Auditoría: 50,3 s · −14,3 LUFS · pico −3,4 dBTP · 20 tomas · cine APTA · aviso: 4,2 s sin corte fuerte desde el 39,0 s.
+Archivo: `short20_final.mp4` (raíz del repo). **Público desde el 20-dic: `ujsr3DrKxBo`** (título #1, portada v1 reaplicada, comentario del canal puesto). Auditoría: 50,3 s · −14,3 LUFS · pico −3,4 dBTP · 20 tomas · cine APTA · aviso: 4,2 s sin corte fuerte desde el 39,0 s.
 - **Formato:** «historia primero» (como el 17 v5, el 22 y el 23): sin estudio, sin portal, sin gags.
 - **Gancho reforzado** (recomendación de YouTube del 20-dic): la nota sale de la tierra en el fotograma 0, la frase 1
   dura 2,9 s y hay corte de plano en el 3,3 s.
