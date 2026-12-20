@@ -3,13 +3,13 @@
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO; tú revisas, eliges título y portada y registras tu revisión (sección 5) antes de hacerlo público.
 
-Archivo: `short23_final.mp4` (raíz del repo). **Sin subir.**
+Archivo: `short23_final.mp4` (raíz del repo). **Subido en PRIVADO el 20-dic: `Mk05lEtrSZM`** (título #1, portada v1).
 - **Formato:** «historia primero», como el 17 v5 y el 22. Sin estudio, sin portales y sin gags. **Tono serio:** murieron 11 personas.
   Bit narra; Chispa y Topo, con traje de buzo, preguntan. Okene sale como silueta sin rasgos.
 - **Voces:** 17 frases, 529 créditos.
 - **Auditoría:** 63,8 s · −14,2 LUFS · pico −3,5 dBTP · 19 cortes · cine APTA. Dos avisos:
   - dura más de 60 s (como el 22: segunda prueba de 60-75 s);
-  - hay 6,1 s sin corte fuerte (12-18 s): el barco gira y se inunda en un plano continuo.
+  - hay 7,6 s sin corte fuerte desde el segundo 4,6 (render 3D del 20-dic).
 
 **Qué medir tras publicarlo:** la retención frente al 22 (mismo largo) y si la gente se queda hasta el «¡VIVO!» (segundo 48).
 
