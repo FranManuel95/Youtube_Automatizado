@@ -418,10 +418,10 @@
   },
   {
    "t": "1+60",
-   "tam": "medio",
-   "x": 760,
-   "y": 1000,
-   "mov": "dolly_in",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
    "pos": {
     "chispa": {
      "oculto": true
@@ -436,9 +436,9 @@
   },
   {
    "t": "1+105",
-   "tam": "detalle",
-   "x": 600,
-   "y": 1170,
+   "tam": "general",
+   "x": 540,
+   "y": 960,
    "mov": "mano",
    "pos": {
     "chispa": {
@@ -673,10 +673,10 @@
   },
   {
    "t": "12+70",
-   "tam": "medio",
-   "x": 760,
-   "y": 1000,
-   "mov": "dolly_in",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
    "pos": {
     "chispa": {
      "oculto": true
@@ -703,10 +703,10 @@
    }
   },
   {
-   "t": "14",
-   "tam": "detalle",
-   "x": 600,
-   "y": 1170,
+   "t": "14+5",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
    "mov": "mano",
    "pos": {
     "chispa": {
