@@ -40,7 +40,7 @@ def main() -> None:
     K.pegar_figura(img, Image.open(RECORTE), 790, 1560, 520, rot=6)
     K.texto_contorno(img, CIFRA, K.W / 2, 330, 210, rot=-3)
     K.texto_contorno(img, LINEA, K.W / 2, 510, 120, relleno=(255, 255, 255), rot=-3)
-    K.sello(img, SUB, K.W / 2 - 90, 1250, 84, rot=-4)
+    K.sello(img, SUB, K.W / 2, 1250, 76, rot=-4)
     K.guardar(img, SALIDA)
 
 
