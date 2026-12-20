@@ -73,6 +73,7 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | 09 lotería | 44,4 s | confirmar 58268 / 400.000 € en loteriasyapuestas.es (host permitido) |
 | **21 botella de luz** (Moser, Brasil 2002) | 53,1 s | YA SUBIDO en privado (`yFjm1AL2YmA`). Falta que el usuario escuche las frases 08/10/14/17 (Whisper oye «lefía», «entufe», «costado», «Sería»; rehacerlas ≈143 créditos, solo con su OK) y elija título y portada (`portada_21_botella_v1/v2.png`) |
 | **22 Rjukan** (espejos de sol, Noruega 2013) | 63,0 s | «historia primero», 1.ª prueba de 60-75 s. Voces 531 créditos. Portada v1 «6 MESES SIN SOL / ¿Y CON ESPEJOS?». Final con 1,7 s de cola y fundido. **Público (lo publicó el usuario el 20-dic): `RZgGOMhbIzI`**. Portada v1 reaplicada tras publicar y comentario del canal puesto (falta que lo fije él en Studio). Rama `claude/short22-rjukan` |
+| **23 Okene** (burbuja de aire, Nigeria 2013) | 63,8 s | «historia primero», tono serio. Voces 529 créditos. Portada v1 «3 DÍAS BAJO EL MAR / ¿Y SEGUÍA VIVO?». Sin subir. Falta: el usuario escucha «Harrison Okene» (s 12) y «Okene le agarró» (s 48) y elige título. Rama `claude/short23-okene` |
 
 - Portadas: `output/portadas/portada_XX_*.png`. **Desde el 18 se hacen DESDE CERO** (decisión del usuario, 18-dic): mascota
   en pose extrema recortada (`portada_personaje.py`) + fondo propio luminoso + cifra gigante + sello rojo (`portada_kit.py`).
