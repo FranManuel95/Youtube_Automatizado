@@ -25,6 +25,8 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   **Hacia el 24-dic:** comparar con 11-14.
 - **Retención:** YouTube Analytics tarda 1-2 días; el 17-dic aún no había datos. Hay que revisar «vistos vs deslizados».
 - **Qué se deduce:** el muro de unas 1.000 vistas es la prueba inicial que YouTube hace a cada Short. Para pasarla hacen falta más interacción, más constancia y mejores títulos.
+- **Quién nos ve (API, 16-19 dic):** de 12.678 vistas, 40 son de suscriptores (0,3 %); el 97 % llega del feed de Shorts. Los 14 públicos
+  están entre 1.038 y 1.390 vistas (21-dic), con cualquier formato: casi nadie compara un vídeo con el anterior y hay un techo por romper.
 
 ## 3. Competencia: canales establecidos (17-dic) → [informe](output/canales/informe_competencia_20261217.md)
 - **Canales analizados:** El Calacas (678 k), Empty M (CO, 6,7 vídeos/día), KyzenDatos (PE, nostalgia «¿Te acuerdas cuando…?»), LOKIRO (mascotas fijas), Efecto Infinito (HN, monigotes, 30-45 s), Con Razón, Duda Infinita (MX, «TACOS a los VIKINGOS»).
