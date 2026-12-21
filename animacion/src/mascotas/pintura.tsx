@@ -194,3 +194,45 @@ export const Sillares: React.FC<{x: number; y: number; w: number; h: number; ton
   }
   return <g><rect x={x} y={y} width={w} height={h} fill={junta} />{piedras}</g>;
 };
+
+// ------------------------------------------------------------------ andar de verdad (siempre hacia la derecha; para ir a la izquierda, scale(-1 1))
+// La fase sale de la distancia recorrida, así el pie apoyado queda clavado en el suelo: fase = distancia / (2 · paso).
+export type Paso = {cad: [number, number]; rod: [number, number]; tob: [number, number]; ang: number; apoyo: boolean};
+/** una pierna en la fase `u` (0 = el talón toca el suelo delante). `paso` = distancia entre pisadas; `alto` = cadera sobre el suelo; `l` = [muslo, espinilla].
+ *  Coordenadas con el suelo en y = 0. La rodilla dobla siempre hacia delante. */
+export const pierna = (u0: number, paso: number, alto: number, l: [number, number], dx = 0, sube = 20): Paso => {
+  const APOYO = 0.62, H = 14, T = 24, K = 9, u = ((u0 % 1) + 1) % 1, r = paso * APOYO;
+  const cad: [number, number] = [dx, -alto + 3 * Math.cos(u * 4 * Math.PI)];
+  let x: number, y = 0, ang: number;
+  if (u < APOYO) {
+    const k = u / APOYO;
+    x = mez(r, -r, k);
+    ang = k < 0.16 ? mez(-17, 0, k / 0.16) : k > 0.58 ? 40 * Math.pow((k - 0.58) / 0.42, 1.35) : 0;
+  } else {
+    const k = (u - APOYO) / (1 - APOYO);
+    x = mez(-r, r, k < 0.5 ? 2 * k * k * 0.9 + k * 0.1 : 1 - 2 * (1 - k) * (1 - k) * 0.9 - (1 - k) * 0.1);
+    y = -sube * Math.sin(Math.PI * k);
+    ang = mez(40, -17, suave(k * 1.1));
+  }
+  // el pie gira sobre la punta al despegar y sobre el talón al llegar
+  const g = (ang * Math.PI) / 180, px = ang > 0 ? T : -K, vx = -px, vy = -H;
+  const tob: [number, number] = [dx + x + px + vx * Math.cos(g) - vy * Math.sin(g), y + vx * Math.sin(g) + vy * Math.cos(g)];
+  const ex = tob[0] - cad[0], ey = tob[1] - cad[1], d0 = Math.hypot(ex, ey), d = Math.min(d0, l[0] + l[1] - 0.2);
+  const a = (l[0] * l[0] - l[1] * l[1] + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l[0] * l[0] - a * a));
+  return {cad, rod: [cad[0] + (ex / d0) * a + (ey / d0) * h, cad[1] + (ey / d0) * a - (ex / d0) * h], tob, ang, apoyo: u < APOYO};
+};
+/** dibuja la pierna: piel o media, pernera hasta `pernera` (0..1 del muslo; 0 = sin pernera) y zapato que rueda con el pie */
+export const Pierna: React.FC<{p: string; q: Paso; g?: [number, number, number]; piel: string; media?: string; pantalon?: string; pernera?: number; zapato: string; zesc?: number}> = (
+  {p, q, g = [17, 13, 9], piel, media, pantalon, pernera = 0, zapato, zesc = 1}) => (
+  <g>
+    <g filter={`url(#${p}-vs)`}>
+      <Miembro a={q.cad} b={q.rod} g0={g[0]} g1={g[1]} fill={piel} />
+      <Miembro a={q.rod} b={q.tob} g0={g[1]} g1={g[2]} fill={piel} />
+      {media && <Miembro a={[mez(q.rod[0], q.tob[0], 0.5), mez(q.rod[1], q.tob[1], 0.5)]} b={q.tob} g0={(g[1] + g[2]) / 2 + 1.5} g1={g[2] + 1.5} fill={media} />}
+    </g>
+    {pantalon && pernera > 0 && <g filter={`url(#${p}-vs)`}><Miembro a={q.cad} b={[mez(q.cad[0], q.rod[0], pernera), mez(q.cad[1], q.rod[1], pernera)]} g0={g[0] + 6} g1={g[1] + 8} fill={pantalon} /></g>}
+    <g transform={`translate(${n1(q.tob[0])} ${n1(q.tob[1])}) rotate(${n1(q.ang)}) scale(${zesc})`} filter={`url(#${p}-vs)`}>
+      <path d="M-12,-9 L-15,8 Q-15,14 -8,14 L29,14 Q38,13 35,5 Q30,-3 14,-6 L11,-11 Q0,-14 -12,-9 Z" fill={zapato} />
+    </g>
+  </g>
+);

@@ -159,6 +159,7 @@ Todo SVG por código, sin IA ni 3D. Kit en `src/mascotas/pintura.tsx`; ejemplo c
 | `FiltrosPintura` | filtros por plano: `vs/vm/vg` (volumen según el tamaño de la pieza), `brocha/fina` (textura), `d4…d50` (desenfoques), `agua`, `causticas` |
 | `Reflejo` | refleja cualquier dibujo en el agua; las ondas avanzan y el dibujo no se mueve |
 | `Haces`, `Motas`, `Acabado` | rayos de luz, polvo o sedimento, y luz de color + viñeta + grano de todo el plano |
+| `pierna`, `Pierna` | andar de verdad: rodilla hacia delante, talón-planta-punta y pie clavado en el suelo; la fase sale de los px recorridos (`Mujer`, `Nino` de ejemplo) |
 | `Sillares`, `Miembro` | pared de piedra con canto iluminado; brazo o pierna que se afina y se dobla |
 | `Pintado`, `Mascota`, `habla` | capa pintada, mascota de siempre con su propio parpadeo, y bocas a partir de sílabas (`sau_pintura.tsx`) |
 | `Torre`, `Risco`, `Casa`, `Arbol`, `Cumulo`, `Pez`, `Mujer`, `Nino`, `Gallina` | piezas de `sau_pintura.tsx` para copiar |

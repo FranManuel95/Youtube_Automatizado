@@ -5,7 +5,7 @@
 import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
 import {DISENOS, Muneco} from '../short/Muneco';
-import {Acabado, FiltrosPintura, Haces, Miembro, Motas, Reflejo, Sillares, lim, mez, n1, rebote, rnd, suave, tramo} from './pintura';
+import {Acabado, FiltrosPintura, Haces, Miembro, Motas, Pierna, Reflejo, Sillares, lim, mez, n1, pierna, rebote, rnd, suave, tramo} from './pintura';
 
 const PIEDRA = ['#DCCBA8', '#CFBA97', '#C4AE8B', '#E4D6B8', '#BBA585', '#D5C09C', '#C9B79C'];
 const PIEDRA_SOMBRA = ['#8D8298', '#988B99', '#837890', '#9F919B', '#7A7088', '#8A7D8E'];
@@ -398,17 +398,22 @@ const Cara: React.FC<{p: string; piel: string; f: number; alegre?: number; ojos?
   );
 };
 
-const Mujer: React.FC<{p: string; x: number; y: number; esc: number; f: number}> = ({p, x, y, esc, f}) => {
-  const a = Math.sin(f / 5), b = Math.abs(Math.cos(f / 5)) * 7;
+// Los dos andan con `pierna` (kit): `d` son los px recorridos, y de ahí sale el paso; los pies no patinan.
+const PASO_MUJER = 64, PASO_NINO = 56;
+const Mujer: React.FC<{p: string; x: number; y: number; esc: number; f: number; d: number}> = ({p, x, y, esc, f, d}) => {
+  const u = d / esc / (2 * PASO_MUJER) + 0.1, a = Math.cos(u * 2 * Math.PI); // a = 1: la pierna de cerca, delante
+  const cerca = pierna(u, PASO_MUJER, 190, [92, 88], -6, 15), lejos = pierna(u + 0.5, PASO_MUJER, 190, [92, 88], 8, 15);
+  const b = 3 - 3 * Math.cos(u * 4 * Math.PI), abre = Math.abs(cerca.tob[0] - lejos.tob[0]) * 0.22;
   return (
     <g transform={`translate(${n1(x)} ${n1(y)}) scale(${esc})`}>
       <ellipse cx={46} cy={4} rx={150} ry={17} fill="#2C2A55" opacity={0.42} filter={`url(#${p}-d10)`} />
-      {[1, -1].map((l) => <g key={l} filter={`url(#${p}-vs)`}><Miembro a={[l * 14, -90]} b={[l * a * 48, -16 - Math.max(0, l * Math.cos(f / 5)) * 16]} g0={15} g1={11} fill="#5B4038" /><ellipse cx={l * a * 48 + 13} cy={-9 - Math.max(0, l * Math.cos(f / 5)) * 16} rx={30} ry={12} fill="#3B2430" /></g>)}
+      <g transform="translate(0 -7)"><Pierna p={p} q={lejos} piel="#4C3532" zapato="#2C1B26" zesc={1.05} /></g>
+      <Pierna p={p} q={cerca} piel="#6A4A40" zapato="#43283A" zesc={1.05} />
       <g transform={`translate(0 ${n1(-b)})`}>
-        <g filter={`url(#${p}-vm)`}><Miembro a={[-40, -300]} b={[-86 - a * 34, -196]} codo={-14} g0={20} g1={13} fill="#C9D8E6" /><circle cx={-88 - a * 34} cy={-186} r={15} fill="#E8B08A" /></g>
-        <path d={`M-48,-232 Q-70,-130 ${n1(-104 - a * 12)},-46 Q${n1(-8 + a * 8)},-26 ${n1(108 - a * 10)},-48 Q74,-140 50,-232 Z`} fill="#9B3346" filter={`url(#${p}-vg)`} />
-        {[-52, -18, 24, 62].map((q, i) => <path key={q} d={`M${n1(q * 0.5)},-214 Q${n1(q * 0.8)},-130 ${n1(q * 1.15 - a * 10)},-${50 - (i % 2) * 4}`} stroke="#5E1B33" strokeWidth={7} fill="none" opacity={0.45} strokeLinecap="round" />)}
-        <path d={`M-4,-236 Q-16,-150 ${n1(-14 - a * 8)},-78 Q${n1(36 - a * 6)},-62 ${n1(82 - a * 8)},-84 Q62,-160 48,-236 Z`} fill="#F6EBD6" filter={`url(#${p}-vm)`} />
+        <g filter={`url(#${p}-vm)`}><Miembro a={[-40, -300]} b={[-60 - a * 30, -194 - Math.abs(a) * 4]} codo={12} g0={20} g1={13} fill="#C9D8E6" /><circle cx={-61 - a * 31} cy={-184 - Math.abs(a) * 4} r={15} fill="#E8B08A" /></g>
+        <path d={`M-48,-232 Q-70,-130 ${n1(-88 - abre)},-42 Q${n1(-6 + a * 6)},-24 ${n1(88 + abre)},-44 Q72,-140 50,-232 Z`} fill="#9B3346" filter={`url(#${p}-vg)`} />
+        {[-52, -18, 24, 62].map((q, i) => <path key={q} d={`M${n1(q * 0.5)},-214 Q${n1(q * 0.8)},-130 ${n1(q * (1.1 + abre / 160) + a * 5)},-${50 - (i % 2) * 4}`} stroke="#5E1B33" strokeWidth={7} fill="none" opacity={0.45} strokeLinecap="round" />)}
+        <path d={`M-4,-236 Q-16,-150 ${n1(-16 + a * 5)},-78 Q${n1(34 + a * 4)},-62 ${n1(74 + abre * 0.7)},-84 Q62,-160 48,-236 Z`} fill="#F6EBD6" filter={`url(#${p}-vm)`} />
         <path d="M-56,-226 Q-66,-296 -44,-330 Q0,-350 44,-330 Q66,-296 56,-226 Q0,-212 -56,-226 Z" fill="#D9E6F1" filter={`url(#${p}-vm)`} />
         <path d="M-48,-330 Q-6,-262 40,-250 L52,-318 Q30,-344 0,-346 Q-30,-346 -48,-330 Z" fill="#E0A93E" filter={`url(#${p}-vs)`} />
         {/* cesto con pan y verduras */}
@@ -431,21 +436,21 @@ const Mujer: React.FC<{p: string; x: number; y: number; esc: number; f: number}>
   );
 };
 
-const Nino: React.FC<{p: string; x: number; y: number; esc: number; f: number}> = ({p, x, y, esc, f}) => {
-  const t = f / 3, a = Math.sin(t), b = Math.abs(Math.cos(t)) * 20;
+const Nino: React.FC<{p: string; x: number; y: number; esc: number; f: number; d: number}> = ({p, x, y, esc, f, d}) => {
+  const u = d / esc / (2 * PASO_NINO), a = Math.cos(u * 2 * Math.PI); // a = 1: la pierna de cerca, delante (y su brazo, detrás)
+  const cerca = pierna(u, PASO_NINO, 112, [54, 50], -5), lejos = pierna(u + 0.5, PASO_NINO, 112, [54, 50], 7);
+  const b = 3 - 3 * Math.cos(u * 4 * Math.PI);
   return (
     <g transform={`translate(${n1(x)} ${n1(y)}) scale(${esc})`}>
       <ellipse cx={34} cy={3} rx={96} ry={12} fill="#2C2A55" opacity={0.42} filter={`url(#${p}-d10)`} />
+      <g transform={`translate(0 ${n1(-b)})`} filter={`url(#${p}-vs)`}><Miembro a={[24, -194]} b={[26 + a * 40, -132 - Math.max(0, a) * 16]} codo={13} g0={14} g1={10} fill="#3E7C8E" /><circle cx={27 + a * 44} cy={-126 - Math.max(0, a) * 18} r={12} fill="#DBA37D" /></g>
+      <g transform="translate(0 -6)"><Pierna p={p} q={lejos} piel="#DBA37D" media="#C9BCA4" pantalon="#573A2B" pernera={0.72} zapato="#3A2020" /></g>
+      <Pierna p={p} q={cerca} piel="#F0BC94" media="#EFE4CC" pantalon="#6B4A34" pernera={0.72} zapato="#54302A" />
       <g transform={`translate(0 ${n1(-b)})`}>
-        <g filter={`url(#${p}-vs)`}><Miembro a={[-24, -196]} b={[-24 - a * 66, -156 - Math.abs(a) * 26]} codo={18} g0={15} g1={11} fill="#3E7C8E" /><circle cx={-24 - a * 70} cy={-160 - Math.abs(a) * 26} r={13} fill="#F0BC94" /></g>
-        {[-1, 1].map((l) => {
-          const px = l * a * 70 + 4, py = -8 - Math.max(0, -l * Math.cos(t)) * 46 + b;
-          return <g key={l} filter={`url(#${p}-vs)`}><Miembro a={[l * 8, -112]} b={[px, py - 8]} codo={l * a > 0 ? -16 : -34} g0={20} g1={11} fill={l > 0 ? '#F0BC94' : '#DBA37D'} /><Miembro a={[l * 8, -114]} b={[l * a * 30 + 6, -70]} g0={26} g1={24} fill={l > 0 ? '#6B4A34' : '#573A2B'} /><ellipse cx={px + 11} cy={py - 2} rx={25} ry={11} fill="#4A2A26" /></g>;
-        })}
         <path d="M-38,-112 Q-46,-190 -26,-214 Q8,-226 34,-212 Q46,-180 38,-110 Q0,-98 -38,-112 Z" fill="#4B95A8" filter={`url(#${p}-vm)`} />
         <path d="M-22,-214 L-14,-112 M22,-214 L18,-110" stroke="#6B4A34" strokeWidth={9} />
-        <g filter={`url(#${p}-vs)`}><Miembro a={[26, -196]} b={[34 + a * 62, -152 - Math.abs(a) * 34]} codo={-20} g0={15} g1={11} fill="#59A6B8" /><circle cx={34 + a * 66} cy={-156 - Math.abs(a) * 34} r={13} fill="#F0BC94" /></g>
-        <g transform={`translate(6 -272) rotate(${n1(-a * 4)})`}>
+        <g filter={`url(#${p}-vs)`}><Miembro a={[-22, -194]} b={[-24 - a * 40, -132 - Math.max(0, -a) * 16]} codo={13} g0={15} g1={11} fill="#59A6B8" /><circle cx={-25 - a * 44} cy={-126 - Math.max(0, -a) * 18} r={13} fill="#F0BC94" /></g>
+        <g transform={`translate(6 -272) rotate(${n1(Math.sin(u * 4 * Math.PI) * 1.6)})`}>
           <Cara p={p} piel="#F4C39C" f={f} alegre={1.5} />
           <path d="M-50,8 Q-60,-34 -40,-50 L-30,-30 Q-42,-10 -40,16 Z" fill="#6E4024" />
           <path d="M-56,-26 Q-58,-84 6,-86 Q62,-82 60,-30 Q8,-52 -56,-26 Z" fill="#8A7A5E" filter={`url(#${p}-vm)`} /><path d="M10,-40 Q66,-44 92,-20 Q60,-16 20,-26 Z" fill="#73644B" filter={`url(#${p}-vs)`} />
@@ -564,9 +569,9 @@ const PlanoPueblo: React.FC<{f: number}> = ({f}) => {
           return <g key={i}><path d={`M${n1(x - 7)},${n1(y)} Q${n1(x - 8)},${n1(y - h * 0.5)} ${n1(x - 14 + v)},${n1(y - h)} M${n1(x)},${n1(y)} Q${n1(x)},${n1(y - h * 0.6)} ${n1(x + 2 + v)},${n1(y - h * 1.2)} M${n1(x + 7)},${n1(y)} Q${n1(x + 9)},${n1(y - h * 0.5)} ${n1(x + 16 + v)},${n1(y - h * 0.9)}`} stroke={i % 3 ? '#4C8A40' : '#D3E07E'} strokeWidth={n1(3 + q * 3)} fill="none" strokeLinecap="round" opacity={0.8} />
             {i % 4 === 0 && <circle cx={n1(x + v)} cy={n1(y - h * 1.2)} r={n1(5 + q * 7)} fill={['#FFF3D6', '#F5C542', '#EE6A5B'][i % 3]} />}</g>;
         })}
-        <Gallina p={p} x={820} y={1420} f={f} i={0} /><Gallina p={p} x={930} y={1470} f={f + 14} i={1} c="#C9743E" /><Gallina p={p} x={170} y={1400} f={f + 30} i={2} c="#E8D2AE" />
-        <Nino p={p} x={345 + f * 2.5} y={1540} esc={1.02} f={f} />
-        <Mujer p={p} x={170 + f * 0.75} y={1610} esc={1.18} f={f} />
+        <Gallina p={p} x={820} y={1420} f={f} i={0} /><Gallina p={p} x={930} y={1470} f={f + 14} i={1} c="#C9743E" /><Gallina p={p} x={95} y={1400} f={f + 30} i={2} c="#E8D2AE" />
+        <Nino p={p} x={290 + f * 3} y={1540} esc={1.02} f={f} d={f * 3} />
+        <Mujer p={p} x={85 + f * 3} y={1610} esc={1.18} f={f} d={f * 3} />
       </g>
       {/* vencejos y primer término desenfocado */}
       {Array.from({length: 7}, (_, i) => { const x = ((rnd(i) * 1200 + f * (5 + rnd(i + 2) * 4)) % 1300) - 100, y = 470 + rnd(i + 5) * 240 + Math.sin(f / 9 + i) * 26, a = Math.sin(f / 2.2 + i * 2) * 12; return <path key={i} d={`M${n1(x - 26)},${n1(y - a)} Q${n1(x - 8)},${n1(y - 7)} ${n1(x)},${n1(y)} Q${n1(x + 8)},${n1(y - 7)} ${n1(x + 26)},${n1(y - a)}`} stroke="#2E2A48" strokeWidth={6} fill="none" strokeLinecap="round" />; })}
@@ -574,7 +579,7 @@ const PlanoPueblo: React.FC<{f: number}> = ({f}) => {
       <Acabado p={p} f={f} lx={0.14} ly={0.18} opLuz={0.7} vineta={0.36} />
     </Pintado>
     <AbsoluteFill style={{transform: `translate(${n1(pan * 1.5)}px, ${n1(60 * (1 - k))}px)`}}>
-      <Mascota ade={20} diseno={DISENOS.bit} id="pu-bit" x={880} y={1690} escala={1.0} espejo acciones={[{f: 0, accion: 'senala', mira: [1, -0.1]}, {f: 46, accion: 'presenta', mira: [0, 0]}, {f: 92, accion: 'reposo', mira: [0.6, 0]}]} {...VOZ4} />
+      <Mascota ade={20} diseno={DISENOS.bit} id="pu-bit" x={880} y={1690} escala={1.0} espejo acciones={[{f: 0, accion: 'reposo', mira: [1, -0.1]}, {f: 12, accion: 'levanta', mira: [0.5, -0.8]}, {f: 50, accion: 'levanta', mira: [0, 0]}, {f: 84, accion: 'reposo', mira: [0.8, 0]}]} {...VOZ4} />
     </AbsoluteFill>
     <Pintado>
       <g transform={capa(3.2, 110)} filter="url(#pu-d10)">

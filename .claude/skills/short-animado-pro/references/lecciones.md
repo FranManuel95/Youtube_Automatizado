@@ -371,3 +371,11 @@ y el sonido de siempre (`planos3d` en `episodio.json`). Receta en `stack.md` § 
 - **Verdad de la imagen:** la portada y el plano de los cristales no enseñan a Yulia en el aula, porque la hirieron en otras
   puertas. Una imagen espectacular también es un dato: comprobarla contra la tabla de verificación.
 - **Cristales rotos:** sobre un cielo claro no se ven; `trozo_mat(tinte, opaco, fuerza)` más opaco (0,28-0,50).
+
+## 21-dic · Muestra 2D del Short 14: «el niño parece que tiene las piernas al revés, la mujer igual»
+- **Causa:** el ciclo levantaba el pie cuando iba hacia atrás (andaba como en *moonwalk*), algunos codos doblaban hacia delante y la
+  cadencia no tenía relación con la velocidad, así que los pies patinaban.
+- **Regla:** nadie anda con senos puestos a ojo. Se usa `pierna`/`Pierna` (`pintura.tsx`) con la fase = distancia / (2 · paso). El pie se
+  levanta **solo cuando avanza**; rodilla hacia delante, codo hacia atrás, brazo contrario a la pierna.
+- **Comprobación:** tira de 8-10 fotogramas seguidos recortada sobre las piernas, antes del render. En una foto suelta no se ve.
+- `poseAnda` (`persona.tsx`) está revisado: levanta el pie al avanzar y dobla bien.
