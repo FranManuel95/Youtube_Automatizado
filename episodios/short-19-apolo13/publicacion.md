@@ -5,6 +5,8 @@
 > antes de hacerlo público.
 
 Archivo: `short19_final.mp4` (raíz del repo).
+
+**Subido en PRIVADO el 21-dic:** `ddVUZ50LdT8` (https://studio.youtube.com/video/ddVUZ50LdT8/edit), título 1 y portada v1.
 - **Formato:** «historia primero», como el 17 v5, el 22 y el 23. Sin estudio, sin portales y sin gags.
   Bit narra; Chispa y Topo, con casco de astronauta, preguntan. Los astronautas y la gente de Houston son siluetas sin
   rasgos. Todo el dibujo es SVG por código (`animacion/src/mascotas/apolo.tsx`), sin IA.
