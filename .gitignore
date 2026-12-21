@@ -50,3 +50,6 @@ Thumbs.db
 
 # audio/vídeo generados
 episodios/**/muestras_voz/
+
+# previas temporales de episodios (clips y voz muda para revisar el montaje)
+animacion/public/*-previa/
