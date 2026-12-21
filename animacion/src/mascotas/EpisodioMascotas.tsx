@@ -7,7 +7,7 @@ import {DUR_GAG, GagActivo} from '../short/gags';
 import {LottieArchivo} from '../short/LottieArchivo';
 import {Bocadillo, Cartel, Contador, Cuadro, Efecto, Fondo, HojaTaco, Mes, Reloj, Rotulo, Sello, Subtitulo, Taco, Tarjeta, TipoEscenario, Zzz, cl, golpe} from './piezas';
 import {DatosEpisodio, Elemento, FPS, Linea, PropsMascotas, Quien, finPorDefecto, resolver} from './tipos';
-import {Ametralladora, Bandada, Bandas, Camion, Cartela, Decorado, Destello, Emu, Luz, Onomatopeya, Particulas, Portal, TipoMundo,
+import {Ametralladora, Bandada, Bandas, Camion, Cartela, Siguenos, Decorado, Destello, Emu, Luz, Onomatopeya, Particulas, Portal, TipoMundo,
   botesCamion, Volcan, Edificio, Torre, Jinete, Tanque, Ola, Elevado, Termometro, Bomba} from './cine';
 import {PiezaVolcan2} from './volcan2';
 import {Bosque, PiezaRayo, TIPOS_RAYO} from './rayo';
@@ -119,6 +119,7 @@ const Pieza: React.FC<{e: Elemento; f: number; en: number; fin: number; c: Ctx}>
     case 'torre': return <Torre x={e.x} y={e.y ?? suelo - 300} esc={e.esc} tm={tm(f)} />;
     case 'jinete': return <Jinete deX={e.de_x} aX={e.a_x} y={e.y ?? suelo - 330} esc={e.esc} dur={e.dur ?? 90} f={f} en={en} bueyes={e.bueyes} />;
     case 'cartela': return <Cartela t={e.texto} sub={e.sub} f={f} en={en} y={e.y} />;
+    case 'siguenos': return <Siguenos t={e.texto} boton={e.boton} f={f} en={en} fin={fin} y={e.y} />;
     case 'rotulo': return <Rotulo t={e.texto} f={f} en={en} y={e.y} size={e.size} rot={e.rot} fondo={e.fondo} color={e.color} />;
     case 'sello': return <Sello t={e.texto} f={f} en={en} x={e.x} y={e.y} size={e.size} rot={e.rot} color={e.color} />;
     case 'contador': return <Contador f={f} en={en} dur={e.dur ?? 40} hasta={e.hasta_valor} etiqueta={e.etiqueta} y={e.y} color={e.color} />;

@@ -346,3 +346,12 @@ Regla nueva (aplica a toda historia):
   espejo también lleva los brazos en x negativa (en el 24 la madre abrazaba al aire);
 - texturas pequeñas: con plano detalle (×3,3) todo se triplica (los percebes de 9 px parecían setas). Revisa los
   planos detalle a escala 1 antes del render.
+
+## Cierre «síguenos» adaptado al vídeo (21-dic-2026 · Short 24)
+Usuario (literal): «en los proximos videos deberíamos crrrar con algo de para más historias, curiosisdades o algo así
+siguenos» y «dependiendo del video lo tendremos que adaptar por si es una historia una curiosidad etc».
+Causa real: el canal no convierte vistas en suscriptores y ningún Short lo pedía.
+Regla (en prueba): elemento `siguenos` (`src/mascotas/cine.tsx`), sin voz, arriba (y 300), desde `"<última>>-20"` hasta
+el final, con la pregunta adaptada al tipo de vídeo (tabla en `MEMORIA.md` §6). Se funde en los últimos 8 fotogramas
+para que el bucle no tenga salto; la letra se ajusta sola a la longitud de la pregunta. Nunca hablado (rompe el bucle y
+cuesta créditos) ni con promesas de ritmo («mañana otro…», lección del Short 05).

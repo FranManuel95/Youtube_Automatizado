@@ -98,6 +98,24 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   altura, se veía bien. Regla práctica: la cifra a **y ≥ 330** y la segunda línea a ~510 (como el «3 KM» del 18, que
   sale entero). Aplicado en `portada_20_los33_v2.jpg` y `portada_23_okene_v2.png`, ya puestas en YouTube. El sello rojo, **siempre centrado** (en la v1 del 20 estaba desplazado y el «¿» se salía por la izquierda).
 
+- **Cierre «síguenos» (21-dic, idea del usuario; en prueba con el 24):** al final de cada Short, un rótulo SIN voz
+  (elemento `siguenos`, desde `"<última>>-20"` hasta el final) con una pregunta adaptada al tipo de vídeo y el botón rojo
+  «SÍGUENOS 🔔». Va arriba (y 300), se funde en los últimos 8 fotogramas para no romper el bucle y no alarga el vídeo.
+  Hablado no: avisa de que se acabó (la gente desliza) y costaría créditos y segundos. La pregunta, ≤ 6 palabras, con lo
+  resaltado entre asteriscos y SIN prometer un ritmo de subidas («mañana otro…»):
+
+  | Tipo de vídeo | Pregunta |
+  |---|---|
+  | Historia real (supervivencia, rescate, desastre) | ¿Más historias que *YA PASARON*? |
+  | Curiosidad o dato raro | ¿Más curiosidades que *YA PASARON*? |
+  | Invento o ingenio (cinta del Apolo 13, botella de luz) | ¿Más ideas locas que *FUNCIONARON*? |
+  | Ingeniería u obra imposible (Indiana Bell, Rjukan) | ¿Más obras imposibles que *YA PASARON*? |
+  | Animales (emús, hipopótamo) | ¿Más locuras animales que *YA PASARON*? |
+  | Espacio o ciencia | ¿Más misiones que casi *SALEN MAL*? |
+
+  Medir: suscriptores ganados por cada 1.000 vistas y vistos frente a deslizados del 24 contra el 19, el 22 y el 23.
+  Si sube sin bajar la retención, pasa a la plantilla (`mascotas.md`).
+
 ## 7. Próxima tanda: ingenio y supervivencia → [ideas verificadas](output/canales/ideas_ingenio_supervivencia_20261217.md)
 - **Orden propuesto:** Koepcke (Perú 1971) → buzón del Apolo 13 → los 33 de Atacama → edificio de Indiana Bell que giró → Okene (burbuja de aire) → Alvarenga (náufrago).
 - **Hechos (20-dic):** Koepcke (18), edificio que giró (17), Rjukan (22, extra), Okene (23) y los 33 (20 v2). **Quedan:** Apolo 13 (19, guion viejo por rehacer) y Alvarenga.

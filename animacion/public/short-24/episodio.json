@@ -492,6 +492,11 @@
    "naufrago": "baja",
    "desde": "18>",
    "hasta": "18>+60"
+  },
+  {
+   "tipo": "siguenos",
+   "desde": "18>-20",
+   "texto": "¿Más historias que *YA PASARON*?"
   }
  ],
  "subtitulos_sombra": true,

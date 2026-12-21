@@ -99,6 +99,11 @@ despacio (Wikimedia devuelve 429 si hay ráfagas: 1 descarga cada 20-60 s). Anot
 Zonas: atrezo entre y≈100 y y≈850 · subtítulos desde y=880 · cabezas de las mascotas ≈ y 1150 · pies 1555 ·
 por debajo de 1560 va la interfaz de YouTube (no poner nada importante).
 
+### Cierre «síguenos» (en prueba desde el Short 24)
+`{"tipo": "siguenos", "desde": "<última>>-20", "texto": "¿Más historias que *YA PASARON*?"}` al final de `elementos`
+(encima de todo). Opcionales: `boton` (por defecto «SÍGUENOS»), `y` (300). Pregunta según el tipo de vídeo: tabla en
+`MEMORIA.md` §6. Sin voz.
+
 ## Nivel 2: boca, escenarios, sonido real (Short 03 v3)
 
 - **Visemas**: `armar_dialogo.py` escribe `public/<ep>/visemas.json` (una letra por fotograma y mascota, sacada de los

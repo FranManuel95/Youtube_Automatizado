@@ -111,6 +111,9 @@ export type Elemento = Base & (
   | {tipo: 'torre'; x: number; y?: number; esc?: number}                      // torre de iglesia en un campo de lava
   | {tipo: 'jinete'; de_x: number; a_x: number; y?: number; esc?: number; dur?: number; bueyes?: boolean}
   | {tipo: 'cartela'; texto: string; sub?: string; y?: number}
+  // cierre «síguenos» SIN voz, adaptado al vídeo: texto con *resaltado* (p. ej. «¿Más historias que *YA PASARON*?»); se funde al
+  // final para que el bucle con el fotograma 0 no se note. Va en la franja de arriba (y 300 por defecto), lejos de subtítulos y UI
+  | {tipo: 'siguenos'; texto: string; boton?: string; y?: number}
   // --- Short 06 (melaza) ---
   // tanque: fases 0 entero · 1 pintado de marrón con goteras · 2 remaches que saltan · 3 reventado (dur en fotogramas, 1 = corte)
   | {tipo: 'tanque'; x: number; y?: number; esc?: number; fases: {t: Marca; fase: number; dur?: number}[]}

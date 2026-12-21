@@ -468,6 +468,42 @@ export const Cartela: React.FC<{t: string; sub?: string; f: number; en: number; 
   );
 };
 
+// --- Cierre «síguenos» (sin voz): pregunta adaptada al vídeo + botón rojo con campana. Entra con muelle y se funde en los
+// últimos 8 fotogramas para que la vuelta al fotograma 0 (bucle) no tenga salto. *texto* = resaltado en amarillo ---
+const Campana: React.FC<{a: number}> = ({a}) => (
+  <svg width={54} height={54} viewBox="-30 -32 60 64" style={{marginLeft: 14, overflow: 'visible'}}>
+    <g transform={`rotate(${Math.sin(a / 2.2) * 18 * Math.max(0, 1 - ((a % 45) / 22))} 0 -26)`}>
+      <path d="M-20,12 Q-20,-22 0,-24 Q20,-22 20,12 L26,18 L-26,18 Z" fill="#FFFFFF" stroke="#7A0F1C" strokeWidth={3} strokeLinejoin="round" />
+      <circle cx={0} cy={24} r={6} fill="#FFFFFF" stroke="#7A0F1C" strokeWidth={3} />
+      <circle cx={0} cy={-27} r={4} fill="#FFFFFF" />
+    </g>
+  </svg>
+);
+export const Siguenos: React.FC<{t: string; boton?: string; f: number; en: number; fin: number; y?: number}> = (
+  {t, boton = 'SÍGUENOS', f, en, fin, y = 300}) => {
+  const a = f - en;
+  const entra = spring({frame: a, fps: 30, config: {damping: 11, stiffness: 160}});
+  const entraBoton = spring({frame: a - 7, fps: 30, config: {damping: 9, stiffness: 180}});
+  const sale = interpolate(f, [fin - 8, fin], [1, 0], cl);
+  const late = 1 + 0.045 * Math.max(0, Math.sin((a - 14) / 4.2)) * (a > 14 ? 1 : 0);
+  const trozos = t.split('*');
+  // el texto cambia con cada vídeo: la letra se ajusta para que la pregunta quepa en ~900 px (márgenes seguros a los lados)
+  const tam = Math.min(52, Math.floor(1500 / Math.max(1, t.replace(/\*/g, '').length)));
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: sale}}>
+      <div style={{...fuente, fontWeight: 900, fontSize: tam, color: '#fff', background: '#000000B3', padding: '14px 30px', borderRadius: 22,
+        whiteSpace: 'nowrap', transform: `scale(${0.6 + 0.4 * entra})`, opacity: Math.min(1, entra * 1.6), letterSpacing: 0.5}}>
+        {trozos.map((x, i) => <span key={i} style={{color: i % 2 ? '#FFD23F' : '#FFFFFF'}}>{x}</span>)}
+      </div>
+      <div style={{...fuente, fontWeight: 900, fontSize: 62, color: '#fff', background: '#E8213A', marginTop: 18, padding: '12px 40px 12px 46px',
+        borderRadius: 999, border: `6px solid ${TINTA}`, boxShadow: '0 10px 0 #7A0F1C', display: 'flex', alignItems: 'center', letterSpacing: 2,
+        transform: `scale(${(0.4 + 0.6 * entraBoton) * late})`, opacity: Math.min(1, entraBoton * 2)}}>
+        {boton}<Campana a={a} />
+      </div>
+    </div>
+  );
+};
+
 // destello blanco (transición del portal)
 export const Destello: React.FC<{f: number; en: number}> = ({f, en}) => {
   const op = interpolate(f - en, [-4, 0, 6], [0, 1, 0], cl);

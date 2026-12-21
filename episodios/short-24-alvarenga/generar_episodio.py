@@ -144,6 +144,8 @@ ELEMENTOS = [
     {"tipo": "regreso", "desde": "17+46", "hasta": "18>", "modo": "familia", "abrazo": "18"},
     # cola · vuelta al fotograma 0 (bucle)
     {**PLAYA_F0, "desde": "18>", "hasta": "18>+60"},
+    # cierre «síguenos» sin voz (prueba 21-dic): texto adaptado al tipo de vídeo (aquí, historia real); se funde antes del bucle
+    {"tipo": "siguenos", "desde": "18>-20", "texto": "¿Más historias que *YA PASARON*?"},
 ]
 
 ACCIONES = {
