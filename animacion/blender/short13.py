@@ -27,7 +27,7 @@ def agachado(p: Persona, t: float, fase=0.0, tapa=True, mira=(0.0, 0.0), boca='o
     pec = (k, -0.05, 0.40 + b)
     cz = 0.44 + b + 0.17
     manos = ((-0.215 + k, -0.09, cz + 0.13), (0.215 + k, -0.09, cz + 0.13)) if tapa else ((-0.13, -0.30, 0.34), (0.13, -0.30, 0.34))
-    pp = 1.0 if (t * 0.9 + fase) % 2.6 < 0.09 else parpado
+    pp = 1.0 if (t * 0.9 + fase + 1.7) % 2.6 < 0.09 else parpado  # + 1.7: en el fotograma 0 nadie parpadea
     p.pose(cadera=(0, 0.10, 0.15), pecho=pec, cabeza=cabeza, manos=manos, pies=((-0.12, -0.27, 0.055), (0.12, -0.27, 0.055)),
            codos=((-1, -0.35, -0.2), (1, -0.35, -0.2)), rodillas=((-0.25, -0.6, 1), (0.25, -0.6, 1)),
            cara=dict(mira=mira, boca=boca, ap=ap, cejas=cejas, ceja_alto=0.05, parpado=pp))
@@ -694,7 +694,7 @@ def toma_cristales():
     aula, ninos, asi = base_aula(cristales=False)
     for n, (x, y, g) in zip(ninos, asi):
         n.poner((x, y, 0), g, 0.96)
-    vid = trozo_mat()
+    vid = trozo_mat('#E6F5FF', (0.28, 0.90), 1.05)
     paneles = [Vidrio(Aula.AN * 0.98, Aula.AL * 0.98, (x, Aula.Y + 0.05, Aula.Z0 + Aula.AL / 2), vid, -1, 74, i + 3, 4.6) for i, x in enumerate(Aula.VENTANAS)]
     r = random.Random(4)
     nv = plastilina('#FFFFFF', rug=0.9, relieve=0.2, huellas=False, emite='#EAF3FF', emite_f=0.25)
@@ -958,7 +958,43 @@ def toma_patio():
     return 6.4, animar
 
 
-TOMAS = {'misterio': toma_misterio, 'cerca': toma_cerca, 'chispa_mesa': toma_chispa_mesa, 'ciudad': toma_ciudad, 'bolido': toma_bolido, 'chispa_calle': toma_chispa_calle,
+def toma_portada():
+    """Portada (foto fija): los niños y Chispa a cubierto y los ventanales estallando detrás (Yulia no: estaba en las puertas)."""
+    aula, ninos, asi = base_aula(cristales=False, n_mesas=4)
+    for n, (x, y, g) in zip(ninos, asi):
+        n.poner((x, y, 0), g, 0.96)
+    ch = Chispa(0.225)
+    ch.poner((0.03, -1.70, 0), 0.0)
+    vid = trozo_mat('#F4FBFF', (0.50, 1.0), 1.25)
+    paneles = [Vidrio(Aula.AN * 0.98, Aula.AL * 0.98, (x, Aula.Y + 0.05, Aula.Z0 + Aula.AL / 2), vid, -1, 74, i + 3, 4.6) for i, x in enumerate(Aula.VENTANAS)]
+    punto((0.0, 2.3, 1.7), '#FFB560', 95, 0.30)  # contraluz cálido: recorta a Yulia y enciende los cristales
+    area((0.0, -4.2, 1.2), (0.0, -1.2, 0.6), (2.2, 1.2), '#FFE4C4', 34)
+    r = random.Random(12)
+    cerca = []  # esquirlas grandes entre la cámara y la ventana (por encima de las mesas; nunca sobre una cara)
+    for i in range(26):
+        s = -1 if i % 2 else 1
+        x, yy, zz = s * r.uniform(0.42, 1.25), r.uniform(-1.9, 0.9), r.uniform(1.15, 2.05)
+        e = r.uniform(0.05, 0.13)
+        o = torno([(0, -0.004), (e, -0.004), (e * 0.9, 0.004), (0, 0.004)], vid, None, seg=3 + i % 2)
+        o.location, o.rotation_euler, o.scale = (x, yy, zz), (r.uniform(0.7, 2.2), r.uniform(-1, 1), r.uniform(0, 6)), (1, r.uniform(0.45, 0.9), 1)
+        cerca.append(o)
+
+    def animar(t):
+        for v in paneles:
+            v.animar(t)
+        aula.viento(t, 0.75)
+        for i, n in enumerate(ninos):
+            agachado(n, 0.5 + i * 0.01, i * 1.7 + 0.4, tapa=True, mira=(0.25 if i == 1 else -0.25, 0.30), boca=('o', 'abierta')[i % 2], ap=0.75, parpado=0.0, cejas=0.8,
+                     cabeza=(-0.10, 0, 0.10 * (1 if i == 1 else -1)))
+        ch.pose(alto=0.0, inclina=(0.06, 0.05, 0.0), manos=((-0.27, -0.17, 0.30), (0.27, -0.17, 0.30)),
+                cara=dict(mira=(0.10, 0.42), cejas=0.7, ceja_alto=0.12, parpado=0.0, boca='abierta', ap=1.0, ancho=0.34))
+        bpy.context.scene.view_settings.exposure = -0.35
+        camara((0.03, -4.35, 0.86), (0.03, 0.5, 1.22), 39, foco=2.9, diafragma=9)
+    _ = cerca
+    return 0.2, animar
+
+
+TOMAS = {'portada': toma_portada, 'misterio': toma_misterio, 'cerca': toma_cerca, 'chispa_mesa': toma_chispa_mesa, 'ciudad': toma_ciudad, 'bolido': toma_bolido, 'chispa_calle': toma_chispa_calle,
          'roca': toma_roca, 'estallido': toma_estallido, 'fachada': toma_fachada, 'ninos_ventana': toma_ninos_ventana, 'yulia': toma_yulia, 'topo': toma_topo, 'grito': toma_grito,
          'onda': toma_onda, 'cristales': toma_cristales, 'calle_rota': toma_calle_rota, 'ilesos': toma_ilesos, 'puertas': toma_puertas, 'patio': toma_patio}
 

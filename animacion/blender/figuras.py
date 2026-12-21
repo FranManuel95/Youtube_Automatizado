@@ -98,7 +98,7 @@ class Cara:
                  mejillas='#F0927F', color_nariz=None, boca_z=-0.42, iris=None, pupila=0.56):
         self.R, self.esc, self.padre, self.boca_z = R, esc, padre, boca_z
         self.piel = plastilina(piel, relieve=0.16, escala=0.8)
-        self.ojos, self.pup, self.parp, self.cejas = [], [], [], []
+        self.ojos, self.pup, self.parp, self.cejas, self.brillos, self.pest = [], [], [], [], [], []
         blanco, negro = liso('#FBFBF6', 0.18, brillo=0.6), liso('#120E14', 0.12, brillo=1.0)
         self.rojo = ojo * R
         for s in (-1, 1):
@@ -108,8 +108,10 @@ class Cara:
             if iris:
                 _obj('iris', _tapa(0.62), liso(iris, 0.2, brillo=1), piv, esc=self.rojo * 1.012)
             _obj('pupila', _tapa(0.36 if iris else pupila), negro, piv, esc=self.rojo * 1.022)
-            esfera(self.rojo * 0.13, (self.rojo * 0.22, -self.rojo * 0.98, self.rojo * 0.26), luz_mat('#FFFFFF', 1.6), piv)
+            self.brillos.append(esfera(self.rojo * 0.13, (self.rojo * 0.22, -self.rojo * 0.98, self.rojo * 0.26), luz_mat('#FFFFFF', 1.6), piv))
             lid = _obj('parpado', _parpado(self.rojo * 1.09), self.piel, padre, c)
+            arco = [(math.cos(a) * self.rojo * 1.10, -math.sin(a) * self.rojo * 1.10, 0) for a in (0.35, 0.80, 1.20, 1.57, 1.94, 2.34, 2.79)]
+            self.pest.append(tubo(arco, R * 0.030, plastilina('#3A2420', huellas=False), lid, radios=[0.4, 0.9, 1.1, 1.15, 1.1, 0.9, 0.4]))
             self.ojos.append(o)
             self.pup.append(piv)
             self.parp.append(lid)
@@ -139,6 +141,8 @@ class Cara:
         for i, s in enumerate((-1, 1)):
             self.pup[i].rotation_euler = (-mira[1], 0, mira[0])
             self.parp[i].rotation_euler = (-1.12 + 1.75 * parpado, cejas * s * 0.22, 0)
+            # con el ojo cerrado, el destello asomaría por encima del párpado («ojos ciegos»): se cambia por la línea de pestañas
+            self.brillos[i].hide_render, self.pest[i].hide_render = parpado > 0.5, parpado <= 0.7
             z = self.alto + 0.36 + ceja_alto
             pts = []
             for t in (-1, 0, 1):

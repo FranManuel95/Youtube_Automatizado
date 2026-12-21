@@ -430,9 +430,9 @@ def encarar(o) -> None:
     o.rotation_quaternion = bpy.context.scene.camera.rotation_quaternion
 
 
-def trozo_mat(tinte='#D8F0FF') -> bpy.types.Material:
+def trozo_mat(tinte='#D8F0FF', opaco=(0.16, 0.75), fuerza: float = 0.85) -> bpy.types.Material:
     """Cristal roto: claro y con canto luminoso, para que se lea sobre fondos oscuros (nunca negro)."""
-    k = f'tr{tinte}'
+    k = f'tr{tinte}{opaco}{fuerza}'
     if k in _mats:
         return _mats[k]
     m = bpy.data.materials.new(k)
@@ -443,13 +443,13 @@ def trozo_mat(tinte='#D8F0FF') -> bpy.types.Material:
     tr.inputs[0].default_value = (*rgb('#EAF6FF'), 1)
     e = n.new('ShaderNodeEmission')
     e.inputs[0].default_value = (*rgb(tinte), 1)
-    e.inputs[1].default_value = 0.85
+    e.inputs[1].default_value = fuerza
     gl = n.new('ShaderNodeBsdfGlossy')
     gl.inputs['Roughness'].default_value = 0.08
     lw = n.new('ShaderNodeLayerWeight')
     lw.inputs[0].default_value = 0.35
     mr = n.new('ShaderNodeMapRange')
-    mr.inputs['To Min'].default_value, mr.inputs['To Max'].default_value = 0.16, 0.75
+    mr.inputs['To Min'].default_value, mr.inputs['To Max'].default_value = opaco
     lk.new(lw.outputs['Facing'], mr.inputs[0])
     a, b = n.new('ShaderNodeMixShader'), n.new('ShaderNodeMixShader')
     b.inputs[0].default_value = 0.18
