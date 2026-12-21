@@ -196,6 +196,13 @@ def transeunte(i, loc, giro=0.0, esc=0.135):
     return p
 
 
+def pisar(x, y, hundir=0.004):
+    """Altura real del suelo en (x, y): la nieve tiene ondas, y con una z fija la gente flotaba (se notaba en la sombra)."""
+    bpy.context.view_layer.update()
+    ok, p, *_ = bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(), (x, y, 0.5), (0, 0, -1))
+    return (p.z if ok else 0.0) - hundir
+
+
 def mirar_arriba(p, t, tapa=0.0, fase=0.0, mira=(0.3, 0.7)):
     """Figura de pie que mira al cielo; `tapa` 0→1 levanta el brazo para protegerse los ojos."""
     h = p.alto
@@ -223,7 +230,8 @@ def toma_bolido():
     cielo('#2C6FC9', '#FFC59A', 0.75, '#C9B6C4')
     fondo = sol((-1.0, -0.65, -0.34), '#FFB26B', 3.0, 0.9)
     b = Bolido([(-15, 40, 21), (-3, 34, 17.0), (9, 28, 11.5)], 0.75)
-    g = [transeunte(i, p, a) for i, (p, a) in enumerate((((-0.42, -0.75, 0.03), 2.75), ((0.30, -0.35, 0.03), 3.35), ((0.66, 0.35, 0.05), 3.0), ((-0.72, 0.55, 0.05), 2.6)))]
+    z = [pisar(*q) for q in ((-0.42, -0.75), (0.30, -0.35), (0.66, 0.35), (-0.72, 0.55))]  # antes de poner a nadie
+    g = [transeunte(i, p, a) for i, (p, a) in enumerate((((-0.42, -0.75, z[0]), 2.75), ((0.30, -0.35, z[1]), 3.35), ((0.66, 0.35, z[2]), 3.0), ((-0.72, 0.55, z[3]), 2.6)))]
 
     def animar(t):
         k = tramo(t, 0.15, 2.5)
@@ -743,16 +751,19 @@ def toma_calle_rota():
     estela([(-17, 44, 25.0), (-3, 40, 20.6), (10, 36, 16.0)], 0.9, 1.6, m, 5, 50)
     r = random.Random(12)
     vid = trozo_mat()
+    trozos = []
     for _ in range(230):
         s = r.choice((-1, 1))
         y = r.uniform(-1.6, 9)
-        torno([(0, -0.002), (r.uniform(.012, .035), -0.002), (r.uniform(.012, .035), 0.002), (0, 0.002)], vid, None, (s * r.uniform(0.62, 1.25), y, 0.085 + r.random() * 0.02),
-              (r.uniform(-.7, .7), r.uniform(-.7, .7), r.random() * 6), seg=3)
+        a, b, x = r.uniform(.012, .035), r.uniform(.012, .035), s * r.uniform(0.62, 1.25)
+        trozos.append((a, b, x, y, pisar(x, y, 0.0) + 0.004 + r.random() * 0.006, (r.uniform(-.25, .25), r.uniform(-.25, .25), r.random() * 6)))
+    for a, b, x, y, z, giro in trozos:
+        torno([(0, -0.002), (a, -0.002), (b, 0.002), (0, 0.002)], vid, None, (x, y, z), giro, seg=3)
     amb, luces = ambulancia((0.30, 0.62, 0.02), 0.0)
     az = punto((0.30, 0.4, 0.55), '#3E8BFF', 3.0, 0.05)
     g = []
     for i, (x, y, a) in enumerate(((0.66, -0.62, -0.95), (0.86, -0.50, 0.7), (0.98, 0.02, -0.5), (0.72, 0.62, -0.7), (0.60, 1.25, -0.4))):
-        p = transeunte(i, (x, y, 0.055), a)
+        p = transeunte(i, (x, y, pisar(x, y)), a)
         g.append((p, i))
     for p, i in g:
         if i in (0, 2):  # venda en la frente

@@ -379,3 +379,5 @@ y el sonido de siempre (`planos3d` en `episodio.json`). Receta en `stack.md` § 
   levanta **solo cuando avanza**; rodilla hacia delante, codo hacia atrás, brazo contrario a la pierna.
 - **Comprobación:** tira de 8-10 fotogramas seguidos recortada sobre las piernas, antes del render. En una foto suelta no se ve.
 - `poseAnda` (`persona.tsx`) está revisado: levanta el pie al avanzar y dobla bien.
+- **Gente que flota (3D, Short 13):** la nieve tiene ondas; con una altura fija las sombras no tocaban los pies. `pisar(x, y)` (`short13.py`)
+  busca el suelo real. Al revisar una toma, ampliar los pies: a tamaño de hoja no se nota.
