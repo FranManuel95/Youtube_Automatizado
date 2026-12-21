@@ -124,6 +124,8 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   las demás escenas». Por tanto: Chispa, Topo y Bit con su dibujo de siempre; decorados, objetos y personas de la historia, con el acabado
   «pintura» (kit y reglas en `escenas.md` de la skill). Le preocupa que un cambio brusco de estilo perjudique al canal: el 13 en 3D es una
   prueba suelta y el resto sigue en 2D.
+  **Aprobado tras la v3 de la muestra («ahora mucho mejor»):** es el estilo 2D del canal. Se fija mucho en cómo andan las personas: usar
+  siempre `pierna`/`Pierna` y revisar los pies ampliados.
 - **21-dic, guiones al formato nuevo:** 09, 11, 12, 13, 14, 15 y 16 reescritos en «historia primero», con gancho de ≤ 3 s y cierre «síguenos».
   Resumen para leerlos seguidos: `episodios/GUIONES_NUEVO_FORMATO.md`. Los antiguos quedan como `*_v2`. Faltan las voces
   (≈ 2.960 créditos los siete) y la imagen de todos menos el 13.
