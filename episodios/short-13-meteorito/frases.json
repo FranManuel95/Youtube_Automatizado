@@ -13,7 +13,8 @@
   [0.35, "bit", "Unos dos minutos más tarde, la onda reventó los cristales de miles de edificios."],
   [0.35, "bit", "Unas mil quinientas personas heridas. Casi todas, por los cristales."],
   [0.3, "chispa", "[worried] ¿Y los niños?"],
-  [0.3, "bit", "Los cuarenta y cuatro, sin un rasguño."],
+  [0.3, "bit", "Los cuarenta y cuatro…"],
+  [0.12, "chispa", "¡Ni un rasguño!"],
   [0.3, "bit", "La herida fue ella: corrió a abrir unas puertas… de cristal."],
   [0.25, "bit", "Y aun así, los sacó a todos a la calle."],
   [0.35, "chispa", "Si ves un fogonazo en el cielo… ¡lejos de las ventanas!"]

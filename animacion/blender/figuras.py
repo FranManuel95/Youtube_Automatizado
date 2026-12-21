@@ -137,7 +137,7 @@ class Cara:
         return V((x, -y, z)) * self.R * k
 
     def expresion(self, mira=(0.0, 0.0), parpado=0.12, cejas=0.0, ceja_alto=0.0, boca='sonrisa', ap=0.0, ancho=0.34):
-        """mira=(yaw, pitch) rad; parpado 0 abierto…1 cerrado; cejas >0 preocupado, <0 enfadado; boca: sonrisa/recta/triste/abierta/o."""
+        """mira=(yaw, pitch) rad; parpado 0 abierto…1 cerrado; cejas >0 preocupado, <0 enfadado; boca: sonrisa/recta/triste/abierta/risa/o."""
         for i, s in enumerate((-1, 1)):
             self.pup[i].rotation_euler = (-mira[1], 0, mira[0])
             self.parp[i].rotation_euler = (-1.12 + 1.75 * parpado, cejas * s * 0.22, 0)
@@ -152,7 +152,16 @@ class Cara:
             mover_tubo(self.cejas[i], pts, [0.75, 1.1, 0.75])
         abierta = boca in ('abierta', 'o')
         oculto = V((0, 0, 0))
-        if abierta:
+        if boca == 'risa':  # boca de alegría: dientes arriba bien visibles y comisuras hacia arriba (la 'abierta', bajo la nariz, parecía un bigote)
+            w, h = ancho * 0.92 * self.R, max(0.25, ap) * 0.40 * self.R
+            c = self.sup(0, self.boca_z - 0.05, 0.965)
+            self.hueco.location, self.hueco.scale = c, (w, 0.10 * self.R, h)
+            self.lengua.location, self.lengua.scale = c + V((0, -0.045 * self.R, -h * 0.52)), (w * 0.60, 0.085 * self.R, h * 0.42)
+            self.dientes.location, self.dientes.scale = c + V((0, -0.085 * self.R, h * 0.46)), (w * 0.80, 0.080 * self.R, h * 0.36)
+            self.hueco.rotation_euler = self.dientes.rotation_euler = self.lengua.rotation_euler = (0.42, 0, 0)
+            pts = [self.sup(t * ancho * 1.12, self.boca_z + 0.085 * t * t + 0.055 - 0.05, 1.0) for t in (-1, -0.55, 0, 0.55, 1)]
+            mover_tubo(self.linea, pts, [0.8, 0.6, 0.45, 0.6, 0.8])
+        elif abierta:
             w = ancho * (0.62 if boca == 'o' else 1.0) * self.R
             h = max(0.05, ap) * 0.34 * self.R
             c = self.sup(0, self.boca_z, 0.965)

@@ -5,11 +5,13 @@
 
 from __future__ import annotations
 
+import json
 import math
 import os
 import random
 import sys
 import time
+from pathlib import Path
 
 from taller import *  # noqa: F403
 from decorados13 import *  # noqa: F403
@@ -212,7 +214,7 @@ def toma_ciudad():
         c.animar(t)
         z = ease(t, -0.8, 4.6)
         camara((lerp(-0.45, 0.15, z), lerp(-6.6, -4.0, z), lerp(3.5, 2.35, z)), (0.0, 8.0, lerp(1.0, 1.5, z)), 42, foco=10.5, diafragma=0.5)
-    return 4.4, animar
+    return 4.5, animar
 
 
 def toma_bolido():
@@ -294,7 +296,10 @@ def toma_roca():
 # ---------------------------------------------------------------- habla
 BOCAS = {'X': ('sonrisa', 0, 0.30), 'A': ('sonrisa', 0, 0.26), 'B': ('abierta', 0.30, 0.30), 'C': ('abierta', 0.62, 0.32), 'D': ('abierta', 1.0, 0.34),
          'E': ('o', 0.75, 0.36), 'F': ('o', 0.42, 0.26), 'G': ('abierta', 0.28, 0.32), 'H': ('abierta', 0.55, 0.30)}
-VISEMAS: dict[str, str] = {}  # quién -> cadena de visemas a 30 fps desde el inicio de la toma (la rellena `montaje`)
+# letras de visemas.json (armar_dialogo.py): vocal, M = labios cerrados, F = f/v, C = otra consonante, espacio = calla
+BOCAS_ES = {'A': ('abierta', 1.0, 0.34), 'E': ('abierta', 0.62, 0.34), 'I': ('abierta', 0.34, 0.36), 'O': ('o', 0.75, 0.36), 'U': ('o', 0.42, 0.26),
+            'M': ('recta', 0, 0.28), 'F': ('abierta', 0.18, 0.30), 'C': ('abierta', 0.40, 0.32)}
+VISEMAS: dict[str, str] = {}  # quién -> visemas a 30 fps desde el inicio de la toma (`preparar` los lee de visemas_tomas.json)
 
 
 def habla(quien, t, ini=0.1, fin=1e9, reposo='sonrisa'):
@@ -302,7 +307,7 @@ def habla(quien, t, ini=0.1, fin=1e9, reposo='sonrisa'):
     if quien in VISEMAS:
         c = VISEMAS[quien]
         i = int(t * 30)
-        b, a, w = BOCAS.get(c[i] if 0 <= i < len(c) else 'X', BOCAS['X'])
+        b, a, w = BOCAS_ES.get(c[i] if 0 <= i < len(c) else ' ', BOCAS['X'])
     elif ini <= t <= fin:
         b, a, w = BOCAS['ACDBEDCBFCDEB'[int(t * 9) % 13]]
     else:
@@ -380,11 +385,11 @@ def toma_chispa_mesa():
         k = rebote(t, 0.75, 1.05)
         sal = 0.03 * abs(math.sin(t * 9)) * (t > 0.75)
         ch.pose(alto=sal, inclina=(0.02, 0.10 * math.sin(t * 5), 0.10), aplasta=0.05 * math.sin(t * 9),
-                manos=((-0.33, -0.14, 0.26), V((0.32, -0.15, 0.24)).lerp(V((0.32, -0.22, 0.62)), k)),
+                manos=(V((-0.33, -0.14, 0.26)).lerp(V((-0.27, -0.24, 0.62)), k), (0.32, -0.15, 0.24)),
                 cara=dict(mira=(0.0, 0.05) if t < 0.75 else (0.25, 0.30), cejas=0.5 if t < 0.75 else -0.1, ceja_alto=0.10, parpado=0.0 if 0.2 < t % 1.9 else 1.0,
                           **habla('chispa', t, 0.1, 2.1, 'recta')))
         z = ease(t, -0.2, 2.6)
-        camara((lerp(0.40, 0.48, z), lerp(-3.45, -3.15, z), 0.60), (0.60, -1.3, 0.66), 40, foco=1.95, diafragma=3.5)
+        camara((lerp(0.40, 0.48, z), lerp(-3.45, -3.15, z), 0.60), (0.55, -1.3, 0.66), 40, foco=1.95, diafragma=3.5)
     return 2.6, animar
 
 
@@ -552,7 +557,7 @@ def toma_yulia():
                          parpado=(0.12 - 0.12 * g) if abs(t - 0.7) > 0.07 else 1.0))
         d = lerp(2.55, 1.30, k)
         camara((0.10, 0.45 + d, 1.50), (0.0, 0.45, lerp(1.25, 1.21, k)), 22 * d / 1.05, foco=d - 0.18, diafragma=2.4)
-    return 4.2, animar
+    return 4.35, animar
 
 
 def toma_topo():
@@ -619,7 +624,7 @@ def toma_grito():
                cara=dict(mira=(0, -0.12), boca='abierta', ap=0.55 + 0.45 * abs(math.sin(t * 9)) if t < 1.5 else 0.25, cejas=0.35, ceja_alto=0.08, parpado=0.0))
         z = ease(t, 0, 3.0)
         camara((lerp(0.10, 0.05, z), lerp(-4.9, -5.2, z), lerp(1.55, 1.34, z)), (0.02, 0.5, lerp(1.00, 0.98, z)), 40, foco=5.2, diafragma=6)
-    return 3.0, animar
+    return 3.4, animar
 
 
 def toma_onda():
@@ -696,6 +701,7 @@ def toma_cristales():
         n.poner((x, y, 0), g, 0.96)
     vid = trozo_mat('#E6F5FF', (0.28, 0.90), 1.05)
     paneles = [Vidrio(Aula.AN * 0.98, Aula.AL * 0.98, (x, Aula.Y + 0.05, Aula.Z0 + Aula.AL / 2), vid, -1, 74, i + 3, 4.6) for i, x in enumerate(Aula.VENTANAS)]
+    picos = aula.picos(trozo_mat('#BFE0F2', (0.62, 0.97), 1.0))
     r = random.Random(4)
     nv = plastilina('#FFFFFF', rug=0.9, relieve=0.2, huellas=False, emite='#EAF3FF', emite_f=0.25)
     copos = [(esfera(r.uniform(0.012, 0.045), (0, 0, 0), nv, seg=8), V((r.choice(Aula.VENTANAS) + r.uniform(-.7, .7), Aula.Y, 1.0 + r.random() * 1.7)),
@@ -710,6 +716,8 @@ def toma_cristales():
         q = 0.09 + (ts - 0.12) * 0.26 if ts > 0.12 else ts * 0.75
         for v in paneles:
             v.animar(q if ts > 0 else 0)
+        aula.sin_copos(ts > 0)
+        picos.hide_render = ts <= 0.05
         for o, p, v in copos:
             o.hide_render = ts <= 0
             o.location = p + v * q + V((0, 0, -2.0 * q * q))
@@ -773,7 +781,9 @@ def toma_calle_rota():
 def toma_ilesos():
     """«¿Y los niños?» Chispa asoma… y van saliendo todos."""
     aula, ninos, asi = base_aula(cristales=False, dia=0.9)
-    vid = trozo_mat()
+    vid = trozo_mat('#E6F5FF', (0.28, 0.90), 1.05)
+    aula.sin_copos()
+    aula.picos(trozo_mat('#BFE0F2', (0.62, 0.97), 1.0))
     for i, x in enumerate(Aula.VENTANAS):
         Vidrio(Aula.AN * 0.98, Aula.AL * 0.98, (x, Aula.Y + 0.05, Aula.Z0 + Aula.AL / 2), vid, -1, 60, i + 3, 4.6).animar(9.0)
     ch = Chispa(0.24)
@@ -796,7 +806,7 @@ def toma_ilesos():
             manos = [V((-0.30, -0.08, 0.50)).lerp(V((-0.34, -0.10, 1.16 + 0.05 * math.sin(t * 9 + i))), alza if i % 3 != 1 else 0.15),
                      V((0.30, -0.08, 0.50)).lerp(V((0.34, -0.10, 1.16 + 0.05 * math.cos(t * 9 + i))), alza if i % 3 != 2 else 0.15)]
             pie(n, t, 0, i, manos=manos if ks > 0 else None, agacha=max(0.0, 1 - k), cabeza=(0, 0.05 * math.sin(t * 3 + i), 0.1 * math.sin(i)),
-                cara=dict(boca='abierta' if ks > 0.5 and i % 2 else ('sonrisa' if ks > 0.5 else 'recta'), ap=0.7, cejas=0.4 * (1 - ks), ceja_alto=0.08 * ks, parpado=0.0 if (t + i * 0.3) % 2.3 > 0.09 else 1.0))
+                cara=dict(boca='risa' if ks > 0.5 and i % 2 else ('sonrisa' if ks > 0.5 else 'recta'), ap=0.62, cejas=0.4 * (1 - ks), ceja_alto=0.08 * ks, parpado=0.0 if (t + i * 0.3) % 2.3 > 0.09 else 1.0))
         e = rebote(t, 0.0, 0.32)
         sale = ease(t, 1.15, 1.5)
         ch.poner((0.02, -1.95, lerp(-0.62, 0.0, e)), 0.35 * math.sin(t * 3.4) * (1 - sale))
@@ -849,31 +859,31 @@ def toma_puertas():
     s = bpy.context.scene
 
     def animar(t):
-        k = ease(t, 0.0, 1.25)
-        ts = max(0.0, t - 1.55)
+        k = ease(t, 0.70, 2.30)
+        ts = max(0.0, t - 2.85)  # «de cristal»
         q = ts * 0.8 if ts < 0.10 else 0.08 + (ts - 0.10) * 0.27
         for v in pan:
             v.animar(q if ts > 0 else 0)
         for sg, h in zip((-1, 1), hojas):
-            h.rotation_euler = (0, 0, sg * (0.07 * ease(t, 1.25, 1.55)))
-        cor = 1 - ease(t, 1.05, 1.25)
+            h.rotation_euler = (0, 0, sg * (0.07 * ease(t, 2.50, 2.85)))
+        cor = ease(t, 0.55, 0.80) * (1 - ease(t, 2.05, 2.30))
         a = math.sin(t * 16)
         L = y.pierna
         y.poner((-0.50, lerp(3.4, 0.62, k), 0), 0.0)
-        cub = rebote(t, 1.55, 1.75)
+        cub = rebote(t, 2.85, 3.05)
         cad = V((0, 0, L + 0.02 + 0.05 * abs(math.cos(t * 16)) * cor))
         pec = cad + V((0, -0.14 * cor - 0.06 + 0.16 * cub, y.tronco * 0.98))
-        mI = V((-0.24, -0.30 - 0.15 * a * cor, 1.05)).lerp(V((-0.10, -0.52, 1.12)), ease(t, 1.0, 1.3)).lerp(V((-0.16, -0.30, 1.52)), cub)
-        mD = V((0.24, -0.30 + 0.15 * a * cor, 1.05)).lerp(V((0.12, -0.52, 1.12)), ease(t, 1.0, 1.3)).lerp(V((0.18, -0.34, 1.44)), cub)
+        mI = V((-0.24, -0.30 - 0.15 * a * cor, 1.05)).lerp(V((-0.10, -0.52, 1.12)), ease(t, 2.05, 2.40)).lerp(V((-0.16, -0.30, 1.52)), cub)
+        mD = V((0.24, -0.30 + 0.15 * a * cor, 1.05)).lerp(V((0.12, -0.52, 1.12)), ease(t, 2.05, 2.40)).lerp(V((0.18, -0.34, 1.44)), cub)
         y.pose(cadera=cad, pecho=pec, cabeza=(0.18 * cub, -0.10 * cub, 0.30 * cub), manos=(mI, mD),
                pies=((-0.10, -a * 0.25 * cor, 0.06), (0.10, a * 0.25 * cor, 0.06)),
-               cara=dict(mira=(0, -0.05), boca='o' if t > 1.5 else 'recta', ap=0.8, cejas=0.7, ceja_alto=0.05, parpado=0.05 + 0.95 * cub))
-        s.view_settings.exposure = 0.8 * max(0.0, 1 - abs(t - 1.60) * 8)
+               cara=dict(mira=(0, -0.05), boca='o' if t > 2.8 else 'recta', ap=0.8, cejas=0.7, ceja_alto=0.05, parpado=0.05 + 0.95 * cub))
+        s.view_settings.exposure = 0.8 * max(0.0, 1 - abs(t - 2.90) * 8)
         sac = 0.03 * math.exp(-4 * ts) * (ts > 0)
-        z = ease(t, 0, 3)
+        z = ease(t, 0, 4)
         camara((-0.30 + sac * math.sin(t * 90), lerp(-3.7, -2.9, z), 1.40 + sac * math.cos(t * 70)), (-0.44, 0, 1.10), 40, foco=lerp(4.0, 3.3, z), diafragma=6)
     _ = suelo, luz_puerta, contra
-    return 3.0, animar
+    return 4.0, animar
 
 
 def venda_brazo(y: Persona):
@@ -927,6 +937,7 @@ def toma_patio():
     cop = [(esfera(r.uniform(0.010, 0.024), (0, 0, 0), plastilina('#FFFFFF', relieve=0.1, huellas=False, emite='#FFFFFF', emite_f=0.3), seg=8), r.uniform(-2.5, 2.5), r.uniform(-3, 5),
             r.random()) for _ in range(120)]
     masc = [Chispa(0.24), Topo(0.23), Bit(0.22)]
+    esfera(1.3, (0.03, -1.95, -0.05), nieve(), esc=(2.8, 0.36, 0.16), seg=48)
 
     def animar(t):
         av = lerp(0.0, 1.25, ease(t, -0.8, 3.0))
@@ -935,26 +946,27 @@ def toma_patio():
             q = (f + t * 0.10) % 1
             o.location = (x + 0.2 * math.sin(t + f * 20), yy, 3.6 * (1 - q))
         a = math.sin(t * 8)
-        y.poner((0.04, 0.55 - av, 0), 0)
+        y.poner((0.04, 0.90 - av, 0), 0)
         cad = V((0, 0, y.pierna + 0.02 + 0.02 * abs(a) * an))
         y.pose(cadera=cad, cabeza=(0.02, 0.03 * a, 0.18 * math.sin(t * 1.6)), manos=((-0.44, -0.16, 0.95), (0.20, -0.32, 1.08)), pies=((-0.10, -a * 0.18 * an, 0.06), (0.10, a * 0.18 * an, 0.06)),
                cara=dict(mira=(0.1, -0.15), boca='sonrisa', cejas=0.35, ceja_alto=0.04, parpado=0.12 if (t % 2.2) > 0.1 else 1.0))
         for n, p, i in nin:
             n.poner(p - V((0, av, 0)), 0.12 * math.sin(i * 2.3), 0.96)
             sal = ease(t, 2.4, 2.9) if i % 2 == 0 else 0
-            mm = None
+            br = math.sin((t * 0.5) * 17 + i * 1.1) * 0.12 * an
+            mm = [(-0.235, -0.05 - br, 0.36), V((0.235, -0.05 + br, 0.36))]
             if sal:
-                mm = [(-0.30, -0.05, 0.5), V((0.30, -0.05, 0.5)).lerp(V((0.36, -0.12, 1.15 + 0.06 * math.sin(t * 10 + i))), sal)]
+                mm = [mm[0], mm[1].lerp(V((0.36, -0.12, 1.15 + 0.06 * math.sin(t * 10 + i))), sal)]
             pie(n, t * 0.5, 0.55 * an, i * 1.1, manos=mm, cabeza=(-0.05, 0.05 * math.sin(t * 3 + i), 0.12 * math.sin(i * 1.9)),
-                cara=dict(boca=('sonrisa', 'abierta', 'sonrisa')[i % 3], ap=0.6, ceja_alto=0.05, parpado=0.04 if (t + i * 0.31) % 2.4 > 0.09 else 1.0))
+                cara=dict(boca=('sonrisa', 'risa', 'sonrisa')[i % 3], ap=0.60, ceja_alto=0.05, parpado=0.04 if (t + i * 0.31) % 2.4 > 0.09 else 1.0))
         for k, m in enumerate(masc):
-            en = rebote(t, 2.55 + 0.12 * k, 2.95 + 0.12 * k)
-            m.poner(((-0.72, 0.05, 0.78)[k], -1.75 + 0.05 * (k == 1), lerp(-0.95, 0.0, en)), (0.12, 0, -0.12)[k])
+            en = rebote(t, 2.15 + 0.12 * k, 2.55 + 0.12 * k)
+            m.poner(((-0.72, 0.05, 0.78)[k], -1.75 + 0.05 * (k == 1), lerp(-0.95, 0.13, en)), (0.12, 0, -0.12)[k])
             ola = V((0.36, -0.12, 0.66 + 0.06 * math.sin(t * 11 + k)))
             m.pose(alto=0.03 * abs(math.sin(t * 7 + k)), inclina=(0, 0.05 * math.sin(t * 5 + k), 0), manos=((-0.34, -0.08, 0.24), ola) if k != 1 else None,
                    cara=dict(ceja_alto=0.08, parpado=0.0, **(habla('chispa', t, 3.0, 6.0) if k == 0 else dict(boca='sonrisa'))))
         z = ease(t, 0, 3.4)
-        camara((lerp(0.55, 0.05, z), lerp(-4.4, -5.2, z), lerp(0.85, 1.15, z)), (0.02, 1.5, lerp(1.45, 1.42, z)), 28)
+        camara((lerp(0.55, 0.05, z), lerp(-4.4, -5.2, z), lerp(1.45, 1.70, z)), (0.02, 1.5, lerp(0.93, 0.83, z)), 28)
     return 6.4, animar
 
 
@@ -999,10 +1011,15 @@ TOMAS = {'portada': toma_portada, 'misterio': toma_misterio, 'cerca': toma_cerca
          'onda': toma_onda, 'cristales': toma_cristales, 'calle_rota': toma_calle_rota, 'ilesos': toma_ilesos, 'puertas': toma_puertas, 'patio': toma_patio}
 
 
+VOCES = Path(__file__).resolve().parents[1] / 'public/short-13/visemas_tomas.json'  # lo escribe generar_episodio.py
+
+
 def preparar(nombre, pct, muestras):
     limpiar()
     motor(pct, muestras)
     camara((0, -5, 1), (0, 0, 1))
+    if VOCES.exists():
+        VISEMAS.update(json.loads(VOCES.read_text(encoding='utf-8')).get(nombre, {}))
     return TOMAS[nombre]()
 
 

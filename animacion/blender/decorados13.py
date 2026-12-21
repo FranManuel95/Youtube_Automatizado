@@ -6,6 +6,7 @@ import math
 import random
 
 from taller import *  # noqa: F403
+from taller import _obj
 from figuras import Persona
 
 RUSO = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
@@ -138,8 +139,9 @@ class Aula:
             for x in self.VENTANAS:  # nieve que ha entrado en el alféizar
                 for _ in range(5):
                     esfera(0.10, (x + r.uniform(-.7, .7), Y - 0.08, Z0 + 0.01), nieve(), esc=(1.6, 1.2, 0.35), seg=14)
+        self.copos = []  # copos de papel pegados al cristal: se van con él (ver `sin_copos`)
         for x in (-2.45, -1.7, -0.38, 0.42, 1.68, 2.46):
-            copo(0.13 + r.random() * 0.05, (x, Y + 0.03, Z0 + AL * (0.62 + 0.26 * r.random())))
+            self.copos.append(copo(0.13 + r.random() * 0.05, (x, Y + 0.03, Z0 + AL * (0.62 + 0.26 * r.random()))))
         for x, c in ((-0.62, 0), (1.42, 1), (-2.7, 2)) if plantas else ():
             self.planta((x, Y - 0.10, Z0), c)
         # reloj a las 9:20
@@ -161,10 +163,33 @@ class Aula:
             for y in (1.6, -1.2):
                 caja((0.26, 1.3, 0.07), (x * 1.6, y, techo - 0.14), luz_mat('#FFF1D8', 1.1), None, 0.02)
 
+    def sin_copos(self, quitar=True):
+        for e in self.copos:
+            for o in e.children:
+                o.hide_render = quitar
+
+    def picos(self, mat, n=17):
+        """Restos de cristal en punta que quedan sujetos al marco después de estallar."""
+        r = random.Random(9)
+        an, al, vs, fs = self.AN * 0.98, self.AL * 0.98, [], []
+        for x in self.VENTANAS:
+            for _ in range(n):
+                lado, anc, lar = r.randrange(4), r.uniform(0.05, 0.13), r.uniform(0.10, 0.34)
+                q = r.uniform(-0.5, 0.5) * ((an if lado < 2 else al) - 2 * anc)
+                des, y = r.uniform(-0.10, 0.10), self.Y + 0.05
+                tri = [(q - anc, 0.0), (q + anc, 0.0), (q + des, lar)]
+                pts = [((u, -al / 2 + v), (u, al / 2 - v), (-an / 2 + v, u), (an / 2 - v, u))[lado] for u, v in tri]
+                k = len(vs)
+                vs += [(x + a, y + g, self.Z0 + self.AL / 2 + b) for g in (-0.004, 0.004) for a, b in pts]
+                fs += [(k, k + 1, k + 2), (k + 5, k + 4, k + 3)] + [(k + a, k + (a + 1) % 3, k + (a + 1) % 3 + 3, k + a + 3) for a in range(3)]
+        me = bpy.data.meshes.new('picos')
+        me.from_pydata(vs, [], fs)
+        return _obj('picos', me, mat)
+
     def viento(self, t, fuerza):
         """Hincha las cortinas hacia dentro (-Y)."""
         for i, (o, b, s) in enumerate(self.cortinas):
-            a = fuerza * (0.75 + 0.25 * math.sin(t * 7 + i * 0.9))
+            a = fuerza * (0.75 + 0.25 * math.sin(t * 7 + s * 0.8 + b[0].x * 0.9 + (i % 7) * 0.10))  # los pliegues van juntos (sueltos parecían dedos)
             mover_tubo(o, [b[0], b[1] + V((s * 0.10 * a, -0.42 * a, 0.10 * a)), b[2] + V((s * 0.22 * a, -1.05 * a, 0.75 * a))], [0.8, 1.0, 1.15])
 
     @staticmethod
