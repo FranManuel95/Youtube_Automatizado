@@ -29,6 +29,7 @@ import {VM_W, VestuarioMuestra, altoVestuarioMuestra} from './mascotas/Vestuario
 import {CAT_COLS, CAT_W, Catalogo, CatalogoElementos, CatalogoPersonajes, ELE_COLS, ELE_W, ITEMS_PERSONAJES, altoHoja, altoHojaElementos, durCatalogo} from './mascotas/Catalogo';
 import {AvatarCanal, BannerCanal, MARCA_DEFECTO} from './canal/Marca';
 import {DUR_PINTURA, MuestraPintura} from './mascotas/sau_pintura';
+import {PlanoPintado} from './mascotas/planos_pintados';
 import {PresentadorPoses, RigPoses} from './short/PresentadorPoses';
 import rigProfesor from '../public/personajes/profesor/rig_poses.json';
 
@@ -60,6 +61,8 @@ const guionS2 = {...(escenasShort02 as unknown as GuionEscenas), datos: {valle: 
 export const Root: React.FC = () => (
   <>
     <Composition id="MuestraPintura" component={MuestraPintura} durationInFrames={DUR_PINTURA} fps={30} width={1080} height={1920} defaultProps={{limpio: false}} />
+    {/* un plano pintado suelto, para mirarlo con foto2d.mjs: props {plano, dur} */}
+    <Composition id="PlanoPintado" component={PlanoPintado} durationInFrames={240} fps={30} width={1080} height={1920} defaultProps={{plano: 'sau_niebla', dur: 120}} />
     <Composition
       id="Short01Mapa"
       component={ShortMapa}

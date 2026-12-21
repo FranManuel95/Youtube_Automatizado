@@ -8,6 +8,8 @@
 //   agua           deforma un reflejo; el dibujo se queda quieto y las ondas avanzan (ver `Reflejo`)
 //   causticas      red de luz del fondo del agua
 import React from 'react';
+import {AbsoluteFill, Sequence} from 'remotion';
+import {Muneco} from '../short/Muneco';
 
 export const rnd = (i: number) => { const s = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s); };
 export const n1 = (n: number) => n.toFixed(1);
@@ -236,3 +238,28 @@ export const Pierna: React.FC<{p: string; q: Paso; g?: [number, number, number];
     </g>
   </g>
 );
+
+// ------------------------------------------------------------------ capas: lo pintado y las mascotas de siempre
+// Decisión del usuario (21-dic): Chispa, Topo y Bit se quedan como siempre (contorno y color plano, `Muneco`); la pintura es solo para el mundo.
+// Orden: capa pintada de atrás (con su `Acabado`) → mascotas → capa pintada de delante. Los filtros de la primera capa sirven para todas.
+export const Pintado: React.FC<{children: React.ReactNode}> = ({children}) => (
+  <AbsoluteFill style={{filter: 'saturate(1.22) contrast(1.06)'}}><svg viewBox="0 0 1080 1920" width={1080} height={1920}>{children}</svg></AbsoluteFill>
+);
+/** mascota de siempre con su propio reloj: `ade` fotogramas de adelanto para que no parpadeen todas a la vez (las marcas siguen en el tiempo del plano) */
+export const Mascota: React.FC<React.ComponentProps<typeof Muneco> & {ade?: number}> = ({ade = 0, acciones = [], visemas, envolvente, ...r}) => (
+  <Sequence from={-ade} layout="none">
+    <Muneco {...r} acciones={acciones.map((q, i) => (i ? {...q, f: q.f + ade} : q))} visemas={visemas && ' '.repeat(ade) + visemas}
+      envolvente={envolvente && [...Array(ade).fill(0), ...envolvente]} />
+  </Sequence>
+);
+/** sílabas (una letra por boca) repartidas en los fotogramas [a, b) → visemas y volumen para `Muneco` */
+export const habla = (bocas: string, a: number, b: number, total: number) => {
+  const v = Array.from({length: total}, (_, i) => (i >= a && i < b ? bocas[Math.floor(((i - a) / (b - a)) * bocas.length)] : ' '));
+  return {visemas: v.join(''), envolvente: v.map((q) => (q === ' ' || q === 'M' ? 0 : 0.7))};
+};
+
+/** lo que recibe cada plano pintado de un episodio (`pintados`): fotograma del plano, duración y las voces recortadas a ese plano */
+export type Voz = {visemas?: string; envolvente?: number[]};
+export type PropsPlano = {f: number; dur: number; voz: Partial<Record<'chispa' | 'topo' | 'bit', Voz>>};
+/** mezcla de dos colores #RRGGBB */
+export const tinte = (a: string, b: string, k: number) => '#' + [1, 3, 5].map((i) => Math.round(mez(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), lim(k))).toString(16).padStart(2, '0')).join('');

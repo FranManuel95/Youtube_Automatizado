@@ -4,17 +4,17 @@
 // El mundo va pintado; las mascotas, como siempre (`Muneco`).
 import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
-import {DISENOS, Muneco} from '../short/Muneco';
-import {Acabado, FiltrosPintura, Haces, Miembro, Motas, Pierna, Reflejo, Sillares, lim, mez, n1, pierna, rebote, rnd, suave, tramo} from './pintura';
+import {DISENOS} from '../short/Muneco';
+import {Acabado, FiltrosPintura, Haces, Mascota, Miembro, Motas, Pierna, Pintado, PropsPlano, Reflejo, Sillares, habla, lim, mez, n1, pierna, rebote, rnd, suave} from './pintura';
 
-const PIEDRA = ['#DCCBA8', '#CFBA97', '#C4AE8B', '#E4D6B8', '#BBA585', '#D5C09C', '#C9B79C'];
-const PIEDRA_SOMBRA = ['#8D8298', '#988B99', '#837890', '#9F919B', '#7A7088', '#8A7D8E'];
-const PIEDRA_AGUA = ['#8FA893', '#7E9A8C', '#9DB39A', '#6F8D86', '#88A08A', '#A9B99C'];
+export const PIEDRA = ['#DCCBA8', '#CFBA97', '#C4AE8B', '#E4D6B8', '#BBA585', '#D5C09C', '#C9B79C'];
+export const PIEDRA_SOMBRA = ['#8D8298', '#988B99', '#837890', '#9F919B', '#7A7088', '#8A7D8E'];
+export const PIEDRA_AGUA = ['#8FA893', '#7E9A8C', '#9DB39A', '#6F8D86', '#88A08A', '#A9B99C'];
 
-const arco = (x: number, y: number, r: number, h: number) => `M${x - r},${y} V${y - h} A${r},${r} 0 0 1 ${x + r},${y - h} V${y} Z`;
+export const arco = (x: number, y: number, r: number, h: number) => `M${x - r},${y} V${y - h} A${r},${r} 0 0 1 ${x + r},${y - h} V${y} Z`;
 
 // ------------------------------------------------------------------ campanario románico (tres pisos, ventanas pareadas, arquillos lombardos)
-const Torre: React.FC<{p: string; pisos?: number; agua?: number; tonos?: string[]; semilla?: number}> = ({p, pisos = 3, agua = 0, tonos = PIEDRA, semilla = 2}) => {
+export const Torre: React.FC<{p: string; pisos?: number; agua?: number; tonos?: string[]; semilla?: number}> = ({p, pisos = 3, agua = 0, tonos = PIEDRA, semilla = 2}) => {
   const H = 320, top = -pisos * H;
   return (
     <g>
@@ -93,7 +93,7 @@ const Torre: React.FC<{p: string; pisos?: number; agua?: number; tonos?: string[
 };
 
 // ------------------------------------------------------------------ riscos de Tavertet: mesetas con estratos y bosque al pie
-const Risco: React.FC<{p: string; id: string; y: number; h: number; semilla: number; c: [string, string]; bosque: [string, string]; base: number; estratos?: number}> = (
+export const Risco: React.FC<{p: string; id: string; y: number; h: number; semilla: number; c: [string, string]; bosque: [string, string]; base: number; estratos?: number}> = (
   {p, id, y, h, semilla, c, bosque, base, estratos = 0.5}) => {
   const pts: [number, number][] = [];
   let x = -120, k = semilla * 31;
@@ -131,14 +131,14 @@ const Risco: React.FC<{p: string; id: string; y: number; h: number; semilla: num
   );
 };
 
-const PaisajeLago: React.FC<{p: string}> = ({p}) => (
+export const PaisajeLago: React.FC<{p: string}> = ({p}) => (
   <g>
     <Risco p={p} id="r1" y={720} h={210} semilla={3} c={['#C9A9A6', '#D8C6BE']} bosque={['#9FB2BC', '#8FA6B2']} base={1000} estratos={0.42} />
     <Risco p={p} id="r2" y={880} h={210} semilla={8} c={['#8E7F96', '#8D97A6']} bosque={['#55757F', '#41616E']} base={1050} estratos={0.55} />
   </g>
 );
 
-const Cielo: React.FC<{p: string; c: string[]; sol: [number, number]; r?: number}> = ({p, c, sol, r = 520}) => (
+export const Cielo: React.FC<{p: string; c: string[]; sol: [number, number]; r?: number}> = ({p, c, sol, r = 520}) => (
   <g>
     <defs>
       <linearGradient id={`${p}-ci`} x1="0" y1="0" x2="0" y2="1100" gradientUnits="userSpaceOnUse">{c.map((q, i) => <stop key={i} offset={i / (c.length - 1)} stopColor={q} />)}</linearGradient>
@@ -151,7 +151,7 @@ const Cielo: React.FC<{p: string; c: string[]; sol: [number, number]; r?: number
   </g>
 );
 
-const Bancos: React.FC<{p: string; f: number; y: number; n?: number; op?: number; color?: string; semilla?: number; vel?: number}> = ({p, f, y, n = 6, op = 0.7, color = '#FFF3E2', semilla = 1, vel = 0.9}) => (
+export const Bancos: React.FC<{p: string; f: number; y: number; n?: number; op?: number; color?: string; semilla?: number; vel?: number}> = ({p, f, y, n = 6, op = 0.7, color = '#FFF3E2', semilla = 1, vel = 0.9}) => (
   <g filter={`url(#${p}-d24)`} opacity={op}>
     {Array.from({length: n}, (_, i) => (
       <ellipse key={i} cx={n1((((rnd(semilla + i) * 1500 + f * vel * (0.6 + rnd(i))) % 1500) + 1500) % 1500 - 200)} cy={n1(y + (rnd(semilla * 3 + i) - 0.5) * 90)} rx={n1(230 + rnd(i + 2) * 240)} ry={n1(22 + rnd(i + 6) * 34)} fill={color} opacity={0.55 + rnd(i) * 0.45} />
@@ -160,12 +160,13 @@ const Bancos: React.FC<{p: string; f: number; y: number; n?: number; op?: number
 );
 
 // ------------------------------------------------------------------ 1 · niebla
-const PlanoNiebla: React.FC<{f: number}> = ({f}) => {
+export const PlanoNiebla: React.FC<{f: number; lento?: number}> = ({f, lento}) => {
   const p = 'nb', NIV = 1090;
-  const k = suave(f / 46);
+  const k = suave(f / (lento ?? 46));
   const sube = mez(175, 0, k);
   const torre = <g transform={`translate(560 ${n1(NIV + 255 + sube)}) scale(1.06)`}><Torre p={p} pisos={2} agua={0.55} /></g>;
   const cam = 1 + f * 0.0011;
+  const chorro = lento ? 0 : 1;
   return (
     <Pintado>
       <FiltrosPintura p={p} az={215} />
@@ -178,7 +179,7 @@ const PlanoNiebla: React.FC<{f: number}> = ({f}) => {
           {/* agua que chorrea de las cornisas al salir */}
           {Array.from({length: 20}, (_, i) => {
             const x = 352 + rnd(i) * 330, per = 15 + rnd(i + 5) * 12, q = ((f + rnd(i * 3) * per) % per) / per;
-            const y0 = NIV + 255 + sube - 678 + 24 + (i % 2) * 6, l = 40 + rnd(i + 2) * 80, vive = 1 - 0.55 * k;
+            const y0 = NIV + 255 + sube - 678 + 24 + (i % 2) * 6, l = 40 + rnd(i + 2) * 80, vive = (1 - 0.55 * k) * chorro;
             return <path key={i} d={`M${n1(x)},${n1(y0 + q * q * 330)} v${n1(l * (0.4 + q))}`} stroke="#F2FBFF" strokeWidth={2.5 + rnd(i) * 3} strokeLinecap="round" opacity={vive * 0.85 * (1 - q * 0.6)} />;
           })}
         </g>
@@ -211,7 +212,7 @@ const PlanoNiebla: React.FC<{f: number}> = ({f}) => {
 };
 
 // ------------------------------------------------------------------ pez con lomo que ondula (contorno calculado a partir de la espina)
-const Pez: React.FC<{p: string; id: string; x: number; y: number; esc: number; f: number; c?: string[]}> = ({p, id, x, y, esc, f, c = ['#6E5A2C', '#D59A3C', '#FBE3A4']}) => {
+export const Pez: React.FC<{p: string; id: string; x: number; y: number; esc: number; f: number; c?: string[]}> = ({p, id, x, y, esc, f, c = ['#6E5A2C', '#D59A3C', '#FBE3A4']}) => {
   const L = 420, an = (u: number) => 78 * Math.pow(Math.sin(Math.PI * Math.min(1, u * 0.86 + 0.09)), 0.8) * (1 - 0.35 * u) + 6;
   const eje = (u: number) => Math.sin(u * 4.2 - f / 3.6) * 26 * u * u;
   const us = Array.from({length: 19}, (_, i) => i / 18);
@@ -245,14 +246,14 @@ const Pez: React.FC<{p: string; id: string; x: number; y: number; esc: number; f
   );
 };
 
-const Alga: React.FC<{x: number; y: number; h: number; f: number; c: string; an?: number; i?: number}> = ({x, y, h, f, c, an = 20, i = 0}) => {
+export const Alga: React.FC<{x: number; y: number; h: number; f: number; c: string; an?: number; i?: number}> = ({x, y, h, f, c, an = 20, i = 0}) => {
   const v = (u: number) => Math.sin(u * 3.4 + f / 17 + i) * 44 * u;
   const us = [0, 0.2, 0.4, 0.6, 0.8, 1];
   return <path d={`M${us.map((u) => `${n1(x + v(u) - an * (1 - u))},${n1(y - u * h)}`).join(' L')} L${us.slice().reverse().map((u) => `${n1(x + v(u) + an * (1 - u) + 2)},${n1(y - u * h)}`).join(' L')} Z`} fill={c} strokeLinejoin="round" stroke={c} strokeWidth={6} />;
 };
 
 // ------------------------------------------------------------------ 2 · bajo el agua
-const PlanoVentana: React.FC<{f: number}> = ({f}) => {
+export const PlanoVentana: React.FC<{f: number}> = ({f}) => {
   const p = 'ag', E = 3.05, X = 660, Y = 1130;
   const cam = 1.04 + f * 0.0014;
   const nado = mez(-140, 1080, lim(f / 60));
@@ -296,28 +297,9 @@ const PlanoVentana: React.FC<{f: number}> = ({f}) => {
   );
 };
 
-// ------------------------------------------------------------------ capas: lo pintado y las mascotas de siempre
-// Decisión del usuario (21-dic): Chispa, Topo y Bit se quedan como siempre (contorno y color plano, `Muneco`); la pintura es solo para el mundo.
-// Orden: capa pintada de atrás (con su `Acabado`) → mascotas → capa pintada de delante. Los filtros de la primera capa sirven para todas.
-const Pintado: React.FC<{children: React.ReactNode}> = ({children}) => (
-  <AbsoluteFill style={{filter: 'saturate(1.22) contrast(1.06)'}}><svg viewBox="0 0 1080 1920" width={1080} height={1920}>{children}</svg></AbsoluteFill>
-);
-/** mascota de siempre con su propio reloj: `ade` fotogramas de adelanto para que no parpadeen todas a la vez (las marcas siguen en el tiempo del plano) */
-const Mascota: React.FC<React.ComponentProps<typeof Muneco> & {ade?: number}> = ({ade = 0, acciones = [], visemas, envolvente, ...r}) => (
-  <Sequence from={-ade} layout="none">
-    <Muneco {...r} acciones={acciones.map((q, i) => (i ? {...q, f: q.f + ade} : q))} visemas={visemas && ' '.repeat(ade) + visemas}
-      envolvente={envolvente && [...Array(ade).fill(0), ...envolvente]} />
-  </Sequence>
-);
-/** sílabas (una letra por boca) repartidas en los fotogramas [a, b) → visemas y volumen para `Muneco` */
-const habla = (bocas: string, a: number, b: number, total: number) => {
-  const v = Array.from({length: total}, (_, i) => (i >= a && i < b ? bocas[Math.floor(((i - a) / (b - a)) * bocas.length)] : ' '));
-  return {visemas: v.join(''), envolvente: v.map((q) => (q === ' ' || q === 'M' ? 0 : 0.7))};
-};
-
 // ------------------------------------------------------------------ 3 · las tres mascotas en la barca
 const VOZ3 = habla('IIEIEEEMIIEE', 6, 36, 60); // «¿Y sigue en pie?»
-const PlanoBarca: React.FC<{f: number}> = ({f}) => {
+export const PlanoBarca: React.FC<Partial<PropsPlano> & {f: number}> = ({f, voz}) => {
   const p = 'ba', NIV = 1010;
   const bal = Math.sin(f / 15) * 9, gir = Math.sin(f / 19 + 1) * 1.5;
   const cam = 1 + f * 0.0016;
@@ -359,7 +341,7 @@ const PlanoBarca: React.FC<{f: number}> = ({f}) => {
       <AbsoluteFill style={{transformOrigin: '540px 1285px', transform: `translateY(${n1(bal)}px) rotate(${n1(gir)}deg)`}}>
         <Mascota ade={34} diseno={DISENOS.topo} id="ba-topo" x={196} y={1690} escala={0.98} acciones={[{f: 0, accion: 'piensa', mira: [0.9, -0.5]}, {f: 24, accion: 'sorpresa', mira: [0.9, -0.4]}]} />
         <Mascota ade={52} diseno={DISENOS.bit} id="ba-bit" x={888} y={1690} escala={0.96} espejo acciones={[{f: 0, accion: 'reposo', mira: [-0.4, -0.8]}, {f: 20, accion: 'reposo', mira: [0.8, 0]}]} />
-        <Mascota ade={12} diseno={DISENOS.chispa} id="ba-chispa" x={540} y={1740} escala={1.06} acciones={[{f: 0, accion: 'senala', mira: [1, -0.7]}, {f: 34, accion: 'sorpresa', mira: [0.3, 0]}]} {...VOZ3} />
+        <Mascota ade={12} diseno={DISENOS.chispa} id="ba-chispa" x={540} y={1740} escala={1.06} acciones={[{f: 0, accion: 'senala', mira: [1, -0.7]}, {f: 34, accion: 'sorpresa', mira: [0.3, 0]}]} {...(voz?.chispa ?? VOZ3)} />
       </AbsoluteFill>
     </AbsoluteFill>
     <Pintado>
@@ -400,7 +382,7 @@ const Cara: React.FC<{p: string; piel: string; f: number; alegre?: number; ojos?
 
 // Los dos andan con `pierna` (kit): `d` son los px recorridos, y de ahí sale el paso; los pies no patinan.
 const PASO_MUJER = 64, PASO_NINO = 56;
-const Mujer: React.FC<{p: string; x: number; y: number; esc: number; f: number; d: number}> = ({p, x, y, esc, f, d}) => {
+export const Mujer: React.FC<{p: string; x: number; y: number; esc: number; f: number; d: number; animo?: number}> = ({p, x, y, esc, f, d, animo = 1}) => {
   const u = d / esc / (2 * PASO_MUJER) + 0.1, a = Math.cos(u * 2 * Math.PI); // a = 1: la pierna de cerca, delante
   const cerca = pierna(u, PASO_MUJER, 190, [92, 88], -6, 15), lejos = pierna(u + 0.5, PASO_MUJER, 190, [92, 88], 8, 15);
   const b = 3 - 3 * Math.cos(u * 4 * Math.PI), abre = Math.abs(cerca.tob[0] - lejos.tob[0]) * 0.22;
@@ -426,7 +408,7 @@ const Mujer: React.FC<{p: string; x: number; y: number; esc: number; f: number; 
         <g transform={`translate(4 -398) rotate(${n1(a * 2.2)})`}>
           <rect x={-16} y={36} width={34} height={36} rx={14} fill="#D99C76" />
           <path d={`M-40,20 Q-92,${n1(56 + a * 10)} -78,${n1(92 + a * 14)} Q-42,84 -18,58 Z`} fill="#B23A48" filter={`url(#${p}-vs)`} />
-          <Cara p={p} piel="#EDB68F" f={f + 20} />
+          <Cara p={p} piel="#EDB68F" f={f + 20} alegre={animo} />
           <path d="M-58,18 Q-72,-84 4,-88 Q74,-84 62,2 Q56,-34 34,-46 Q-10,-58 -34,-22 Q-44,-4 -46,34 Z" fill="#CF4756" filter={`url(#${p}-vm)`} />
           <path d="M-38,-18 Q-14,-56 34,-46 Q10,-40 -10,-28 Q-26,-18 -38,-2 Z" fill="#4A2A20" />
           {[[-30, -52], [2, -72], [34, -58], [-52, -18], [50, -34]].map(([q, w], i) => <circle key={i} cx={q} cy={w} r={5} fill="#FFE9D2" opacity={0.9} />)}
@@ -436,7 +418,7 @@ const Mujer: React.FC<{p: string; x: number; y: number; esc: number; f: number; 
   );
 };
 
-const Nino: React.FC<{p: string; x: number; y: number; esc: number; f: number; d: number}> = ({p, x, y, esc, f, d}) => {
+export const Nino: React.FC<{p: string; x: number; y: number; esc: number; f: number; d: number; animo?: number}> = ({p, x, y, esc, f, d, animo = 1.5}) => {
   const u = d / esc / (2 * PASO_NINO), a = Math.cos(u * 2 * Math.PI); // a = 1: la pierna de cerca, delante (y su brazo, detrás)
   const cerca = pierna(u, PASO_NINO, 112, [54, 50], -5), lejos = pierna(u + 0.5, PASO_NINO, 112, [54, 50], 7);
   const b = 3 - 3 * Math.cos(u * 4 * Math.PI);
@@ -451,7 +433,7 @@ const Nino: React.FC<{p: string; x: number; y: number; esc: number; f: number; d
         <path d="M-22,-214 L-14,-112 M22,-214 L18,-110" stroke="#6B4A34" strokeWidth={9} />
         <g filter={`url(#${p}-vs)`}><Miembro a={[-22, -194]} b={[-24 - a * 40, -132 - Math.max(0, -a) * 16]} codo={13} g0={15} g1={11} fill="#59A6B8" /><circle cx={-25 - a * 44} cy={-126 - Math.max(0, -a) * 18} r={13} fill="#F0BC94" /></g>
         <g transform={`translate(6 -272) rotate(${n1(Math.sin(u * 4 * Math.PI) * 1.6)})`}>
-          <Cara p={p} piel="#F4C39C" f={f} alegre={1.5} />
+          <Cara p={p} piel="#F4C39C" f={f} alegre={animo} />
           <path d="M-50,8 Q-60,-34 -40,-50 L-30,-30 Q-42,-10 -40,16 Z" fill="#6E4024" />
           <path d="M-56,-26 Q-58,-84 6,-86 Q62,-82 60,-30 Q8,-52 -56,-26 Z" fill="#8A7A5E" filter={`url(#${p}-vm)`} /><path d="M10,-40 Q66,-44 92,-20 Q60,-16 20,-26 Z" fill="#73644B" filter={`url(#${p}-vs)`} />
         </g>
@@ -460,7 +442,7 @@ const Nino: React.FC<{p: string; x: number; y: number; esc: number; f: number; d
   );
 };
 
-const Gallina: React.FC<{p: string; x: number; y: number; f: number; i: number; c?: string}> = ({p, x, y, f, i, c = '#F7EAD2'}) => {
+export const Gallina: React.FC<{p: string; x: number; y: number; f: number; i: number; c?: string}> = ({p, x, y, f, i, c = '#F7EAD2'}) => {
   const pica = Math.max(0, Math.sin(f / 9 + i * 2)) ** 3;
   return (
     <g transform={`translate(${n1(x)} ${n1(y)}) scale(${i % 2 ? -1 : 1} 1)`}>
@@ -472,7 +454,7 @@ const Gallina: React.FC<{p: string; x: number; y: number; f: number; i: number; 
   );
 };
 
-const Casa: React.FC<{p: string; x: number; y: number; w: number; h: number; semilla: number; pared?: string[]; f: number; humo?: boolean}> = ({p, x, y, w, h, semilla, pared, f, humo}) => {
+export const Casa: React.FC<{p: string; x: number; y: number; w: number; h: number; semilla: number; pared?: string[]; f: number; humo?: boolean}> = ({p, x, y, w, h, semilla, pared, f, humo}) => {
   const lat = w * 0.42, al = w * 0.30;
   const tono = pared ?? ['#E2CBA4', '#D6BC94', '#EBD9B6', '#CDB189'];
   return (
@@ -499,7 +481,7 @@ const Casa: React.FC<{p: string; x: number; y: number; w: number; h: number; sem
   );
 };
 
-const Arbol: React.FC<{p: string; x: number; y: number; esc: number; c: [string, string]; semilla: number; f?: number}> = ({p, x, y, esc, c, semilla, f = 0}) => (
+export const Arbol: React.FC<{p: string; x: number; y: number; esc: number; c: [string, string]; semilla: number; f?: number}> = ({p, x, y, esc, c, semilla, f = 0}) => (
   <g transform={`translate(${x} ${y}) scale(${esc})`}>
     <ellipse cx={40} cy={4} rx={120} ry={14} fill="#26305A" opacity={0.35} filter={`url(#${p}-d10)`} />
     <path d="M-12,4 Q-8,-90 -26,-160 L26,-160 Q8,-90 16,4 Z" fill="#6B4632" filter={`url(#${p}-vs)`} />
@@ -509,7 +491,7 @@ const Arbol: React.FC<{p: string; x: number; y: number; esc: number; c: [string,
   </g>
 );
 
-const Cumulo: React.FC<{p: string; x: number; y: number; esc: number; semilla: number}> = ({p, x, y, esc, semilla}) => (
+export const Cumulo: React.FC<{p: string; x: number; y: number; esc: number; semilla: number}> = ({p, x, y, esc, semilla}) => (
   <g transform={`translate(${n1(x)} ${y}) scale(${esc})`} filter={`url(#${p}-vg)`} opacity={0.96}>
     {Array.from({length: 11}, (_, i) => { const u = i / 10 - 0.5; return <circle key={i} cx={n1(u * 420)} cy={n1(-70 * Math.cos(u * 3) - rnd(semilla + i) * 46)} r={n1(44 + 46 * Math.cos(u * 2.6) * (0.6 + rnd(semilla * 5 + i) * 0.7))} fill="#FFFFFF" />; })}
     <rect x={-240} y={-54} width={480} height={56} rx={28} fill="#FFFFFF" />
@@ -518,7 +500,7 @@ const Cumulo: React.FC<{p: string; x: number; y: number; esc: number; semilla: n
 
 // ------------------------------------------------------------------ 4 · el pueblo antes del pantano
 const VOZ4 = habla('AEEEMAAOAIAIAUMUEMO', 2, 86, 130); // «Antes del pantano, aquí había un pueblo»
-const PlanoPueblo: React.FC<{f: number}> = ({f}) => {
+export const PlanoPueblo: React.FC<Partial<PropsPlano> & {f: number}> = ({f, voz}) => {
   const p = 'pu', k = suave(f / 120);
   const pan = mez(40, -40, k); // la cámara se desliza: cada capa a su velocidad
   const capa = (v: number, dy = 0) => `translate(${n1(pan * v)} ${n1(dy * (1 - k))})`;
@@ -579,7 +561,7 @@ const PlanoPueblo: React.FC<{f: number}> = ({f}) => {
       <Acabado p={p} f={f} lx={0.14} ly={0.18} opLuz={0.7} vineta={0.36} />
     </Pintado>
     <AbsoluteFill style={{transform: `translate(${n1(pan * 1.5)}px, ${n1(60 * (1 - k))}px)`}}>
-      <Mascota ade={20} diseno={DISENOS.bit} id="pu-bit" x={880} y={1690} escala={1.0} espejo acciones={[{f: 0, accion: 'reposo', mira: [1, -0.1]}, {f: 12, accion: 'levanta', mira: [0.5, -0.8]}, {f: 50, accion: 'levanta', mira: [0, 0]}, {f: 84, accion: 'reposo', mira: [0.8, 0]}]} {...VOZ4} />
+      <Mascota ade={20} diseno={DISENOS.bit} id="pu-bit" x={880} y={1690} escala={1.0} espejo acciones={[{f: 0, accion: 'reposo', mira: [1, -0.1]}, {f: 12, accion: 'levanta', mira: [0.5, -0.8]}, {f: 50, accion: 'levanta', mira: [0, 0]}, {f: 84, accion: 'reposo', mira: [0.8, 0]}]} {...(voz?.bit ?? VOZ4)} />
     </AbsoluteFill>
     <Pintado>
       <g transform={capa(3.2, 110)} filter="url(#pu-d10)">

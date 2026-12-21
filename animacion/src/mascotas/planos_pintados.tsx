@@ -1,0 +1,14 @@
+// Registro de planos pintados: el episodio los pide por nombre en «pintados» ([{t, plano}]) y aquí se busca quién los dibuja.
+import React from 'react';
+import {useCurrentFrame} from 'remotion';
+import {PropsPlano} from './pintura';
+import {PLANOS_SAU} from './sau_planos';
+
+export const PLANOS: Record<string, React.FC<PropsPlano>> = {...PLANOS_SAU};
+
+export const PlanoPintado: React.FC<{plano: string; dur: number; voz?: PropsPlano['voz']}> = ({plano, dur, voz = {}}) => {
+  const f = useCurrentFrame();
+  const C = PLANOS[plano];
+  if (!C) throw new Error(`plano pintado desconocido: ${plano}`);
+  return <C f={f} dur={dur} voz={voz} />;
+};

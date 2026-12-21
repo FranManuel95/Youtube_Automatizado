@@ -1,6 +1,7 @@
 // Plantilla de episodio con mascotas: todo sale de public/<episodio>/{episodio.json, linea_tiempo.json, envolventes.json}.
 // Render: npx remotion render <bundle> Mascotas out.mp4 --props='{"episodio":"short-04"}'
 import React from 'react';
+import {PlanoPintado} from './planos_pintados';
 import {AbsoluteFill, Audio, CalculateMetadataFunction, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {DISENOS, MarcaAccion, Muneco, Traje} from '../short/Muneco';
 import {DUR_GAG, GagActivo} from '../short/gags';
@@ -402,7 +403,10 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
   // tomas 3D (Blender): cada una dura hasta la siguiente
   const planos3d = (datos.planos3d ?? []).map((p) => ({...p, f0: R(p.t)})).sort((a, b) => a.f0 - b.f0)
     .map((p, k, arr) => ({...p, f1: arr[k + 1]?.f0 ?? durationInFrames}));
-  const en3d = planos3d.some((p) => f >= p.f0 && f < p.f1);
+  // planos pintados (2D «pintura»): igual que los 3D, pero dibujados aquí por código; las mascotas de dentro hablan con su voz
+  const pintados = (datos.pintados ?? []).map((p) => ({...p, f0: R(p.t)})).sort((a, b) => a.f0 - b.f0)
+    .map((p, k, arr) => ({...p, f1: arr[k + 1]?.f0 ?? durationInFrames}));
+  const en3d = [...planos3d, ...pintados].some((p) => f >= p.f0 && f < p.f1);
   const temas = (datos.estudio ?? []).map((x) => ({tema: x.tema, f0: R(String(x.t)), f1: x.hasta ? R(String(x.hasta)) : Infinity}))
     .filter((x) => x.tema !== 'ninguno' && f >= x.f0 && f < x.f1);
   return (
@@ -411,6 +415,11 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
         {planos3d.map((p, k) => (
           <Sequence key={k} from={p.f0} durationInFrames={p.f1 - p.f0} name={`3D ${p.archivo}`}>
             <OffthreadVideo src={staticFile(p.archivo)} trimBefore={Math.round((p.ini ?? 0) * fps)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+          </Sequence>))}
+        {pintados.map((p, k) => (
+          <Sequence key={`p${k}`} from={p.f0} durationInFrames={p.f1 - p.f0} name={`2D ${p.plano}`}>
+            <PlanoPintado plano={p.plano} dur={p.f1 - p.f0} voz={Object.fromEntries((['chispa', 'topo', 'bit'] as const).map((q) =>
+              [q, {visemas: visemas?.[q]?.slice(p.f0, p.f1), envolvente: (envolventes[q] ?? []).slice(p.f0, p.f1)}]))} />
           </Sequence>))}
         {!en3d && <AbsoluteFill style={angulo ? {transform: angulo, transformOrigin: ORIGEN_ANGULO[toma!.angulo!] ?? '50% 50%'} : undefined}>
         <AbsoluteFill style={{transformOrigin: '0 0', transform: camara, filter: filtroMundo}}>
