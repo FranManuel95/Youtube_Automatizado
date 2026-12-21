@@ -164,6 +164,9 @@ export type DatosEpisodio = {
   golpes?: {t: Marca; fuerza?: number}[];
   golpe_cada_turno?: number;            // golpe suave automático al cambiar de turno (0 = no)
   noche?: [Marca, Marca][];
+  // tomas 3D ya renderizadas con Blender (animacion/blender/): desde «t» y hasta la siguiente, el vídeo ocupa toda la pantalla y no se
+  //   pinta el mundo 2D ni las mascotas; subtítulos, cifras, cierre y sonido siguen igual. archivo = ruta en public/; ini = segundos que se saltan
+  planos3d?: {t: Marca; archivo: string; ini?: number}[];
   elementos: Elemento[];
   planos?: Plano[];
   escenarios?: {t: Marca; tipo: 'roma' | 'templo' | 'muralla' | 'pueblo' | 'campo' | 'ninguno'}[]; // silueta de fondo desde t

@@ -12,6 +12,7 @@ del golpe más fuerte y baja en la noche. Sin «musica.secciones», la saca sola
 Campo opcional en episodio.json: "sonido": {"bips": ["2", "12"], "sin_musica": false,
   "musica": {"estilo": "aventura", "tempo": 116, "secciones": [{"t": "6", "estilo": "tension", "nivel": 0.5}]},
   "archivos": [{"t": "11+50", "src": "short-03/sonido/multitud.mp3", "vol": 0.5}],   # efectos externos (p. ej. ElevenLabs SFX)
+  "sfx": [{"t": "12", "fx": "onda_expansiva", "vol": 0.8, "dur": 4}],                 # por nombre: lista en sonido_fx.py
   "musica_archivo": "short-03/sonido/musica.mp3", "musica_vol": 0.6}                 # pista externa en vez de la sintetizada
 La música externa recibe las mismas automatizaciones (silencio antes del golpe más fuerte, baja en la noche, fundido final).
 """
@@ -32,6 +33,7 @@ import musica_sintetica as MS  # noqa: E402
 import sonido_biblioteca as BIB  # noqa: E402
 import sonido_vestuario as VEST  # noqa: E402
 import sonido_cine as CINE  # noqa: E402
+import sonido_fx as FXS  # noqa: E402
 
 SR, seg, env, filtro, ruido, poner = S.SR, S.seg, S.env, S.filtro, S.ruido, S.poner
 RAIZ = Path(__file__).resolve().parents[1]
@@ -872,6 +874,8 @@ def main() -> None:
     son = datos.get("sonido", {})
     for m in son.get("bips", []):
         poner(efx, 0.35 * bip(), T(m))
+    for x in son.get("sfx", []):  # efectos sueltos por nombre (sonido_fx.py): los usan las tomas 3D
+        poner(efx, FXS.hacer(x), T(x["t"]))
     for a in son.get("archivos", []):
         poner(efx, a.get("vol", 0.6) * leer_audio(RAIZ / "public" / a["src"]), T(a["t"]))
 

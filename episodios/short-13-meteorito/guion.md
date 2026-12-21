@@ -1,50 +1,70 @@
-# Short 13 · «¿Y si una bola de fuego cruza el cielo de tu ciudad? Ya pasó»
+# Short 13 · La profesora que metió a 44 niños bajo las mesas (Cheliábinsk, 2013)
 
-Serie «¿Qué pasaría si…? Ya pasó» · tema: tu cielo · el meteoro de Cheliábinsk (Rusia), 15-feb-2013.
+Formato «historia primero» con gancho reforzado (v3, 21-dic). El guion anterior está en `guion_v2.md`; su vídeo no llegó a subirse.
+**Primer Short del canal en 3D de verdad** (Blender por código, sin IA generativa: `animacion/blender/short13.py`).
 
-**Estado:** guion verificado (búsqueda web; abrir a mano las fuentes ★), **voces generadas, animación hecha**.
-14 frases · 151 palabras · ~52 s · voces ≈ 869 caracteres → **≈ 434 créditos** de ElevenLabs (1 toma).
+**Estado:** escrito y verificado; **pendiente del OK del usuario para las voces**.
 
-Estructura (regla 10): **fotograma 0 en el estudio: una bola de fuego cruza el fondo de color y las mascotas se
-tapan los ojos del destello** → portal → ciudad nevada de invierno (Cheliábinsk) → portal → estudio (otro destello: bucle).
-Piezas: mundo `ciudad` (con nieve), nueva pieza `bola_fuego` (estela + destello) y cristales rotos.
+## La idea
 
-## Frases (`frases.json`)
+Antes el protagonista era el meteorito y la profesora ocupaba una frase. Ahora el vídeo es **su historia**: el misterio (¿por qué los
+esconde si fuera no pasa nada?) se abre en el fotograma 0 y se cierra en el segundo 40, cuando revientan los cristales. De paso se
+entiende algo útil: la luz llega al instante; el golpe, no.
 
-| # | Quién | Texto |
-|---|---|---|
-| 1 | Chispa | ¿Y si vas al cole… y una bola de fuego cruza el cielo? |
-| 2 | Bit | Biip. Ya pasó. Cheliábinsk, Rusia, quince de febrero de dos mil trece. Abriendo portal. |
-| 3 | Topo | [laughing] Bah. Será un avión haciendo piruetas. |
-| 4 | Bit | Error. Era un meteorito del tamaño de un autobús, entrando a toda velocidad. |
-| 5 | Chispa | [gasps] ¡Y brillaba más que el sol! |
-| 6 | Bit | Explotó en el aire, a más de veinte kilómetros de altura. |
-| 7 | Topo | [proudly] Pues entonces, abajo ni se enteraron. |
-| 8 | Bit | Error. Poco después llegó la onda expansiva… y reventó los cristales de miles de edificios. |
-| 9 | Chispa | ¿Y la gente? |
-| 10 | Bit | Unas mil quinientas personas heridas, casi todas por cristales rotos. Y nadie murió. |
-| 11 | Topo | [excited] ¡Yo me habría pegado a la ventana a mirarlo! |
-| 12 | Bit | Error. Eso hicieron muchos. Pero en un colegio, una profesora mandó a sus cuarenta y cuatro alumnos debajo de las mesas. |
-| 13 | Chispa | ¿Y qué les pasó? |
-| 14 | Chispa | ¡Ni un rasguño! Así que si ves un destello enorme en el cielo… ¡aléjate de las ventanas! |
+- **Fotograma 0:** aula en silencio con el sol entrando; todos los niños bajo las mesas y la profesora, sola y de pie, con los brazos abiertos.
+- **Frase 1:** 9 palabras, sin presentación. Corte de plano al 1,6 s (dos niños escondidos, muy de cerca).
+- **Bucle:** el último segundo y medio vuelve al aula del fotograma 0 (la toma inicial al revés: enlaza sin salto).
+- **Cierre sin voz (historia real):** `¿Más historias que *YA PASARON*?`
+
+## Guion (`frases.json`)
+
+18 frases · 161 palabras · ≈ 60 s · 914 caracteres → **≈ 457 créditos** de ElevenLabs (1 toma).
+
+| # | Quién | Texto | Tomas 3D |
+|---|---|---|---|
+| 1 | Bit | Metió a cuarenta y cuatro niños bajo las mesas. | `misterio` → `cerca` |
+| 2 | Chispa | [confused] ¿Por qué? ¡Si fuera no pasaba nada! | `chispa_mesa`: escondida con los niños |
+| 3 | Bit | Cheliábinsk, Rusia. Febrero de dos mil trece, recién amanecido. | `ciudad`: avenida nevada en maqueta |
+| 4 | Bit | Y de pronto… algo brilla más que el sol. | `bolido`: las sombras de toda la calle giran con la luz |
+| 5 | Chispa | [gasps] ¿Qué era? | `chispa_calle` |
+| 6 | Bit | Una roca de casi veinte metros, a más de sesenta mil kilómetros por hora. | `roca`: sobre la Tierra, envuelta en fuego |
+| 7 | Bit | Estalla a más de veinte kilómetros de altura. Y después… silencio. | `estallido`: fogonazo y estela |
+| 8 | Bit | La gente corrió a las ventanas a mirar. En aquel colegio, los niños también. | `fachada` → `ninos_ventana` |
+| 9 | Bit | Pero Yulia, la profesora, sabía que faltaba algo: el golpe. | `yulia` |
+| 10 | Topo | [curious] ¿Qué golpe? | `topo` |
+| 11 | Bit | La luz llega al instante. El estruendo, no. | `grito`: manda a todos bajo las mesas |
+| 12 | Bit | Unos dos minutos más tarde, la onda reventó los cristales de miles de edificios. | `onda` → `cristales` (cámara lenta) |
+| 13 | Bit | Unas mil quinientas personas heridas. Casi todas, por los cristales. | `calle_rota` |
+| 14 | Chispa | [worried] ¿Y los niños? | `ilesos` |
+| 15 | Bit | Los cuarenta y cuatro, sin un rasguño. | `ilesos`: salen de debajo |
+| 16 | Bit | La herida fue ella: corrió a abrir unas puertas… de cristal. | `puertas` |
+| 17 | Bit | Y aun así, los sacó a todos a la calle. | `patio` |
+| 18 | Chispa | Si ves un fogonazo en el cielo… ¡lejos de las ventanas! | `patio` → vuelta a `misterio` |
 
 ## Verificación (skill `fact-check-datos`)
 
 | Dato | Fuente | Estado |
 |---|---|---|
-| Cheliábinsk (Rusia), 15-feb-2013, por la mañana | ★ NASA Earth Observatory, 15-2-2013; AP 15-2-2013 | **VERIFICADO** |
-| Tamaño de un autobús | ★ NASA (citada por PBS NewsHour/AP): «about the size of a bus» | **VERIFICADO** |
-| Más brillante que el sol | Estudios de 2013 (Nature, nov-2013) citados por prensa: «30 veces más brillante que el sol» | **VERIFICADO** (dicho sin cifra) |
-| Explotó en el aire a más de 20 km | ★ NASA, síntesis 1-3-2013: brillo máximo a 23,3 km de altura | **VERIFICADO** |
-| La onda expansiva llegó después y rompió cristales de miles de edificios | Planetary Society; Wikipedia (7.200 edificios en 6 ciudades); la onda llegó minutos después del destello (Interfax vía prensa) | **VERIFICADO** («miles», sin cifra exacta) |
-| Unas 1.500 personas heridas, casi todas por cristales; ningún muerto | Planetary Society; Wikipedia (1.491); AP en el día: «más de 1.100» (recuento provisional) | **VERIFICADO** («unas 1.500») |
-| Mucha gente se acercó a las ventanas a mirar | Crónicas del día (AP, Moscow Times): el destello atrajo a la gente a las ventanas | Cualitativo |
-| Una profesora mandó a sus 44 alumnos bajo las mesas; ellos ilesos, ella herida por cristales | Interfax 16-2-2013 (Liceo n.º 37, Yulia Karbýsheva), recogido por Moscow Times y otros | **VERIFICADO**. El guion no la nombra ni habla de sus heridas |
+| 15-2-2013, hacia las 9:20, poco después de amanecer; brilló más que el sol | Brown et al., *Nature* (nov-2013); NASA | VERIFICADO |
+| Casi veinte metros | Popova et al., *Science* (2013): 19,8 m; NASA: 17-20 m | VERIFICADO |
+| Más de 60.000 km/h | NASA, «Five Years after the Chelyabinsk Meteor»: más de 11 millas/s ≈ 17,7 km/s ≈ 63.700 km/h | VERIFICADO |
+| Estalló a más de veinte kilómetros | NASA: 14 millas (≈ 22 km); Popova: brillo máximo a 29,7 km | VERIFICADO («más de veinte» cubre las dos) |
+| La onda llegó unos dos minutos después | Actas de la UAI, «Chelyabinsk event»: entre 90 y 150 segundos | VERIFICADO |
+| Miles de edificios | 7.200 en seis ciudades (autoridades regionales, prensa) | VERIFICADO |
+| Unas 1.500 personas heridas, casi todas por cristales | 1.491 (Popova: 1.613 pidieron asistencia) | VERIFICADO («unas») |
+| Los niños fueron a la ventana al ver la luz | Interfax, 16-2-2013 (vía Watchers): el destello atrajo a los niños a la ventana | VERIFICADO |
+| Yulia Karbysheva, liceo 37, 44 alumnos de dos clases de cuarto bajo los pupitres, ninguno herido | Interfax-Ural (vía NEWSru, 16-2-2013); Lenta.ru, 15-2-2023; The Moscow Times, 21-2-2013 | VERIFICADO. Sustituía ese día: se dice «la profesora», no «su profesora» |
+| Sabía que después del destello vendría el estruendo | The Moscow Times, 21-2-2013 | VERIFICADO |
+| Se cortó al correr a abrir unas puertas interiores de cristal; herida, hizo que se vistieran y los sacó a la calle | Interfax-Ural citando al médico jefe del hospital n.º 9 (vía NEWSru, 16-2-2013) | VERIFICADO |
 
-**Descartado a propósito:** comparaciones con bombas atómicas (cifras de energía dispares), peso exacto, fragmentos del lago Chebarkul.
+**No decir:** «del tamaño de un autobús» (se queda corto), que fue la única herida, el «simulacro de la Guerra Fría» (fuente débil) ni el detalle
+de sus lesiones. La cara de la profesora es genérica: no imita a la real.
+
+**Veredicto: APROBADO PARA PRODUCIR.** La red de este entorno no deja abrir la mayoría de las páginas: contrastado con extractos del buscador.
 
 ## Fuentes para la descripción
-- NASA Earth Observatory, «Meteor fragments blaze over the Ural Mountains» (15-2-2013): https://earthobservatory.nasa.gov/blogs/earthmatters/2013/02/15/meteorite-blazes-over-the-urals/
-- The Planetary Society, «What was the Chelyabinsk meteor event?»: https://www.planetary.org/articles/what-was-the-chelyabinsk-meteor-event
-- PBS NewsHour/AP (15-2-2013): https://www.pbs.org/newshour/science/fireballs-crash-to-earth-after-meteorite-streaks-across-russian-skies
-- The Moscow Times (21-2-2013): https://www.themoscowtimes.com/2013/02/21/what-to-do-if-something-explodes-in-russia-a21756
+
+- NASA, «Five Years after the Chelyabinsk Meteor» (2018).
+- Popova et al., «Chelyabinsk Airburst, Damage Assessment, Meteorite Recovery, and Characterization», *Science* (2013).
+- The Moscow Times, 21-2-2013 · Interfax-Ural vía NEWSru, 16-2-2013: https://www.newsru.com/russia/16feb2013/karbysheva.html
+- Lenta.ru, 15-2-2023: https://lenta.ru/articles/2023/02/15/greatche/

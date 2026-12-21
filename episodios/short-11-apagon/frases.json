@@ -1,52 +1,18 @@
 [
- [
-  0.15,
-  "chispa",
-  "¿Y si se va la luz… en todo el país a la vez?"
- ],
- [
-  0.05,
-  "bit",
-  "Bip. Ya pasó."
- ],
- [
-  0.35,
-  "topo",
-  "[laughing] Bah. Se habrá fundido un plomo en algún edificio."
- ],
- [
-  0.03,
-  "bit",
-  "Error. A las doce y treinta y tres, toda la España peninsular se quedó sin luz. Y Portugal también."
- ],
- [
-  0.03,
-  "bit",
-  "Trenes parados, semáforos apagados… y el móvil, casi sin cobertura."
- ],
- [
-  0.15,
-  "topo",
-  "[proudly] Pues fue un ciberataque. Seguro. Lo he visto en una peli."
- ],
- [
-  0.03,
-  "bit",
-  "Error. Se descartó. Hubo una cascada de subidas de tensión que fue desconectando centrales."
- ],
- [
-  0.15,
-  "topo",
-  "[yawns] Bah. Eso se arregla en cinco minutos: se vuelve a enchufar y listo."
- ],
- [
-  0.03,
-  "bit",
-  "Error. La red se enciende poco a poco. A las siete de la mañana siguiente, ya había luz en casi todo el país."
- ],
- [
-  0.15,
-  "chispa",
-  "Así que ten en casa una radio de pilas y una linterna… ¡por si se va la luz en todo el país!"
- ]
+  [0.1, "bit", "Dos países se quedaron sin luz… a la vez."],
+  [0.25, "chispa", "[gasps] ¿Enteros?"],
+  [0.3, "bit", "Veintiocho de abril de dos mil veinticinco. Las doce y treinta y tres."],
+  [0.25, "bit", "Toda la España peninsular se apaga de golpe. Y Portugal también."],
+  [0.25, "bit", "Trenes parados en mitad de la vía. Semáforos apagados. Y el móvil, casi sin cobertura."],
+  [0.3, "topo", "[serious] ¿Fue un ciberataque?"],
+  [0.25, "bit", "Se investigó… y se descartó."],
+  [0.3, "bit", "Fue una cascada: la tensión subió demasiado y las centrales se fueron desconectando, una tras otra."],
+  [0.3, "chispa", "[confused] ¿Y no se vuelve a enchufar y ya?"],
+  [0.25, "bit", "No. Un país apagado no se enciende de golpe: hay que levantarlo por trozos."],
+  [0.25, "bit", "Los primeros, en el norte y en el sur, con electricidad de Francia y de Marruecos."],
+  [0.25, "bit", "Después, las presas y las centrales de gas, una a una."],
+  [0.3, "topo", "¿Y la gente?"],
+  [0.25, "bit", "En la calle, alrededor de una radio de pilas. Como antes."],
+  [0.3, "bit", "Y a las siete de la mañana siguiente, ya había luz en casi todo el país."],
+  [0.35, "chispa", "Una linterna y una radio de pilas… ¿las tienes en casa?"]
 ]

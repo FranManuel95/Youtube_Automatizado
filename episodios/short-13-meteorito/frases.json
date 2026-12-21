@@ -1,62 +1,20 @@
 [
- [
-  0.15,
-  "chispa",
-  "¿Y si vas al cole… y una bola de fuego cruza el cielo?"
- ],
- [
-  0.05,
-  "bit",
-  "Bip. Ya pasó."
- ],
- [
-  0.35,
-  "topo",
-  "[laughing] Bah. Será un avión haciendo piruetas."
- ],
- [
-  0.03,
-  "bit",
-  "Error. Era un meteorito del tamaño de un autobús, entrando a toda velocidad."
- ],
- [
-  0.05,
-  "chispa",
-  "[gasps] ¡Y brillaba más que el sol!"
- ],
- [
-  0.03,
-  "bit",
-  "Explotó en el aire, a más de veinte kilómetros de altura."
- ],
- [
-  0.15,
-  "topo",
-  "[proudly] Pues entonces, abajo ni se enteraron."
- ],
- [
-  0.03,
-  "bit",
-  "Error. Poco después llegó la onda expansiva… y reventó los cristales de miles de edificios."
- ],
- [
-  0.03,
-  "bit",
-  "Unas mil quinientas personas heridas, casi todas por cristales rotos. Y nadie murió."
- ],
- [
-  0.15,
-  "topo",
-  "[excited] ¡Yo me habría pegado a la ventana a mirarlo!"
- ],
- [
-  0.03,
-  "bit",
-  "Error. Eso hicieron muchos. Pero en un colegio, una profesora mandó a sus cuarenta y cuatro alumnos debajo de las mesas."
- ],
- [
-  0.15,
-  "chispa",
-  "¡Ni un rasguño! Así que si ves un destello enorme en el cielo… ¡aléjate de las ventanas!"
- ]
+  [0.1, "bit", "Metió a cuarenta y cuatro niños bajo las mesas."],
+  [0.25, "chispa", "[confused] ¿Por qué? ¡Si fuera no pasaba nada!"],
+  [0.3, "bit", "Cheliábinsk, Rusia. Febrero de dos mil trece, recién amanecido."],
+  [0.25, "bit", "Y de pronto… algo brilla más que el sol."],
+  [0.25, "chispa", "[gasps] ¿Qué era?"],
+  [0.25, "bit", "Una roca de casi veinte metros, a más de sesenta mil kilómetros por hora."],
+  [0.3, "bit", "Estalla a más de veinte kilómetros de altura. Y después… silencio."],
+  [0.35, "bit", "La gente corrió a las ventanas a mirar. En aquel colegio, los niños también."],
+  [0.25, "bit", "Pero Yulia, la profesora, sabía que faltaba algo: el golpe."],
+  [0.25, "topo", "[curious] ¿Qué golpe?"],
+  [0.25, "bit", "La luz llega al instante. El estruendo, no."],
+  [0.35, "bit", "Unos dos minutos más tarde, la onda reventó los cristales de miles de edificios."],
+  [0.35, "bit", "Unas mil quinientas personas heridas. Casi todas, por los cristales."],
+  [0.3, "chispa", "[worried] ¿Y los niños?"],
+  [0.3, "bit", "Los cuarenta y cuatro, sin un rasguño."],
+  [0.3, "bit", "La herida fue ella: corrió a abrir unas puertas… de cristal."],
+  [0.25, "bit", "Y aun así, los sacó a todos a la calle."],
+  [0.35, "chispa", "Si ves un fogonazo en el cielo… ¡lejos de las ventanas!"]
 ]

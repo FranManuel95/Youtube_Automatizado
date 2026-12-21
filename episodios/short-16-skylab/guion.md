@@ -1,54 +1,58 @@
-# Short 16 · «¿Y si te cae una estación espacial en el jardín? Ya pasó»
+# Short 16 · El chico al que le cayó una estación espacial en casa (Skylab, 1979)
 
-Serie «¿Qué pasaría si…? Ya pasó» · tema: tu casa / el cielo · caída del Skylab sobre Esperance (Australia
-Occidental), 11-12 de julio de 1979, y la multa de 400 dólares a la NASA por tirar basura.
+Formato «historia primero» con gancho reforzado (v3, 21-dic). El guion anterior está en `guion_v2.md` y su vídeo en `short16_final.mp4`.
 
-**Estado:** guion verificado, **pendiente de aprobación del usuario**. 12 frases · 129 palabras · ~44 s
-(tempo 1,1) · voces ≈ 764 caracteres → **≈ 382 créditos** de ElevenLabs (MCP, 0,5/carácter).
+**Estado:** escrito y verificado; **pendiente de que el usuario lo apruebe**. Sin voces ni animación todavía.
 
-**Por qué este tema:** es lo más «cercano al espectador» posible (algo cae en TU jardín), tiene un giro cómico
-real y documentado (la multa por tirar basura) y un gag de estudio clarísimo (un trozo humeante atraviesa el techo).
+## La idea
 
-## Frases (`frases.json`)
+La multa a la NASA era solo un chiste final. El guion nuevo sigue a **Stan, de 17 años**, que encuentra trozos del Skylab en su tejado y cruza medio mundo para cobrar 10.000 dólares. La multa queda como segundo giro.
 
-| # | Quién | Texto |
-|---|---|---|
-| 1 | Chispa | [shouting] ¿Y si te cae una estación espacial… en el jardín? |
-| 2 | Bit | Bip. Ya pasó. Esperance, Australia, mil novecientos setenta y nueve. Abriendo portal. |
-| 3 | Topo | [laughing] Bah. Del cielo solo caen gotas. Y alguna paloma. |
-| 4 | Bit | Error. Skylab, la primera estación espacial de Estados Unidos. Más de setenta toneladas. |
-| 5 | Chispa | [gasps] ¡Y se rompió en pedazos sobre el océano… y sobre el campo! |
-| 6 | Bit | Llovieron trozos cerca de Esperance. Por suerte, sin heridos. |
-| 7 | Topo | [proudly] Pues yo me quedo un trozo. ¡Recuerdo del espacio! |
-| 8 | Bit | Error. Mejor aún: el pueblo multó a la NASA… por tirar basura. |
-| 9 | Bit | Cuatrocientos dólares. Y la NASA nunca la pagó. |
-| 10 | Topo | [gulps] ¿Y quién la pagó? |
-| 11 | Bit | Treinta años después, un locutor de radio pidió dinero a sus oyentes y saldó la deuda. |
-| 12 | Chispa | Así que si oyes un silbido en el cielo… y no es un pájaro… ¡corre! |
+- **Fotograma 0:** de noche, un cobertizo con un trozo de metal que humea en el tejado y un chico en pijama que lo ilumina con una linterna.
+- **Frase 1:** 9 palabras, sin presentación.
+- **Bucle:** multa pagada, cielo en calma… y otra luz empieza a caer hacia el cobertizo: el fotograma 0.
+- **Cierre sin voz (historia real):** `¿Más historias que *YA PASARON*?`
 
-CTA visual (no hablado) en el cierre: rótulo «¿La próxima? Síguenos».
+## Guion (`frases.json`)
+
+16 frases · 156 palabras · ≈ 59 s · 895 caracteres → **≈ 448 créditos** de ElevenLabs (1 toma).
+
+| # | Quién | Texto | Qué se ve |
+|---|---|---|---|
+| 1 | Bit | Un trozo de estación espacial cayó en su casa. | F0: el chico, la linterna y el metal que humea. Corte al 1,6 s: el trozo quemado de cerca |
+| 2 | Chispa | [gasps] ¿De una estación… espacial? | Primer plano de Chispa mirando al tejado |
+| 3 | Bit | Esperance, Australia. Julio de mil novecientos setenta y nueve. | Pueblo costero de noche. Cartela ESPERANCE · AUSTRALIA · 1979 |
+| 4 | Bit | Skylab, la primera estación espacial de Estados Unidos, se está cayendo. Más de setenta toneladas. | La estación en órbita roza la atmósfera y empieza a arder. Cifra +70 TONELADAS |
+| 5 | Bit | En la otra punta del mundo, un periódico ofrece diez mil dólares por el primer trozo que le lleven. | Rotativa en San Francisco; titular con 10.000 $ |
+| 6 | Bit | De madrugada, el cielo de Esperance se llena de luces. | Decenas de fragmentos cruzan el cielo sobre el pueblo |
+| 7 | Bit | Y Stan, de diecisiete años, encuentra trozos quemados en el tejado. | El cobertizo del F0, ahora explicado |
+| 8 | Topo | [curious] ¿Y qué hizo? | Primer plano de Topo |
+| 9 | Bit | Meterlos en una bolsa… y subirse a un avión. Él, que nunca había salido de su región. | El chico con la bolsa en la escalerilla; ruta sobre el Pacífico |
+| 10 | Bit | Tenía las horas contadas. | Reloj de aeropuerto; carrera por el pasillo |
+| 11 | Chispa | [excited] ¿Y llegó a tiempo? | Primer plano de Chispa |
+| 12 | Bit | Llegó. Diez mil dólares. | Flashes; el cheque gigante. Cifra 10.000 $ |
+| 13 | Topo | ¿Y la NASA? ¿Pidió perdón? | Topo barre trozos de metal |
+| 14 | Bit | El pueblo le puso una multa: cuatrocientos dólares… por tirar basura. | La multa sale del talonario y se pega a la estación. Sello POR TIRAR BASURA |
+| 15 | Bit | La NASA nunca la pagó. Lo hizo un locutor de radio, treinta años después, con dinero de sus oyentes. | Buzón vacío; estudio de radio; sello PAGADA · 2009 |
+| 16 | Chispa | Si esta noche oyes un golpe en el tejado… mira qué es. | Otra luz cae hacia el cobertizo: vuelta al F0 · rótulo «síguenos» |
 
 ## Verificación (skill `fact-check-datos`)
 
-Las páginas de NASA y Smithsonian se contrastaron vía buscador (varias fuentes coincidentes).
-
-| Dato del guion | Fuente | Confianza |
+| Dato | Fuente | Estado |
 |---|---|---|
-| Skylab reentró el 11-jul-1979 (12-jul hora local australiana); restos sobre el Índico y Australia Occidental, zona de Esperance | NASA History, «45 Years Ago: Skylab Reenters Earth's Atmosphere»: https://www.nasa.gov/history/45-years-ago-skylab-reenters-earths-atmosphere/; Smithsonian NASM: https://airandspace.si.edu/stories/editorial/skylab-falling | Alta |
-| Primera estación espacial de Estados Unidos | NASA History (misma página); History.com: https://www.history.com/articles/the-day-skylab-crashed-to-earth-facts-about-the-first-u-s-space-stations-re-entry | Alta |
-| «Más de setenta toneladas» | Guinness World Records, 75,7 t: https://www.guinnessworldrecords.com/world-records/689457-largest-piece-of-orbital-debris-to-make-an-uncontrolled-re-entry | Alta (se redondea a la baja; NO se dice «77») |
-| Sin heridos | Smithsonian NASM (sin heridos ni daños importantes); NASA History | Alta |
-| El condado (Shire) de Esperance multó a la NASA con 400 dólares por tirar basura; nunca la pagó | Guinness World Records, «First fine for littering from space»: https://www.guinnessworldrecords.com/world-records/114725-first-fine-for-littering-from-space; Mental Floss: https://www.mentalfloss.com/science/space/nasas-unpaid-400-littering-ticket-skylab-debris-australia | Alta (la multa fue medio en broma; algunas fuentes la dirigen a «EE. UU.»; la mayoría, a la NASA) |
-| 30 años después (2009) un locutor de radio de California la pagó con dinero de sus oyentes | Guinness (Scott Barley, 2009); Atlas Obscura: https://www.atlasobscura.com/places/skylabs-remains | Alta |
-| Consejo final («si oyes un silbido… ¡corre!») | Licencia cómica en bucle con la frase 1, sin dato | — |
+| Reentrada del 11 al 12-7-1979 (hora local de madrugada); restos en la zona de Esperance; primera estación de EE. UU. | NASA History; Museo de Esperance (folleto municipal) | VERIFICADO |
+| Más de 70 toneladas | Guinness World Records (75,7 t) | VERIFICADO |
+| 10.000 $ de un periódico de San Francisco al primer trozo auténtico; Stan Thornton, 17 años, lo cobró | Museo de Esperance (esperance.wa.gov.au); National Space Society, que cita al New York Times del 21-7-1979 | VERIFICADO |
+| Los encontró en el tejado | Science Notes (tejado del cobertizo); Observatorio de Perth (tejado de la casa) | VERIFICADO con matiz → «en el tejado» |
+| Nunca había salido de su estado | Cosmos, jun-2019 | VERIFICADO (una fuente) |
+| Multa de 400 $ y pago en 2009 | Guinness World Records; Atlas Obscura | VERIFICADO |
 
-**Descartado a propósito:** el premio de 10.000 $ del San Francisco Examiner al primero que llevara un trozo
-(no verificado aquí); la cifra «77 toneladas» (no aparece en fuentes fiables); la huella de restos de miles de km
-(cifras discrepantes); si la NASA corrigió la trayectoria a última hora (matices técnicos discutidos). Sin nombres
-propios en pantalla.
+**No decir:** el plazo exacto (48 o 72 horas según la fuente: «las horas contadas»), el pasaporte y «77 toneladas». Viajó con sus padres y su novia: no se dice que fuera solo.
 
-## Fuentes para la descripción
-- NASA History Office, «45 Years Ago: Skylab Reenters Earth's Atmosphere».
-- Smithsonian National Air and Space Museum, «Skylab Falling».
-- Guinness World Records, «First fine for littering from space».
-- Esperance Museum (restos expuestos).
+La red de este entorno no deja abrir la mayoría de estas páginas: los datos se han contrastado con los extractos del buscador. Conviene abrir a mano las fuentes principales antes de publicar.
+
+## Fuentes
+
+Las de `guion_v2.md` y además:
+- Museo y condado de Esperance: https://www.esperance.wa.gov.au/documents/26/info-book
+- National Space Society, «This Space Available»: https://nss.org/space-in-the-seventies-skylabs-final-moments-part-two/

@@ -1,57 +1,18 @@
 [
- [
-  0.15,
-  "chispa",
-  "¿Y si a todos tus vecinos les toca la lotería… menos a ti?"
- ],
- [
-  0.05,
-  "bit",
-  "Bip. Ya pasó."
- ],
- [
-  0.35,
-  "topo",
-  "[proudly] Bah. El Gordo cae en las ciudades. En un pueblo pequeño, jamás."
- ],
- [
-  0.03,
-  "bit",
-  "Error. El Gordo de dos mil once se vendió entero en Grañén, un pueblo de Los Monegros."
- ],
- [
-  0.05,
-  "chispa",
-  "[gasps] ¡Y en Sodeto, las amas de casa lo vendieron puerta a puerta!"
- ],
- [
-  0.05,
-  "topo",
-  "[laughing] Bah. Le tocaría a dos o tres con suerte."
- ],
- [
-  0.03,
-  "bit",
-  "Error. Setenta casas en el pueblo. Compraron todas… menos una."
- ],
- [
-  0.03,
-  "bit",
-  "Cada cinco euros jugados, cien mil. Y el número repartió setecientos veinte millones."
- ],
- [
-  0.05,
-  "topo",
-  "[screaming] ¡Setecientos veinte millones! ¿Y el de la casa que no compró? Estaría llorando."
- ],
- [
-  0.03,
-  "bit",
-  "Error. Era Costis, un cineasta griego. Nadie pasó a vendérsela… y él grabó la fiesta con su cámara."
- ],
- [
-  0.15,
-  "chispa",
-  "Así que si tus vecinos pasan vendiendo lotería… ¡corre a abrir!"
- ]
+  [0.1, "bit", "Todo el pueblo ganó la lotería. Menos él."],
+  [0.25, "chispa", "[gasps] ¿Y por qué él no?"],
+  [0.3, "bit", "Sodeto, Huesca. Setenta casas en medio de Los Monegros."],
+  [0.25, "bit", "Navidad de dos mil once. La asociación de amas de casa vende lotería puerta a puerta."],
+  [0.25, "bit", "Compran en todas las casas… menos en una."],
+  [0.25, "bit", "La de Costis, un cineasta griego que vivía a las afueras."],
+  [0.3, "topo", "[curious] ¿No quiso?"],
+  [0.25, "bit", "Nadie pasó a vendérsela."],
+  [0.35, "bit", "Veintidós de diciembre. Sale el Gordo: cincuenta y ocho mil doscientos sesenta y ocho."],
+  [0.2, "chispa", "[shouting] ¡Es el del pueblo!"],
+  [0.25, "bit", "Por cada cinco euros jugados, cien mil."],
+  [0.35, "topo", "[serious] ¿Y él qué hizo?"],
+  [0.25, "bit", "Coger su cámara… y grabar la fiesta de sus vecinos."],
+  [0.25, "bit", "De ahí salió la idea de hacer un documental."],
+  [0.3, "bit", "Y desde entonces, cada Navidad le llevan la lotería a casa."],
+  [0.35, "chispa", "Si llaman a tu puerta con lotería… ¡abre!"]
 ]

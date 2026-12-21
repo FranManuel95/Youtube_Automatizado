@@ -1,57 +1,18 @@
 [
- [
-  0.15,
-  "chispa",
-  "¿Y si te despiertas… y tu ciudad está enterrada en nieve?"
- ],
- [
-  0.05,
-  "bit",
-  "Bip. Ya pasó."
- ],
- [
-  0.35,
-  "topo",
-  "[laughing] Bah. En Madrid nieva un poquito y a las dos horas, ni rastro."
- ],
- [
-  0.03,
-  "bit",
-  "Error. La borrasca Filomena dejó hasta cincuenta centímetros de nieve en la capital."
- ],
- [
-  0.03,
-  "bit",
-  "Según la AEMET, muy probablemente la mayor nevada en más de cien años."
- ],
- [
-  0.15,
-  "topo",
-  "[proudly] Pues yo habría ido al trabajo en coche, como siempre."
- ],
- [
-  0.03,
-  "bit",
-  "Error. Muchos coches se quedaron atrapados en la nieve, y el aeropuerto de Barajas cerró casi todo el fin de semana."
- ],
- [
-  0.15,
-  "topo",
-  "[yawns] Bah. Al día siguiente se derrite y listo."
- ],
- [
-  0.03,
-  "bit",
-  "Error. Después llegó la helada: doce grados bajo cero en Getafe. La nieve se convirtió en hielo durante días."
- ],
- [
-  0.05,
-  "topo",
-  "[screaming] ¡Uaaah! ¡Que me resbalo!"
- ],
- [
-  0.15,
-  "chispa",
-  "Así que si nieva donde nunca nieva… ¡saca los esquís, pero deja el coche en casa!"
- ]
+  [0.1, "bit", "Cruzó diecisiete kilómetros de nieve… para ir a trabajar."],
+  [0.25, "chispa", "[gasps] ¿A pie? ¿Dónde?"],
+  [0.3, "bit", "En Madrid. Enero de dos mil veintiuno. Llega la borrasca Filomena."],
+  [0.25, "bit", "Nieva durante más de veinticuatro horas seguidas."],
+  [0.25, "bit", "Al amanecer, hasta cincuenta centímetros en la capital."],
+  [0.3, "topo", "[curious] ¿Y eso es mucho?"],
+  [0.25, "bit", "Según la AEMET, muy probablemente la mayor nevada en más de cien años."],
+  [0.25, "bit", "Coches atrapados. Barajas, cerrado casi todo el fin de semana. Y gente esquiando por la Gran Vía."],
+  [0.3, "chispa", "[worried] ¿Y los hospitales?"],
+  [0.25, "bit", "Ahí no se podía parar. Muchos sanitarios fueron andando durante horas."],
+  [0.3, "bit", "Uno de ellos, un médico joven, tenía guardia… a diecisiete kilómetros de casa."],
+  [0.25, "bit", "Así que echó a correr por la nieve."],
+  [0.3, "topo", "¿Y llegó?"],
+  [0.25, "bit", "Llegó. Y entró a su guardia."],
+  [0.3, "bit", "Después vino el hielo: doce grados bajo cero en Getafe."],
+  [0.35, "chispa", "Cuando todo se para… alguien sigue yendo a trabajar."]
 ]

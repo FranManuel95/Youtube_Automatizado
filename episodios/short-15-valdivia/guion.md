@@ -1,49 +1,58 @@
-# Short 15 · «¿Y si la tierra tiembla tan fuerte que vibra el planeta? Ya pasó»
+# Short 15 · Los hombres que salvaron una ciudad con palas (Valdivia, 1960)
 
-Serie «¿Qué pasaría si…? Ya pasó» · tema: la tierra · terremoto de Valdivia (Chile), 22 de mayo de 1960, el más
-fuerte registrado con instrumentos.
+Formato «historia primero» con gancho reforzado (v3, 21-dic). El guion anterior está en `guion_v2.md` y su vídeo en `short15_final.mp4`.
 
-**Estado:** guion verificado, **pendiente de aprobación del usuario**. 12 frases · 125 palabras · ~43 s
-(tempo 1,1) · voces ≈ 756 caracteres → **≈ 378 créditos** de ElevenLabs (MCP, 0,5/carácter).
+**Estado:** escrito y verificado; **pendiente de que el usuario lo apruebe**. Sin voces ni animación todavía.
 
-## Frases (`frases.json`)
+## La idea
 
-| # | Quién | Texto |
-|---|---|---|
-| 1 | Chispa | [shouting] ¿Y si la tierra tiembla… tan fuerte que vibra el planeta entero? |
-| 2 | Bit | Bip. Ya pasó. Valdivia, Chile, mil novecientos sesenta. Abriendo portal. |
-| 3 | Topo | [laughing] Bah. Un temblorcito. Me agarro a una farola y listo. |
-| 4 | Bit | Error. Magnitud nueve coma cinco. El terremoto más fuerte jamás medido. |
-| 5 | Chispa | [gasps] ¡Y no paraba! ¡Minutos y minutos temblando! |
-| 6 | Bit | La Tierra entera vibró como una campana. Durante días. |
-| 7 | Topo | [proudly] Pues yo me escapo lejos… ¡a Japón! |
-| 8 | Bit | Error. El tsunami cruzó el Pacífico. Hawái, en quince horas. Japón, en veintidós. |
-| 9 | Bit | Y dos días después, un volcán cercano entró en erupción. |
-| 10 | Topo | [gulps] ¿Y la ciudad de Valdivia? |
-| 11 | Bit | Un derrumbe taponó un lago encima de la ciudad. Cientos de obreros, a pala, lo vaciaron a tiempo. |
-| 12 | Chispa | Así que si la tierra baila así y estás en la playa… ¡corre! |
+El terremoto más fuerte de la historia pasa a ser **el principio**, no el tema. Lo que nadie conoce es lo de después: un lago a punto de reventar sobre la ciudad y cientos de hombres que lo frenaron con palas.
 
-CTA visual (no hablado) en el cierre: rótulo «¿La próxima? Síguenos».
+- **Fotograma 0:** una pared de barro enorme con un lago detrás, a punto de desbordar; delante, diminutos, cientos de hombres con palas.
+- **Frase 1:** 6 palabras, sin presentación.
+- **Bucle:** una pala se clava en el barro, la cámara se abre y vuelve la pared con los hombres: el fotograma 0.
+- **Cierre sin voz (historia real):** `¿Más historias que *YA PASARON*?`
+
+## Guion (`frases.json`)
+
+16 frases · 151 palabras · ≈ 59 s · 900 caracteres → **≈ 450 créditos** de ElevenLabs (1 toma).
+
+| # | Quién | Texto | Qué se ve |
+|---|---|---|---|
+| 1 | Bit | Salvaron una ciudad entera… con palas. | F0: la pared de barro, el lago y los hombres. Corte al 1,5 s: una pala que se clava |
+| 2 | Chispa | [confused] ¿Con palas? ¿De qué? | Primer plano de Chispa con barro en la cara |
+| 3 | Bit | Valdivia, Chile. Veintidós de mayo de mil novecientos sesenta. | Una calle tranquila junto al río. Cartela VALDIVIA · 22 MAYO 1960 |
+| 4 | Bit | Magnitud nueve coma cinco: el terremoto más fuerte jamás medido. | Todo tiembla; la calle se ondula. Cifra 9,5 |
+| 5 | Bit | La Tierra entera vibró como una campana… durante días. | El planeta suena como una campana; ondas que lo recorren |
+| 6 | Bit | El tsunami cruzó el Pacífico: quince horas hasta Hawái, veintidós hasta Japón. | Mapa: el frente de ola avanza con un reloj |
+| 7 | Bit | Pero el peligro para Valdivia no había terminado. Venía de río arriba. | La cámara remonta el río a contracorriente. Baja la música |
+| 8 | Topo | [serious] ¿El qué? | Primer plano de Topo |
+| 9 | Bit | Los cerros se habían derrumbado sobre el río… y taparon la salida de un lago enorme. | La ladera cae y tapona el cauce |
+| 10 | Bit | El lago Riñihue crecía cada día. Si el tapón reventaba de golpe, arrasaría la ciudad. | Corte del terreno: lago arriba, tapón, río y ciudad abajo; el nivel sube |
+| 11 | Chispa | [worried] ¿Y las máquinas? | Chispa junto a una excavadora hundida |
+| 12 | Bit | Se atascaban en el barro. Así que entraron cientos de hombres con palas. | La excavadora patina; llega la fila de hombres |
+| 13 | Bit | Dos meses cavando, para rebajar el tapón y que el agua saliera poco a poco. | Cámara rápida: el canal baja; lluvia, noche, día. Cifra 2 MESES |
+| 14 | Topo | ¿Y funcionó? | Topo con la pala al hombro |
+| 15 | Bit | El veinticuatro de julio, el agua salió… bajo control. Y Valdivia se libró de lo peor. | El agua corre por el canal; los hombres levantan las palas |
+| 16 | Bit | A aquellos hombres los llamaron… los paleros. | Retrato de grupo; una pala se clava: vuelta al F0 · rótulo «síguenos» |
 
 ## Verificación (skill `fact-check-datos`)
 
-| Dato del guion | Fuente | Confianza |
+| Dato | Fuente | Estado |
 |---|---|---|
-| Valdivia, Chile, 22-may-1960; magnitud 9,5; el más fuerte medido con instrumentos | USGS, «Historic Earthquakes: Valdivia, Chile 1960» (archivo: https://webarchive.library.unt.edu/eot2008/20090109060417/http://earthquake.usgs.gov/regional/world/events/1960_05_22.php); NOAA NCEI: https://ngdc.noaa.gov/hazard/22may1960.html | Alta (fuentes oficiales) |
-| «Minutos y minutos temblando» | NPR 2016 («más de 10 minutos»); Universidad de Chile / La Tercera (~8 min) | Media-alta. Las cifras varían (4-10 min según el lugar), por eso **no se da número** |
-| La Tierra entera vibró como una campana durante días (oscilaciones libres, observadas por primera vez) | Berkeley Seismological Lab, Seismo Blog (22-may-2015): https://seismo.berkeley.edu/blog/2015/05/22/today-in-earthquake-history-chile-1960.html; tesis Caltech de S. W. Smith (1961): https://thesis.caltech.edu/6319/ | Alta |
-| Tsunami: Hawái en 15 horas, Japón en 22 | USGS Circular 1187, «Surviving a Tsunami»: https://pubs.usgs.gov/circ/c1187/ | Alta |
-| Dos días después entró en erupción un volcán cercano (Cordón Caulle) | Sernageomin vía La Tercera: https://www.latercera.com/que-pasa/noticia/el-rinihuazo-y-la-erupcion-del-cordon-caulle-dos-de-los-mas-devastadores-efectos-del-megaterremoto-de-valdivia/6OTIEAPSERHU3PBJW6WPTVNT6M/ | Media-alta |
-| Un derrumbe taponó el lago Riñihue; cientos de obreros con palas lo desaguaron (Riñihuazo) | Ministerio de las Culturas de Chile: https://www.cultura.gob.cl/actualidad/palero-de-la-operacion-rinihue-revela-como-fue-lo-sucedido-en-los-lagos-en-1960/; Memoria Chilena: https://www.memoriachilena.gob.cl/602/w3-article-98075.html | Media-alta (unos 450 paleros según fuentes chilenas; la maquinaria se atascaba en el barro). «A tiempo» = se evitó la gran riada; hubo inundaciones menores |
-| Consejo final: si tiembla fuerte en la costa, ir a zona alta | Recomendación oficial de tsunami (USGS Circular 1187; SENAPRED/SHOA en Chile) | Alta. El «¡corre!» va ligado a «estás en la playa» |
+| 22-5-1960, magnitud 9,5, el más fuerte medido | USGS; NOAA NCEI | VERIFICADO (fuente oficial) |
+| La Tierra vibró durante días | Berkeley Seismological Lab | VERIFICADO |
+| Tsunami: 15 h a Hawái, 22 h a Japón | USGS, Circular 1187 | VERIFICADO |
+| Derrumbes que taparon la salida del Riñihue | Memoria Chilena; La Tercera | VERIFICADO |
+| Unos 450 paleros; la maquinaria se atascaba | Ministerio de las Culturas de Chile (testimonio de un palero) | VERIFICADO («cientos») |
+| Dos meses de obra; vaciado controlado el 24-7-1960; «evitó un mayor desastre» | El Mostrador, 25-7-2020; La Tercera; Infraestructura Pública (Chile) | VERIFICADO → «se libró de lo peor» |
 
-**Descartado a propósito:** el número de muertos (oscila entre ~1.000 y 6.000 según fuente, y no es tono para
-un Short cómico); los muertos del tsunami en Hawái y Japón (61 / 122-138: no se cita ninguna víctima); el
-hundimiento de la costa (~2 m, no verificado); la subida exacta del lago (20-27 m, cifras discrepantes); la
-«magnitud 8,6» de textos antiguos (superada).
+**No decir:** que Valdivia no se inundara (hubo crecida y evacuación), los metros que subió el lago (14 a 26 según la fuente) y las cifras de muertos.
 
-## Fuentes para la descripción
-- USGS, Historic Earthquakes, «Valdivia, Chile, 1960 May 22» y Circular 1187 (Surviving a Tsunami).
-- NOAA NCEI, «22 May 1960 Chile earthquake and tsunami».
-- Berkeley Seismological Laboratory, Seismo Blog, 22-05-2015.
-- Ministerio de las Culturas de Chile, «Operación Riñihue».
+La red de este entorno no deja abrir la mayoría de estas páginas: los datos se han contrastado con los extractos del buscador. Conviene abrir a mano las fuentes principales antes de publicar.
+
+## Fuentes
+
+Las de `guion_v2.md` y además:
+- El Mostrador, 25-7-2020: https://www.elmostrador.cl/destacado/2020/07/25/a-60-anos-del-rinihuazo-la-amenaza-y-la-tragedia-podrian-repetirse/
+- Infraestructura Pública, «Operación Riñihue»: https://www.infraestructurapublica.cl/operacion-rinihue-los-heroes-de-ayer-y-hoy/

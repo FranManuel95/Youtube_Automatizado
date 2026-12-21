@@ -1,57 +1,18 @@
 [
- [
-  0.15,
-  "chispa",
-  "¿Y si se seca el pantano… y sale una iglesia del agua?"
- ],
- [
-  0.05,
-  "bit",
-  "Bip. Ya pasó."
- ],
- [
-  0.35,
-  "topo",
-  "[laughing] Bah. Será un castillo de arena de algún turista."
- ],
- [
-  0.03,
-  "bit",
-  "Error. Es la iglesia de Sant Romà, del siglo once. Estaba bajo el agua desde mil novecientos sesenta y dos."
- ],
- [
-  0.03,
-  "bit",
-  "Al construir la presa, el agua cubrió el pueblo entero. Los vecinos tuvieron que irse."
- ],
- [
-  0.15,
-  "topo",
-  "[proudly] Pues si se ve la iglesia, será que el pantano va a tope."
- ],
- [
-  0.03,
-  "bit",
-  "Error. Justo al revés. En abril de dos mil veintitrés estaba a menos del siete por ciento."
- ],
- [
-  0.15,
-  "topo",
-  "[yawns] Bah. Pues ahí se queda: una iglesia en el barro."
- ],
- [
-  0.03,
-  "bit",
-  "Error. Volvió a llover, y en dos mil veinticinco el agua la tapó otra vez."
- ],
- [
-  0.05,
-  "topo",
-  "[screaming] ¡Glub! ¡Que se me moja el casco!"
- ],
- [
-  0.15,
-  "chispa",
-  "Así que si un día ves salir un campanario del pantano… ¡cierra bien el grifo!"
- ]
+  [0.1, "bit", "Esta iglesia pasó sesenta años bajo el agua."],
+  [0.25, "chispa", "[gasps] ¿Y sigue en pie?"],
+  [0.3, "bit", "Sau, Cataluña. Antes del pantano, aquí había un pueblo."],
+  [0.25, "bit", "Su iglesia llevaba allí novecientos años."],
+  [0.25, "bit", "Pero las ciudades necesitaban agua… y se construyó una presa."],
+  [0.3, "topo", "[serious] ¿Y la gente del pueblo?"],
+  [0.25, "bit", "Tuvo que irse. En mil novecientos sesenta y dos, el agua lo cubrió todo."],
+  [0.3, "bit", "Desde entonces, cuando el pantano baja, asoma el campanario."],
+  [0.3, "bit", "Hasta que llega la gran sequía. Abril de dos mil veintitrés: queda menos del siete por ciento."],
+  [0.25, "chispa", "¿Y la iglesia?"],
+  [0.25, "bit", "Entera. De la puerta al campanario, en seco."],
+  [0.25, "bit", "Va tanta gente a verla que las carreteras se colapsan."],
+  [0.3, "topo", "¿Y se quedó así?"],
+  [0.25, "bit", "No. En dos mil veinticinco llovió tanto que el pantano pasó del cinco al sesenta y ocho por ciento… en un mes."],
+  [0.25, "bit", "Y el agua volvió a taparla."],
+  [0.35, "bit", "Si un día vuelves a verla entera… es que falta agua."]
 ]

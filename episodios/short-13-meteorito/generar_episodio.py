@@ -1,182 +1,121 @@
-"""Genera animacion/public/short-13/episodio.json (Short 13, el meteorito de Cheliábinsk, 15-feb-2013).
+"""Short 13 v3 «historia primero» en 3D (Yulia Karbysheva y los 44 niños; Cheliábinsk, 15-2-2013).
 
-v2 (dic-2026, plantilla de retención + gags + biblioteca): fotograma 0 lleno (una bola de fuego cruza el estudio,
-Chispa se tapa los ojos, cifra «1.500 HERIDOS · ¿POR UNA LUZ EN EL CIELO?»); «Bip. Ya pasó.» y portal; cartela
-«CHELIÁBINSK, RUSIA · 15-II-2013»; bucle abierto «ESPERA… ¡LOS CRISTALES!»; la onda expansiva dispara a Topo;
-Topo corre a la ventana y se queda pegado; Chispa se lo lleva en brazos; vuelta al estudio con 44 alumnos.
-Guion recortado (quitar_frase.py 9 13: «¿Y la gente?», «¿Y qué les pasó?») → 44,3 s de voz.
-Estructura (regla 10): gancho en el estudio → portal → ciudad → portal → estudio (otra bola de fuego).
-Uso: python episodios/short-13-meteorito/generar_episodio.py animacion/public/short-13/episodio.json
+Las tomas son vídeos ya renderizados con Blender (animacion/blender/short13.py + acabar.py) en public/<EP>/3d/<toma>.mp4; Remotion pone
+encima subtítulos, cifras, cierre «síguenos» y sonido. Las mascotas y el mundo 2D no se pintan (planos3d).
+
+Uso (desde la raíz): python episodios/short-13-meteorito/generar_episodio.py . [EP] [--duraciones]
+  EP             carpeta en public/ (short-13 por defecto; short-13-previa para la previa sin voces)
+  --duraciones   solo dice cuánto dura cada toma en el montaje y cuántos fotogramas (a 15 fps) hay que renderizar
 """
 import json
 import sys
+from pathlib import Path
+
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
+RAIZ = Path(args[0] if args else ".")
+EP = args[1] if len(args) > 1 else "short-13"
+PUB = RAIZ / "animacion/public" / EP
+COLA = 51
+
+# (marca, toma 3D, segundos que se saltan del clip, tamaño, movimiento, qué se ve)
+TOMAS = [
+    ("0", "misterio", 0, "general", "dolly_in", "1 · fotograma 0: aula al sol; los niños bajo las mesas y la profesora, sola y de pie"),
+    ("1+48", "cerca", 0, "primer", "dolly_in", "1 · dos niños escondidos, muy de cerca"),
+    ("2-3", "chispa_mesa", 0, "medio", "dolly_in", "2 · Chispa, escondida con ellos: «¿Por qué?»"),
+    ("3-4", "ciudad", 0, "gran_general", "dolly_in", "3 · avenida nevada de Cheliábinsk al amanecer · CHELIÁBINSK · RUSIA"),
+    ("4-4", "bolido", 0, "general", "mano", "4 · la bola de fuego cruza el cielo y las sombras giran por toda la calle"),
+    ("5-3", "chispa_calle", 0, "medio", "mano", "5 · Chispa mira al cielo: «¿Qué era?»"),
+    ("6-4", "roca", 0, "detalle", "dolly_in", "6 · la roca ardiendo sobre la Tierra · ≈ 20 METROS · +60.000 KM/H"),
+    ("7-4", "estallido", 0, "gran_general", "mano", "7 · fogonazo; queda la estela · SILENCIO"),
+    ("8-4", "fachada", 0, "general", "grua", "8 · un edificio entero asomado a las ventanas"),
+    ("8+70", "ninos_ventana", 0, "medio", "dolly_in", "8 · los niños del colegio, pegados al cristal"),
+    ("9-4", "yulia", 0, "primer", "dolly_in", "9 · Yulia se da cuenta de que falta algo · FALTA EL GOLPE"),
+    ("10-3", "topo", 0, "medio", "mano", "10 · Topo, entre los niños: «¿Qué golpe?»"),
+    ("11-4", "grito", 0, "general", "mano", "11 · ¡Bajo las mesas! · LUZ: YA · SONIDO: 2 MIN"),
+    ("12-4", "onda", 0, "gran_general", "mano", "12 · la onda baja por la avenida y se traga la cámara"),
+    ("12+56", "cristales", 0, "general", "mano", "12 · los ventanales del aula revientan a cámara lenta"),
+    ("13-6", "calle_rota", 0, "gran_general", "grua", "13 · la calle con todas las ventanas rotas · ≈ 1.500 HERIDOS"),
+    ("14-4", "ilesos", 0, "general", "dolly_out", "14-15 · Chispa pregunta; los niños salen de debajo · 44 DE 44"),
+    ("16-4", "puertas", 0, "medio", "mano", "16 · Yulia corre a abrir las puertas de cristal"),
+    ("17-4", "patio", 0, "general", "dolly_out", "17-18 · todos fuera, en la nieve; las mascotas cierran"),
+    ("18>+6", "vuelta", 0, "general", "dolly_out", "cola · vuelve al aula del fotograma 0 (la toma inicial al revés: bucle sin salto)"),
+]
+
+ELEMENTOS = [
+    {"tipo": "cifra", "desde": "1+20", "hasta": "2-4", "texto": "44", "sub": "NIÑOS ESCONDIDOS", "y": 250, "size": 230},
+    {"tipo": "cartela", "desde": "3", "hasta": "4-6", "texto": "CHELIÁBINSK · RUSIA", "sub": "15 de febrero de 2013 · 9:20", "y": 250},
+    {"tipo": "cifra", "desde": "6+12", "hasta": "6+66", "texto": "≈ 20 m", "sub": "COMO UN EDIFICIO DE 6 PISOS", "y": 250, "size": 190},
+    {"tipo": "cifra", "desde": "6+70", "hasta": "7-6", "texto": "+60.000", "sub": "KM POR HORA", "y": 250, "size": 180},
+    {"tipo": "cifra", "desde": "7+22", "hasta": "7+84", "texto": "+20 km", "sub": "DE ALTURA", "y": 250, "size": 190},
+    {"tipo": "cartela", "desde": "11+4", "hasta": "12-6", "texto": "LUZ: YA · SONIDO: 2 MIN", "sub": "el estruendo aún viene de camino", "y": 250},
+    {"tipo": "cifra", "desde": "13+4", "hasta": "14-6", "texto": "≈ 1.500", "sub": "PERSONAS HERIDAS", "y": 250, "size": 190},
+    {"tipo": "cifra", "desde": "15+4", "hasta": "16-6", "texto": "44 DE 44", "sub": "SIN UN RASGUÑO", "y": 250, "size": 170},
+    {"tipo": "siguenos", "desde": "18>-20", "texto": "¿Más historias que *YA PASARON*?"},
+]
+
+MUSICA = [("0", "misterio", 0.5), ("3", "aventura", 0.4), ("4", "tension", 0.55), ("6", "epica", 0.55), ("7+20", "misterio", 0.18),
+          ("8", "misterio", 0.35), ("9", "tension", 0.5), ("11", "tension", 0.65), ("12", "epica", 0.6), ("13", "misterio", 0.4),
+          ("15", "aventura", 0.5), ("16", "tension", 0.5), ("17", "epica", 0.6), ("18>", "misterio", 0.5)]
+
+# el mundo 3D no tiene elementos 2D de los que deducir el sonido: efectos por nombre (sonido_fx.py)
+SFX = [("0", "tic_tac", 0.30, 1.6), ("1+48", "latido", 0.55, 1.6), ("3", "viento", 0.9, 3.8), ("4-4", "meteoro", 2.4, 3.4),
+       ("6-4", "meteoro", 2.8, 4.6), ("7", "estallido_lejano", 1.3, 3.0), ("7+66", "viento", 0.8, 2.4), ("8-4", "pupitres", 0.12, 1.2),
+       ("9", "latido", 0.7, 4.0), ("10-3", "tic_tac", 0.28, 1.5), ("11-2", "pupitres", 0.55, 1.6), ("12-4", "onda_expansiva", 1.0, 4.8),
+       ("12+56", "cristales", 1.5, 3.0), ("12+74", "cristales", 0.8, 2.4), ("13-6", "pitido_oidos", 0.6, 2.2), ("13", "alarma_coche", 0.22, 4.4),
+       ("13+20", "cristales", 0.3, 1.6), ("15", "vitores", 0.22, 2.2), ("16+34", "cristales", 1.5, 2.4), ("16+34", "golpe_seco", 0.8, 0.5),
+       ("17", "vitores", 0.25, 3.0), ("17", "viento", 0.5, 3.0), ("18>+6", "tic_tac", 0.30, 1.4)]
+
+AMBIENTES = [("0", "estudio", 0.3)]
 
 
-def acc(*xs):
-    return [{"t": x[0], "accion": x[1], **({"mira": x[2]} if len(x) > 2 else {})} for x in xs]
+def main() -> None:
+    lineas = json.loads((PUB / "linea_tiempo.json").read_text())
+
+    def f(m: str) -> int:  # misma sintaxis que tipos.ts
+        import re
+        n, fin, d = re.fullmatch(r"(\d+)(>)?([+-]\d+)?", m).groups()
+        if n == "0":
+            return int(d or 0)
+        ln = lineas[int(n) - 1]
+        return round((ln["fin"] if fin else ln["ini"]) * 30) + int(d or 0)
+
+    total = round(lineas[-1]["fin"] * 30) + COLA
+    ini = [f(t[0]) for t in TOMAS] + [total]
+    if "--duraciones" in sys.argv:
+        for k, t in enumerate(TOMAS):
+            d = (ini[k + 1] - ini[k]) / 30 + t[2]
+            print(f"{t[1]} {d:.2f}s {int(d * 15 + 1.999)}")
+        print(f"total {total / 30:.1f}s")
+        return
+    faltan = [t[1] for t in TOMAS if not (PUB / f"3d/{t[1]}.mp4").exists()]
+    e = json.loads((PUB / "episodio.json").read_text()) if (PUB / "episodio.json").exists() else {}
+    oculto = {q: {"oculto": True} for q in ("chispa", "topo", "bit")}
+    nuevo = {
+        "titulo": "La profesora que metió a 44 niños bajo las mesas (Cheliábinsk, 2013)",
+        "voz": e.get("voz", f"{EP}/voz.wav"),
+        "nombres": False,
+        "reparto": {"bit": {"x": 200, "aparece": "0"}, "chispa": {"x": 330, "aparece": "0"}, "topo": {"x": 450, "aparece": "0"}},
+        "golpe_cada_turno": 0,
+        "golpes": [{"t": "12-2", "fuerza": 1.2}, {"t": "12+58", "fuerza": 1.0}, {"t": "16+34", "fuerza": 0.7}],
+        "noche": [], "cola": COLA, "bandas": [], "mundos": [], "acciones": {}, "estados": [], "pantallas": [], "vestuario": [],
+        "planos3d": [{"t": t, "archivo": f"{EP}/3d/{n}.mp4", **({"ini": i} if i else {})} for t, n, i, *_ in TOMAS],
+        "tomas": [{"t": t, "tam": tam, "x": 540, "y": 960, "mov": mov, "pos": oculto} for t, _, _, tam, mov, _ in TOMAS],
+        "subtitulos_sombra": True,
+        "elementos": ELEMENTOS,
+        "sonido": {
+            "bips": [], "musica_vol": 0.6, "archivos": [],
+            "sfx": [{"t": t, "fx": n, "vol": v, "dur": d} for t, n, v, d in SFX],
+            "musica": {"estilo": "misterio", "secciones": [{"t": t, "estilo": s, "nivel": n} for t, s, n in MUSICA]},
+            "ambientes": [{"t": t, "lugar": lg, "nivel": n} for t, lg, n in AMBIENTES],
+        },
+    }
+    (PUB / "episodio.json").write_text(json.dumps(nuevo, ensure_ascii=False, indent=1) + "\n")
+    filas = "\n".join(f"| `{t}` | `{n}` | {tam} | {q} |" for t, n, _, tam, _, q in TOMAS)
+    (RAIZ / "episodios/short-13-meteorito/planificacion.md").write_text(
+        "# Short 13 · planificación (3D con Blender)\n\nCada toma es un vídeo de `animacion/blender/short13.py` acabado con `acabar.py`.\n\n"
+        "| Marca | Toma | Tamaño | Qué se ve |\n|---|---|---|---|\n" + filas + "\n")
+    print(f"ok · {len(TOMAS)} tomas · {total / 30:.1f} s" + (f" · FALTAN: {', '.join(faltan)}" if faltan else ""))
 
 
-def mov(*xs):
-    return [{"t": t, "x": x, "brusco": True} for t, x in xs]
-
-
-def plano(t, zoom, quien=None, x=None, y=None, latigo=False):
-    d = {"t": t, "zoom": zoom}
-    if quien:
-        d["quien"] = quien
-    if x is not None:
-        d["x"], d["y"] = x, y
-    d["latigo" if latigo else "corte"] = True
-    return d
-
-
-def onom(desde, hasta, texto, x, y, size=120, color="#FFE75A", rot=-5):
-    d = {"tipo": "onomatopeya", "desde": desde, "texto": texto, "x": x, "y": y, "size": size, "color": color, "rot": rot}
-    if hasta:
-        d["hasta"] = hasta
-    return d
-
-
-S = 1555  # suelo
-
-
-def gag(g, quien, desde, hasta=None, propio=False, **kw):
-    d = {"tipo": "gag", "gag": g, "quien": quien, "desde": desde, **kw}
-    if hasta:
-        d["hasta"] = hasta
-    if propio:
-        d["propio"] = True
-    return d
-
-
-ep = {
-    "titulo": "¿Y si una bola de fuego cruza el cielo de tu ciudad? Ya pasó",
-    "voz": "short-13/voz.wav",
-    "nombres": False,
-    "reparto": {
-        "chispa": {"x": 540, "aparece": "1-30",
-                   "movimientos": mov(("3-2", 300), ("10", 420), ("11+52", 300), ("12+10", 540))},
-        "topo": {"x": 260, "aparece": "1-30",
-                 "movimientos": mov(("3-2", 560), ("9", 540))
-                 + [{"t": "10+4", "x": 880, "accion": "corre", "dur": 20}] + mov(("11+52", 520), ("12+10", 260))},
-        "bit": {"x": 840, "aparece": "1-30", "espejo": True,
-                "movimientos": mov(("3-2", 780), ("10", 700), ("12+10", 840))},
-    },
-    "golpe_cada_turno": 0.6,
-    "golpes": [{"t": t, "fuerza": f} for t, f in [
-        ("1-30", 1.3), ("1+40", 0.9), ("2", 0.9), ("2>", 0.9), ("3+38", 0.9), ("3+44", 1.0), ("4", 1.2), ("4+56", 1.0),
-        ("5", 1.1), ("5+14", 1.2), ("6-14", 1.0), ("6+8", 1.4), ("6+47", 1.0), ("7", 0.9), ("7+42", 1.0), ("8", 1.0),
-        ("8+66", 1.6), ("8+107", 1.3), ("8+140", 1.0), ("9+5", 1.0), ("9+60", 0.9), ("9+125", 1.2), ("10+4", 1.0),
-        ("10+25", 1.4), ("11", 1.0), ("11+20", 1.0), ("11+55", 1.0), ("11+100", 0.9), ("11+151", 1.1), ("11+172", 1.4),
-        ("12+12", 1.0), ("12+66", 1.3), ("12+126", 1.5)]],
-    "noche": [],
-    "cola": 20,
-    "mundos": [
-        {"t": "1-30", "tipo": "estudio"},
-        {"t": "3-2", "tipo": "ciudad", "luz": "dia", "nieve": True},
-        {"t": "12+10", "tipo": "estudio"},
-    ],
-    "planos": [
-        plano("1-30", 1.0), plano("1+30", 1.6, quien="chispa"), plano("1+70", 1.0),
-        plano("2", 1.7, quien="bit"),
-        plano("3-2", 1.0), plano("3+38", 1.8, quien="topo"), plano("3+80", 1.0),
-        plano("4", 1.0), plano("4+56", 1.0),
-        plano("5", 1.0), plano("5+14", 1.6, quien="chispa"),
-        plano("6-14", 1.0), plano("6+47", 1.5, quien="bit"), plano("6+70", 1.0),
-        plano("7", 1.8, quien="topo"),
-        plano("8", 1.6, quien="bit"), plano("8+40", 1.0), plano("8+107", 1.3, x=540, y=1000), plano("8+140", 1.0),
-        plano("9", 1.6, quien="bit"), plano("9+60", 1.0),
-        plano("10", 1.0), plano("10+25", 1.6, quien="topo"),
-        plano("11", 1.6, quien="bit"), plano("11+20", 1.0), plano("11+55", 1.0),
-        plano("12+10", 1.0), plano("12+14", 1.5, quien="chispa"), plano("12+44", 1.0), plano("12+66", 1.3, x=540, y=800), plano("12+96", 1.0), plano("12+126", 1.5, quien="topo", latigo=True),
-    ],
-    "bandas": [],
-    "sonido": {
-        "bips": ["2"],
-        "musica_vol": 0.6,
-        "archivos": [],
-        "musica": {"estilo": "comedia", "secciones": [
-            {"t": t, "estilo": e, "nivel": n} for t, e, n in [
-                ("1-30", "tension", 0.6), ("2", "comedia", 0.5), ("3-2", "misterio", 0.5), ("4", "epica", 0.7),
-                ("6-14", "tension", 0.7), ("7", "comedia", 0.45), ("8+66", "epica", 0.85), ("9", "misterio", 0.45),
-                ("10", "comedia", 0.5), ("11+55", "tension", 0.6), ("12+10", "comedia", 0.5), ("12+66", "epica", 0.9)]]},
-    },
-    "acciones": {
-        "chispa": acc(("1-30", "sorpresa"), ("1+60", "piensa"), ("2", "sorpresa"), ("3", "reposo", [1, 0]),
-                      ("3+38", "rie"), ("4", "sorpresa"), ("5", "senala", [1, -0.6]), ("6", "reposo", [1, 0]),
-                      ("6+8", "sorpresa"), ("7", "reposo", [1, 0]), ("8+66", "sorpresa"), ("9", "reposo", [1, 0]),
-                      ("9+125", "celebra"), ("10", "reposo", [1, 0]), ("10+25", "facepalm"), ("11", "reposo", [1, 0]),
-                      ("11+100", "piensa"), ("12+10", "celebra"), ("12+66", "sorpresa"), ("12+126", "senala", [1, -0.4])),
-        "topo": acc(("1-30", "asustado"), ("1+50", "sorpresa"), ("2", "reposo", [1, 0]), ("3", "rie"), ("3+60", "orgulloso"),
-                    ("4", "sorpresa"), ("5", "reposo", [1, 0]), ("5+14", "sorpresa"), ("6", "reposo", [1, 0]),
-                    ("6+8", "sorpresa"), ("7", "orgulloso"), ("8", "reposo", [1, 0]), ("9", "reposo", [1, 0]),
-                    ("9+60", "sorpresa"), ("10", "celebra"), ("11", "reposo", [1, 0]), ("12+10", "reposo", [1, 0]),
-                    ("12+66", "asustado")),
-        "bit": acc(("1-30", "sorpresa"), ("1+40", "piensa"), ("2", "presenta"), ("3", "reposo", [-1, 0]), ("4", "presenta"),
-                   ("4+56", "senala", [-1, -0.2]), ("5", "reposo", [-1, 0]), ("6", "presenta"), ("7", "reposo", [-1, 0]),
-                   ("8", "presenta"), ("8+66", "sorpresa"), ("9", "presenta"), ("10", "reposo", [-1, 0]), ("11", "presenta"),
-                   ("11+116", "senala", [-1, -0.4]), ("12+10", "reposo", [-1, 0]), ("12+66", "sorpresa")),
-    },
-    "elementos": [
-        # 1-2 · fotograma 0 lleno: una bola de fuego cruza el estudio y Chispa se tapa los ojos
-        {"tipo": "estela_humo", "desde": "1-30", "hasta": "2>", "de": [-250, 120], "a": [1350, 700], "dur": 50, "ancho": 46},
-        {"tipo": "bola_fuego", "desde": "1-30", "hasta": "1+40", "de": [-250, 120], "a": [1350, 700], "dur": 50, "esc": 1.5},
-        {"tipo": "cifra", "desde": "1-30", "hasta": "1+70", "texto": "1.500 HERIDOS", "sub": "¿POR UNA LUZ EN EL CIELO?", "y": 330,
-         "size": 130, "delante": True},
-        onom("1-30", "1+18", "¡FIUUU!", 760, 860, 110, rot=8),
-        gag("ojos_tapados", "chispa", "1-30", "1+50"),
-        {"tipo": "sello", "desde": "2", "hasta": "3-2", "texto": "¡YA PASÓ!", "y": 250},
-        {"tipo": "portal", "desde": "2+2", "hasta": "3+8", "x": 540, "y": 640, "r": 220, "absorbe": "2>", "escupe": "3-2"},
-        # la ciudad: dos fachadas en primer término (revientan en la frase 8)
-        {"tipo": "fachada", "desde": "3-2", "hasta": "11>", "x": 150, "y": S - 160, "esc": 0.95, "color": "#E6C3A0", "rompe": "8+107"},
-        {"tipo": "fachada", "desde": "3-2", "hasta": "11>", "x": 940, "y": S - 170, "esc": 1.05, "color": "#D98C6A", "rompe": "8+111"},
-        # 3 · Cheliábinsk · bucle abierto
-        {"tipo": "cartela", "desde": "3+2", "hasta": "3+40", "texto": "CHELIÁBINSK, RUSIA", "sub": "15 DE FEBRERO DE 2013", "y": 250},
-        {"tipo": "rotulo", "desde": "3+44", "hasta": "4+14", "texto": "ESPERA… ¡LOS CRISTALES!", "y": 300, "size": 72,
-         "fondo": "#FFE75A"},
-        {"tipo": "bola_fuego", "desde": "3+40", "hasta": "4", "de": [1250, 80], "a": [900, 200], "dur": 50, "esc": 0.45},
-        # 4 · ¡un meteorito del tamaño de un autobús!
-        {"tipo": "estela_humo", "desde": "4", "hasta": "6-10", "de": [1400, 140], "a": [-400, 760], "dur": 34, "ancho": 60},
-        {"tipo": "bola_fuego", "desde": "4", "hasta": "4+40", "de": [1400, 140], "a": [-400, 760], "dur": 34, "esc": 1.6},
-        onom("4+6", "4+30", "¡FIUUUM!", 600, 620, 120, color="#FF8A2A", rot=-6),
-        {"tipo": "comparacion", "desde": "4+56", "hasta": "5-2", "y": 560, "titulo": "TAMAÑO"},
-        # 5 · ¡más brillante que el sol!
-        {"tipo": "bola_fuego", "desde": "5", "hasta": "5+50", "de": [1300, -60], "a": [-200, 420], "dur": 46, "esc": 2.0},
-        {"tipo": "destello", "desde": "5+10", "hasta": "5+50", "color": "#FFF6D8", "pico": 0.6, "dur": 34},
-        gag("ojos_estrella", "topo", "5+14", "5>"),
-        # 6 · explota en el aire, a más de 20 km
-        {"tipo": "estela_humo", "desde": "6-14", "hasta": "9", "de": [1250, 40], "a": [640, 330], "dur": 20, "ancho": 56},
-        {"tipo": "bola_fuego", "desde": "6-14", "hasta": "6+60", "de": [1250, 40], "a": [640, 330], "dur": 20, "estalla": True, "esc": 1.3},
-        onom("6+8", "6+36", "¡PAM!", 640, 330, 120, color="#FFE75A", rot=4),
-        gag("globo", "bit", "6+8", "6+46"),
-        {"tipo": "dato", "desde": "6+47", "hasta": "7", "valor": "+20 km", "etiqueta": "DE ALTURA", "y": 330},
-        # 8 · la onda expansiva: ¡BUUUM!, dispara a Topo y revientan los cristales
-        {"tipo": "onda", "desde": "8+65", "hasta": "8+110", "x": 640, "y": 330, "dur": 34},
-        onom("8+66", "8+100", "¡BUUUM!", 540, 640, 160, color="#FF8A2A", rot=-6),
-        {"tipo": "fx", "fx": "temblor", "desde": "8+66", "hasta": "8+92"},
-        gag("disparado", "topo", "8+72", "8+120", propio=True),
-        {"tipo": "cristales", "desde": "8+107", "hasta": "8+150", "x": 940, "y": 900, "n": 18},
-        {"tipo": "cristales", "desde": "8+112", "hasta": "8+150", "x": 150, "y": 950, "n": 14},
-        {"tipo": "rotulo", "desde": "8+140", "hasta": "9", "texto": "MILES DE EDIFICIOS", "y": 330, "size": 90},
-        # 9 · unas 1.500 personas heridas, casi todas por cristales; nadie murió
-        {"tipo": "contador", "desde": "9+5", "hasta": "9+117", "hasta_valor": 1500, "etiqueta": "HERIDOS, CASI TODOS POR CRISTALES", "y": 330, "dur": 30},
-        {"tipo": "sello", "desde": "9+125", "hasta": "10", "texto": "NADIE MURIÓ", "y": 420, "color": "#3BB273"},
-        # 10 · «¡yo me habría pegado a la ventana!»: corre… y se queda pegado
-        gag("pegado", "topo", "10+25", "10>", propio=True),
-        onom("10+25", "10+48", "¡CHOF!", 800, 760, 110, color="#BFE8FF", rot=6),
-        # 11 · Chispa se lo lleva en brazos; el colegio: 44 alumnos bajo las mesas
-        {"tipo": "interaccion", "clase": "carga", "quien": "chispa", "con": "topo", "desde": "11+20", "hasta": "11+52"},
-        {"tipo": "aula", "desde": "11+55", "hasta": "11>", "y": 500, "agacha": "11+151", "rompe": "11+172", "pizarra": "15-II-2013"},
-        {"tipo": "rotulo", "desde": "11+116", "hasta": "11>", "texto": "44 ALUMNOS", "y": 70, "size": 76},
-        # 12 · vuelta al estudio: ¡ni un rasguño!… y otra bola de fuego (bucle)
-        {"tipo": "portal", "desde": "11>-10", "hasta": "12+30", "x": 540, "y": 620, "r": 220, "absorbe": "11>", "escupe": "12+10"},
-        {"tipo": "dato", "desde": "12+12", "hasta": "12+64", "valor": "44 ALUMNOS", "etiqueta": "¡NI UN RASGUÑO!", "y": 330, "color": "#3BB273"},
-        {"tipo": "estela_humo", "desde": "12+66", "de": [-250, 120], "a": [1350, 700], "dur": 50, "ancho": 46},
-        {"tipo": "bola_fuego", "desde": "12+66", "de": [-250, 120], "a": [1350, 700], "dur": 50, "esc": 1.5},
-        {"tipo": "destello", "desde": "12+78", "hasta": "12+110", "color": "#FFF6D8", "pico": 0.45, "dur": 26},
-        {"tipo": "sello", "desde": "12+126", "texto": "¡LEJOS DE LAS VENTANAS!", "y": 420, "size": 64},
-    ],
-}
-
-json.dump(ep, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)
-print("ok", len(ep["elementos"]), "elementos")
+if __name__ == "__main__":
+    main()

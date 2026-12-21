@@ -1,6 +1,7 @@
 """Acabado de una toma 3D: sube a 1080×1920, resplandor, viñeta y grano fino; codifica a mp4 (15 fps).
 
-Uso: python acabar.py CARPETA_PNG SALIDA.mp4 [foto.png]   (con `foto.png` procesa solo esa imagen: python acabar.py foto.png salida.png)
+Uso: python acabar.py CARPETA_PNG SALIDA.mp4 [--reves N]   (--reves: solo los N primeros fotogramas y al revés, para volver al fotograma 0 en bucle)
+     python acabar.py foto.png salida.png                (una sola imagen)
 """
 
 from __future__ import annotations
@@ -33,7 +34,7 @@ def acabado(im: Image.Image, semilla: int = 0) -> Image.Image:
     a = 1 - (1 - a) * (1 - np.clip(halo, 0, 1))
     a = np.clip(a * VIN, 0, 1)
     a = np.clip(a + (a - a * a) * (a - 0.5) * 0.35, 0, 1)  # contraste en S suave
-    g = np.random.default_rng(semilla).normal(0, 0.011, (H // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1)
+    g = np.random.default_rng(semilla).normal(0, 0.007, (H // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1)
     return Image.fromarray((np.clip(a + g * (0.4 + 0.6 * (1 - a)), 0, 1) * 255).astype(np.uint8))
 
 
@@ -43,6 +44,10 @@ def main() -> None:
         acabado(Image.open(ent)).save(sal)
         return
     fs = sorted(ent.glob('*.png'))
+    if '--reves' in sys.argv:
+        fs = fs[:int(sys.argv[sys.argv.index('--reves') + 1])][::-1]
+    if not fs:
+        raise SystemExit(f'sin fotogramas en {ent}')
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '15', '-i', '-', '-c:v', 'libx264',
                           '-crf', '15', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-g', '15', '-movflags', '+faststart', sal], stdin=subprocess.PIPE)
     with ThreadPoolExecutor(3) as ex:
