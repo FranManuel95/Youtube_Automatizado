@@ -1,5 +1,7 @@
 # Paquete de publicación · Short 24 «Salió a pescar y no volvió a pisar tierra en más de un año 🌊»
 
+**Subido en PRIVADO el 21-dic:** `BfHBmQVUi8A` (https://studio.youtube.com/video/BfHBmQVUi8A/edit), título 1, portada v1 y cierre «síguenos».
+
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO y marcado como contenido sintético; tú revisas, eliges título y portada y registras tu revisión (sección 5)
 > antes de hacerlo público.
