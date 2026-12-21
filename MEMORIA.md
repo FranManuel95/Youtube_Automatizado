@@ -120,6 +120,10 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
 
 - **21-dic, salto de gráficos (pedido del usuario):** 3D por código con Blender, sin IA, en un Short **sin subir** (13, Cheliábinsk).
   Si gusta y funciona, será el estilo de las historias nuevas.
+- **21-dic, 2D mejorado (vio la muestra del Short 14):** «dejaría los personajes principales como siempre y sí metería los cambios en
+  las demás escenas». Por tanto: Chispa, Topo y Bit con su dibujo de siempre; decorados, objetos y personas de la historia, con el acabado
+  «pintura» (kit y reglas en `escenas.md` de la skill). Le preocupa que un cambio brusco de estilo perjudique al canal: el 13 en 3D es una
+  prueba suelta y el resto sigue en 2D.
 - **21-dic, guiones al formato nuevo:** 09, 11, 12, 13, 14, 15 y 16 reescritos en «historia primero», con gancho de ≤ 3 s y cierre «síguenos».
   Resumen para leerlos seguidos: `episodios/GUIONES_NUEVO_FORMATO.md`. Los antiguos quedan como `*_v2`. Faltan las voces
   (≈ 2.960 créditos los siete) y la imagen de todos menos el 13.

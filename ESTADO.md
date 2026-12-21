@@ -176,14 +176,14 @@ Comprobar con la curva (API, a partir del 21-22 dic): 1) ¿desaparece la caída 
 ## En marcha (21-dic): Short 13 en 3D y guiones al formato nuevo
 - **Hecho:** guion v3 verificado, 19 tomas en 3D (`animacion/blender/`), sonido propio, portada v1 en 3D
   (`episodios/short-13-meteorito/portada.py`) y `publicacion.md`. Guiones 09, 11, 12, 14, 15 y 16 reescritos (`episodios/GUIONES_NUEVO_FORMATO.md`).
-- **Falta:** OK del usuario a las voces (13 ≈ 457 créditos) → `armar_dialogo.py short-13 --tempo 1.05` → pasar los visemas a
-  `VISEMAS` → `generar_episodio.py . short-13 --duraciones` → renderizar las tomas con mascotas (chispa_mesa, chispa_calle, topo,
-  ilesos, patio) → `acabar.py` a `public/short-13/3d/` → `SIN_AUDITAR_GAGS=1 render_mascotas.sh short-13` → enseñarlo.
+- **Voces hechas** (459 créditos, 19 frases, 59,2 s). **Falta:** acabar el render de las tomas → `acabar.py` a `public/short-13/3d/` →
+  `generar_episodio.py . short-13` → `SIN_AUDITAR_GAGS=1 render_mascotas.sh short-13` → revisarlo y enseñarlo.
+- **Muestra de 2D «pintura»** (arranque del Short 14, composición `MuestraPintura`): mascotas de siempre sobre un mundo pintado, como pidió el usuario.
 - Los fotogramas 3D ya hechos viven en el contenedor (scratchpad), no en git: en otra sesión se rehacen con `render_tomas.sh`.
 - `short13_final.mp4` (raíz) es todavía el v2 antiguo.
 
 ## Siguiente paso (21-dic)
-0. Terminar el 13 en 3D (arriba). Luego decidir si 09, 11, 12, 14, 15 y 16 se hacen en 3D o en 2D.
+0. Terminar el 13 en 3D (arriba). Los demás (09, 11, 12, 14, 15 y 16) van en 2D: mascotas de siempre y mundo pintado (`MEMORIA.md` §6). Faltan sus voces (con OK).
 1. **Próxima historia**, en formato «historia primero» con el gancho reforzado (`MEMORIA.md` §6):
    - **Apolo 13 v2** (`episodios/short-19-apolo13`): **hecho el 20-dic** (`short19_final.mp4`, portada y `publicacion.md`).
      Espera la revisión del usuario; no se sube sin su permiso (en privado y marcado como sintético).

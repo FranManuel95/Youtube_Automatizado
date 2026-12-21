@@ -3,7 +3,7 @@
 //
 // Uso: <FiltrosPintura p="a" az={225} /> una vez por plano y luego filter="url(#a-vm)" en cada grupo.
 //   vs / vm / vg   volumen para piezas pequeñas / medianas / grandes (el brillo cae del lado de la luz; la sombra, fría, del otro)
-//   brocha / fina  solo textura de pincel: marcada (fondos, paredes) o muy leve (piel de las mascotas)
+//   brocha / fina  solo textura de pincel: marcada (fondos, paredes) o muy leve (piel)
 //   d4 d10 d24 d50 desenfoques: profundidad de campo, niebla y halos
 //   agua           deforma un reflejo; el dibujo se queda quieto y las ondas avanzan (ver `Reflejo`)
 //   causticas      red de luz del fondo del agua

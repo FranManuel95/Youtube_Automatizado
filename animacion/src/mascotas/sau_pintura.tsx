@@ -1,8 +1,10 @@
 // Muestra de acabado 2D «pintura» con el arranque del Short 14 (la iglesia de Sau): cuatro planos, todo SVG por código.
 //   1 niebla   el campanario sale del agua            2 ventana  bajo el agua, un pez sale por la ventana del campanario
 //   3 barca    Chispa: «¿Y sigue en pie?»              4 pueblo   el valle antes del pantano, con sus vecinos
+// El mundo va pintado; las mascotas, como siempre (`Muneco`).
 import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
+import {DISENOS, Muneco} from '../short/Muneco';
 import {Acabado, FiltrosPintura, Haces, Miembro, Motas, Reflejo, Sillares, lim, mez, n1, rebote, rnd, suave, tramo} from './pintura';
 
 const PIEDRA = ['#DCCBA8', '#CFBA97', '#C4AE8B', '#E4D6B8', '#BBA585', '#D5C09C', '#C9B79C'];
@@ -165,7 +167,7 @@ const PlanoNiebla: React.FC<{f: number}> = ({f}) => {
   const torre = <g transform={`translate(560 ${n1(NIV + 255 + sube)}) scale(1.06)`}><Torre p={p} pisos={2} agua={0.55} /></g>;
   const cam = 1 + f * 0.0011;
   return (
-    <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
+    <Pintado>
       <FiltrosPintura p={p} az={215} />
       <g transform={`translate(540 1000) scale(${cam.toFixed(4)}) translate(-540 -1000)`}>
         <Cielo p={p} c={['#7FA6C6', '#B9CAD2', '#F7DDBE', '#FFE9CC']} sol={[240, 640]} />
@@ -204,7 +206,7 @@ const PlanoNiebla: React.FC<{f: number}> = ({f}) => {
         <Motas f={f} n={36} color="#FFF4DA" r={5} op={0.6} />
       </g>
       <Acabado p={p} f={f} lx={0.22} ly={0.32} opLuz={0.75} vineta={0.42} />
-    </svg>
+    </Pintado>
   );
 };
 
@@ -256,7 +258,7 @@ const PlanoVentana: React.FC<{f: number}> = ({f}) => {
   const nado = mez(-140, 1080, lim(f / 60));
   const pasa = X + (4 - 36) * E; // canto izquierdo del hueco derecho: lo que queda detrás aún está dentro de la torre
   return (
-    <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
+    <Pintado>
       <FiltrosPintura p={p} az={235} clara={[0.80, 0.92, 0.78]} sombra={[0.05, 0.14, 0.28]} />
       <defs>
         <linearGradient id="ag-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#A7F0DC" /><stop offset="0.3" stopColor="#3FB4B0" /><stop offset="0.7" stopColor="#0F6379" /><stop offset="1" stopColor="#052B42" /></linearGradient>
@@ -290,106 +292,48 @@ const PlanoVentana: React.FC<{f: number}> = ({f}) => {
         {Array.from({length: 6}, (_, i) => <Alga key={`d${i}`} x={930 + i * 44} y={1990} h={360 + rnd(i + 9) * 380} f={f} c={['#06303A', '#0A3A44'][i % 2]} an={28} i={i + 4} />)}
       </g>
       <Acabado p={p} f={f} luz="#D8FFE6" lx={0.3} ly={0.05} opLuz={0.6} sombra="#02182B" vineta={0.62} />
-    </svg>
+    </Pintado>
   );
 };
 
-// ------------------------------------------------------------------ Chispa pintada
-type Boca = {ap: number; an: number; son: number}; // apertura 0..1, anchura 0..1, sonrisa −1..1
-const ChispaPintada: React.FC<{p: string; f: number; mira: [number, number]; boca: Boca; parpado: number; cejas: number; aplasta?: number}> = ({p, f, mira, boca, parpado, cejas, aplasta = 0}) => {
-  const vib = Math.sin(f / 7) * 4;
-  const w = 46 + boca.an * 44, h = boca.ap * 82, s = boca.son * 26;
-  const labio = `M${-w},${112 - s} Q0,${n1(112 + s * 0.5 - h * 0.12)} ${w},${112 - s} Q${n1(w * 0.86)},${n1(118 + h)} 0,${n1(122 + h * 1.12)} Q${n1(-w * 0.86)},${n1(118 + h)} ${-w},${112 - s} Z`;
-  return (
-    <g transform={`scale(${n1(1 + aplasta * 0.5)} ${(1 - aplasta).toFixed(3)})`}>
-      <defs>
-        <radialGradient id={`${p}-cu`} cx={0.33} cy={0.27} r={0.86}><stop offset="0" stopColor="#B4F3FF" /><stop offset="0.28" stopColor="#53C9F2" /><stop offset="0.66" stopColor="#1F8ACB" /><stop offset="1" stopColor="#114C8F" /></radialGradient>
-        <radialGradient id={`${p}-oj`} cx={0.42} cy={0.62} r={0.72}><stop offset="0" stopColor="#FFFFFF" /><stop offset="0.62" stopColor="#F4F6FF" /><stop offset="1" stopColor="#A9B8DE" /></radialGradient>
-        <radialGradient id={`${p}-ir`} cx={0.5} cy={0.72} r={0.62}><stop offset="0" stopColor="#59B7F2" /><stop offset="0.6" stopColor="#1E5FA8" /><stop offset="1" stopColor="#0E2A57" /></radialGradient>
-        <radialGradient id={`${p}-bo`} cx={0.35} cy={0.3} r={0.8}><stop offset="0" stopColor="#FFF9D0" /><stop offset="0.5" stopColor="#FFD23E" /><stop offset="1" stopColor="#D98A12" /></radialGradient>
-        <linearGradient id={`${p}-pa`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1F86C6" /><stop offset="1" stopColor="#6BD0F5" /></linearGradient>
-        <clipPath id={`${p}-cc`}><ellipse rx={236} ry={232} /></clipPath>
-        {[-1, 1].map((l) => <clipPath key={l} id={`${p}-o${l}`}><ellipse cx={l * 84} cy={-42} rx={74} ry={90} /></clipPath>)}
-        <clipPath id={`${p}-bc`}><path d={labio} /></clipPath>
-      </defs>
-      {/* antena */}
-      <circle cx={42 + vib * 2.2} cy={-362} r={78} fill="#FFE27A" opacity={0.38} filter={`url(#${p}-d24)`} />
-      <path d={`M10,-222 Q${n1(-6 - vib)},-292 ${n1(42 + vib * 2.2)},-352`} stroke="#1A5F9E" strokeWidth={17} fill="none" strokeLinecap="round" />
-      <path d={`M6,-226 Q${n1(-10 - vib)},-292 ${n1(38 + vib * 2.2)},-352`} stroke="#8EE2FF" strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.8} />
-      <circle cx={n1(42 + vib * 2.2)} cy={-362} r={33} fill={`url(#${p}-bo)`} /><ellipse cx={n1(32 + vib * 2.2)} cy={-374} rx={9} ry={6} fill="#fff" opacity={0.9} />
-      {/* cuerpo */}
-      <g filter={`url(#${p}-fina)`}><ellipse rx={236} ry={232} fill={`url(#${p}-cu)`} /></g>
-      <g clipPath={`url(#${p}-cc)`}>
-        {Array.from({length: 46}, (_, i) => { const a = rnd(i) * 6.28, r = 60 + rnd(i + 4) * 170; return <circle key={i} cx={n1(Math.cos(a) * r)} cy={n1(Math.sin(a) * r)} r={n1(2 + rnd(i + 7) * 5)} fill={i % 2 ? '#DFFAFF' : '#0E4C8C'} opacity={0.20} />; })}
-        <path d="M-60,250 A236,232 0 0 0 238,-60 L262,120 L120,260 Z" fill="#0B2F6B" opacity={0.42} filter={`url(#${p}-d24)`} />
-        <path d="M40,226 A236,232 0 0 0 230,56" stroke="#7FF3E4" strokeWidth={20} fill="none" opacity={0.75} filter={`url(#${p}-d4)`} />
-        <path d="M-214,-104 A236,232 0 0 1 -60,-226" stroke="#FFF6D8" strokeWidth={24} fill="none" opacity={0.85} filter={`url(#${p}-d4)`} />
-        <ellipse cx={-118} cy={-150} rx={48} ry={24} fill="#fff" opacity={0.6} transform="rotate(-38 -118 -150)" filter={`url(#${p}-d4)`} />
-      </g>
-      {[-1, 1].map((l) => <ellipse key={l} cx={l * 158} cy={62} rx={42} ry={27} fill="#FF7FA0" opacity={0.62} filter={`url(#${p}-d10)`} />)}
-      {/* ojos */}
-      {[-1, 1].map((l) => {
-        const ex = l * 84 + mira[0] * 30, ey = -42 + mira[1] * 34;
-        return (
-          <g key={l}>
-            <ellipse cx={l * 84} cy={-36} rx={80} ry={95} fill="#0A2C63" opacity={0.38} filter={`url(#${p}-d4)`} />
-            <ellipse cx={l * 84} cy={-42} rx={74} ry={90} fill={`url(#${p}-oj)`} />
-            <g clipPath={`url(#${p}-o${l})`}>
-              <circle cx={n1(ex)} cy={n1(ey)} r={45} fill={`url(#${p}-ir)`} />
-              {Array.from({length: 14}, (_, i) => <path key={i} d={`M${n1(ex + Math.cos(i * 0.449) * 27)},${n1(ey + Math.sin(i * 0.449) * 27)} L${n1(ex + Math.cos(i * 0.449) * 42)},${n1(ey + Math.sin(i * 0.449) * 42)}`} stroke="#9ADBFF" strokeWidth={2.4} opacity={0.4} />)}
-              <circle cx={n1(ex)} cy={n1(ey)} r={27} fill="#0B0A1A" />
-              <circle cx={n1(ex - 14)} cy={n1(ey - 18)} r={12} fill="#fff" /><circle cx={n1(ex + 15)} cy={n1(ey + 17)} r={6} fill="#D9F3FF" opacity={0.9} />
-              <ellipse cx={l * 84} cy={-128} rx={86} ry={36} fill="#2B3F78" opacity={0.42} filter={`url(#${p}-d10)`} />
-{parpado > 0.8
-                ? <g><ellipse cx={l * 84} cy={-42} rx={76} ry={92} fill={`url(#${p}-pa)`} /><path d={`M${l * 84 - 62},-4 Q${l * 84},34 ${l * 84 + 62},-4`} stroke="#0C2F66" strokeWidth={13} fill="none" strokeLinecap="round" /></g>
-                : parpado > 0.04 && <path d={`M${l * 84 - 90},-150 h180 V${n1(mez(-134, 20, parpado))} Q${l * 84},${n1(mez(-160, 40, parpado))} ${l * 84 - 90},${n1(mez(-134, 20, parpado))} Z`} fill={`url(#${p}-pa)`} stroke="#0C2F66" strokeWidth={11} />}
-            </g>
-            <path d={`M${l * 84 - 58},${n1(-158 - (l > 0 ? cejas : cejas * 0.4) * 24 - (l < 0 ? -8 : 0))} Q${l * 84},${n1(-196 - cejas * 26)} ${l * 84 + 58},${n1(-158 - (l < 0 ? cejas : cejas * 0.4) * 24)}`} stroke="#0C2F66" strokeWidth={18} fill="none" strokeLinecap="round" />
-          </g>
-        );
-      })}
-      {/* boca */}
-      {boca.ap > 0.06 ? (
-        <g><path d={labio} fill="#4A0D22" /><g clipPath={`url(#${p}-bc)`}>
-          <ellipse cx={0} cy={n1(124 + h * 1.05)} rx={w * 0.74} ry={n1(h * 0.55)} fill="#F2637E" /><ellipse cx={-10} cy={n1(118 + h * 0.86)} rx={w * 0.3} ry={n1(h * 0.14)} fill="#FFB3BF" opacity={0.7} />
-          <rect x={-w * 0.8} y={90 - s} width={w * 1.6} height={n1(24 + h * 0.18 + s)} rx={12} fill="#FFFDF4" /></g>
-          <path d={labio} fill="none" stroke="#0E3A76" strokeWidth={7} strokeLinejoin="round" opacity={0.8} /></g>
-      ) : <path d={`M${-w},${112 - s} Q0,${n1(112 + s * 1.4)} ${w},${112 - s}`} stroke="#0E3A76" strokeWidth={13} fill="none" strokeLinecap="round" />}
-    </g>
-  );
-};
-
-/** guante agarrado a un borde, con cuatro dedos por delante */
-const Guante: React.FC<{p: string; x: number; y: number; giro?: number; esp?: number}> = ({p, x, y, giro = 0, esp = 1}) => (
-  <g transform={`translate(${x} ${y}) rotate(${giro}) scale(${esp} 1)`} filter={`url(#${p}-vs)`}>
-    <ellipse cx={0} cy={-22} rx={56} ry={38} fill="#FFFFFF" />
-    {[-39, -13, 13, 38].map((dx, i) => <rect key={i} x={dx - 14} y={-26 + Math.abs(dx) * 0.10} width={28} height={74 - Math.abs(i - 1.4) * 9} rx={14} fill="#FFFFFF" stroke="#C9D3EA" strokeWidth={2.5} />)}
-    <rect x={-44} y={-62} width={88} height={24} rx={12} fill="#EAF0FF" />
-  </g>
+// ------------------------------------------------------------------ capas: lo pintado y las mascotas de siempre
+// Decisión del usuario (21-dic): Chispa, Topo y Bit se quedan como siempre (contorno y color plano, `Muneco`); la pintura es solo para el mundo.
+// Orden: capa pintada de atrás (con su `Acabado`) → mascotas → capa pintada de delante. Los filtros de la primera capa sirven para todas.
+const Pintado: React.FC<{children: React.ReactNode}> = ({children}) => (
+  <AbsoluteFill style={{filter: 'saturate(1.22) contrast(1.06)'}}><svg viewBox="0 0 1080 1920" width={1080} height={1920}>{children}</svg></AbsoluteFill>
 );
+/** mascota de siempre con su propio reloj: `ade` fotogramas de adelanto para que no parpadeen todas a la vez (las marcas siguen en el tiempo del plano) */
+const Mascota: React.FC<React.ComponentProps<typeof Muneco> & {ade?: number}> = ({ade = 0, acciones = [], visemas, envolvente, ...r}) => (
+  <Sequence from={-ade} layout="none">
+    <Muneco {...r} acciones={acciones.map((q, i) => (i ? {...q, f: q.f + ade} : q))} visemas={visemas && ' '.repeat(ade) + visemas}
+      envolvente={envolvente && [...Array(ade).fill(0), ...envolvente]} />
+  </Sequence>
+);
+/** sílabas (una letra por boca) repartidas en los fotogramas [a, b) → visemas y volumen para `Muneco` */
+const habla = (bocas: string, a: number, b: number, total: number) => {
+  const v = Array.from({length: total}, (_, i) => (i >= a && i < b ? bocas[Math.floor(((i - a) / (b - a)) * bocas.length)] : ' '));
+  return {visemas: v.join(''), envolvente: v.map((q) => (q === ' ' || q === 'M' ? 0 : 0.7))};
+};
 
-// ------------------------------------------------------------------ 3 · Chispa en la barca
-const VOZ3 = [0.1, 0.7, 0.3, 0.9, 0.5, 0.2, 0.8, 0.35, 0.95, 0.4, 0.15, 0.7, 0.9, 0.5, 0.1];
+// ------------------------------------------------------------------ 3 · las tres mascotas en la barca
+const VOZ3 = habla('IIEIEEEMIIEE', 6, 36, 60); // «¿Y sigue en pie?»
 const PlanoBarca: React.FC<{f: number}> = ({f}) => {
   const p = 'ba', NIV = 1010;
   const bal = Math.sin(f / 15) * 9, gir = Math.sin(f / 19 + 1) * 1.5;
-  const f2 = Math.floor(f / 2) * 2; // la mascota, a 15 poses por segundo (dibujos animados «a doses»)
-  const habla = f2 > 6 && f2 < 36 ? VOZ3[Math.floor(f2 / 2.3) % VOZ3.length] : 0;
-  const mira: [number, number] = f2 < 12 ? [0.95, -0.75] : [mez(0.95, 0.05, tramo(f2, 12, 17)), mez(-0.75, 0.05, tramo(f2, 12, 17))];
-  const guino = f2 >= 12 && f2 <= 15 ? 0.9 : f2 >= 44 && f2 <= 46 ? 1 : 0;
   const cam = 1 + f * 0.0016;
+  const camara = `translate(540 900) scale(${cam.toFixed(4)}) translate(-540 -900)`, barca = `translate(540 ${n1(1285 + bal)}) rotate(${n1(gir)})`;
   const fondo = (
     <g><PaisajeLago p={p} /><g transform={`translate(842 ${NIV + 110}) scale(0.62)`}><Torre p={p} pisos={2} agua={0.5} /></g></g>
   );
   return (
-    <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
+    <>
+    <Pintado>
       <FiltrosPintura p={p} az={215} />
       <defs>
         <linearGradient id="ba-ag" x1="0" y1={NIV} x2="0" y2="1920" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#F3DCBC" /><stop offset="0.3" stopColor="#7FB4BB" /><stop offset="1" stopColor="#1B5468" /></linearGradient>
-        <linearGradient id="ba-mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" /><stop offset="0.7" stopColor="#fff" /></linearGradient>
         <linearGradient id="ba-ma" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#D98B4A" /><stop offset="0.5" stopColor="#A85B30" /><stop offset="1" stopColor="#5E2C24" /></linearGradient>
       </defs>
-      <g transform={`translate(540 900) scale(${cam.toFixed(4)}) translate(-540 -900)`}>
+      <g transform={camara}>
         <g filter="url(#ba-d4)">
           <Cielo p={p} c={['#6FA8D2', '#A9C9D8', '#F9DFBC', '#FFE8C6']} sol={[170, 520]} />
           <clipPath id="ba-sup"><rect x={-200} y={-200} width={1480} height={NIV + 200} /></clipPath>
@@ -402,19 +346,25 @@ const PlanoBarca: React.FC<{f: number}> = ({f}) => {
         <g style={{mixBlendMode: 'screen'}} filter="url(#ba-d4)">
           {Array.from({length: 44}, (_, i) => { const q = rnd(i * 3 + 2); return <circle key={i} cx={n1(190 + (rnd(i + 5) - 0.42) * (260 + q * 900))} cy={n1(NIV + 20 + q * 560)} r={n1(5 + q * 20)} fill="#FFE9BE" opacity={0.75 * Math.pow(Math.abs(Math.sin(f / 11 + i * 1.7)), 2)} />; })}
         </g>
-        <g transform={`translate(540 ${n1(1180 + bal)}) rotate(${n1(gir)})`}>
+        <g transform={barca}>
           {/* banda del fondo de la barca */}
           <path d="M-640,196 Q0,128 700,150 L720,330 L-660,360 Z" fill="#6B3326" filter="url(#ba-brocha)" />
           <path d="M-640,196 Q0,128 700,150" stroke="#E9A868" strokeWidth={20} fill="none" filter="url(#ba-vs)" />
-          <ellipse cx={30} cy={250} rx={260} ry={60} fill="#1C0E1C" opacity={0.5} filter="url(#ba-d24)" />
-          <g transform={`translate(-20 ${n1(-6 - 26 * Math.sin(Math.PI * lim((f2 - 10) / 10)))}) rotate(${n1(Math.sin(f2 / 9) * 2.4 - 4 * tramo(f2, 12, 18))})`}>
-            <Miembro a={[-196, 96]} b={[-322, 250]} codo={26} g0={26} g1={21} fill="#2A97D6" />
-            <Miembro a={[196, 96]} b={[312, 236]} codo={-26} g0={26} g1={21} fill="#1B6FB4" />
-            <ChispaPintada p={p} f={f2} mira={mira} parpado={guino} cejas={0.4 + 0.6 * tramo(f2, 12, 17)} aplasta={0.05 * Math.sin(Math.PI * lim((f2 - 7) / 6)) - 0.035 * Math.sin(Math.PI * lim((f2 - 13) / 7))}
-              boca={{ap: habla, an: 0.35 + habla * 0.4, son: habla ? 0.25 : 0.35}} />
-            <mask id="ba-mc"><rect x={-240} y={20} width={480} height={220} fill="url(#ba-mg)" /></mask>
-            <g mask="url(#ba-mc)" style={{mixBlendMode: 'screen'}} opacity={0.42}><g clipPath={`url(#${p}-cc)`}><rect x={-240} y={-20} width={480} height={330} filter="url(#ba-causticas)" transform={`translate(0 ${n1(-f * 0.5)})`} /></g></g>
-          </g>
+          {[-330, 0, 320].map((x) => <ellipse key={x} cx={x} cy={262} rx={190} ry={60} fill="#1C0E1C" opacity={0.5} filter="url(#ba-d24)" />)}
+        </g>
+      </g>
+      <Acabado p={p} f={f} lx={0.16} ly={0.28} opLuz={0.8} vineta={0.45} />
+    </Pintado>
+    <AbsoluteFill style={{transformOrigin: '540px 900px', transform: `scale(${cam.toFixed(4)})`}}>
+      <AbsoluteFill style={{transformOrigin: '540px 1285px', transform: `translateY(${n1(bal)}px) rotate(${n1(gir)}deg)`}}>
+        <Mascota ade={34} diseno={DISENOS.topo} id="ba-topo" x={196} y={1690} escala={0.98} acciones={[{f: 0, accion: 'piensa', mira: [0.9, -0.5]}, {f: 24, accion: 'sorpresa', mira: [0.9, -0.4]}]} />
+        <Mascota ade={52} diseno={DISENOS.bit} id="ba-bit" x={888} y={1690} escala={0.96} espejo acciones={[{f: 0, accion: 'reposo', mira: [-0.4, -0.8]}, {f: 20, accion: 'reposo', mira: [0.8, 0]}]} />
+        <Mascota ade={12} diseno={DISENOS.chispa} id="ba-chispa" x={540} y={1740} escala={1.06} acciones={[{f: 0, accion: 'senala', mira: [1, -0.7]}, {f: 34, accion: 'sorpresa', mira: [0.3, 0]}]} {...VOZ3} />
+      </AbsoluteFill>
+    </AbsoluteFill>
+    <Pintado>
+      <defs><clipPath id="ba-cl"><path transform={`${camara} ${barca}`} d="M-760,302 Q-60,208 760,244 L780,900 L-780,900 Z" /></clipPath></defs>
+      <g transform={camara}><g transform={barca}>
           {/* borde de delante */}
           <path d="M-760,320 Q-60,226 760,262 L780,900 L-780,900 Z" fill="url(#ba-ma)" filter="url(#ba-brocha)" />
           <path d="M-760,344 Q-60,250 760,286 V372 Q-40,336 -760,430 Z" fill="#2FA79B" filter="url(#ba-brocha)" />
@@ -423,12 +373,11 @@ const PlanoBarca: React.FC<{f: number}> = ({f}) => {
           {[0, 1, 2].map((i) => <path key={`l${i}`} d={`M-760,${440 + i * 120} Q-40,${346 + i * 122} 760,${382 + i * 122}`} stroke="#FFC98A" strokeWidth={5} fill="none" opacity={0.4} />)}
           <path d="M-760,318 Q-60,224 760,260" stroke="#F0B373" strokeWidth={42} fill="none" filter="url(#ba-vm)" />
           <path d="M-760,346 Q-60,252 760,288" stroke="#2C1220" strokeWidth={20} fill="none" opacity={0.45} filter="url(#ba-d10)" />
-          <Guante p={p} x={-336} y={264} giro={-7} /><Guante p={p} x={296} y={248} giro={3} esp={-1} />
-        </g>
-        <Motas f={f} n={34} color="#FFF1CF" r={6} op={0.6} />
-      </g>
-      <Acabado p={p} f={f} lx={0.16} ly={0.28} opLuz={0.8} vineta={0.45} />
-    </svg>
+      </g></g>
+      <g clipPath="url(#ba-cl)"><Acabado p={p} f={f} lx={0.16} ly={0.28} opLuz={0.8} vineta={0.45} /></g>
+      <g transform={camara}><Motas f={f} n={34} color="#FFF1CF" r={6} op={0.6} /></g>
+    </Pintado>
+    </>
   );
 };
 
@@ -563,12 +512,14 @@ const Cumulo: React.FC<{p: string; x: number; y: number; esc: number; semilla: n
 );
 
 // ------------------------------------------------------------------ 4 · el pueblo antes del pantano
+const VOZ4 = habla('AEEEMAAOAIAIAUMUEMO', 2, 86, 130); // «Antes del pantano, aquí había un pueblo»
 const PlanoPueblo: React.FC<{f: number}> = ({f}) => {
   const p = 'pu', k = suave(f / 120);
   const pan = mez(40, -40, k); // la cámara se desliza: cada capa a su velocidad
   const capa = (v: number, dy = 0) => `translate(${n1(pan * v)} ${n1(dy * (1 - k))})`;
   return (
-    <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
+    <>
+    <Pintado>
       <FiltrosPintura p={p} az={222} clara={[0.90, 0.82, 0.60]} sombra={[0.17, 0.17, 0.32]} />
       <defs>
         <linearGradient id="pu-pr" x1="0" y1="1000" x2="0" y2="1920" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#B9CC6B" /><stop offset="0.35" stopColor="#84AE4E" /><stop offset="1" stopColor="#2F6A3E" /></linearGradient>
@@ -614,19 +565,25 @@ const PlanoPueblo: React.FC<{f: number}> = ({f}) => {
             {i % 4 === 0 && <circle cx={n1(x + v)} cy={n1(y - h * 1.2)} r={n1(5 + q * 7)} fill={['#FFF3D6', '#F5C542', '#EE6A5B'][i % 3]} />}</g>;
         })}
         <Gallina p={p} x={820} y={1420} f={f} i={0} /><Gallina p={p} x={930} y={1470} f={f + 14} i={1} c="#C9743E" /><Gallina p={p} x={170} y={1400} f={f + 30} i={2} c="#E8D2AE" />
-        <Nino p={p} x={560 + f * 2.5} y={1540} esc={1.02} f={f} />
-        <Mujer p={p} x={290 + f * 0.75} y={1610} esc={1.18} f={f} />
+        <Nino p={p} x={345 + f * 2.5} y={1540} esc={1.02} f={f} />
+        <Mujer p={p} x={170 + f * 0.75} y={1610} esc={1.18} f={f} />
       </g>
       {/* vencejos y primer término desenfocado */}
       {Array.from({length: 7}, (_, i) => { const x = ((rnd(i) * 1200 + f * (5 + rnd(i + 2) * 4)) % 1300) - 100, y = 470 + rnd(i + 5) * 240 + Math.sin(f / 9 + i) * 26, a = Math.sin(f / 2.2 + i * 2) * 12; return <path key={i} d={`M${n1(x - 26)},${n1(y - a)} Q${n1(x - 8)},${n1(y - 7)} ${n1(x)},${n1(y)} Q${n1(x + 8)},${n1(y - 7)} ${n1(x + 26)},${n1(y - a)}`} stroke="#2E2A48" strokeWidth={6} fill="none" strokeLinecap="round" />; })}
+      <Haces p={p} x={60} y={60} f={f} n={5} abre={500} dir={0.42} largo={1500} op={0.32} color="#FFF0C4" />
+      <Acabado p={p} f={f} lx={0.14} ly={0.18} opLuz={0.7} vineta={0.36} />
+    </Pintado>
+    <AbsoluteFill style={{transform: `translate(${n1(pan * 1.5)}px, ${n1(60 * (1 - k))}px)`}}>
+      <Mascota ade={20} diseno={DISENOS.bit} id="pu-bit" x={880} y={1690} escala={1.0} espejo acciones={[{f: 0, accion: 'senala', mira: [1, -0.1]}, {f: 46, accion: 'presenta', mira: [0, 0]}, {f: 92, accion: 'reposo', mira: [0.6, 0]}]} {...VOZ4} />
+    </AbsoluteFill>
+    <Pintado>
       <g transform={capa(3.2, 110)} filter="url(#pu-d10)">
         {Array.from({length: 13}, (_, i) => <Alga key={i} x={-110 + i * 34 + (i > 6 ? 760 : 0)} y={1990} h={250 + rnd(i) * 230} f={f} c={['#1F5233', '#2C6B3A'][i % 2]} an={17} i={i} />)}
         {[[40, 1740, '#F26B5E'], [150, 1690, '#F5C542'], [980, 1730, '#F26B5E'], [1060, 1660, '#FFF1D6']].map(([x, y, c], i) => <g key={i} transform={`translate(${x} ${y})`} fill={c as string}>{[0, 1, 2, 3, 4].map((q) => <ellipse key={q} cx={0} cy={-24} rx={15} ry={25} transform={`rotate(${q * 72 + i * 20})`} />)}<circle r={12} fill="#7A4A1E" /></g>)}
       </g>
       <Motas f={f} n={46} color="#FFF6CF" r={5} vx={0.6} vy={-0.2} y0={600} y1={1800} op={0.7} />
-      <Haces p={p} x={60} y={60} f={f} n={5} abre={500} dir={0.42} largo={1500} op={0.32} color="#FFF0C4" />
-      <Acabado p={p} f={f} lx={0.14} ly={0.18} opLuz={0.7} vineta={0.36} />
-    </svg>
+    </Pintado>
+    </>
   );
 };
 
@@ -658,7 +615,7 @@ const Plano: React.FC<{i: number; limpio?: boolean}> = ({i, limpio}) => {
   const {C} = PLANOS_PINTURA[i];
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{filter: 'saturate(1.22) contrast(1.06)'}}><C f={f} /></AbsoluteFill>
+      <C f={f} />
       {!limpio && i === 0 && <><Cifra f={f} en={14} t="60 AÑOS" sub="BAJO EL AGUA" /><Sub f={f} texto="Esta iglesia pasó sesenta años" fin={46} /></>}
       {!limpio && i === 1 && <><Cifra f={f + 60} en={14} t="60 AÑOS" sub="BAJO EL AGUA" /><Sub f={f} texto="bajo el agua." fin={26} /></>}
       {!limpio && i === 2 && <Sub f={f - 5} texto="¿Y sigue en pie?" fin={30} />}
