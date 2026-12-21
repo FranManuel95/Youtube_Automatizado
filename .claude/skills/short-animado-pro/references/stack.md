@@ -48,6 +48,22 @@ ffmpeg -i st_a.png -i st_b.png ... -filter_complex "hstack=6" hoja.jpg
 npx remotion render src/index.ts Short01Mapa $S/video_sin_mezcla.mp4 --browser-executable=$CHROME --concurrency=4 --crf=20
 ```
 
+## 3D con Blender (sin GPU, sin IA)
+```bash
+# instalar (Python 3.13; ~1 GB; no está en git ni en el entorno: hay que hacerlo en cada contenedor nuevo)
+uv venv --python 3.13 v && uv pip install --python v/bin/python bpy==5.2.6 numpy pillow
+export BPY=$PWD/v/bin/python; cd animacion/blender
+$BPY short13.py foto misterio 0.5 /ruta/x.png 40 8            # una foto de previa (~10 s)
+BPY=$BPY ./render_tomas.sh CARPETA 67 8 misterio cerca …      # fotogramas finales; se puede cortar y relanzar
+$BPY acabar.py CARPETA/misterio ../public/short-13/3d/misterio.mp4   # a 1080×1920, con etalonaje y grano
+$BPY short13.py foto portada 0.20 ../../output/portadas/recortes/fondo_13.png 100 40   # fondo de la portada
+```
+- Coste medido con 4 núcleos: 6-14 s por fotograma (67 %, 8 muestras) → un Short de 60 s (≈ 900 fotogramas) son 2-3 h.
+- `taller.py` (materiales, luces, cámara, cristales que estallan) y `figuras.py` (personas, Chispa, Topo, Bit) sirven para
+  cualquier historia; `decorados13.py` y `short13.py` son del 13 (aula, ciudad nevada, bólido).
+- `import bpy` siempre antes que `bmesh`/`mathutils`.
+- Las tomas donde habla una mascota se renderizan **después** de tener las voces (`VISEMAS`).
+
 ## Sonido y mezcla
 
 ```bash

@@ -42,6 +42,14 @@ persona), *calendario* (cualquier fecha), *mapa con mancha que se expande*
 - Acabado: `Nube` (dia/tarde/noche, deriva y da la vuelta), `RayosLuz`, `Destellos`, `Grano` (arena o tierra),
   `MataPrimerTermino`, `SombraSuelo`, `Neblina`. Ejemplo completo de uso: `alvarenga.tsx` (atolón, puerto, regreso).
 
+### Tomas 3D · `animacion/blender/` + `planos3d` (dic-2026)
+- `episodio.json` → `"planos3d": [{"t": marca, "archivo": "short-13/3d/x.mp4", "ini": s}]`: el clip llena la pantalla y no se
+  pintan ni el mundo 2D ni las mascotas 2D; subtítulos, `cifra`, `siguenos`, golpes y sonido siguen igual.
+- Tomas del 13 (reutilizables con otro texto): aula (misterio, cerca, grito, cristales, ilesos), ciudad nevada (ciudad, bólido,
+  onda, calle rota), fachada con gente asomada, roca sobre la Tierra, patio en la nieve, puertas de cristal, portada.
+- `sonido.sfx: [{"t", "fx", "vol", "dur"}]` (`herramientas/sonido_fx.py`): meteoro, estallido_lejano, onda_expansiva, cristales,
+  viento, alarma_coche, pitido_oidos, latido, tic_tac, pupitres, vitores, campana, golpe_seco.
+
 ## Herramientas (`animacion/herramientas/`)
 
 `voz_frases.py` (Chatterbox + caché por frase) · `mapa_grabado.py` (OSM →

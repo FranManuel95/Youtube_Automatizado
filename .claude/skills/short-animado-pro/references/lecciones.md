@@ -355,3 +355,19 @@ Regla (en prueba): elemento `siguenos` (`src/mascotas/cine.tsx`), sin voz, arrib
 el final, con la pregunta adaptada al tipo de vídeo (tabla en `MEMORIA.md` §6). Se funde en los últimos 8 fotogramas
 para que el bucle no tenga salto; la letra se ajusta sola a la longitud de la pregunta. Nunca hablado (rompe el bucle y
 cuesta créditos) ni con promesas de ritmo («mañana otro…», lección del Short 05).
+
+## 3D por código con Blender (21-dic-2026 · Short 13 v3)
+Usuario (literal): «quiero ver su maximo potencial y ver cuanto mejora los gráficos en los videos», «de uno que no está
+subido para poder aprovecharlo» y «adapta lo guiones a los nuevos formatos».
+Causa real: el SVG plano ya no daba más de sí en luz, volumen y personas. Regla (en prueba, medir con el 13): las historias
+con personas y sucesos físicos se hacen en 3D (`animacion/blender/`, Cycles, sin IA); encima van los subtítulos, las cifras
+y el sonido de siempre (`planos3d` en `episodio.json`). Receta en `stack.md` § «3D con Blender».
+- **Aspecto:** plastilina en stop-motion a 15 poses/s. Es estilo y además reduce a la mitad los fotogramas.
+- **Encuadre:** los subtítulos ocupan y 870-1030 (de 1920): ninguna cara ahí. Previa de cada toma con `hoja.py -g` antes de renderizar.
+- **Previa antes del render largo:** foto al 40 % de cada toma (10 s) → animática en Remotion → render final. Así se vieron a
+  tiempo una pared delante de la cámara (toma en negro), caras tapadas y los «ojos ciegos».
+- **Ojos cerrados:** el destello del ojo asoma por encima del párpado. `Cara.expresion` lo esconde y pone la línea de pestañas.
+- **Fotograma 0:** nadie parpadea ni tiene la cara cortada (el parpadeo es automático: revisar la fase).
+- **Verdad de la imagen:** la portada y el plano de los cristales no enseñan a Yulia en el aula, porque la hirieron en otras
+  puertas. Una imagen espectacular también es un dato: comprobarla contra la tabla de verificación.
+- **Cristales rotos:** sobre un cielo claro no se ven; `trozo_mat(tinte, opaco, fuerza)` más opaco (0,28-0,50).

@@ -116,6 +116,12 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   Medir: suscriptores ganados por cada 1.000 vistas y vistos frente a deslizados del 24 contra el 19, el 22 y el 23.
   Si sube sin bajar la retención, pasa a la plantilla (`mascotas.md`).
 
+- **21-dic, salto de gráficos (pedido del usuario):** 3D por código con Blender, sin IA, en un Short **sin subir** (13, Cheliábinsk).
+  Si gusta y funciona, será el estilo de las historias nuevas.
+- **21-dic, guiones al formato nuevo:** 09, 11, 12, 13, 14, 15 y 16 reescritos en «historia primero», con gancho de ≤ 3 s y cierre «síguenos».
+  Resumen para leerlos seguidos: `episodios/GUIONES_NUEVO_FORMATO.md`. Los antiguos quedan como `*_v2`. Faltan las voces
+  (≈ 2.960 créditos los siete) y la imagen de todos menos el 13.
+
 ## 7. Próxima tanda: ingenio y supervivencia → [ideas verificadas](output/canales/ideas_ingenio_supervivencia_20261217.md)
 - **Orden propuesto:** Koepcke (Perú 1971) → buzón del Apolo 13 → los 33 de Atacama → edificio de Indiana Bell que giró → Okene (burbuja de aire) → Alvarenga (náufrago).
 - **Hechos (20-dic):** Koepcke (18), edificio que giró (17), Rjukan (22, extra), Okene (23) y los 33 (20 v2). **Quedan:** Apolo 13 (19, guion viejo por rehacer) y Alvarenga.
@@ -133,6 +139,8 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   - las teselas tienen 24 px de cabecera.
 - **Rótulos:** con `size` 70 o más, los rótulos largos tocan el borde. Usar 60.
 - **Hipopótamo (Short 08):** el usuario lo vio «feo» y pidió más animación y que en el gancho huyeran de él. Además, la pregunta «¿y qué hicieron?» debe verse en pantalla.
+
+- **3D (21-dic):** `bpy` se instala con `uv` en cada contenedor nuevo; un Short son 2-3 h de render. Receta en `stack.md` de la skill.
 
 ## 9. Ritmo y duración de la competencia (CSV del 17-dic; últimos 30 días)
 - **Ritmo de publicación:**

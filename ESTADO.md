@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión)
 
-Última actualización: 2026-12-20 · Todo está en `main` (Shorts 22, 23 y 20 v2 incluidos). Para trabajar, crea una rama de feature desde `main`.
+Última actualización: 2026-12-21 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (el 3D del Short 13 y los guiones nuevos aún no están en `main`).
 
 **Memoria del proyecto (competencia, temas, decisiones, próxima tanda): `MEMORIA.md`.**
 
@@ -173,7 +173,17 @@ Hipótesis: la caída llega hacia los 22-23 s, justo antes de la vista desde arr
 Comprobar con la curva (API, a partir del 21-22 dic): 1) ¿desaparece la caída de los 4-9 s? 2) ¿dónde se va la gente?
 3) ¿pasa de ~1.400 vistas (segundo empujón del feed) o se queda como los demás?
 
-## Siguiente paso (20-dic)
+## En marcha (21-dic): Short 13 en 3D y guiones al formato nuevo
+- **Hecho:** guion v3 verificado, 19 tomas en 3D (`animacion/blender/`), sonido propio, portada v1 en 3D
+  (`episodios/short-13-meteorito/portada.py`) y `publicacion.md`. Guiones 09, 11, 12, 14, 15 y 16 reescritos (`episodios/GUIONES_NUEVO_FORMATO.md`).
+- **Falta:** OK del usuario a las voces (13 ≈ 457 créditos) → `armar_dialogo.py short-13 --tempo 1.05` → pasar los visemas a
+  `VISEMAS` → `generar_episodio.py . short-13 --duraciones` → renderizar las tomas con mascotas (chispa_mesa, chispa_calle, topo,
+  ilesos, patio) → `acabar.py` a `public/short-13/3d/` → `SIN_AUDITAR_GAGS=1 render_mascotas.sh short-13` → enseñarlo.
+- Los fotogramas 3D ya hechos viven en el contenedor (scratchpad), no en git: en otra sesión se rehacen con `render_tomas.sh`.
+- `short13_final.mp4` (raíz) es todavía el v2 antiguo.
+
+## Siguiente paso (21-dic)
+0. Terminar el 13 en 3D (arriba). Luego decidir si 09, 11, 12, 14, 15 y 16 se hacen en 3D o en 2D.
 1. **Próxima historia**, en formato «historia primero» con el gancho reforzado (`MEMORIA.md` §6):
    - **Apolo 13 v2** (`episodios/short-19-apolo13`): **hecho el 20-dic** (`short19_final.mp4`, portada y `publicacion.md`).
      Espera la revisión del usuario; no se sube sin su permiso (en privado y marcado como sintético).
