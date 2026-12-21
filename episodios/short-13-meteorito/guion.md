@@ -12,13 +12,14 @@ esconde si fuera no pasa nada?) se abre en el fotograma 0 y se cierra en el segu
 entiende algo útil: la luz llega al instante; el golpe, no.
 
 - **Fotograma 0:** aula en silencio con el sol entrando; todos los niños bajo las mesas y la profesora, sola y de pie, con los brazos abiertos.
-- **Frase 1:** 9 palabras, sin presentación. Corte de plano al 1,6 s (dos niños escondidos, muy de cerca).
+- **Frase 1:** 9 palabras, sin presentación. Corte de plano al 1,5 s (dos niños escondidos, muy de cerca).
 - **Bucle:** el último segundo y medio vuelve al aula del fotograma 0 (la toma inicial al revés: enlaza sin salto).
 - **Cierre sin voz (historia real):** `¿Más historias que *YA PASARON*?`
 
 ## Guion (`frases.json`)
 
-18 frases · 161 palabras · ≈ 60 s · 914 caracteres → **≈ 457 créditos** de ElevenLabs (1 toma).
+19 frases · 59,2 s montado. Voces hechas (459 créditos). La 15 decía «sin un rasguño» y la voz lo pronunciaba mal: Bit se
+queda en «Los cuarenta y cuatro…» y Chispa remata con una toma suya de la versión anterior, sin gastar más.
 
 | # | Quién | Texto | Tomas 3D |
 |---|---|---|---|
@@ -36,10 +37,11 @@ entiende algo útil: la luz llega al instante; el golpe, no.
 | 12 | Bit | Unos dos minutos más tarde, la onda reventó los cristales de miles de edificios. | `onda` → `cristales` (cámara lenta) |
 | 13 | Bit | Unas mil quinientas personas heridas. Casi todas, por los cristales. | `calle_rota` |
 | 14 | Chispa | [worried] ¿Y los niños? | `ilesos` |
-| 15 | Bit | Los cuarenta y cuatro, sin un rasguño. | `ilesos`: salen de debajo |
-| 16 | Bit | La herida fue ella: corrió a abrir unas puertas… de cristal. | `puertas` |
-| 17 | Bit | Y aun así, los sacó a todos a la calle. | `patio` |
-| 18 | Chispa | Si ves un fogonazo en el cielo… ¡lejos de las ventanas! | `patio` → vuelta a `misterio` |
+| 15 | Bit | Los cuarenta y cuatro… | `ilesos`: salen de debajo |
+| 16 | Chispa | ¡Ni un rasguño! | `ilesos` |
+| 17 | Bit | La herida fue ella: corrió a abrir unas puertas… de cristal. | `puertas` |
+| 18 | Bit | Y aun así, los sacó a todos a la calle. | `patio` |
+| 19 | Chispa | Si ves un fogonazo en el cielo… ¡lejos de las ventanas! | `patio` → vuelta a `misterio` |
 
 ## Verificación (skill `fact-check-datos`)
 

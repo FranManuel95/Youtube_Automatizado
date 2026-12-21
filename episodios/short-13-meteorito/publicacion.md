@@ -4,13 +4,13 @@
 > en PRIVADO y marcado como contenido sintético; tú revisas, eliges título y portada y registras tu revisión (sección 5)
 > antes de hacerlo público. La ficha del vídeo antiguo (v2) está en `publicacion_v2.md`.
 
-Archivo: `short13_final.mp4` (raíz del repo). **Pendiente de voces:** el que haya hoy con ese nombre es el v2 antiguo.
+Archivo: `short13_final.mp4` (raíz del repo). 59 s, voces incluidas.
 - **Formato:** «historia primero». Sin estudio, sin portales y sin gags. Bit narra; Chispa y Topo están dentro de la
   escena (escondidos con los niños, en la calle, en la nieve).
 - **Imagen:** 3D de verdad por código (Blender/Cycles, `animacion/blender/`), con aspecto de plastilina en stop-motion a
   15 poses por segundo. Sin IA generativa. La cara de la profesora es genérica: no imita a la real.
 - **Gancho:** en el fotograma 0, un aula en silencio con todos los niños bajo las mesas y la profesora de pie; hay un
-  cambio de plano en el segundo 1,7 y otro en el 3,1. El final vuelve a esa aula (bucle).
+  cambio de plano en el segundo 1,5 y otro en el 2,7. El final vuelve a esa aula (bucle).
 
 ## 1. Títulos para el A/B
 
@@ -70,7 +70,7 @@ Las URL de las fuentes están en `guion.md` § «Fuentes para la descripción».
 
 ## 4. Lista antes de hacerlo público
 
-- [ ] Escuchar las 18 frases con auriculares (pendiente de generar).
+- [ ] Escuchar las 19 frases con auriculares, sobre todo la 15 y la 16 («Los cuarenta y cuatro…» / «¡Ni un rasguño!»).
 - [ ] Revisar que la apertura se entiende sin sonido (fotogramas 0-90).
 - [ ] Abrir a mano las tres primeras fuentes del guion: la red de este entorno no las deja abrir.
 - [ ] YouTube Studio → «Contenido alterado o sintético»: **Sí**.
@@ -84,7 +84,7 @@ Las URL de las fuentes están en `guion.md` § «Fuentes para la descripción».
 
 ```bash
 yt-auto publish review short-13-meteorito --stage script --minutes <N> --notes "Aprobé guion y verificación"
-yt-auto publish review short-13-meteorito --stage audio --minutes <N> --notes "Escuché las 18 frases"
+yt-auto publish review short-13-meteorito --stage audio --minutes <N> --notes "Escuché las 19 frases"
 yt-auto publish review short-13-meteorito --stage editing --minutes <N> --notes "Revisé el montaje: <qué cambié>"
 yt-auto publish review short-13-meteorito --stage publishing --minutes <N> --notes "Título <x>, portada <y>, casilla IA"
 ```

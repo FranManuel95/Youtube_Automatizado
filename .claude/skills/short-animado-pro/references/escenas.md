@@ -148,3 +148,23 @@ Acciones: reposo, entra (cae del cielo y aplasta), saluda, senala, presenta, lev
 salta (celebra en bucle), corre (ciclo de carrera), sale (arranca corriendo). Con escala 1.2 en x≈490 la mano que señala
 cabe en 1080. Demo con fondo de rayos y golpes de cámara: composición `Casting` (`src/demo/Casting.tsx`).
 
+
+## Acabado «pintura» en 2D (21-dic, muestra con el arranque del Short 14)
+
+Todo SVG por código, sin IA ni 3D. Kit en `src/mascotas/pintura.tsx`; ejemplo completo en `src/mascotas/sau_pintura.tsx`
+(composición `MuestraPintura`). Fotogramas de prueba en segundos: `node herramientas/foto2d.mjs MuestraPintura "20,75" CARPETA 0.4`.
+
+| Pieza | Para qué |
+|---|---|
+| `FiltrosPintura` | filtros por plano: `vs/vm/vg` (volumen según el tamaño de la pieza), `brocha/fina` (textura), `d4…d50` (desenfoques), `agua`, `causticas` |
+| `Reflejo` | refleja cualquier dibujo en el agua; las ondas avanzan y el dibujo no se mueve |
+| `Haces`, `Motas`, `Acabado` | rayos de luz, polvo o sedimento, y luz de color + viñeta + grano de todo el plano |
+| `Sillares`, `Miembro` | pared de piedra con canto iluminado; brazo o pierna que se afina y se dobla |
+| `Torre`, `Risco`, `Casa`, `Arbol`, `Cumulo`, `Pez`, `Mujer`, `Nino`, `Gallina`, `ChispaPintada` | piezas de `sau_pintura.tsx` para copiar |
+
+Reglas aprendidas:
+- Sin contorno negro: el borde sale del volumen (luz de un lado, sombra fría del otro). Una sola dirección de luz (`az`) por plano.
+- La textura de brocha, suave: con ganancia 2,4 rayaba las caras; 1,05 en paredes y fondos, 0,42 en la piel de las mascotas.
+- Tres distancias siempre: fondo con neblina, tema nítido y un primer término oscuro desenfocado.
+- Las mascotas se mueven a 15 poses por segundo; la cámara, el agua y la luz, a 30.
+- La red de luz del fondo del agua: turbulencia de una sola octava y solo sus valores cercanos a 0. Con dos octavas salían «gusanos».

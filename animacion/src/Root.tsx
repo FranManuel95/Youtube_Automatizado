@@ -28,6 +28,7 @@ import {GagsMuestra} from './mascotas/GagsMuestra';
 import {VM_W, VestuarioMuestra, altoVestuarioMuestra} from './mascotas/VestuarioMuestra';
 import {CAT_COLS, CAT_W, Catalogo, CatalogoElementos, CatalogoPersonajes, ELE_COLS, ELE_W, ITEMS_PERSONAJES, altoHoja, altoHojaElementos, durCatalogo} from './mascotas/Catalogo';
 import {AvatarCanal, BannerCanal, MARCA_DEFECTO} from './canal/Marca';
+import {DUR_PINTURA, MuestraPintura} from './mascotas/sau_pintura';
 import {PresentadorPoses, RigPoses} from './short/PresentadorPoses';
 import rigProfesor from '../public/personajes/profesor/rig_poses.json';
 
@@ -58,6 +59,7 @@ const guionS2 = {...(escenasShort02 as unknown as GuionEscenas), datos: {valle: 
 
 export const Root: React.FC = () => (
   <>
+    <Composition id="MuestraPintura" component={MuestraPintura} durationInFrames={DUR_PINTURA} fps={30} width={1080} height={1920} defaultProps={{limpio: false}} />
     <Composition
       id="Short01Mapa"
       component={ShortMapa}
