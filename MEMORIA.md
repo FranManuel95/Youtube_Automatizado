@@ -34,12 +34,16 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   | 07 rayo | 57 % | 111 / 104 / 65 / 47 |
   | 05 volcán | 57 % | 123 / 114 / 81 / 64 |
   | 10 Kalachi | 55 % | 114 / 107 / 68 / 41 |
-  | 04, 06, 22, 21 | 49-50 % | caen a 57-81 a los 10 s |
+  | 04 emús · 22 Rjukan · 21 botella | 49-50 % | a los 10 s: 58 · 66 · 57 |
+  | 06 melaza (ojo: dato raro) | 50 % | 158 / 148 / 111 / 89 |
   | 17 Indiana Bell · 18 Koepcke | 45 % · 39 % | |
 
   1. Entre el 40 y el 60 % desliza en el acto. Ganan los ganchos con un **peligro o disparate que se entiende sin sonido**.
+     La melaza no sirve de modelo: su media saltó del 48 al 93 % por unas 200 vistas del 18-dic que la repitieron más de 3 veces cada una.
   2. Hay una **segunda fuga en todos, entre el segundo 5 y el 10** (de ~105 a ~60 %), justo donde damos lugar y año. Ahí va una pregunta
      nueva o algo que empeore; el lugar y el año, después o en pantalla. Un golpe a los 0, 3, 6 y 9 s.
+     **Confirmado segundo a segundo con el 17:** de 115 % (s 4) a 61 % (s 10), justo durante «Indianápolis, mil novecientos treinta. La telefónica
+     quería una sede más grande…». Después del s 20 casi no pierde a nadie (40 → 26 %).
 
 ## 3. Competencia: canales establecidos (17-dic) → [informe](output/canales/informe_competencia_20261217.md)
 - **Canales analizados:** El Calacas (678 k), Empty M (CO, 6,7 vídeos/día), KyzenDatos (PE, nostalgia «¿Te acuerdas cuando…?»), LOKIRO (mascotas fijas), Efecto Infinito (HN, monigotes, 30-45 s), Con Razón, Duda Infinita (MX, «TACOS a los VIKINGOS»).

@@ -169,9 +169,9 @@ Coincide con el análisis de Studio del 19-dic (más de 100 Shorts de 2x en el n
 concreta, gancho con número en los 2 primeros segundos, y probar píldoras de 25-30 s frente a mini-historias de 50-70 s.
 **17 «historia primero», primeras 2 h (Studio, 19-dic):** 1.154 vistas, 472 interesadas, 47,9 % «se quedaron viendo»,
 22 s de media (46,7 %), 8 likes (~10 ‰, de los mejores del canal). Retención media como la melaza; peor que el volcán.
-Hipótesis: la caída llega hacia los 22-23 s, justo antes de la vista desde arriba (el AVISO de 4,3 s sin corte).
-Comprobar con la curva (API, a partir del 21-22 dic): 1) ¿desaparece la caída de los 4-9 s? 2) ¿dónde se va la gente?
-3) ¿pasa de ~1.400 vistas (segundo empujón del feed) o se queda como los demás?
+**Curva del 17, mirada el 22-dic (API):** 1) la caída del principio **no** desaparece: pierde el 47 % entre el s 4 y el 10, como los emús y peor
+que el volcán (33 %). 2) La gente **no** se va a los 22-23 s (ahí está plano), sino en la frase 3, la del lugar y el año (s 5-9). 3) **No** pasa de 1.400:
+1.344 vistas, mismo techo. Media 22 s (47 %), 45 % se quedan, 0 suscriptores. El formato «historia primero» sin un gancho visual fuerte no basta.
 
 ## Hecho el 21-dic (noche): Short 13 en 3D y Short 14 en 2D pintado
 - **13 (3D):** tomas en `public/short-13/3d/*.mp4` (en git), montaje con `generar_episodio.py . short-13` y
