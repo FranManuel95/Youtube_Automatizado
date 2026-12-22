@@ -29,6 +29,7 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | 20 v2 los 33 (la nota de la mina) | `ujsr3DrKxBo` | público (lo publicó el usuario el 20-dic). Portada v2 «700 m BAJO TIERRA» (texto más abajo: la v1 salía cortada en la cuadrícula del canal); comentario puesto por API |
 | 18 Koepcke (piloto de cine) | `AFXAfZxQYTk` | público (el usuario lo publicó el 18-dic). Portada «3 KM ¿Y SOBREVIVIÓ?» (`portada_18_koepcke_v2b.png`) reaplicada tras publicar (el canal mostraba un fotograma; ya sale bien). Comentario puesto a mano por el usuario |
 
+- **Ver la portada que sirve YouTube:** `https://i.ytimg.com/vi/ID/maxresdefault.jpg` (host permitido desde el 22-dic en el entorno «n8n»). Comprobado en el 25: sale la nuestra.
 - **Al publicar, YouTube puede volver a la portada automática** (pasó con el 18 y el 17): en cuanto el usuario lo haga
   público, reaplicar la portada con `poner_portada` sin esperar a que lo pida.
   19-dic: reaplicadas también las del 08 (`portada_08_hipopotamos.png`) y el 21 (`portada_21_botella_v1.png`).
