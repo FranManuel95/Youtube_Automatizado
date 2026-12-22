@@ -31,6 +31,8 @@ if [ -z "${SIN_AUDITAR_CINE:-}" ]; then
   python3 "$RAIZ/.claude/skills/short-animado-pro/scripts/auditar_cine.py" "$EP" || { echo "Corrige la planificación (o SIN_AUDITAR_CINE=1)"; exit 1; }
 fi
 $PY herramientas/sonido_mascotas.py "$EP" "$TMP/son"
+# avisa si un efecto tapa la voz (se corrige sin repetir el vídeo: mezclar_short.sh); no bloquea
+$PY herramientas/margen_voz.py "$EP" "$TMP/son" | grep -v "^ok" || true
 # bundle solo con los recursos de ESTE episodio (copiar los de todos tardaba ~40 s; así ~4 s): enlaces a lo común
 # (lottie, personajes…) y a public/$EP; se excluyen las demás carpetas de episodio (las que tienen voz.wav o episodio.json)
 mkdir -p "$TMP/public"
