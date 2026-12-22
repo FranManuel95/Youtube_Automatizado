@@ -150,6 +150,7 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
 - **22-dic, dibujo: «los gráficos son una mierda, no se entiende nada»** (sobre los primeros dibujos del 25, en acabado «pintura»). Manda la
   **claridad**: una idea por imagen, colores planos, contorno limpio como las mascotas, el protagonista recortado sobre el fondo y máximo 3 elementos.
   El acabado «pintura» no se usa por defecto hasta que el usuario lo diga.
+  **22-dic:** el 25 entero ya está hecho así («corte limpio», 26 planos, 49 s). Falta el veredicto del usuario sobre el vídeo completo; si le gusta, es el estilo por defecto.
 - **21-dic, guiones al formato nuevo:** 09, 11, 12, 13, 14, 15 y 16 reescritos en «historia primero», con gancho de ≤ 3 s y cierre «síguenos».
   Resumen para leerlos seguidos: `episodios/GUIONES_NUEVO_FORMATO.md`. Los antiguos quedan como `*_v2`. Con voces: 13 y 14; faltan las de los otros cinco
   (≈ 2.960 créditos los siete) y la imagen de todos menos el 13.

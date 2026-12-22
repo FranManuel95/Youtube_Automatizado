@@ -1,6 +1,6 @@
 # Short 25 · El piloto que quedó colgando fuera del avión
 
-Vuelo Birmingham → Málaga, 10 de junio de 1990. Formato «historia primero». **Estado:** guion propuesto (22-dic); voces sin generar, esperan el OK del usuario.
+Vuelo Birmingham → Málaga, 10 de junio de 1990. Formato «historia primero». **Estado:** hecho (22-dic): voces, 26 planos, sonido, portada y ficha. Sin subir.
 
 ## Por qué esta historia
 
@@ -27,7 +27,7 @@ momento quién está fuera, quién lo agarra y quién conduce. Nada de papeles, 
 
 ## Guion (`frases.json`, v2 tras leer el informe oficial)
 
-18 frases · 131 palabras · ≈ 52 s · 737 caracteres → **≈ 368 créditos** de ElevenLabs (1 toma).
+18 frases · 131 palabras · 48 s de diálogo (49 s con el cierre) · 737 caracteres → 369 créditos de ElevenLabs (1 toma).
 
 | # | Quién | Texto | Qué se ve |
 |---|---|---|---|
@@ -37,15 +37,15 @@ momento quién está fuera, quién lo agarra y quién conduce. Nada de papeles, 
 | 4 | Bit | El copiloto. Solo… y con ochenta y un pasajeros detrás. | Copiloto sudando → pasaje aterrado |
 | 5 | Bit | A más de cinco mil metros, el parabrisas ha salido volando. | Un segundo antes: el cristal tiembla y salta |
 | 6 | Bit | Pide ayuda por radio, pero el viento no le deja oír la respuesta. | El copiloto grita al micro; del auricular solo sale viento |
-| 7 | Bit | Un auxiliar agarra al piloto… y se le congelan los brazos. | Detalle de las manos: la escarcha sube por las mangas |
+| 7 | Bit | Un auxiliar agarra al piloto… y se le congelan los brazos. | Lo coge por la cintura; el hielo sube por los brazos |
 | 8 | Bit | Otro lo releva. Y el piloto se les escurre un palmo más. | Cambio de manos… y resbala: vuelve a quedar colgando |
-| 9 | Topo | ¿Está vivo? | Topo asoma por la puerta de la cabina |
+| 9 | Topo | ¿Está vivo? | Topo, dentro de la cabina, junto al auxiliar |
 | 10 | Bit | Creen que no. | La cara del piloto, ojos cerrados. Se corta la música |
 | 11 | Topo | Entonces… ¿lo sueltan? | Las manos, solas en pantalla. Debajo, el vacío |
 | 12 | Bit | No. Lo agarran por los tobillos. | Las manos se cierran en los tobillos |
 | 13 | Chispa | ¡Ha movido las piernas! | Un pie da una patada. Otra |
 | 14 | Bit | ¡Está vivo! Y a los veintidós minutos, el copiloto aterriza. | Ruedas en la pista, con el piloto aún fuera |
-| 15 | Topo | ¿Y por qué saltó el cristal? | Topo con un tornillo en la mano |
+| 15 | Topo | ¿Y por qué saltó el cristal? | Topo ante el hueco vacío del parabrisas, con un «?» |
 | 16 | Bit | Lo acababan de cambiar. Y ochenta y cuatro de los noventa tornillos eran demasiado finos. | El marco con 90 tornillos: 84 se ponen rojos |
 | 17 | Bit | Por menos de un milímetro. | Dos tornillos juntos: casi iguales |
 | 18 | Chispa | Menos mal que nadie lo soltó. | Las manos agarrando → F0 (bucle con «¡No lo sueltes!») · rótulo «síguenos» |

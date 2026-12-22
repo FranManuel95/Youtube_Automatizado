@@ -399,3 +399,9 @@ y el sonido de siempre (`planos3d` en `episodio.json`). Receta en `stack.md` § 
 - **Prueba antes de enseñar nada:** el fotograma a 100 px de ancho y sin subtítulo. Si no se puede decir qué pasa en 5 palabras, se rehace.
 - De paso: sin filtros de textura, 8,6 s se renderizan en 30 s a tamaño final.
 
+## 22-dic · Short 25 completo en «corte limpio» (reglas de taller)
+- **Un solo decorado con estados** (`Avion`: piloto dentro/fuera, auxiliares, cristal, patadas, ruedas) dio 20 de los 26 planos: se reconoce el sitio al
+  instante y cada plano nuevo cuesta 5-10 líneas. Para la próxima historia, diseñar primero ese decorado y sus estados.
+- **Subtítulos por trozos** (`subtitulos_corte: 38` en `episodio.json`): nunca más de 2 líneas ni palabras sueltas; letra a 66 px. Usarlo en todo episodio nuevo.
+- Los rótulos (cartela, cifra, «síguenos») se miran **en el plano donde caen**: taparon al piloto en la pista y salió amarillo sobre amarillo. «síguenos» admite `y`.
+- Quién hace qué también es un dato: el informe dice que el primero lo cogió por la cintura y el segundo por los tobillos, así que el del gancho es el segundo.

@@ -518,7 +518,7 @@ export const EpisodioMascotas: React.FC<PropsMascotas> = ({datos, lineas, envolv
         <Bandas t={bandas} />
         {f <= l.f1 + 8 && f >= l.f0 - 3 && (
           <Subtitulo f={f} texto={l.texto} quien={datos.nombres === false ? '' : l.quien} color={COLOR_NOMBRE[l.quien]} f0={l.f0} f1={l.f1} y={datos.subtitulos_y ?? 880}
-            palabras={l.palabras} sombra={datos.subtitulos_sombra} />
+            palabras={l.palabras} sombra={datos.subtitulos_sombra} corte={datos.subtitulos_corte} />
         )}
       </AbsoluteFill>
       {visibles.filter((x) => x.e.tipo === 'transicion').map((x) => pinta(x))}

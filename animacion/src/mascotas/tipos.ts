@@ -159,6 +159,7 @@ export type DatosEpisodio = {
   escala?: {base: number; crece: number}; // tamaño de las mascotas y cuánto crece el que habla
   suelo?: number;                       // y del suelo (pies)
   subtitulos_y?: number;
+  subtitulos_corte?: number;  // máximo de letras por trozo (p. ej. 38): la frase se enseña por partes, nunca más de 2 líneas
   subtitulos_sombra?: boolean;  // sombra difusa oscura alrededor del subtítulo (fondos oscuros/lluvia de cine); por defecto, solo contorno
   acciones: Partial<Record<Quien, MarcaAccionEp[]>>;
   golpes?: {t: Marca; fuerza?: number}[];

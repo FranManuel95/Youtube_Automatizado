@@ -82,6 +82,7 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | 12 Filomena | 43,7 s | verificar «−12 °C en Getafe» (AEMET) |
 | **13 v3 Cheliábinsk en 3D** (44 niños bajo las mesas, 2013) | 59,3 s | «historia primero», 20 tomas de Blender sin IA (prueba suelta de estilo). Voces 459 créditos. Auditoría: −14,2 LUFS · −2,0 dBTP · 21 cortes · cine APTA; aviso: 5,9 s sin corte fuerte desde el 51,8 s (el patio). Portada v1 y `publicacion.md` hechas. **Enviado el 21-dic y otra vez el 22-dic (sonido corregido); no subido** (escuchar las frases 15 y 16) |
 | **14 v3 Sau en 2D pintado** (60 años bajo el agua) | 54,0 s | «historia primero», 22 planos pintados por código (`sau_planos.tsx`), mascotas de siempre. Voces 400 créditos. Auditoría: −14,3 LUFS · −3,4 dBTP · 25 cortes · cine APTA; aviso: 4,9 s sin corte fuerte desde el 49,1 s (el final tranquilo). Portada v1 «60 AÑOS / BAJO EL AGUA / Y SIGUE EN PIE» (`portada_14_sau_v1.jpg`). **Enviado al usuario el 22-dic; no subido** (escuchar la frase 4, «Su iglesia») |
+| **25 el piloto fuera del avión** (BAC 1-11, 1990) | 49,0 s | «historia primero» en **corte limpio** (estilo nuevo: contorno, colores planos, una idea por imagen), 26 planos en `piloto_planos.tsx` y `piloto_escenas.tsx`. Voces 369 créditos. Auditoría: −14,3 LUFS · −3,3 dBTP · 28 cortes · cine APTA; aviso: 3,3 s sin corte fuerte desde el 3,9 s. Portada v1 «22 MINUTOS / FUERA DEL AVIÓN / ¿LO SUELTAN?» (`portada_25_piloto_v1.jpg`). **Enviado al usuario el 22-dic; no subido** (escuchar las frases 10 y 12) |
 | 09 lotería | 44,4 s | confirmar 58268 / 400.000 € en loteriasyapuestas.es (host permitido) |
 | **21 botella de luz** (Moser, Brasil 2002) | 53,1 s | YA SUBIDO en privado (`yFjm1AL2YmA`). Falta que el usuario escuche las frases 08/10/14/17 (Whisper oye «lefía», «entufe», «costado», «Sería»; rehacerlas ≈143 créditos, solo con su OK) y elija título y portada (`portada_21_botella_v1/v2.png`) |
 | **22 Rjukan** (espejos de sol, Noruega 2013) | 63,0 s | «historia primero», 1.ª prueba de 60-75 s. Voces 531 créditos. Portada v1 «6 MESES SIN SOL / ¿Y CON ESPEJOS?». Final con 1,7 s de cola y fundido. **Público (lo publicó el usuario el 20-dic): `RZgGOMhbIzI`**. Portada v1 reaplicada tras publicar y comentario del canal puesto (falta que lo fije él en Studio). Rama `claude/short22-rjukan` |
@@ -182,8 +183,8 @@ que el volcán (33 %). 2) La gente **no** se va a los 22-23 s (ahí está plano)
 - Guiones 09, 11, 12, 15 y 16 reescritos (`episodios/GUIONES_NUEVO_FORMATO.md`), sin voces.
 
 ## Siguiente paso (22-dic)
-0. **Short 25, el piloto fuera del avión** (`episodios/short-25-piloto-ventana/guion.md`): guion y arranque dibujado (8,6 s, sin voces) enseñados al
-   usuario. Datos verificados en el informe oficial (GOV.UK ya permitido en la red). Falta su OK al estilo y a las voces (≈ 368 créditos). Después: planos 5-17 en `piloto_planos.tsx`, sonido, render y portada.
+0. **Short 25, el piloto fuera del avión** (`episodios/short-25-piloto-ventana/`): **terminado el 22-dic** (`short25_final.mp4`, 49 s, portada v1 y
+   `publicacion.md`) y enviado al usuario. **Sin subir.** Falta que lo vea, que escuche las frases 10 y 12 (rehacerlas ≈ 22 créditos, solo con su OK) y que decida si se sube.
    El 13 (3D) y el 14 (2D pintado) están terminados y **sin subir**: el usuario prefirió buscar una historia más fuerte.
    El 09 (lotería) caduca: el sorteo es hoy, 22-dic.
 1. **Próxima historia**, en formato «historia primero» con el gancho reforzado (`MEMORIA.md` §6):

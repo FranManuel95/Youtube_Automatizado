@@ -255,21 +255,39 @@ const CONTORNO = [...Array(16)].map((_, k) => `${(6 * Math.cos((k * Math.PI) / 8
 const SOMBRA_FUERTE = `${CONTORNO}, 0 0 16px rgba(5,8,12,0.95), 0 0 30px rgba(5,8,12,0.8), 0 6px 40px rgba(5,8,12,0.7)`;
 // palabras: [ini, fin] en segundos (opcional). Con ellas cada palabra aparece justo cuando se dice; sin ellas, el
 // tiempo de la frase se reparte por longitud de palabra.
+/** parte una frase en trozos: tras . … ? ! siempre y tras coma si ya hay cuerpo; lo que aún pase de `max` letras se reparte
+ *  en partes iguales (sin palabras sueltas al final). Devuelve el número de trozo de cada palabra. */
+const trocear = (ws: string[], max: number): number[] => {
+  const partes: string[][] = [[]];
+  ws.forEach((p, k) => {
+    const u = partes[partes.length - 1]; u.push(p);
+    if (k < ws.length - 1 && (/[.…?!]$/.test(p) || (/[,:;]$/.test(p) && u.join(' ').length > 16))) partes.push([]);
+  });
+  let n = -1;
+  return partes.flatMap((u) => {
+    const total = u.join(' ').length, cuantos = Math.ceil(total / max), base = n + 1; let largo = 0; n += cuantos;
+    return u.map((p) => { const c = Math.min(cuantos - 1, Math.floor(((largo + p.length / 2) / total) * cuantos)); largo += p.length + 1; return base + c; });
+  });
+};
 export const Subtitulo: React.FC<{f: number; texto: string; quien: string; color: string; f0: number; f1: number; y: number;
-  palabras?: [number, number][]; sombra?: boolean}> = ({f, texto, quien, color, f0, f1, y, palabras, sombra}) => {
+  palabras?: [number, number][]; sombra?: boolean; corte?: number}> = ({f, texto, quien, color, f0, f1, y, palabras, sombra, corte}) => {
   const ws = texto.split(' ');
   const pesos = ws.map((p) => p.length + 2);
   const tot = pesos.reduce((a, b) => a + b, 0);
   let acc = 0;
   const u = (f - f0) / Math.max(1, f1 - f0);
   const exacto = palabras && palabras.length === ws.length;
+  // con `corte` solo se ve el trozo que se está diciendo (hace falta el tiempo de cada palabra)
+  const trozo = corte && exacto ? trocear(ws, corte) : null;
+  const actual = trozo ? trozo[palabras!.reduce((u, p, k) => (f >= p[0] * 30 - 2 ? k : u), 0)] : 0;
   return (
     <div style={{position: 'absolute', top: y, left: 50, right: 50, textAlign: 'center', ...fuente, fontWeight: 900,
-      letterSpacing: '0.03em', wordSpacing: '0.08em', fontSize: 58, lineHeight: 1.25, color: '#fff', textShadow: sombra ? SOMBRA_FUERTE : CONTORNO}}>
+      letterSpacing: '0.03em', wordSpacing: '0.08em', fontSize: trozo ? 66 : 58, lineHeight: 1.25, color: '#fff', textShadow: sombra ? SOMBRA_FUERTE : CONTORNO}}>
       {quien && <><span style={{display: 'inline-block', background: color, color: '#fff', textShadow: 'none', fontSize: 38,
         padding: '2px 18px', borderRadius: 12, border: `5px solid ${TINTA}`, marginBottom: 8}}>{quien.toUpperCase()}</span>
       <br /></>}
       {ws.map((p, k) => {
+        if (trozo && trozo[k] !== actual) return null;
         let on: boolean, activa: boolean, a = 99;
         if (exacto) {
           const ini = palabras![k][0] * 30 - 2, fin = palabras![k][1] * 30;
