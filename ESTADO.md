@@ -183,7 +183,7 @@ que el volcán (33 %). 2) La gente **no** se va a los 22-23 s (ahí está plano)
 
 ## Siguiente paso (22-dic)
 0. **Short 25, el piloto fuera del avión** (`episodios/short-25-piloto-ventana/guion.md`): guion y arranque dibujado (8,6 s, sin voces) enseñados al
-   usuario. Falta su OK al estilo y a las voces (≈ 335 créditos). Después: planos 5-17 en `piloto_planos.tsx`, sonido, render y portada.
+   usuario. Datos verificados en el informe oficial (GOV.UK ya permitido en la red). Falta su OK al estilo y a las voces (≈ 368 créditos). Después: planos 5-17 en `piloto_planos.tsx`, sonido, render y portada.
    El 13 (3D) y el 14 (2D pintado) están terminados y **sin subir**: el usuario prefirió buscar una historia más fuerte.
    El 09 (lotería) caduca: el sorteo es hoy, 22-dic.
 1. **Próxima historia**, en formato «historia primero» con el gancho reforzado (`MEMORIA.md` §6):
