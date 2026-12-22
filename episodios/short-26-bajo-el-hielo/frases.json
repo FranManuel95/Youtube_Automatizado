@@ -1,0 +1,21 @@
+[
+  [0.0, "chispa", "[shouting] ¡Está debajo del hielo!"],
+  [0.15, "bit", "Está viva. Y nadie consigue sacarla."],
+  [0.15, "chispa", "¿Y cómo respira?"],
+  [0.15, "bit", "Por una bolsa de aire."],
+  [0.2, "bit", "Esquiaba… y cayó de cabeza en un arroyo helado."],
+  [0.2, "bit", "Dos amigos la agarran por los esquís. Tiran… pero no pueden."],
+  [0.2, "bit", "Llega ayuda. Y la pala no puede con el hielo."],
+  [0.25, "topo", "[whispers] ¿Cuánto va a aguantar?"],
+  [0.25, "bit", "Cuarenta minutos. Luego… se le para el corazón."],
+  [0.3, "bit", "A los ochenta, por fin, rompen el hielo."],
+  [0.25, "topo", "[serious] Ya es tarde… ¿no?"],
+  [0.25, "bit", "No tiene pulso. Y está a menos de catorce grados."],
+  [0.25, "bit", "Pero el médico dice: nadie está muerto… hasta que está caliente y muerto."],
+  [0.2, "bit", "Le sacan la sangre, la calientan… y se la devuelven."],
+  [0.45, "chispa", "[gasps] ¡Late!"],
+  [0.25, "bit", "El frío que la mataba le había protegido el cerebro."],
+  [0.2, "bit", "Allí nadie había sobrevivido así. Después de ella… ocho más."],
+  [0.2, "topo", "¿Y el amigo que la agarraba?"],
+  [0.2, "bit", "Acabó de médico en ese hospital… y ella también."]
+]
