@@ -181,9 +181,11 @@ Comprobar con la curva (API, a partir del 21-22 dic): 1) ¿desaparece la caída 
   `node herramientas/foto2d.mjs PlanoPintado "20" DIR 0.35 '{"plano":"sau_tapa","dur":60}'`.
 - Guiones 09, 11, 12, 15 y 16 reescritos (`episodios/GUIONES_NUEVO_FORMATO.md`), sin voces.
 
-## Siguiente paso (21-dic)
-0. El usuario revisa el 13 (3D) y el 14 (2D pintado) y decide cuál se sube primero. Los demás (09, 11, 12, 15 y 16) van en 2D pintado
-   (`MEMORIA.md` §6); faltan sus voces (con OK). El 09 (lotería) caduca: el sorteo es el 22-dic.
+## Siguiente paso (22-dic)
+0. **Short 25, el piloto fuera del avión** (`episodios/short-25-piloto-ventana/guion.md`): guion y arranque dibujado (8,6 s, sin voces) enseñados al
+   usuario. Falta su OK al estilo y a las voces (≈ 335 créditos). Después: planos 5-17 en `piloto_planos.tsx`, sonido, render y portada.
+   El 13 (3D) y el 14 (2D pintado) están terminados y **sin subir**: el usuario prefirió buscar una historia más fuerte.
+   El 09 (lotería) caduca: el sorteo es hoy, 22-dic.
 1. **Próxima historia**, en formato «historia primero» con el gancho reforzado (`MEMORIA.md` §6):
    - **Apolo 13 v2** (`episodios/short-19-apolo13`): **hecho el 20-dic** (`short19_final.mp4`, portada y `publicacion.md`).
      Espera la revisión del usuario; no se sube sin su permiso (en privado y marcado como sintético).

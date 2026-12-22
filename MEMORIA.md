@@ -27,6 +27,19 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
 - **Qué se deduce:** el muro de unas 1.000 vistas es la prueba inicial que YouTube hace a cada Short. Para pasarla hacen falta más interacción, más constancia y mejores títulos.
 - **Quién nos ve (API, 16-19 dic):** de 12.678 vistas, 40 son de suscriptores (0,3 %); el 97 % llega del feed de Shorts. Los 14 públicos
   están entre 1.038 y 1.390 vistas (21-dic), con cualquier formato: casi nadie compara un vídeo con el anterior y hay un techo por romper.
+- **Ganchos medidos (API, 16-22 dic).** «Se quedan» = no deslizan en el acto:
+  | Short | Se quedan | Retención a 3 / 5 / 10 / 20 s |
+  |---|---|---|
+  | 08 hipopótamo | 58 % | 112 / 97 / 61 / 39 |
+  | 07 rayo | 57 % | 111 / 104 / 65 / 47 |
+  | 05 volcán | 57 % | 123 / 114 / 81 / 64 |
+  | 10 Kalachi | 55 % | 114 / 107 / 68 / 41 |
+  | 04, 06, 22, 21 | 49-50 % | caen a 57-81 a los 10 s |
+  | 17 Indiana Bell · 18 Koepcke | 45 % · 39 % | |
+
+  1. Entre el 40 y el 60 % desliza en el acto. Ganan los ganchos con un **peligro o disparate que se entiende sin sonido**.
+  2. Hay una **segunda fuga en todos, entre el segundo 5 y el 10** (de ~105 a ~60 %), justo donde damos lugar y año. Ahí va una pregunta
+     nueva o algo que empeore; el lugar y el año, después o en pantalla. Un golpe a los 0, 3, 6 y 9 s.
 
 ## 3. Competencia: canales establecidos (17-dic) → [informe](output/canales/informe_competencia_20261217.md)
 - **Canales analizados:** El Calacas (678 k), Empty M (CO, 6,7 vídeos/día), KyzenDatos (PE, nostalgia «¿Te acuerdas cuando…?»), LOKIRO (mascotas fijas), Efecto Infinito (HN, monigotes, 30-45 s), Con Razón, Duda Infinita (MX, «TACOS a los VIKINGOS»).
@@ -128,6 +141,11 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   siempre `pierna`/`Pierna` y revisar los pies ampliados.
 - **22-dic, los dos estilos ya están en vídeos terminados (sin subir):** el 13 entero en 3D y el 14 entero en 2D pintado. Plan: usar el 13 como
   prueba suelta y el 2D pintado para el resto; comparar retención y suscriptores por 1.000 vistas a las 48-72 h de cada uno.
+- **22-dic, la historia se elige por el gancho (pedido del usuario: «una historia con más fuerza y que el gancho sea de lo más importante»):** prefirió
+  buscar otra a subir el 14. Elegida: el piloto fuera del avión (`short-25-piloto-ventana`). Reservas: lago Peigneur 1980 y Tsutomu Yamaguchi.
+- **22-dic, dibujo: «los gráficos son una mierda, no se entiende nada»** (sobre los primeros dibujos del 25, en acabado «pintura»). Manda la
+  **claridad**: una idea por imagen, colores planos, contorno limpio como las mascotas, el protagonista recortado sobre el fondo y máximo 3 elementos.
+  El acabado «pintura» no se usa por defecto hasta que el usuario lo diga.
 - **21-dic, guiones al formato nuevo:** 09, 11, 12, 13, 14, 15 y 16 reescritos en «historia primero», con gancho de ≤ 3 s y cierre «síguenos».
   Resumen para leerlos seguidos: `episodios/GUIONES_NUEVO_FORMATO.md`. Los antiguos quedan como `*_v2`. Con voces: 13 y 14; faltan las de los otros cinco
   (≈ 2.960 créditos los siete) y la imagen de todos menos el 13.

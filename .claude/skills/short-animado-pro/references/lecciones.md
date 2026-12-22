@@ -389,3 +389,13 @@ y el sonido de siempre (`planos3d` en `episodio.json`). Receta en `stack.md` § 
 - **Regla:** antes del render, `sonido_mascotas.py EP DIR` y `margen_voz.py EP DIR`; toda frase con ≥ 7 dB de margen. El estruendo fuerte va
   en la pausa o en el corte, nunca sobre palabras que hacen falta para entender.
 - Arreglar el sonido no obliga a repetir el render: `mezclar_short.sh voz musica efectos VIDEO_YA_HECHO.mp4 SALIDA.mp4` (3 s).
+
+## 22-dic · «Los gráficos son una mierda, no se entiende nada» (Short 25, primeros dibujos)
+- **Causa:** camisa blanca sobre avión blanco; papeles, tornillos y texturas alrededor del protagonista; un interior donde el cuerpo salía cortado por la
+  ventana y parecía no tener cabeza. Mucho acabado y poca lectura.
+- **Reglas:** (1) una idea por imagen, máximo 3 elementos; (2) el protagonista se recorta sobre un fondo de otro color (nunca claro sobre claro);
+  (3) si hay dentro y fuera, **vista en corte de perfil**, siempre la misma, y la cámara se mueve por ella; (4) la acción se lee en la silueta (uno tira hacia
+  un lado, otro hacia el otro); (5) lo que aún no toca contar se tapa y se descubre (el morro que se abre).
+- **Prueba antes de enseñar nada:** el fotograma a 100 px de ancho y sin subtítulo. Si no se puede decir qué pasa en 5 palabras, se rehace.
+- De paso: sin filtros de textura, 8,6 s se renderizan en 30 s a tamaño final.
+

@@ -160,12 +160,17 @@ const Avion: React.FC<PropsAvion> = ({f, id, morro, hasta, tira = 0, inconscient
   );
 };
 const Cam: React.FC<{x: number; y: number; z: number; r?: number; children: React.ReactNode}> = ({x, y, z, r = 0, children}) => <g transform={`translate(540 960) rotate(${r.toFixed(2)}) scale(${z.toFixed(4)}) translate(${n1(-x)} ${n1(-y)})`}>{children}</g>;
+/** el parabrisas que se lleva el aire: cruza por detrás del piloto y se va */
+const Cristal: React.FC<{f: number}> = ({f}) => { const u = f / 24; return u > 1.2 ? null : (
+  <g transform={`translate(${n1(150 + 1080 * u * u + 160 * u)} ${n1(742 - 760 * u + 120 * u * u)}) rotate(${n1(-46 + f * 9)}) scale(1.05)`}>
+    <Dib o={9} q={[{d: 'M-112,-66 L96,-74 L118,62 L-92,74 Z', c: '#8E9AB8'}]} /><path d="M-90,-46 L80,-53 L97,44 L-74,53 Z" fill="#D3F3FF" stroke={T} strokeWidth={6} strokeLinejoin="round" /><path d="M-52,34 L-10,-34 M-16,34 L18,-22" stroke="#fff" strokeWidth={13} strokeLinecap="round" />
+  </g>); };
 const tirones = (f: number) => 46 * tramo(f, 10, 15) - 34 * tramo(f, 17, 26) + Math.sin(f * 0.9) * 4;
 
 // ------------------------------------------------------------------ planos
 /** 0 · fotograma 0: medio cuerpo fuera y uno que tira de las piernas */
 const Fuera: React.FC<PropsPlano> = ({f}) => (
-  <Pintado><Aire f={f} id="v0" nubes={[[860, 250, 0.85], [120, 470, 0.55]]} /><Viento f={f} ys={[170, 380, 700]} />
+  <Pintado><Aire f={f} id="v0" nubes={[[860, 250, 0.85], [120, 470, 0.55]]} /><Viento f={f} ys={[170, 380, 700]} /><Cristal f={f} />
     <Cam x={552} y={930} z={1.1 + f * 0.0012} r={4 + Math.sin(f * 1.9) * 0.4}><Avion f={f} id="a0" morro={0} hasta={1500} tira={tirones(f)} /></Cam></Pintado>
 );
 /** 1 · la cara y el uniforme: es el piloto */

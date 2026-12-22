@@ -1,0 +1,225 @@
+{
+ "titulo": "gancho",
+ "voz": "short-25-gancho/voz.wav",
+ "nombres": false,
+ "reparto": {
+  "chispa": {
+   "x": 300,
+   "aparece": "0"
+  },
+  "topo": {
+   "x": 300,
+   "aparece": "0"
+  },
+  "bit": {
+   "x": 300,
+   "aparece": "0"
+  }
+ },
+ "golpe_cada_turno": 0,
+ "golpes": [
+  {
+   "t": "0+12",
+   "fuerza": 0.7
+  },
+  {
+   "t": "2-3",
+   "fuerza": 0.5
+  }
+ ],
+ "noche": [],
+ "cola": 6,
+ "bandas": [],
+ "mundos": [],
+ "acciones": {},
+ "estados": [],
+ "pantallas": [],
+ "vestuario": [],
+ "subtitulos_sombra": true,
+ "subtitulos_y": 1455,
+ "pintados": [
+  {
+   "t": "0",
+   "plano": "piloto_fuera"
+  },
+  {
+   "t": "2-3",
+   "plano": "piloto_cara"
+  },
+  {
+   "t": "2+26",
+   "plano": "piloto_entero"
+  },
+  {
+   "t": "3-3",
+   "plano": "piloto_copiloto"
+  },
+  {
+   "t": "4+42",
+   "plano": "piloto_pasaje"
+  }
+ ],
+ "tomas": [
+  {
+   "t": "0",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "2-3",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "2+26",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "3-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "4+42",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  }
+ ],
+ "elementos": [
+  {
+   "tipo": "cifra",
+   "desde": "2+34",
+   "hasta": "3-5",
+   "texto": "20 MINUTOS",
+   "sub": "COLGANDO ASÍ",
+   "y": 300,
+   "size": 138
+  }
+ ],
+ "sonido": {
+  "bips": [],
+  "musica_vol": 0.6,
+  "archivos": [],
+  "sfx": [
+   {
+    "t": "0",
+    "fx": "viento",
+    "vol": 0.9,
+    "dur": 1.5
+   },
+   {
+    "t": "0+11",
+    "fx": "golpe_seco",
+    "vol": 0.8,
+    "dur": 0.5
+   },
+   {
+    "t": "2-3",
+    "fx": "viento",
+    "vol": 1.0,
+    "dur": 1.1
+   },
+   {
+    "t": "2+26",
+    "fx": "viento",
+    "vol": 0.6,
+    "dur": 1.6
+   },
+   {
+    "t": "3+11",
+    "fx": "golpe_seco",
+    "vol": 0.7,
+    "dur": 0.5
+   },
+   {
+    "t": "4",
+    "fx": "viento",
+    "vol": 0.35,
+    "dur": 3.0
+   },
+   {
+    "t": "2+34",
+    "fx": "golpe_seco",
+    "vol": 0.8,
+    "dur": 0.5
+   }
+  ],
+  "musica": {
+   "estilo": "tension",
+   "secciones": [
+    {
+     "t": "0",
+     "estilo": "tension",
+     "nivel": 0.8
+    }
+   ]
+  },
+  "ambientes": []
+ }
+}
