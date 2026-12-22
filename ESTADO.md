@@ -186,7 +186,8 @@ que el volcán (33 %). 2) La gente **no** se va a los 22-23 s (ahí está plano)
 
 ## Siguiente paso (22-dic)
 0. **Short 25, el piloto fuera del avión** (`episodios/short-25-piloto-ventana/`): **publicado el 22-dic** por el usuario
-   (`F-oPRqWnU4o`), portada reaplicada. Falta confirmar el comentario fijado y medir a las 48-72 h: vistos frente a deslizados y retención en los segundos 5-10.
+   (`F-oPRqWnU4o`), portada reaplicada. **Es el más visto del canal: 1.778 vistas en 9,6 h; 69 % se quedan y ≈ 79 % visto** (Studio). Lectura y receta en
+   `MEMORIA.md` (22-dic). Falta la curva de retención (API, hacia el 24-25 dic). La próxima historia debe seguir esa receta.
    El 13 (3D) y el 14 (2D pintado) están terminados y **sin subir**: el usuario prefirió buscar una historia más fuerte.
    El 09 (lotería) caduca: el sorteo es hoy, 22-dic.
 1. **Próxima historia**, en formato «historia primero» con el gancho reforzado (`MEMORIA.md` §6):

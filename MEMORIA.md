@@ -150,7 +150,19 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
 - **22-dic, dibujo: «los gráficos son una mierda, no se entiende nada»** (sobre los primeros dibujos del 25, en acabado «pintura»). Manda la
   **claridad**: una idea por imagen, colores planos, contorno limpio como las mascotas, el protagonista recortado sobre el fondo y máximo 3 elementos.
   El acabado «pintura» no se usa por defecto hasta que el usuario lo diga.
-  **22-dic:** el 25 entero ya está hecho así («corte limpio», 26 planos, 49 s). Falta el veredicto del usuario sobre el vídeo completo; si le gusta, es el estilo por defecto.
+  **22-dic:** el 25 entero está hecho así («corte limpio», 26 planos, 49 s) y es el que mejor ha funcionado (punto siguiente): usarlo por defecto.
+- **22-dic, el 25 rompe el techo del canal (9,6 h tras publicarlo):** 1.778 vistas; los otros 14 públicos se habían quedado todos entre 1.043 y 1.390.
+  | | 25 (dato de Studio que pegó el usuario) | Los 12 anteriores con datos (API, hasta el 20-dic) |
+  |---|---|---|
+  | Se quedan a verlo | 68,98 % | 38-58 % (vistas con interacción / vistas) |
+  | Porcentaje medio visto | ≈ 79 % | 36-69 % (melaza, 93 %, es un caso aparte) |
+  - **El tema solo no lo explica:** el 18 (Koepcke) también es avión y supervivencia, y se quedó en 39 % y 52 %. Lo que cambia en el 25: se abre en plena
+    acción, frase de 1,2 s, imagen que se entiende sin sonido, sin lugar ni año al principio, dibujo limpio y menos duración (49 s frente a 58 s).
+  - **Receta a repetir:** una persona en peligro AHORA en el fotograma 0 + una orden o pregunta de ≤ 1,5 s + un reloj o cifra + una duda que no se resuelve
+    hasta el final («¿lo sueltan?»). El contexto, después del segundo 9.
+  - **Flojo:** 6 «me gusta» (0,3 %; los demás, 0,5-1,8 %). Lo ven, pero reaccionan poco.
+  - **Prudencia:** es un solo vídeo, pocas horas y cambiaron varias cosas a la vez. Confirmar con el siguiente. La curva de retención del 25 llegará
+    a la API hacia el 24-25 dic (va con unos 2 días de retraso): `animacion/herramientas/retencion_episodio.py`.
 - **21-dic, guiones al formato nuevo:** 09, 11, 12, 13, 14, 15 y 16 reescritos en «historia primero», con gancho de ≤ 3 s y cierre «síguenos».
   Resumen para leerlos seguidos: `episodios/GUIONES_NUEVO_FORMATO.md`. Los antiguos quedan como `*_v2`. Con voces: 13 y 14; faltan las de los otros cinco
   (≈ 2.960 créditos los siete) y la imagen de todos menos el 13.
