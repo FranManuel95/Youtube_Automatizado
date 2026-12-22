@@ -163,6 +163,14 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   - **Flojo:** 6 «me gusta» (0,3 %; los demás, 0,5-1,8 %). Lo ven, pero reaccionan poco.
   - **Prudencia:** es un solo vídeo, pocas horas y cambiaron varias cosas a la vez. Confirmar con el siguiente. La curva de retención del 25 llegará
     a la API hacia el 24-25 dic (va con unos 2 días de retraso): `animacion/herramientas/retencion_episodio.py`.
+- **22-dic, el siguiente NO tiene que ser de aviones (usuario):** se repite la receta, no el tema. Candidatas, sin cubrir por nosotros ni en los canales
+  que seguimos (datos solo de una primera búsqueda: **falta verificar con fuente primaria antes del guion**):
+  1. **Bajo el hielo** (Anna Bågenholm, Noruega, 1999): 80 min en agua helada, sus dos amigos sujetándole los esquís, bolsa de aire, corazón parado, 13,7 °C, y se
+     recuperó. Primaria: Gilbert et al., *Lancet* 2000;355:375-376 (cita confirmada; artículo sin leer). Ojo: se parece al 23 (burbuja de aire, 38 % se quedan) y
+     al gancho del 25 («no lo sueltes»): hay que abrir distinto.
+  2. **Niágara, 1960** (Roger Woodward, 7 años, solo con chaleco): a su hermana la agarran al borde; él cae y sobrevive. Murió el adulto que los llevaba: tratarlo con respeto.
+  3. **Tren sin maquinista** (CSX 8888, Ohio, 2001): casi 2 h y unos 105 km sin nadie a bordo; un empleado sube en marcha. Falta el informe oficial.
+  4. **Lago Peigneur, 1980:** ya en reserva; el número de mineros y de barcazas varía según la fuente (informe de la MSHA, 1981).
 - **21-dic, guiones al formato nuevo:** 09, 11, 12, 13, 14, 15 y 16 reescritos en «historia primero», con gancho de ≤ 3 s y cierre «síguenos».
   Resumen para leerlos seguidos: `episodios/GUIONES_NUEVO_FORMATO.md`. Los antiguos quedan como `*_v2`. Con voces: 13 y 14; faltan las de los otros cinco
   (≈ 2.960 créditos los siete) y la imagen de todos menos el 13.
