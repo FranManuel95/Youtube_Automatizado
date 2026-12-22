@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión)
 
-Última actualización: 2026-12-21 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (el 3D del 13, el 2D pintado del 14 y los guiones nuevos aún no están en `main`).
+Última actualización: 2026-12-22 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (el 3D del 13, el 2D pintado del 14 y los guiones nuevos aún no están en `main`).
 
 **Memoria del proyecto (competencia, temas, decisiones, próxima tanda): `MEMORIA.md`.**
 
@@ -80,8 +80,8 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 |---|---|---|
 | 11 apagón | 42,5 s | — |
 | 12 Filomena | 43,7 s | verificar «−12 °C en Getafe» (AEMET) |
-| **13 v3 Cheliábinsk en 3D** (44 niños bajo las mesas, 2013) | 59,3 s | «historia primero», 20 tomas de Blender sin IA (prueba suelta de estilo). Voces 459 créditos. Auditoría: −14,3 LUFS · −2,2 dBTP · 21 cortes · cine APTA; aviso: 5,9 s sin corte fuerte desde el 51,8 s (el patio). Portada v1 y `publicacion.md` hechas. **Enviado al usuario el 21-dic; no subido** (escuchar las frases 15 y 16) |
-| **14 v3 Sau en 2D pintado** (60 años bajo el agua) | 54,0 s | «historia primero», 22 planos pintados por código (`sau_planos.tsx`), mascotas de siempre. Voces 400 créditos. @@14@@ Portada v1 «60 AÑOS / BAJO EL AGUA / Y SIGUE EN PIE» (`portada_14_sau_v1.jpg`). **No subido** (escuchar la frase 4, «Su iglesia») |
+| **13 v3 Cheliábinsk en 3D** (44 niños bajo las mesas, 2013) | 59,3 s | «historia primero», 20 tomas de Blender sin IA (prueba suelta de estilo). Voces 459 créditos. Auditoría: −14,2 LUFS · −2,0 dBTP · 21 cortes · cine APTA; aviso: 5,9 s sin corte fuerte desde el 51,8 s (el patio). Portada v1 y `publicacion.md` hechas. **Enviado el 21-dic y otra vez el 22-dic (sonido corregido); no subido** (escuchar las frases 15 y 16) |
+| **14 v3 Sau en 2D pintado** (60 años bajo el agua) | 54,0 s | «historia primero», 22 planos pintados por código (`sau_planos.tsx`), mascotas de siempre. Voces 400 créditos. Auditoría: −14,3 LUFS · −3,4 dBTP · 25 cortes · cine APTA; aviso: 4,9 s sin corte fuerte desde el 49,1 s (el final tranquilo). Portada v1 «60 AÑOS / BAJO EL AGUA / Y SIGUE EN PIE» (`portada_14_sau_v1.jpg`). **Enviado al usuario el 22-dic; no subido** (escuchar la frase 4, «Su iglesia») |
 | 09 lotería | 44,4 s | confirmar 58268 / 400.000 € en loteriasyapuestas.es (host permitido) |
 | **21 botella de luz** (Moser, Brasil 2002) | 53,1 s | YA SUBIDO en privado (`yFjm1AL2YmA`). Falta que el usuario escuche las frases 08/10/14/17 (Whisper oye «lefía», «entufe», «costado», «Sería»; rehacerlas ≈143 créditos, solo con su OK) y elija título y portada (`portada_21_botella_v1/v2.png`) |
 | **22 Rjukan** (espejos de sol, Noruega 2013) | 63,0 s | «historia primero», 1.ª prueba de 60-75 s. Voces 531 créditos. Portada v1 «6 MESES SIN SOL / ¿Y CON ESPEJOS?». Final con 1,7 s de cola y fundido. **Público (lo publicó el usuario el 20-dic): `RZgGOMhbIzI`**. Portada v1 reaplicada tras publicar y comentario del canal puesto (falta que lo fije él en Studio). Rama `claude/short22-rjukan` |
