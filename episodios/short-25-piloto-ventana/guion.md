@@ -1,6 +1,6 @@
 # Short 25 · El piloto que quedó colgando fuera del avión
 
-Vuelo Birmingham → Málaga, 10 de junio de 1990. Formato «historia primero». **Estado:** hecho (22-dic): voces, 26 planos, sonido, portada y ficha. Sin subir.
+Vuelo Birmingham → Málaga, 10 de junio de 1990. Formato «historia primero». **Estado:** hecho (22-dic): voces, 26 planos, sonido, portada y ficha. Subido en privado el 22-dic (`F-oPRqWnU4o`).
 
 ## Por qué esta historia
 

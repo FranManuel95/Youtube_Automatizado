@@ -4,7 +4,7 @@
 > en PRIVADO y marcado como contenido sintético; tú revisas, eliges título y portada y registras tu revisión (sección 5)
 > antes de hacerlo público.
 
-Archivo: `short25_final.mp4` (raíz del repo), 49 s. **Sin subir.**
+Archivo: `short25_final.mp4` (raíz del repo), 49 s. **Subido en PRIVADO el 22-dic: `F-oPRqWnU4o`** (https://studio.youtube.com/video/F-oPRqWnU4o/edit).
 - **Formato:** «historia primero», 26 planos dibujados por código en **corte limpio** (colores planos, contorno, una idea por
   imagen), sin IA: `animacion/src/mascotas/piloto_planos.tsx` y `piloto_escenas.tsx`.
 - **Gancho reforzado:** en el fotograma 0 el piloto cuelga fuera del avión; la frase 1 dura 1,2 s; hay cambio de plano en el
@@ -60,7 +60,7 @@ Los personajes son dibujos genéricos: no retratan a la tripulación.
 - [ ] Escuchar con auriculares la frase 10 (segundo 25, «Creen que no»): puede sonar a pregunta.
 - [ ] Escuchar la frase 12 (segundo 28, «Lo agarran por los tobillos»): «lo agarran» suena algo pegado.
 - [ ] Revisar que la apertura se entiende sin sonido (fotogramas 0-120).
-- [ ] YouTube Studio → «Contenido alterado o sintético»: **Sí**.
+- [ ] YouTube Studio → «Contenido alterado o sintético»: **Sí** (la subida ya lo envía marcado; comprobarlo).
 - [ ] Elegir título y portada; hacer al menos un cambio propio.
 - [ ] Registrar tu revisión (sección 5).
 - [ ] Ya público: reaplicar la portada, poner el comentario del canal y fijarlo en Studio.
