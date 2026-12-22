@@ -161,7 +161,7 @@ Todo SVG por código, sin IA ni 3D. Kit en `src/mascotas/pintura.tsx`; ejemplo c
 | `Haces`, `Motas`, `Acabado` | rayos de luz, polvo o sedimento, y luz de color + viñeta + grano de todo el plano |
 | `pierna`, `Pierna` | andar de verdad: rodilla hacia delante, talón-planta-punta y pie clavado en el suelo; la fase sale de los px recorridos (`Mujer`, `Nino` de ejemplo) |
 | `Sillares`, `Miembro` | pared de piedra con canto iluminado; brazo o pierna que se afina y se dobla |
-| `Pintado`, `Mascota`, `habla` | capa pintada, mascota de siempre con su propio parpadeo, y bocas a partir de sílabas (`sau_pintura.tsx`) |
+| `Pintado`, `Mascota`, `habla` | capa pintada, mascota de siempre con su propio parpadeo, y bocas a partir de sílabas (`pintura.tsx`) |
 | `Torre`, `Risco`, `Casa`, `Arbol`, `Cumulo`, `Pez`, `Mujer`, `Nino`, `Gallina` | piezas de `sau_pintura.tsx` para copiar |
 
 Reglas aprendidas:
@@ -173,3 +173,15 @@ Reglas aprendidas:
 - Tres distancias siempre: fondo con neblina, tema nítido y un primer término oscuro desenfocado.
 - Con varias mascotas en el plano, un `ade` distinto en cada `Mascota`: si no, parpadean todas a la vez al empezar.
 - La red de luz del fondo del agua: turbulencia de una sola octava y solo sus valores cercanos a 0. Con dos octavas salían «gusanos».
+
+### Un episodio entero en «pintura» (Short 14, 22 planos)
+- **Motor:** en `episodio.json`, `"pintados": [{"t": "5+50", "plano": "sau_presa"}]`. Cada plano ocupa la pantalla hasta el siguiente y tapa el
+  mundo 2D antiguo; subtítulos, cifras, cierre y sonido siguen encima. Registro: `planos_pintados.tsx`. Props: `f` (local), `dur`, `voz` (visemas ya recortados).
+- **Plano suelto:** `node herramientas/foto2d.mjs PlanoPintado "20" DIR 0.35 '{"plano":"sau_tapa","dur":60}'` (2 s por foto).
+- **Piezas de `sau_piezas.tsx`:** `Iglesia` (teja, nieve, barro), `SueloSeco` (placas en perspectiva que se abren), `Barca`, `CocheAtras`,
+  `CamionMudanza`, `DeEspaldas` (persona que graba con el móvil), `Grifo`, `Maleta`, `Lluvia`, `Salpicaduras`, `Nubarrones`.
+- **De `sau_planos.tsx` para copiar:** `AguaCorte` (la cámara, a medias dentro del agua), `PlanoNivel` (embalse en corte con regla), `PlanoPresa`
+  (bloques y grúas), `PlanoAtasco` (carretera en perspectiva), `PlanoEstaciones` (cuatro estaciones sobre el mismo encuadre).
+- **Coste:** borrador (`BORRADOR=1`) ≈ 6 min para 54 s.
+- **Trampas:** (1) `mixBlendMode: multiply` dentro de un grupo con `clipPath` no ve lo de detrás: se pone en el propio grupo recortado. (2) Los ids
+  `${p}-so`, `-ci`, `-lz`, `-hz`, `-gr`, `-vs`… ya son del kit: un degradado propio con ese nombre cambia el cielo entero.

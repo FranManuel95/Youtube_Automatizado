@@ -58,9 +58,9 @@ MUSICA = [("0", "misterio", 0.5), ("3", "aventura", 0.4), ("4", "tension", 0.55)
           ("15", "aventura", 0.5), ("17", "tension", 0.5), ("18", "epica", 0.6), ("19>", "misterio", 0.5)]
 
 # el mundo 3D no tiene elementos 2D de los que deducir el sonido: efectos por nombre (sonido_fx.py)
-SFX = [("0", "tic_tac", 0.30, 1.6), ("1+42", "latido", 0.55, 1.6), ("3", "viento", 0.9, 3.8), ("4-4", "meteoro", 2.4, 3.4),
-       ("6-4", "meteoro", 2.8, 4.6), ("7", "estallido_lejano", 1.3, 3.0), ("7+66", "viento", 0.8, 2.4), ("8-4", "pupitres", 0.12, 1.2),
-       ("9", "latido", 0.7, 4.0), ("10-3", "tic_tac", 0.28, 1.5), ("11-2", "pupitres", 0.55, 1.6), ("12-4", "onda_expansiva", 1.0, 4.8),
+SFX = [("0", "tic_tac", 0.30, 1.6), ("1+42", "latido", 0.55, 1.6), ("3", "viento", 0.9, 3.8), ("4-4", "meteoro", 1.4, 3.4),
+       ("6-4", "meteoro", 1.5, 4.6), ("7", "estallido_lejano", 1.3, 3.0), ("7+66", "viento", 0.8, 2.4), ("8-4", "pupitres", 0.12, 1.2),
+       ("9", "latido", 0.7, 4.0), ("10-3", "tic_tac", 0.28, 1.5), ("11-2", "pupitres", 0.55, 1.6), ("12-4", "onda_expansiva", 0.35, 4.8),
        ("12+56", "cristales", 1.5, 3.0), ("12+74", "cristales", 0.8, 2.4), ("13-6", "pitido_oidos", 0.6, 2.2), ("13", "alarma_coche", 0.22, 4.4),
        ("13+20", "cristales", 0.3, 1.6), ("15", "vitores", 0.22, 2.2), ("17+81", "cristales", 1.5, 2.4), ("17+81", "golpe_seco", 0.8, 0.5),
        ("18", "vitores", 0.25, 3.0), ("18", "viento", 0.5, 3.0), ("19>+6", "tic_tac", 0.30, 1.4)]

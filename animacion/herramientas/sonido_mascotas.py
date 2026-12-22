@@ -444,8 +444,12 @@ def main() -> None:
     primeras = {}
     for l in tl:
         primeras.setdefault(l["quien"], l["ini"] - 8 / 30)
+    # los planos 3D o pintados tapan a las mascotas del estudio desde su primera marca: sin nadie en pantalla, no suena la caída
+    tapan = [T(x["t"]) for x in datos.get("planos3d", []) + datos.get("pintados", [])]
     for q, p in datos["reparto"].items():
-        poner(efx, 0.8 * boing(), (T(p["aparece"]) if p.get("aparece") else primeras.get(q, 0)) + 10 / 30)
+        cae = (T(p["aparece"]) if p.get("aparece") else primeras.get(q, 0)) + 10 / 30
+        if not tapan or cae < min(tapan):
+            poner(efx, 0.8 * boing(), cae)
     for acc in datos.get("acciones", {}).values():
         for a in acc:
             if a["accion"] in ("sorpresa", "salta"):

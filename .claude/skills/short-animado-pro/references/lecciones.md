@@ -381,3 +381,11 @@ y el sonido de siempre (`planos3d` en `episodio.json`). Receta en `stack.md` § 
 - `poseAnda` (`persona.tsx`) está revisado: levanta el pie al avanzar y dobla bien.
 - **Gente que flota (3D, Short 13):** la nieve tiene ondas; con una altura fija las sombras no tocaban los pies. `pisar(x, y)` (`short13.py`)
   busca el suelo real. Al revisar una toma, ampliar los pies: a tamaño de hoja no se nota.
+
+## 22-dic · Efectos que tapaban la voz (Short 13 y 14, visto al medir)
+- **Golpe fantasma a los 0,3 s:** `sonido_mascotas.py` ponía el «boing» de caída de las tres mascotas aunque un plano 3D o pintado las tapara.
+  Sonaba justo sobre la primera frase. Arreglado: con `planos3d`/`pintados` desde el fotograma 0 no suena.
+- **Efectos continuos demasiado altos** (riada, onda expansiva, meteoro): quedaban a 0-4 dB de la voz. La auditoría final no lo ve (solo mide el total).
+- **Regla:** antes del render, `sonido_mascotas.py EP DIR` y `margen_voz.py EP DIR`; toda frase con ≥ 7 dB de margen. El estruendo fuerte va
+  en la pausa o en el corte, nunca sobre palabras que hacen falta para entender.
+- Arreglar el sonido no obliga a repetir el render: `mezclar_short.sh voz musica efectos VIDEO_YA_HECHO.mp4 SALIDA.mp4` (3 s).

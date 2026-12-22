@@ -10,7 +10,7 @@ import {Alga, Arbol, Bancos, Casa, Cielo, Cumulo, Mujer, Nino, PaisajeLago, Pez,
 import {Barca, CamionMudanza, CocheAtras, DeEspaldas, Grifo, Iglesia, Lluvia, Maleta, Nubarrones, PIEDRA_SECA, PIEDRA_SECA_SOMBRA, Salpicaduras, SueloSeco} from './sau_piezas';
 
 // ------------------------------------------------------------------ agua en corte: la cámara está a medias dentro del pantano
-const AguaCorte: React.FC<{p: string; f: number; nivel: number; c?: [string, string, string]; op?: number; mueve?: number; luz?: number}> = ({p, f, nivel, c = ['#8FDCCB', '#2A8C9C', '#0A3B54'], op = 0.86, mueve = 1, luz = 0.6}) => {
+const AguaCorte: React.FC<{p: string; f: number; nivel: number; c?: [string, string, string]; op?: number; mueve?: number; luz?: number; capa?: number}> = ({p, f, nivel, c = ['#8FDCCB', '#2A8C9C', '#0A3B54'], op = 0.86, capa = 0.4, mueve = 1, luz = 0.6}) => {
   const xs = Array.from({length: 40}, (_, i) => -60 + i * 31);
   const ola = (x: number, fa = 0) => nivel + (Math.sin(x / 105 + f / 6 + fa) * 9 + Math.sin(x / 43 - f / 4.3 + fa) * 4) * mueve;
   const linea = xs.map((x) => `${x},${n1(ola(x))}`).join(' L');
@@ -20,10 +20,11 @@ const AguaCorte: React.FC<{p: string; f: number; nivel: number; c?: [string, str
         <linearGradient id={`${p}-ac`} x1="0" y1={n1(nivel)} x2="0" y2={n1(nivel + 1150)} gradientUnits="userSpaceOnUse">{c.map((q, i) => <stop key={i} offset={[0, 0.4, 1][i]} stopColor={q} />)}</linearGradient>
         <clipPath id={`${p}-acc`}><path d={`M${linea} L1200,2200 L-60,2200 Z`} /></clipPath>
       </defs>
+      {/* el «multiplicar» va en el propio grupo recortado: dentro de otro recorte dejaría de ver lo que hay debajo del agua */}
+      <g clipPath={`url(#${p}-acc)`} style={{mixBlendMode: 'multiply'}}><rect x={-60} y={n1(nivel - 40)} width={1260} height={2100} fill={`url(#${p}-ac)`} opacity={op} /></g>
       <g clipPath={`url(#${p}-acc)`}>
-        <rect x={-60} y={n1(nivel - 40)} width={1260} height={2100} fill={`url(#${p}-ac)`} opacity={op} style={{mixBlendMode: 'multiply'}} />
-        <rect x={-60} y={n1(nivel - 40)} width={1260} height={2100} fill={`url(#${p}-ac)`} opacity={0.36} />
-        <rect x={-60} y={n1(nivel - 40)} width={1260} height={1300} filter={`url(#${p}-causticas)`} opacity={0.26 * luz} style={{mixBlendMode: 'screen'}} transform={`translate(${n1(Math.sin(f / 20) * 14)} 0)`} />
+        <rect x={-60} y={n1(nivel - 40)} width={1260} height={2100} fill={`url(#${p}-ac)`} opacity={capa} />
+        <rect x={-60} y={n1(nivel - 40)} width={1260} height={n1(2060 - nivel)} filter={`url(#${p}-causticas)`} opacity={0.26 * luz} style={{mixBlendMode: 'screen'}} transform={`translate(${n1(Math.sin(f / 20) * 14)} 0)`} />
         <Haces p={p} x={430} y={nivel - 30} f={f} op={luz} dir={0.24} largo={1300} n={7} />
         <path d={`M${linea}`} stroke="#0E5468" strokeWidth={46} fill="none" opacity={0.4} filter={`url(#${p}-d10)`} />
       </g>
@@ -64,13 +65,13 @@ const PlanoEstaciones: React.FC<PropsPlano> = ({f, dur}) => {
       <g transform={`translate(0 ${n1(mez(26, 0, f / dur))})`}>
         <path d="M-140,1270 Q260,1150 620,1200 T1240,1180 V2000 H-140 Z" fill={prado} filter={`url(#${p}-brocha)`} />
         <ellipse cx={n1(560 - (sx - 540) * 0.45)} cy={1424} rx={470} ry={34} fill="#2A2550" opacity={0.34} filter={`url(#${p}-d10)`} />
-        <g transform="translate(520 1420) scale(0.92)"><Iglesia p={p} teja nieve={nieve} /></g>
+        <g transform="translate(566 1420) scale(0.84)"><Iglesia p={p} teja nieve={nieve} /></g>
         <path d="M-140,1450 Q300,1400 560,1430 T1240,1400 V2000 H-140 Z" fill={tinte(prado, prado2, 0.45)} filter={`url(#${p}-brocha)`} />
         {/* camino hasta la puerta */}
-        <path d="M322,1432 Q330,1560 250,1960 L620,1960 Q430,1600 396,1432 Z" fill={c('#F0D6A2', '#F2D79C', '#D9B480', '#F8FAFF')} filter={`url(#${p}-brocha)`} opacity={0.95} />
+        <path d="M378,1430 Q384,1560 300,1960 L670,1960 Q486,1600 452,1430 Z" fill={c('#F0D6A2', '#F2D79C', '#D9B480', '#F8FAFF')} filter={`url(#${p}-brocha)`} opacity={0.95} />
         {Array.from({length: 84}, (_, q) => {
           const z = rnd(q * 3), y = 1470 + z * 440, x = rnd(q + 17) * 1180 - 50;
-          if (Math.abs(x - 380 + (y - 1430) * 0.05) < 60 + (y - 1430) * 0.28) return null;
+          if (Math.abs(x - 432 - (y - 1430) * 0.10) < 60 + (y - 1430) * 0.28) return null;
           return <g key={q} opacity={1 - nieve * 0.75}><Mata x={x} y={y} h={(26 + z * 52) * v(1, 1.9, 1.2, 0.7)} f={f} i={q} gros={3 + z * 3} c={q % 3 ? prado2 : c('#D3E07E', '#F7DC74', '#E3A24C', '#FFFFFF')} />
             {q % 3 === 0 && <circle cx={n1(x)} cy={n1(y - 34 - z * 40)} r={n1((6 + z * 7) * v(1, 0, 0, 0))} fill={['#FFF3D6', '#F5C542', '#EE6A5B'][(q / 3) % 3]} />}</g>;
         })}
@@ -157,7 +158,7 @@ const PlanoPresa: React.FC<PropsPlano> = ({f, dur}) => {
       <defs>
         <linearGradient id="pr-pa" x1="0" y1="400" x2="0" y2="1300" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#C99B7E" /><stop offset="0.6" stopColor="#8E6B66" /><stop offset="1" stopColor="#4F5A4C" /></linearGradient>
         <linearGradient id="pr-pr" x1="0" y1="1180" x2="0" y2="1920" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#9DBE5E" /><stop offset="1" stopColor="#33693E" /></linearGradient>
-        <linearGradient id="pr-so" x1="0" y1="1180" x2="0" y2="1920" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#141236" stopOpacity={0.85} /><stop offset="1" stopColor="#141236" stopOpacity={0.1} /></linearGradient>
+        <linearGradient id="pr-smb" x1="0" y1="1180" x2="0" y2="1920" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#141236" stopOpacity={0.85} /><stop offset="1" stopColor="#141236" stopOpacity={0.1} /></linearGradient>
       </defs>
       <g transform={`translate(540 1100) scale(${mez(1.12, 1.0, suave(k)).toFixed(4)}) translate(-540 -1100)`}>
         <Cielo p={p} c={['#6C9BC4', '#B4C4C8', '#F4D9B2']} sol={[540, 620]} r={560} />
@@ -186,7 +187,7 @@ const PlanoPresa: React.FC<PropsPlano> = ({f, dur}) => {
         <Casa p={p} x={18} y={1690} w={170} h={150} semilla={3} f={f} humo /><Casa p={p} x={300} y={1720} w={140} h={130} semilla={9} f={f + 40} /><Casa p={p} x={850} y={1660} w={160} h={150} semilla={15} f={f + 20} humo />
         <Arbol p={p} x={520} y={1700} esc={0.42} c={['#4F8F45', '#6EAA4E']} semilla={4} f={f} /><Arbol p={p} x={1040} y={1560} esc={0.46} c={['#5B9A49', '#78AE52']} semilla={11} f={f} />
         {/* la sombra de la presa avanza hacia el pueblo */}
-        <path d={`M330,1246 H760 L${n1(mez(790, 1240, k))},${n1(mez(1270, 1930, k))} H${n1(mez(300, -160, k))} Z`} fill="url(#pr-so)" opacity={0.66} style={{mixBlendMode: 'multiply'}} filter="url(#pr-d24)" />
+        <path d={`M330,1246 H760 L${n1(mez(790, 1240, k))},${n1(mez(1270, 1930, k))} H${n1(mez(300, -160, k))} Z`} fill="url(#pr-smb)" opacity={0.66} style={{mixBlendMode: 'multiply'}} filter="url(#pr-d24)" />
       </g>
       <Motas f={f} n={30} color="#FFF1D6" r={4.5} op={0.55} />
       <Acabado p={p} f={f} lx={0.5} ly={0.3} opLuz={0.6} vineta={mez(0.36, 0.62, k)} />
@@ -223,7 +224,7 @@ const PlanoTopo: React.FC<PropsPlano> = ({f, voz}) => {
         <Acabado p={p} f={f} lx={0.12} ly={0.22} opLuz={0.8} vineta={0.42} />
       </Pintado>
       <AbsoluteFill style={{transformOrigin: '540px 1300px', transform: `scale(${cam.toFixed(4)})`}}>
-        <Mascota ade={18} diseno={DISENOS.topo} id="to-topo" x={296} y={1756} escala={1.24} acciones={[{f: 0, accion: 'reposo', mira: [1, 0.2]}, {f: 6, accion: 'presenta', mira: [0.5, 0]}, {f: 38, accion: 'triste', mira: [0.8, 0.3]}]} {...(voz.topo ?? {})} />
+        <Mascota ade={18} diseno={DISENOS.topo} id="to-topo" x={296} y={1756} escala={1.24} acciones={[{f: 0, accion: 'reposo', mira: [1, 0.2]}, {f: 5, accion: 'senala', mira: [0.5, 0]}, {f: 38, accion: 'triste', mira: [0.8, 0.3]}]} {...(voz.topo ?? {})} />
       </AbsoluteFill>
       <Pintado><Motas f={f} n={30} color="#FFF0C8" r={5} op={0.6} /></Pintado>
     </>
@@ -424,7 +425,7 @@ const PlanoNivel: React.FC<PropsPlano & {de: number; a: number; lluvia?: boolean
   );
 };
 const PlanoNivelBaja: React.FC<PropsPlano> = (q) => <PlanoNivel {...q} de={0.62} a={0.067} t0={0.02} t1={0.74} />;
-const PlanoNivelSube: React.FC<PropsPlano> = (q) => <PlanoNivel {...q} de={0.05} a={0.68} lluvia numero t0={0.20} t1={0.80} />;
+const PlanoNivelSube: React.FC<PropsPlano> = (q) => <PlanoNivel {...q} de={0.05} a={0.68} lluvia numero t0={0.26} t1={0.70} />;
 
 // ------------------------------------------------------------------ fondo seco con la iglesia (compartido por varios planos)
 const FondoSeco: React.FC<{p: string; f: number; tormenta?: number; y0?: number}> = ({p, f, tormenta = 0, y0 = 1130}) => (
@@ -433,7 +434,7 @@ const FondoSeco: React.FC<{p: string; f: number; tormenta?: number; y0?: number}
     {tormenta < 0.3 && <circle cx={230} cy={380} r={72} fill="#FFFEF4" opacity={1 - tormenta * 3} />}
     <Risco p={p} id="r1" y={y0 - 230} h={210} semilla={8} c={[tinte('#CFA68A', '#7F8494', tormenta), tinte('#CDB08E', '#8E94A0', tormenta)]} bosque={[tinte('#A59A62', '#5E7672', tormenta), tinte('#8F8450', '#4A6460', tormenta)]} base={y0 + 20} estratos={0.6} />
     {[0, 1, 2, 3].map((i) => <path key={i} d={`M-300,${y0 - 34 + i * 12} Q400,${y0 - 56 + i * 13} 1380,${y0 - 38 + i * 12} V${y0 + 40} H-300 Z`} fill={tinte(['#EBD3A6', '#D9BB8A', '#E3C796', '#CFAE7E'][i], '#6E625E', tormenta * 0.7)} />)}
-    <Pajaros f={f} n={4} y={430} semilla={3} />
+    {tormenta < 0.5 && <Pajaros f={f} n={4} y={430} semilla={3} />}
   </g>
 );
 
@@ -454,7 +455,7 @@ const PlanoChispa: React.FC<PropsPlano> = ({f, voz}) => {
         <Acabado p={p} f={f} luz="#FFD98C" lx={0.2} ly={0.2} opLuz={0.85} sombra="#3A1626" vineta={0.42} />
       </Pintado>
       <AbsoluteFill style={{transformOrigin: '540px 1300px', transform: `scale(${cam.toFixed(4)})`}}>
-        <Mascota ade={16} diseno={DISENOS.chispa} id="ch-chispa" x={340} y={1766} escala={1.28} acciones={[{f: 0, accion: 'piensa', mira: [0.9, -0.6]}, {f: 5, accion: 'presenta', mira: [0.2, 0]}, {f: 22, accion: 'sorpresa', mira: [1, -0.9]}]} {...(voz.chispa ?? {})} />
+        <Mascota ade={16} diseno={DISENOS.chispa} id="ch-chispa" x={340} y={1766} escala={1.28} acciones={[{f: 0, accion: 'piensa', mira: [0.9, -0.6]}, {f: 6, accion: 'senala', mira: [0.8, -0.7]}]} {...(voz.chispa ?? {})} />
       </AbsoluteFill>
       <Pintado><Motas f={f} n={30} color="#FFEFC2" r={5} vx={1} op={0.6} /></Pintado>
     </>
@@ -466,7 +467,7 @@ const PlanoEntera: React.FC<PropsPlano> = ({f, dur}) => {
   const p = 'en', BX = 560, BY = 1500;
   // cámara: puerta → sube por la torre → se aleja y aparece entera
   const a = tramo(f, 24, 62), b = tramo(f, 60, dur - 8);
-  const z = mez(mez(2.75, 2.1, a), 0.98, b) + f * 0.0005, cx = mez(mez(BX - 180, BX + 190, a), 545, b), cy = mez(mez(BY - 118, BY - 690, a), 1010, b);
+  const z = mez(mez(2.75, 2.1, a), 0.93, b) + f * 0.0005, cx = mez(mez(BX - 180, BX + 170, a), 478, b), cy = mez(mez(BY - 118, BY - 690, a), 1010, b);
   return (
     <Pintado>
       <FiltrosPintura p={p} az={222} clara={[0.95, 0.84, 0.60]} sombra={[0.18, 0.14, 0.32]} />
@@ -565,7 +566,7 @@ const PlanoAtasco: React.FC<PropsPlano> = ({f}) => {
 
 // ------------------------------------------------------------------ 14 · la primera gota, en el casco de Topo
 const PlanoGota: React.FC<PropsPlano> = ({f, voz}) => {
-  const p = 'go', GOLPE = 31, g = f - GOLPE, osc = tramo(f, 2, 34), cam = 1 + f * 0.0014, camara = `translate(540 1300) scale(${cam.toFixed(4)}) translate(-540 -1300)`, YC = 1072;
+  const p = 'go', GOLPE = 31, g = f - GOLPE, osc = tramo(f, 2, 34), cam = 1 + f * 0.0014, camara = `translate(540 1300) scale(${cam.toFixed(4)}) translate(-540 -1300)`, YC = 1024;
   const yg = f < 21 ? -200 : mez(-120, YC, Math.pow((f - 21) / (GOLPE - 21), 1.7));
   return (
     <>
@@ -581,7 +582,7 @@ const PlanoGota: React.FC<PropsPlano> = ({f, voz}) => {
         <Acabado p={p} f={f} luz={tinte('#FFDF9C', '#BFD3EA', osc)} lx={0.22} ly={0.2} opLuz={0.6} sombra="#141032" vineta={mez(0.4, 0.62, osc)} />
       </Pintado>
       <AbsoluteFill style={{transformOrigin: '540px 1300px', transform: `scale(${cam.toFixed(4)})`}}>
-        <Mascota ade={22} diseno={DISENOS.topo} id="go-topo" x={390} y={1770} escala={1.3} acciones={[{f: 0, accion: 'reposo', mira: [0.8, -0.3]}, {f: 4, accion: 'presenta', mira: [0.1, 0]}, {f: GOLPE + 1, accion: 'sorpresa', mira: [0, -1]}]} {...(voz.topo ?? {})} />
+        <Mascota ade={22} diseno={DISENOS.topo} id="go-topo" x={390} y={1770} escala={1.3} acciones={[{f: 0, accion: 'reposo', mira: [0.8, -0.3]}, {f: 4, accion: 'senala', mira: [0.1, 0]}, {f: GOLPE + 1, accion: 'sorpresa', mira: [0, -1]}]} {...(voz.topo ?? {})} />
       </AbsoluteFill>
       <Pintado>
         <g transform={camara}>
@@ -637,11 +638,11 @@ const PlanoTapa: React.FC<PropsPlano> = ({f, dur}) => {
         <FondoSeco p={p} f={f} y0={1330} tormenta={0.8} />
         <Nubarrones p={p} f={f} y={210} n={2} semilla={2} c={['#5E6E8C', '#7C8AA4']} />
         <SueloSeco p={p} y0={1330} semilla={9} c={['#A98D72', '#9C8068', '#B4987C', '#917660', '#A3876C']} abre={() => 0.4} />
-        <g transform="translate(536 1610) scale(1.12)"><Iglesia p={p} barro={0.6} tonos={PIEDRA_SECA} sombra={PIEDRA_SECA_SOMBRA} /></g>
+        <g transform="translate(596 1600) scale(0.98)"><Iglesia p={p} barro={0.6} tonos={PIEDRA_SECA} sombra={PIEDRA_SECA_SOMBRA} /></g>
         {Array.from({length: 13}, (_, i) => <Alga key={i} x={-20 + i * 92 + rnd(i) * 30} y={1960} h={(140 + rnd(i) * 200) * tramo(f, 8, 40)} f={f} c={['#2E6A54', '#3F7E58'][i % 2]} an={13} i={i} />)}
       </g>
       <AguaCorte p={p} f={f} nivel={nivel} mueve={1.5} luz={0.8} />
-      <Burbujas f={f} x={336} y={1580} hasta={nivel} ancho={90} n={18} /><Burbujas f={f + 11} x={750} y={1250} hasta={nivel} ancho={120} semilla={5} />
+      <Burbujas f={f} x={420} y={1570} hasta={nivel} ancho={90} n={18} /><Burbujas f={f + 11} x={780} y={1250} hasta={nivel} ancho={120} semilla={5} />
       {/* el pez vuelve a casa */}
       {f > 16 && <Pez p={p} id="pz" x={mez(-60, 860, (f - 16) / (dur - 16))} y={1330 - (f - 16) * 3.2 + Math.sin(f / 9) * 14} esc={0.62} f={f} />}
       {f > 26 && [0, 1, 2].map((i) => <Pez key={i} p={p} id={`q${i}`} x={mez(1180, 560, (f - 26) / 60) + i * 70} y={1500 + i * 64 + Math.sin(f / 8 + i) * 10} esc={-0.2} f={f + i * 8} c={['#1C6F78', '#4FB4AE', '#A9E9DC']} />)}
@@ -655,9 +656,31 @@ const PlanoTapa: React.FC<PropsPlano> = ({f, dur}) => {
 // ------------------------------------------------------------------ 17 · otra vez solo la punta: el fotograma 0, al revés (bucle)
 const PlanoFinal: React.FC<PropsPlano> = ({f, dur}) => <PlanoNiebla f={Math.max(0, dur - 1 - f)} lento={dur} />;
 
+// ------------------------------------------------------------------ fondo de la portada: media iglesia fuera, media dentro (el texto lo pone portada.py)
+const PlanoPortada: React.FC<PropsPlano> = () => {
+  const p = 'po', f = 22, nivel = 960;
+  return (
+    <>
+      <Pintado>
+        <FiltrosPintura p={p} az={222} clara={[0.96, 0.84, 0.58]} sombra={[0.10, 0.14, 0.34]} />
+        <Cielo p={p} c={['#123A6E', '#2E6EA6', '#F2A65E', '#FFD98A']} sol={[760, 850]} r={620} />
+        <Risco p={p} id="r1" y={800} h={150} semilla={8} c={['#B4766A', '#C99078']} bosque={['#5E7A5A', '#48664C']} base={1000} estratos={0.6} />
+        <rect x={-60} y={nivel} width={1260} height={1100} fill="#5E8E86" />
+        <SueloSeco p={p} y0={1640} semilla={9} c={['#8FA08A', '#7E927E', '#9DAE94', '#74887A', '#88997F']} fondo={['#2E5A5A', '#16323E']} abre={() => 0.35} />
+        <g transform="translate(470 1800) scale(-1.15 1.15)"><Iglesia p={p} barro={0.2} /></g>
+        {Array.from({length: 13}, (_, i) => <Alga key={i} x={-20 + i * 92 + rnd(i) * 30} y={1960} h={120 + rnd(i) * 170} f={f} c={['#1E6A54', '#2F8E5E'][i % 2]} an={14} i={i} />)}
+        <AguaCorte p={p} f={f} nivel={nivel} mueve={1.6} luz={1} op={0.72} capa={0.2} c={['#A6F0E0', '#35A9B4', '#0B4A68']} />
+        <Burbujas f={f} x={676} y={1660} hasta={nivel} ancho={110} n={16} /><Burbujas f={f + 11} x={120} y={1300} hasta={nivel} ancho={110} semilla={5} />
+        <Pez p={p} id="pz" x={560} y={1290} esc={0.62} f={f} />
+      </Pintado>
+      <AbsoluteFill><Mascota ade={30} diseno={DISENOS.chispa} id="po-chispa" x={872} y={1700} escala={1.0} acciones={[{f: 0, accion: 'sorpresa', mira: [-1, -0.7]}]} /></AbsoluteFill>
+    </>
+  );
+};
+
 export const PLANOS_SAU: Record<string, React.FC<PropsPlano>> = {
   sau_niebla: PlanoNiebla, sau_ventana: PlanoVentana, sau_barca: PlanoBarca, sau_pueblo: PlanoPueblo,
   sau_estaciones: PlanoEstaciones, sau_grifo: PlanoGrifo, sau_presa: PlanoPresa, sau_topo: PlanoTopo, sau_mudanza: PlanoMudanza, sau_inunda: PlanoInunda, sau_vaiven: PlanoVaiven,
   sau_grietas: PlanoGrietas, sau_nivel_baja: PlanoNivelBaja, sau_chispa: PlanoChispa, sau_entera: PlanoEntera, sau_moviles: PlanoMoviles, sau_atasco: PlanoAtasco,
-  sau_gota: PlanoGota, sau_lluvia: PlanoLluvia, sau_nivel_sube: PlanoNivelSube, sau_tapa: PlanoTapa, sau_final: PlanoFinal,
+  sau_gota: PlanoGota, sau_lluvia: PlanoLluvia, sau_nivel_sube: PlanoNivelSube, sau_tapa: PlanoTapa, sau_final: PlanoFinal, sau_portada: PlanoPortada,
 };

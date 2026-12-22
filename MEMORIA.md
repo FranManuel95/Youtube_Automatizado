@@ -126,8 +126,10 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   prueba suelta y el resto sigue en 2D.
   **Aprobado tras la v3 de la muestra («ahora mucho mejor»):** es el estilo 2D del canal. Se fija mucho en cómo andan las personas: usar
   siempre `pierna`/`Pierna` y revisar los pies ampliados.
+- **22-dic, los dos estilos ya están en vídeos terminados (sin subir):** el 13 entero en 3D y el 14 entero en 2D pintado. Plan: usar el 13 como
+  prueba suelta y el 2D pintado para el resto; comparar retención y suscriptores por 1.000 vistas a las 48-72 h de cada uno.
 - **21-dic, guiones al formato nuevo:** 09, 11, 12, 13, 14, 15 y 16 reescritos en «historia primero», con gancho de ≤ 3 s y cierre «síguenos».
-  Resumen para leerlos seguidos: `episodios/GUIONES_NUEVO_FORMATO.md`. Los antiguos quedan como `*_v2`. Faltan las voces
+  Resumen para leerlos seguidos: `episodios/GUIONES_NUEVO_FORMATO.md`. Los antiguos quedan como `*_v2`. Con voces: 13 y 14; faltan las de los otros cinco
   (≈ 2.960 créditos los siete) y la imagen de todos menos el 13.
 
 ## 7. Próxima tanda: ingenio y supervivencia → [ideas verificadas](output/canales/ideas_ingenio_supervivencia_20261217.md)

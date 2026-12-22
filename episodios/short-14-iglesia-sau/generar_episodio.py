@@ -1,180 +1,115 @@
-"""Genera animacion/public/short-14/episodio.json (Short 14, la iglesia de Sant Romà en el pantano de Sau, 2023).
+"""Short 14 v3 «historia primero» en 2D pintado: la iglesia de Sau que pasó 60 años bajo el agua.
 
-v2 (dic-2026, plantilla de retención + gags + biblioteca): fotograma 0 lleno (un campanario brota del suelo del
-estudio bajo Topo, que queda mareado; cifra «< 7 % · ¿Y SALE UNA IGLESIA?»); «Bip. Ya pasó.» y portal; cartela
-«PANTANO DE SAU · CATALUÑA, 2023»; bucle abierto «ESPERA… ¡Y DESAPARECE!»; Chispa se va con su caja como los
-vecinos; Topo anda por el barro y se hunde; vuelve a llover y Chispa se sube a hombros de Bit; Topo se esconde
-en el casco. Guion recortado (quitar_frase.py 5 9 10: «¿Y cómo acaba una iglesia…?», «¿Y la gente qué hizo?» y el
-atasco) → 42,2 s de voz.
-Estructura (regla 10): gancho en el estudio → portal → pantano → portal → estudio (vuelve a brotar el campanario).
-Uso: python episodios/short-14-iglesia-sau/generar_episodio.py animacion/public/short-14/episodio.json
+Cada toma es un plano de `animacion/src/mascotas/sau_planos.tsx` (o `sau_pintura.tsx`), pedido por nombre en «pintados». El motor pone encima
+subtítulos, cifras, cierre «síguenos» y sonido. Las mascotas salen dentro de los planos, con su dibujo de siempre.
+
+Uso (desde la raíz): python episodios/short-14-iglesia-sau/generar_episodio.py . [EP]
+Ver un plano suelto: composición PlanoPintado con props {plano, dur} (animacion/herramientas/foto2d.mjs).
 """
 import json
+import re
 import sys
+from pathlib import Path
+
+RAIZ = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+EP = sys.argv[2] if len(sys.argv) > 2 else "short-14"
+PUB = RAIZ / "animacion/public" / EP
+COLA = 45
+
+# (marca, plano, tamaño, movimiento, qué se ve)
+TOMAS = [
+    ("0", "sau_niebla", "general", "dolly_in", "1 · fotograma 0: niebla; del pantano sale, chorreando, la punta de un campanario"),
+    ("1+42", "sau_ventana", "detalle", "dolly_in", "1 · bajo el agua: un pez cruza la ventana del campanario"),
+    ("2-3", "sau_barca", "medio", "mano", "2 · Chispa, en una barca con Topo y Bit: «¿Y sigue en pie?»"),
+    ("3-3", "sau_pueblo", "general", "travelling", "3 · el pueblo antes del pantano · SAU · CATALUÑA"),
+    ("4-3", "sau_estaciones", "gran_general", "dolly_in", "4 · primavera, verano, otoño e invierno pasan sobre la iglesia · 1061"),
+    ("5-3", "sau_grifo", "detalle", "dolly_in", "5 · la ciudad tiene sed: un grifo que gotea en un cubo vacío"),
+    ("5+50", "sau_presa", "gran_general", "dolly_out", "5 · la presa crece bloque a bloque y su sombra cae sobre el pueblo"),
+    ("6-3", "sau_topo", "medio", "dolly_in", "6 · Topo ante una casa, con las maletas en la puerta"),
+    ("7-3", "sau_mudanza", "general", "travelling", "7 · un camión con la casa a cuestas; los vecinos, a pie"),
+    ("7+62", "sau_inunda", "general", "mano", "7 · el agua sube por las casas y la iglesia · 1962"),
+    ("8-3", "sau_vaiven", "general", "dolly_in", "8 · pasan días y noches; el nivel sube y baja y asoma el campanario"),
+    ("9-3", "sau_grietas", "gran_general", "dolly_in", "9 · el agua se retira, el fondo se agrieta y la barca queda varada"),
+    ("9+64", "sau_nivel_baja", "general", "dolly_in", "9 · el pantano en corte, con su regla: baja hasta < 7 %"),
+    ("10-3", "sau_chispa", "medio", "dolly_in", "10 · Chispa, en el barro seco: «¿Y la iglesia?»"),
+    ("11-3", "sau_entera", "detalle", "grua", "11 · de la puerta al campanario, y se abre: entera por primera vez"),
+    ("12-3", "sau_moviles", "general", "dolly_out", "12 · la gente la graba con el móvil"),
+    ("12+42", "sau_atasco", "gran_general", "dolly_in", "12 · la carretera, colapsada de coches"),
+    ("13-3", "sau_gota", "medio", "dolly_in", "13 · Topo: «¿Y se quedó así?»; le cae una gota en el casco"),
+    ("14-3", "sau_lluvia", "general", "dolly_in", "14 · la tormenta: los charcos se juntan alrededor de la iglesia"),
+    ("14+80", "sau_nivel_sube", "general", "dolly_in", "14 · la regla corre del 5 al 68 % · 1 MES"),
+    ("15-3", "sau_tapa", "general", "dolly_in", "15 · el agua sube por la puerta, las ventanas y el campanario"),
+    ("16-4", "sau_final", "general", "dolly_out", "16 · solo queda la punta entre la niebla: el fotograma 0 (bucle)"),
+]
+
+ELEMENTOS = [
+    {"tipo": "cifra", "desde": "1+16", "hasta": "2-5", "texto": "60 AÑOS", "sub": "BAJO EL AGUA", "y": 250, "size": 190},
+    {"tipo": "cartela", "desde": "3", "hasta": "4-6", "texto": "SAU · CATALUÑA", "sub": "antes del pantano", "y": 250},
+    {"tipo": "cifra", "desde": "4+8", "hasta": "5-6", "texto": "1061", "sub": "CONSAGRADA", "y": 250, "size": 210},
+    {"tipo": "cifra", "desde": "7+68", "hasta": "8-6", "texto": "1962", "sub": "ADIÓS AL PUEBLO", "y": 250, "size": 210},
+    {"tipo": "cifra", "desde": "9+126", "hasta": "10-6", "texto": "< 7 %", "sub": "ABRIL DE 2023", "y": 250, "size": 210},
+    {"tipo": "cifra", "desde": "14+163", "hasta": "15-6", "texto": "1 MES", "sub": "DEL 5 % AL 68 %", "y": 250, "size": 210},
+    {"tipo": "siguenos", "desde": "16>-20", "texto": "¿Más curiosidades que *YA PASARON*?"},
+]
+
+MUSICA = [("0", "misterio", 0.5), ("3-3", "aventura", 0.4), ("5-3", "misterio", 0.35), ("5+50", "epica", 0.5), ("6", "misterio", 0.35),
+          ("7+60", "misterio", 0.12), ("8-3", "misterio", 0.45), ("9-3", "tension", 0.5), ("10-3", "misterio", 0.22), ("11-3", "epica", 0.62),
+          ("12-3", "aventura", 0.45), ("13-3", "misterio", 0.3), ("14-3", "tension", 0.6), ("15-3", "epica", 0.55), ("16-4", "misterio", 0.5)]
+
+SFX = [("0", "chorreo", 0.13, 1.6), ("1+40", "burbujas", 0.24, 1.6), ("2-3", "riada", 0.12, 1.4), ("3+4", "campana", 0.35, 2.4),
+       ("4+2", "campana_hundida", 0.16, 2.6), ("4", "viento", 0.35, 2.4), ("5+18", "gota", 0.55, 0.9), ("5+44", "gota", 0.6, 0.9),
+       ("5+50", "obra", 0.26, 2.2), ("7-3", "motor", 0.22, 2.6), ("7+60", "riada", 0.36, 3.0), ("7+72", "burbujas", 0.25, 2.0),
+       ("8-3", "tic_tac", 0.22, 3.6), ("8", "riada", 0.16, 3.4), ("9", "crujido", 0.24, 2.4), ("9+18", "viento", 0.5, 2.0),
+       ("9+64", "desague", 0.18, 2.4), ("9+146", "golpe_seco", 0.8, 0.5), ("10-3", "viento", 0.6, 1.4), ("11-3", "campana", 0.35, 2.6),
+       ("11+55", "campana_hundida", 0.25, 3.0), ("12-3", "gentio", 0.24, 1.7), ("12+15", "clic_movil", 0.4, 0.25), ("12+24", "clic_movil", 0.45, 0.25),
+       ("12+33", "clic_movil", 0.4, 0.25), ("12+42", "bocinas", 0.24, 1.7), ("13+28", "gota", 0.6, 0.9), ("13+31", "trueno", 0.22, 2.4),
+       ("14+6", "trueno", 0.42, 3.0), ("14+55", "trueno", 0.24, 3.0), ("14+80", "riada", 0.17, 3.4), ("14+167", "golpe_seco", 0.8, 0.5),
+       ("15-3", "riada", 0.26, 2.4), ("15+10", "burbujas", 0.28, 2.0), ("16+30", "campana_hundida", 0.2, 3.4), ("16>", "burbujas", 0.18, 1.4)]
+
+AMBIENTES = [("0", "lago", 0.5), ("1+42", "bajo_agua", 0.5), ("2-3", "lago", 0.5), ("3-3", "valle", 0.6), ("5-3", "ciudad", 0.35), ("5+50", "valle", 0.35),
+             ("7+62", "tormenta", 0.3), ("8-3", "lago", 0.5), ("9-3", "sequia", 0.6), ("12-3", "sequia", 0.35), ("13-3", "sequia", 0.4),
+             ("14-3", "tormenta", 0.9), ("15-3", "bajo_agua", 0.6), ("16-4", "lago", 0.5)]
 
 
-def acc(*xs):
-    return [{"t": x[0], "accion": x[1], **({"mira": x[2]} if len(x) > 2 else {})} for x in xs]
+def main() -> None:
+    lineas = json.loads((PUB / "linea_tiempo.json").read_text())
+
+    def f(m: str) -> int:  # misma sintaxis que tipos.ts
+        n, fin, d = re.fullmatch(r"(\d+)(>)?([+-]\d+)?", m).groups()
+        if n == "0":
+            return int(d or 0)
+        ln = lineas[int(n) - 1]
+        return round((ln["fin"] if fin else ln["ini"]) * 30) + int(d or 0)
+
+    total = round(lineas[-1]["fin"] * 30) + COLA
+    ini = [f(t[0]) for t in TOMAS] + [total]
+    oculto = {q: {"oculto": True} for q in ("chispa", "topo", "bit")}
+    nuevo = {
+        "titulo": "La iglesia que pasó 60 años bajo el agua (Sau)",
+        "voz": f"{EP}/voz.wav",
+        "nombres": False,
+        "reparto": {"bit": {"x": 200, "aparece": "0"}, "chispa": {"x": 330, "aparece": "0"}, "topo": {"x": 450, "aparece": "0"}},
+        "golpe_cada_turno": 0,
+        "golpes": [{"t": "7+62", "fuerza": 0.9}, {"t": "14+6", "fuerza": 0.6}, {"t": "9+146", "fuerza": 0.5}],
+        "noche": [], "cola": COLA, "bandas": [], "mundos": [], "acciones": {}, "estados": [], "pantallas": [], "vestuario": [],
+        "pintados": [{"t": t, "plano": n} for t, n, *_ in TOMAS],
+        "tomas": [{"t": t, "tam": tam, "x": 540, "y": 960, "mov": mov, "pos": oculto} for t, _, tam, mov, _ in TOMAS],
+        "subtitulos_sombra": True,
+        "elementos": ELEMENTOS,
+        "sonido": {
+            "bips": [], "musica_vol": 0.6, "archivos": [],
+            "sfx": [{"t": t, "fx": n, "vol": v, "dur": d} for t, n, v, d in SFX],
+            "musica": {"estilo": "misterio", "secciones": [{"t": t, "estilo": s, "nivel": n} for t, s, n in MUSICA]},
+            "ambientes": [{"t": t, "lugar": lg, "nivel": n} for t, lg, n in AMBIENTES],
+        },
+    }
+    (PUB / "episodio.json").write_text(json.dumps(nuevo, ensure_ascii=False, indent=1) + "\n")
+    filas = "\n".join(f"| `{t}` | {ini[k]}-{ini[k + 1]} | `{n}` | {tam} | {q} |" for k, (t, n, tam, _, q) in enumerate(TOMAS))
+    (RAIZ / "episodios/short-14-iglesia-sau/planificacion.md").write_text(
+        "# Short 14 · planificación (2D pintado)\n\nCada toma es un plano de `animacion/src/mascotas/sau_planos.tsx`.\n\n"
+        "| Marca | Fotogramas | Plano | Tamaño | Qué se ve |\n|---|---|---|---|---|\n" + filas + "\n")
+    print(f"ok · {len(TOMAS)} tomas · {total / 30:.1f} s · la más larga {max(b - a for a, b in zip(ini, ini[1:])) / 30:.1f} s")
 
 
-def mov(*xs):
-    return [{"t": t, "x": x, "brusco": True} for t, x in xs]
-
-
-def plano(t, zoom, quien=None, x=None, y=None, latigo=False):
-    d = {"t": t, "zoom": zoom}
-    if quien:
-        d["quien"] = quien
-    if x is not None:
-        d["x"], d["y"] = x, y
-    d["latigo" if latigo else "corte"] = True
-    return d
-
-
-def onom(desde, hasta, texto, x, y, size=120, color="#FFE75A", rot=-5):
-    d = {"tipo": "onomatopeya", "desde": desde, "texto": texto, "x": x, "y": y, "size": size, "color": color, "rot": rot}
-    if hasta:
-        d["hasta"] = hasta
-    return d
-
-
-S = 1555  # suelo
-
-
-def gag(g, quien, desde, hasta=None, propio=False, **kw):
-    d = {"tipo": "gag", "gag": g, "quien": quien, "desde": desde, **kw}
-    if hasta:
-        d["hasta"] = hasta
-    if propio:
-        d["propio"] = True
-    return d
-
-
-ep = {
-    "titulo": "¿Y si se seca el pantano y sale una iglesia? Ya pasó",
-    "voz": "short-14/voz.wav",
-    "nombres": False,
-    "reparto": {
-        "chispa": {"x": 170, "aparece": "1-30",
-                   "movimientos": mov(("3-2", 150))
-                   + [{"t": "5+94", "x": -160, "accion": "anda", "dur": 40}] + mov(("6", 150), ("11+8", 170))},
-        "topo": {"x": 540, "aparece": "1-30",
-                 "movimientos": mov(("1-20", 360), ("3-2", 330))
-                 + [{"t": "8+30", "x": 470, "accion": "anda", "dur": 30}] + mov(("9", 330), ("11+8", 360), ("11+30", 300))},
-        "bit": {"x": 920, "aparece": "1-30", "espejo": True,
-                "movimientos": mov(("3-2", 940), ("10", 300), ("11+8", 920))},
-    },
-    "golpe_cada_turno": 0.6,
-    "golpes": [{"t": t, "fuerza": f} for t, f in [
-        ("1-30", 1.4), ("1+40", 0.9), ("1+80", 1.0), ("2", 0.9), ("2>", 0.9), ("3+26", 0.9), ("3+44", 1.0), ("4", 0.9),
-        ("4+62", 1.1), ("4+88", 1.0), ("4+110", 1.2), ("5", 0.9), ("5+40", 1.1), ("5+94", 1.0), ("6", 0.9), ("6+41", 1.0),
-        ("7", 0.9), ("7+26", 1.3), ("7+52", 1.0), ("8", 0.9), ("8+60", 1.4), ("9", 0.9), ("9+16", 1.1), ("9+48", 1.2),
-        ("9+80", 1.0), ("10", 0.9), ("10+20", 1.1), ("10+40", 1.4), ("10+70", 1.0), ("11+8", 1.0), ("11+30", 1.4),
-        ("11+76", 1.0), ("11+105", 1.5)]],
-    "noche": [],
-    "cola": 30,
-    "mundos": [
-        {"t": "1-30", "tipo": "estudio"},
-        {"t": "3-2", "tipo": "pantano", "luz": "dia"},
-        {"t": "11+8", "tipo": "estudio"},
-    ],
-    "planos": [
-        plano("1-30", 1.0), plano("1+40", 1.6, quien="topo"), plano("1+80", 1.0),
-        plano("2", 1.7, quien="bit"),
-        plano("3-2", 1.0), plano("3+26", 1.8, quien="topo"), plano("3+80", 1.0),
-        plano("4", 1.0), plano("4+62", 1.3, x=640, y=1100), plano("4+88", 1.0),
-        plano("5", 1.6, quien="bit"), plano("5+40", 1.0), plano("5+68", 1.4, x=640, y=1100), plano("5+94", 1.0),
-        plano("6", 1.8, quien="topo"), plano("6+41", 1.0),
-        plano("7", 1.6, quien="bit"), plano("7+26", 1.0), plano("7+52", 1.3, x=540, y=700), plano("7+96", 1.0), plano("7+128", 1.6, quien="bit"),
-        plano("8", 1.8, quien="topo"), plano("8+30", 1.0), plano("8+60", 1.6, quien="topo"),
-        plano("9", 1.0), plano("9+20", 1.5, quien="chispa"), plano("9+48", 1.0), plano("9+80", 1.4, x=640, y=1000),
-        plano("10", 1.0), plano("10+40", 1.6, quien="topo"), plano("10+66", 1.0), plano("10+84", 1.5, quien="bit"),
-        plano("11+8", 1.0), plano("11+30", 1.4, x=620, y=1200, latigo=True), plano("11+54", 1.0), plano("11+76", 1.4, x=640, y=700), plano("11+105", 1.0, latigo=True),
-    ],
-    "bandas": [],
-    "sonido": {
-        "bips": ["2"],
-        "musica_vol": 0.6,
-        "archivos": [],
-        "musica": {"estilo": "comedia", "secciones": [
-            {"t": t, "estilo": e, "nivel": n} for t, e, n in [
-                ("1-30", "misterio", 0.6), ("2", "comedia", 0.5), ("3-2", "misterio", 0.5), ("4+62", "epica", 0.65),
-                ("5", "misterio", 0.5), ("6", "comedia", 0.5), ("7+26", "tension", 0.6), ("8", "comedia", 0.45),
-                ("9", "tension", 0.6), ("10", "comedia", 0.5), ("11+8", "comedia", 0.5), ("11+105", "epica", 0.9)]]},
-    },
-    "acciones": {
-        "chispa": acc(("1-30", "sorpresa"), ("1+60", "rie"), ("2", "sorpresa"), ("3", "reposo", [1, 0]), ("3+26", "rie"),
-                      ("4", "reposo", [1, 0]), ("4+62", "sorpresa"), ("5", "llora"), ("5+94", "carga"), ("6", "reposo", [1, 0]),
-                      ("7+26", "sorpresa"), ("8", "reposo", [1, 0]), ("8+60", "facepalm"), ("9", "reposo", [1, 0]),
-                      ("11+8", "presenta"), ("11+30", "sorpresa"), ("11+76", "senala", [1, -0.3])),
-        "topo": acc(("1-30", "sorpresa"), ("2", "reposo", [1, 0]), ("3", "rie"), ("3+60", "orgulloso"),
-                    ("4", "reposo", [1, 0]), ("4+62", "sorpresa"), ("5", "reposo", [1, 0]), ("6", "orgulloso"),
-                    ("7", "reposo", [1, 0]), ("7+26", "encoge"), ("8", "orgulloso"), ("9", "reposo", [1, 0]),
-                    ("9+16", "sorpresa"), ("10", "asustado"), ("11+8", "reposo", [1, 0]), ("11+30", "sorpresa")),
-        "bit": acc(("1-30", "sorpresa"), ("1+40", "piensa"), ("2", "presenta"), ("3", "reposo", [-1, 0]), ("4", "presenta"),
-                   ("4+62", "senala", [-1, -0.4]), ("5", "presenta"), ("6", "reposo", [-1, 0]), ("7", "presenta"),
-                   ("7+52", "senala", [-1, -0.3]), ("8", "reposo", [-1, 0]), ("9", "presenta"), ("10", "sorpresa"),
-                   ("11+8", "reposo", [-1, 0]), ("11+105", "celebra")),
-    },
-    "elementos": [
-        # 1-2 · fotograma 0 lleno: un campanario brota del suelo del estudio justo donde estaba Topo
-        {"tipo": "iglesia", "desde": "1-30", "hasta": "2>", "x": 620, "y": S - 40, "esc": 1.0, "emerge": "1-30"},
-        {"tipo": "cifra", "desde": "1-30", "hasta": "1+70", "texto": "< 7 %", "sub": "¿Y SALE UNA IGLESIA?", "y": 330, "size": 200,
-         "delante": True},
-        onom("1-30", "1+22", "¡BRRRUM!", 560, 1000, 100, color="#C9A577", rot=-6),
-        gag("mareo", "topo", "1-20", "1+60"),
-        {"tipo": "sello", "desde": "2", "hasta": "3-2", "texto": "¡YA PASÓ!", "y": 250},
-        {"tipo": "portal", "desde": "2+2", "hasta": "3+8", "x": 540, "y": 560, "r": 220, "absorbe": "2>", "escupe": "3-2"},
-        # 3-10 · el pantano casi vacío, con la iglesia en medio del barro · bucle abierto
-        {"tipo": "iglesia", "desde": "3-2", "hasta": "10>", "x": 640, "y": S - 300, "esc": 0.85},
-        {"tipo": "cartela", "desde": "3+2", "hasta": "3+40", "texto": "PANTANO DE SAU", "sub": "CATALUÑA · 2023", "y": 250},
-        {"tipo": "rotulo", "desde": "3+44", "hasta": "4", "texto": "ESPERA… ¡Y DESAPARECE!", "y": 300, "size": 72, "fondo": "#FFE75A"},
-        # 4 · Sant Romà, siglo XI… bajo el agua desde 1962
-        {"tipo": "mapa_pin", "desde": "4", "hasta": "4+58", "lugar": "SANT ROMÀ DE SAU", "sub": "CATALUÑA", "px": 0.62, "py": 0.35, "y": 420},
-        {"tipo": "cifra", "desde": "4+62", "hasta": "4+86", "texto": "SIGLO XI", "sub": "IGLESIA DE SANT ROMÀ", "y": 300, "size": 150},
-        {"tipo": "agua", "desde": "4+88", "hasta": "5+4", "y_de": S - 200, "y_a": S - 1000, "dur": 22},
-        {"tipo": "cifra", "desde": "4+104", "hasta": "5", "texto": "1962", "sub": "BAJO EL AGUA DESDE", "y": 300, "size": 200},
-        # 5 · la presa: el agua cubre el pueblo y los vecinos se van (Chispa también, con su caja)
-        {"tipo": "casas", "desde": "5", "hasta": "6", "x": 640, "y": S - 280, "n": 7, "ancho": 1000, "esc": 0.9},
-        {"tipo": "rotulo", "desde": "5+16", "hasta": "5+60", "texto": "LA PRESA", "y": 300, "size": 100},
-        {"tipo": "agua", "desde": "5+40", "hasta": "6+20", "y_de": S - 200, "y_a": S - 780, "dur": 40},
-        *[{"tipo": "vecino", "desde": "5+92", "hasta": "6", "x": 420 + 110 * k, "esc": 0.6,
-           "movimientos": [{"t": f"5+{96 + 5 * k}", "x": 1300 + 110 * k}]} for k in range(4)],
-        # 6-7 · «va a tope»… al revés: el embalse a menos del 7 %
-        {"tipo": "agua", "desde": "6", "hasta": "6+40", "y_de": S - 780, "y_a": S - 200, "dur": 20},
-        {"tipo": "sello", "desde": "7+26", "hasta": "7+50", "texto": "¡AL REVÉS!", "y": 420},
-        {"tipo": "nivel", "desde": "7+52", "hasta": "8", "x": 540, "y": 470, "de": 100, "a": 6.67, "dur": 62,
-         "texto": "< 7 %", "etiqueta": "SAU · ABRIL 2023"},
-        # 8 · «una iglesia en el barro»: Topo anda por el barro… y se hunde
-        {"tipo": "pez", "desde": "8", "hasta": "9", "x": 760, "y": S - 330, "cada": 45},
-        gag("hundido", "topo", "8+60", "8>", propio=True),
-        onom("8+60", "8+84", "¡CHOF!", 620, 1250, 110, color="#8B6B4A", rot=6),
-        # 9 · vuelve a llover y en 2025 el agua la tapa otra vez
-        {"tipo": "aguacero", "desde": "9+14", "hasta": "10+40", "n": 100, "oscuro": 0.22},
-        onom("9+16", "9+44", "¡PLIC, PLOC!", 540, 620, 100, color="#BFE8FF", rot=4),
-        gag("erizada", "chispa", "9+20", "9+60"),
-        {"tipo": "dato", "desde": "9+48", "hasta": "9+100", "valor": "2025", "etiqueta": "EL AGUA LA TAPA OTRA VEZ", "y": 330},
-        {"tipo": "agua", "desde": "9+75", "hasta": "10>", "y_de": S - 200, "y_a": S - 1000, "dur": 34},
-        # 10 · ¡glub!: Chispa a hombros de Bit y Topo se esconde en el casco
-        {"tipo": "agua", "desde": "10+20", "hasta": "10+80", "y_de": 1960, "y_a": 1330, "dur": 16, "capa": "pantalla"},
-        {"tipo": "fx", "fx": "salpicadura", "x": 540, "y": 1300, "desde": "10+80", "hasta": "10+100"},
-        {"tipo": "interaccion", "clase": "hombros", "quien": "chispa", "con": "bit", "desde": "10+16", "hasta": "10>"},
-        onom("10+31", "10+60", "¡GLUB!", 560, 640, 130, color="#7EC8E8", rot=6),
-        gag("escondido", "topo", "10+44", "10>", propio=True),
-        # 11 · vuelta al estudio: el campanario vuelve a brotar (bucle) · ¡cierra bien el grifo!
-        {"tipo": "transicion", "clase": "iris", "desde": "10>-10", "hasta": "11+8", "color": "#FFD23F"},
-        {"tipo": "portal", "desde": "10>-8", "hasta": "11+30", "x": 540, "y": 560, "r": 220, "absorbe": "10>", "escupe": "11+8"},
-        {"tipo": "iglesia", "desde": "11+28", "x": 620, "y": S - 40, "esc": 1.0, "emerge": "11+30"},
-        onom("11+30", "11+60", "¡BRRRUM!", 560, 860, 120, color="#C9A577", rot=-6),
-        {"tipo": "grifo", "desde": "11+70", "x": 640, "y": 560, "esc": 0.9, "cierra": "11+105"},
-        {"tipo": "sello", "desde": "11+108", "texto": "¡CIERRA EL GRIFO!", "y": 130, "size": 66},
-        {"tipo": "rotulo", "desde": "11+114", "texto": "¿La próxima? Síguenos", "y": 250, "size": 56, "fondo": "#FFE75A"},
-    ],
-}
-
-for a in ep["acciones"]["chispa"]:
-    if a["accion"] == "carga":
-        a["objeto"] = "caja"  # se va del pueblo con su caja, como los vecinos
-
-json.dump(ep, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)
-print("ok", len(ep["elementos"]), "elementos")
+if __name__ == "__main__":
+    main()

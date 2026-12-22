@@ -169,8 +169,150 @@ def golpe_seco(dur: float = 0.5) -> np.ndarray:
     return np.sin(2 * np.pi * np.cumsum(55 + 120 * np.exp(-t / 0.02)) / SR) * np.exp(-t / 0.10) + 0.3 * filtro(ruido(n), "lowpass", 900, 2) * np.exp(-t / 0.03)
 
 
+# ---------- Short 14: agua, sequía y tormenta ----------
+def gota(dur: float = 0.9) -> np.ndarray:
+    """Una gota en un cubo de zinc: «plic» que sube de tono y el eco metálico."""
+    t = _t(dur)
+    plic = np.sin(2 * np.pi * np.cumsum(620 + 1500 * np.clip(t / 0.05, 0, 1) ** 2) / SR) * np.exp(-t / 0.035)
+    eco = sum(np.sin(2 * np.pi * f * t) * a * np.exp(-t / d) for f, a, d in ((512, .30, .30), (1187, .18, .18), (2140, .08, .10)))
+    return plic + eco
+
+
+def _pico(x: np.ndarray) -> np.ndarray:
+    return x / (np.max(np.abs(x)) + 1e-9)
+
+
+def _burb(o: np.ndarray, t0: float, f0: float, d: float, g: float) -> None:
+    m, i = seg(d), seg(t0)
+    tt = np.arange(m) / SR
+    w = np.sin(2 * np.pi * np.cumsum(f0 * (1 + 0.9 * (tt / d) ** 2)) / SR) * np.sin(np.pi * tt / d) ** 0.6 * np.exp(-tt / (d * 0.7)) * g
+    o[i:i + m] += w[:max(0, len(o) - i)]
+
+
+def burbujas(dur: float = 2.0) -> np.ndarray:
+    n, r = seg(dur), np.random.default_rng(31)
+    o = np.zeros(n)
+    for _ in range(int(dur * 24)):
+        _burb(o, r.random() * (dur - 0.1), r.uniform(260, 1100), r.uniform(0.03, 0.09), r.uniform(0.1, 0.5))
+    return filtro(o, "lowpass", 2200, 2)
+
+
+def riada(dur: float = 3.0) -> np.ndarray:
+    """Agua que entra con fuerza: masa grave, espuma arriba y borbotones."""
+    n, t = seg(dur), _t(dur)
+    b = np.clip(t / (dur * 0.25), 0, 1) ** 1.4 * np.clip((dur - t) / min(0.7, dur * 0.3), 0, 1)
+    masa = filtro(ruido(n), "lowpass", 420, 2) * 2.4 * (0.6 + 0.4 * _lento(n, 5, 41))
+    espuma = filtro(ruido(n), "bandpass", [900, 5200], 2) * (0.35 + 0.65 * _lento(n, 9, 42)) * 0.7
+    return _pico((masa + espuma + 0.7 * burbujas(dur)[:n]) * b)
+
+
+def chorreo(dur: float = 2.0) -> np.ndarray:
+    """Lo que escurre de la piedra al salir del agua: hilos y goterones que se van espaciando."""
+    n, t, r = seg(dur), _t(dur), np.random.default_rng(17)
+    o = filtro(ruido(n), "bandpass", [1400, 6000], 2) * np.exp(-t / (dur * 0.45)) * (0.4 + 0.6 * _lento(n, 14, 18)) * 0.6
+    for x in np.sort(r.random(int(dur * 20))) ** 1.3:
+        _burb(o, x * (dur - 0.08), r.uniform(700, 2100), r.uniform(0.02, 0.05), r.uniform(0.15, 0.5))
+    return _pico(o)
+
+
+def desague(dur: float = 2.6) -> np.ndarray:
+    """El nivel que baja: remolino grave que cae de tono, con gorgoteo."""
+    n, t = seg(dur), _t(dur)
+    f = 210 - 130 * (t / dur) + 26 * np.sin(2 * np.pi * (5 + 4 * t / dur) * t)
+    g = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.35 + 0.65 * _lento(n, 11, 51))
+    return (0.6 * g + filtro(ruido(n), "bandpass", [180, 900], 2) * 0.7 + 0.5 * burbujas(dur)[:n]) * np.clip(t / 0.3, 0, 1) * np.clip((dur - t) / 0.4, 0, 1)
+
+
+def crujido(dur: float = 2.2) -> np.ndarray:
+    """Barro que se abre: chasquidos secos que se aceleran, con cuerpo de tierra."""
+    n, r = seg(dur), np.random.default_rng(61)
+    o = np.zeros(n)
+    for _ in range(int(dur * 34)):
+        i, d = seg(r.random() ** 0.8 * (dur - 0.1)), r.uniform(0.008, 0.05)
+        m = seg(d * 3)
+        tt = np.arange(m) / SR
+        w = (ruido(m) * 0.8 + np.sin(2 * np.pi * r.uniform(90, 420) * tt)) * np.exp(-tt / d) * r.uniform(0.15, 1) ** 2
+        o[i:i + m] += w[:max(0, n - i)]
+    return filtro(o, "bandpass", [70, 3400], 2)
+
+
+def obra(dur: float = 2.2) -> np.ndarray:
+    """La presa: bloques que asientan, martillos y un motor de fondo."""
+    n, t, r = seg(dur), _t(dur), np.random.default_rng(71)
+    o = filtro(np.tanh(3 * np.sin(2 * np.pi * 46 * t)), "lowpass", 260, 2) * 0.22
+    for k in range(int(dur / 0.27)):
+        i = seg(k * 0.27 + r.uniform(0, 0.03))
+        w = golpe_seco(0.5) * r.uniform(0.35, 0.75)
+        o[i:i + len(w)] += w[:max(0, n - i)]
+        j, m = seg(k * 0.27 + 0.14), seg(0.16)
+        tt = np.arange(m) / SR
+        c = sum(np.sin(2 * np.pi * r.uniform(0.98, 1.02) * q * tt) for q in (1730, 2910, 4120)) * np.exp(-tt / 0.03) * 0.10
+        if j < n:
+            o[j:j + m] += c[:n - j]
+    return o * np.clip((dur - t) / 0.2, 0, 1)
+
+
+def motor(dur: float = 2.4) -> np.ndarray:
+    """Camión viejo que se aleja."""
+    t, n = _t(dur), seg(dur)
+    f = 31 - 3 * t / dur
+    ph = 2 * np.pi * np.cumsum(f * (1 + 0.02 * np.sin(2 * np.pi * 6 * t))) / SR
+    w = np.tanh(2.6 * (np.sin(ph) + 0.6 * np.sin(2 * ph + 0.6) + 0.45 * np.sin(4 * ph) + 0.25 * np.sin(7 * ph)))
+    return (filtro(w, "lowpass", 620, 2) * 0.55 + filtro(ruido(n), "bandpass", [300, 1500], 2) * 0.18 * _lento(n, 12, 5)) * np.clip(t / 0.15, 0, 1) * np.exp(-t / (dur * 0.9))
+
+
+def bocinas(dur: float = 1.7) -> np.ndarray:
+    n = seg(dur)
+    o = np.zeros(n)
+    for t0, d, a, b, g in ((0.0, .16, 415, 523, .9), (.24, .34, 415, 523, .9), (.55, .22, 349, 440, .6), (.86, .14, 494, 622, .7), (1.06, .42, 494, 622, .7), (1.2, .3, 330, 415, .45)):
+        if t0 + 0.02 > dur:
+            continue
+        m, i = seg(d), seg(t0)
+        tt = np.arange(m) / SR
+        w = np.tanh(2.2 * (np.sin(2 * np.pi * a * tt) + np.sin(2 * np.pi * b * tt))) * np.clip(tt / 0.012, 0, 1) * np.clip((d - tt) / 0.03, 0, 1) * g
+        o[i:i + m] += w[:max(0, n - i)]
+    return filtro(o, "bandpass", [320, 3200], 2) * 0.5
+
+
+def clic_movil(dur: float = 0.25) -> np.ndarray:
+    """Obturador de móvil: dos chasquidos."""
+    n = seg(dur)
+    o = np.zeros(n)
+    for t0, f in ((0.0, 3600), (0.07, 2500)):
+        m, i = seg(0.05), seg(t0)
+        tt = np.arange(m) / SR
+        o[i:i + m] += (ruido(m) * 0.7 + np.sin(2 * np.pi * f * tt) * 0.5) * np.exp(-tt / 0.008)
+    return filtro(o, "highpass", 900, 2)
+
+
+def gentio(dur: float = 2.0) -> np.ndarray:
+    """Murmullo de gente al aire libre, sin palabras."""
+    n, t, r = seg(dur), _t(dur), np.random.default_rng(81)
+    o = np.zeros(n)
+    for _ in range(14):
+        f0 = r.uniform(110, 260)
+        ph = 2 * np.pi * np.cumsum(f0 * (1 + 0.08 * np.sin(2 * np.pi * r.uniform(1, 3) * t + r.uniform(0, 6)))) / SR
+        o += sum(np.sin(k * ph) / k for k in range(1, 9)) * np.clip(_lento(n, 5, int(r.integers(1e6))) * 1.8 - 0.6, 0, 1)
+    return filtro(o, "bandpass", [280, 2200], 2) / 6 * np.clip(t / 0.2, 0, 1) * np.clip((dur - t) / 0.4, 0, 1)
+
+
+def trueno(dur: float = 3.2) -> np.ndarray:
+    n, t = seg(dur), _t(dur)
+    raja = filtro(ruido(n), "highpass", 1400, 2) * np.exp(-t / 0.09) * (0.3 + 0.7 * _lento(n, 60, 91)) * 1.1
+    rueda = filtro(ruido(n), "lowpass", 190, 2) * 4.2 * np.exp(-t / (dur * 0.36)) * (0.25 + 0.75 * _lento(n, 6, 92)) * np.clip(t / 0.03, 0, 1)
+    return np.tanh(1.8 * _pico(0.25 * _pico(raja) + _pico(rueda)))
+
+
+def campana_hundida(dur: float = 3.4) -> np.ndarray:
+    """Campana grande oída desde debajo del agua (o desde muy lejos): grave, sin ataque."""
+    t = _t(dur)
+    w = sum(np.sin(2 * np.pi * 196 * q * t + k) * a * np.exp(-t / d) for k, (q, a, d) in enumerate(((1, 1, 1.5), (2.0, .5, 1.1), (2.4, .45, .9), (3.0, .2, .6), (4.1, .1, .3))))
+    return filtro(w * np.clip(t / 0.03, 0, 1), "lowpass", 900, 2) * 0.5 * np.clip((dur - t) / 0.5, 0, 1)
+
+
 FX = {f.__name__: f for f in (meteoro, estallido_lejano, onda_expansiva, cristales, viento, alarma_coche, pitido_oidos, latido, tic_tac, pupitres,
-                              vitores, campana, golpe_seco)}
+                              vitores, campana, golpe_seco, gota, burbujas, riada, chorreo, desague, crujido, obra, motor, bocinas, clic_movil, gentio, trueno,
+                              campana_hundida)}
 
 
 def hacer(x: dict) -> np.ndarray:

@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión)
 
-Última actualización: 2026-12-21 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (el 3D del Short 13 y los guiones nuevos aún no están en `main`).
+Última actualización: 2026-12-21 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (el 3D del 13, el 2D pintado del 14 y los guiones nuevos aún no están en `main`).
 
 **Memoria del proyecto (competencia, temas, decisiones, próxima tanda): `MEMORIA.md`.**
 
@@ -80,8 +80,8 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 |---|---|---|
 | 11 apagón | 42,5 s | — |
 | 12 Filomena | 43,7 s | verificar «−12 °C en Getafe» (AEMET) |
-| 13 Cheliábinsk | 44,4 s | verificar «del tamaño de un autobús» (~18-20 m) |
-| 14 Sau | 42,7 s | verificar «< 7 %» (abr-2023) y «tapada otra vez en 2025» (ACA) |
+| **13 v3 Cheliábinsk en 3D** (44 niños bajo las mesas, 2013) | 59,3 s | «historia primero», 20 tomas de Blender sin IA (prueba suelta de estilo). Voces 459 créditos. Auditoría: −14,3 LUFS · −2,2 dBTP · 21 cortes · cine APTA; aviso: 5,9 s sin corte fuerte desde el 51,8 s (el patio). Portada v1 y `publicacion.md` hechas. **Enviado al usuario el 21-dic; no subido** (escuchar las frases 15 y 16) |
+| **14 v3 Sau en 2D pintado** (60 años bajo el agua) | 54,0 s | «historia primero», 22 planos pintados por código (`sau_planos.tsx`), mascotas de siempre. Voces 400 créditos. @@14@@ Portada v1 «60 AÑOS / BAJO EL AGUA / Y SIGUE EN PIE» (`portada_14_sau_v1.jpg`). **No subido** (escuchar la frase 4, «Su iglesia») |
 | 09 lotería | 44,4 s | confirmar 58268 / 400.000 € en loteriasyapuestas.es (host permitido) |
 | **21 botella de luz** (Moser, Brasil 2002) | 53,1 s | YA SUBIDO en privado (`yFjm1AL2YmA`). Falta que el usuario escuche las frases 08/10/14/17 (Whisper oye «lefía», «entufe», «costado», «Sería»; rehacerlas ≈143 créditos, solo con su OK) y elija título y portada (`portada_21_botella_v1/v2.png`) |
 | **22 Rjukan** (espejos de sol, Noruega 2013) | 63,0 s | «historia primero», 1.ª prueba de 60-75 s. Voces 531 créditos. Portada v1 «6 MESES SIN SOL / ¿Y CON ESPEJOS?». Final con 1,7 s de cola y fundido. **Público (lo publicó el usuario el 20-dic): `RZgGOMhbIzI`**. Portada v1 reaplicada tras publicar y comentario del canal puesto (falta que lo fije él en Studio). Rama `claude/short22-rjukan` |
@@ -173,17 +173,17 @@ Hipótesis: la caída llega hacia los 22-23 s, justo antes de la vista desde arr
 Comprobar con la curva (API, a partir del 21-22 dic): 1) ¿desaparece la caída de los 4-9 s? 2) ¿dónde se va la gente?
 3) ¿pasa de ~1.400 vistas (segundo empujón del feed) o se queda como los demás?
 
-## En marcha (21-dic): Short 13 en 3D y guiones al formato nuevo
-- **Hecho:** guion v3 verificado, 19 tomas en 3D (`animacion/blender/`), sonido propio, portada v1 en 3D
-  (`episodios/short-13-meteorito/portada.py`) y `publicacion.md`. Guiones 09, 11, 12, 14, 15 y 16 reescritos (`episodios/GUIONES_NUEVO_FORMATO.md`).
-- **Voces hechas** (459 créditos, 19 frases, 59,2 s). **Falta:** acabar el render de las tomas → `acabar.py` a `public/short-13/3d/` →
-  `generar_episodio.py . short-13` → `SIN_AUDITAR_GAGS=1 render_mascotas.sh short-13` → revisarlo y enseñarlo.
-- **Muestra de 2D «pintura»** (arranque del Short 14, composición `MuestraPintura`): mascotas de siempre sobre un mundo pintado, como pidió el usuario.
-- Los fotogramas 3D ya hechos viven en el contenedor (scratchpad), no en git: en otra sesión se rehacen con `render_tomas.sh`.
-- `short13_final.mp4` (raíz) es todavía el v2 antiguo.
+## Hecho el 21-dic (noche): Short 13 en 3D y Short 14 en 2D pintado
+- **13 (3D):** tomas en `public/short-13/3d/*.mp4` (en git), montaje con `generar_episodio.py . short-13` y
+  `SIN_AUDITAR_GAGS=1 render_mascotas.sh short-13`. Las tomas salen de `animacion/blender/short13.py`; solo hay que rehacerlas para cambiar algo.
+- **14 (2D pintado):** el motor acepta `pintados: [{t, plano}]` en `episodio.json` (planos a pantalla completa de `planos_pintados.tsx`).
+  Piezas grandes en `sau_piezas.tsx`; sonidos nuevos en `sonido_fx.py` (gota, riada, crujido, bocinas, trueno…). Ver un plano suelto:
+  `node herramientas/foto2d.mjs PlanoPintado "20" DIR 0.35 '{"plano":"sau_tapa","dur":60}'`.
+- Guiones 09, 11, 12, 15 y 16 reescritos (`episodios/GUIONES_NUEVO_FORMATO.md`), sin voces.
 
 ## Siguiente paso (21-dic)
-0. Terminar el 13 en 3D (arriba). Los demás (09, 11, 12, 14, 15 y 16) van en 2D: mascotas de siempre y mundo pintado (`MEMORIA.md` §6). Faltan sus voces (con OK).
+0. El usuario revisa el 13 (3D) y el 14 (2D pintado) y decide cuál se sube primero. Los demás (09, 11, 12, 15 y 16) van en 2D pintado
+   (`MEMORIA.md` §6); faltan sus voces (con OK). El 09 (lotería) caduca: el sorteo es el 22-dic.
 1. **Próxima historia**, en formato «historia primero» con el gancho reforzado (`MEMORIA.md` §6):
    - **Apolo 13 v2** (`episodios/short-19-apolo13`): **hecho el 20-dic** (`short19_final.mp4`, portada y `publicacion.md`).
      Espera la revisión del usuario; no se sube sin su permiso (en privado y marcado como sintético).

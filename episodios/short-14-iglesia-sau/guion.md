@@ -2,7 +2,7 @@
 
 Formato «historia primero» con gancho reforzado (v3, 21-dic). El guion anterior está en `guion_v2.md` y su vídeo en `short14_final.mp4`.
 
-**Estado:** escrito y verificado; **pendiente de que el usuario lo apruebe**. Sin voces ni animación todavía.
+**Estado:** guion y voces aprobados por el usuario (21-dic). Animado en 2D pintado: ver `planificacion.md` y `publicacion.md`.
 
 ## La idea
 

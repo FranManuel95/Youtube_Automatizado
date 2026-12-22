@@ -1,1195 +1,966 @@
 {
- "titulo": "¿Y si se seca el pantano y sale una iglesia? Ya pasó",
+ "titulo": "La iglesia que pasó 60 años bajo el agua (Sau)",
  "voz": "short-14/voz.wav",
  "nombres": false,
  "reparto": {
+  "bit": {
+   "x": 200,
+   "aparece": "0"
+  },
   "chispa": {
-   "x": 170,
-   "aparece": "1-30",
-   "movimientos": [
-    {
-     "t": "3-2",
-     "x": 150,
-     "brusco": true
-    },
-    {
-     "t": "5+94",
-     "x": -160,
-     "accion": "anda",
-     "dur": 40
-    },
-    {
-     "t": "6",
-     "x": 150,
-     "brusco": true
-    },
-    {
-     "t": "11+8",
-     "x": 170,
-     "brusco": true
-    }
-   ]
+   "x": 330,
+   "aparece": "0"
   },
   "topo": {
-   "x": 540,
-   "aparece": "1-30",
-   "movimientos": [
-    {
-     "t": "1-20",
-     "x": 360,
-     "brusco": true
-    },
-    {
-     "t": "3-2",
-     "x": 330,
-     "brusco": true
-    },
-    {
-     "t": "8+30",
-     "x": 470,
-     "accion": "anda",
-     "dur": 30
-    },
-    {
-     "t": "9",
-     "x": 330,
-     "brusco": true
-    },
-    {
-     "t": "11+8",
-     "x": 360,
-     "brusco": true
-    },
-    {
-     "t": "11+30",
-     "x": 300,
-     "brusco": true
-    }
-   ]
-  },
-  "bit": {
-   "x": 920,
-   "aparece": "1-30",
-   "espejo": true,
-   "movimientos": [
-    {
-     "t": "3-2",
-     "x": 940,
-     "brusco": true
-    },
-    {
-     "t": "10",
-     "x": 300,
-     "brusco": true
-    },
-    {
-     "t": "11+8",
-     "x": 920,
-     "brusco": true
-    }
-   ]
+   "x": 450,
+   "aparece": "0"
   }
  },
- "golpe_cada_turno": 0.6,
+ "golpe_cada_turno": 0,
  "golpes": [
   {
-   "t": "1-30",
-   "fuerza": 1.4
-  },
-  {
-   "t": "1+40",
+   "t": "7+62",
    "fuerza": 0.9
   },
   {
-   "t": "1+80",
-   "fuerza": 1.0
+   "t": "14+6",
+   "fuerza": 0.6
   },
   {
-   "t": "2",
-   "fuerza": 0.9
-  },
-  {
-   "t": "2>",
-   "fuerza": 0.9
-  },
-  {
-   "t": "3+26",
-   "fuerza": 0.9
-  },
-  {
-   "t": "3+44",
-   "fuerza": 1.0
-  },
-  {
-   "t": "4",
-   "fuerza": 0.9
-  },
-  {
-   "t": "4+62",
-   "fuerza": 1.1
-  },
-  {
-   "t": "4+88",
-   "fuerza": 1.0
-  },
-  {
-   "t": "4+110",
-   "fuerza": 1.2
-  },
-  {
-   "t": "5",
-   "fuerza": 0.9
-  },
-  {
-   "t": "5+40",
-   "fuerza": 1.1
-  },
-  {
-   "t": "5+94",
-   "fuerza": 1.0
-  },
-  {
-   "t": "6",
-   "fuerza": 0.9
-  },
-  {
-   "t": "6+41",
-   "fuerza": 1.0
-  },
-  {
-   "t": "7",
-   "fuerza": 0.9
-  },
-  {
-   "t": "7+26",
-   "fuerza": 1.3
-  },
-  {
-   "t": "7+52",
-   "fuerza": 1.0
-  },
-  {
-   "t": "8",
-   "fuerza": 0.9
-  },
-  {
-   "t": "8+60",
-   "fuerza": 1.4
-  },
-  {
-   "t": "9",
-   "fuerza": 0.9
-  },
-  {
-   "t": "9+16",
-   "fuerza": 1.1
-  },
-  {
-   "t": "9+48",
-   "fuerza": 1.2
-  },
-  {
-   "t": "9+80",
-   "fuerza": 1.0
-  },
-  {
-   "t": "10",
-   "fuerza": 0.9
-  },
-  {
-   "t": "10+20",
-   "fuerza": 1.1
-  },
-  {
-   "t": "10+40",
-   "fuerza": 1.4
-  },
-  {
-   "t": "10+70",
-   "fuerza": 1.0
-  },
-  {
-   "t": "11+8",
-   "fuerza": 1.0
-  },
-  {
-   "t": "11+30",
-   "fuerza": 1.4
-  },
-  {
-   "t": "11+76",
-   "fuerza": 1.0
-  },
-  {
-   "t": "11+105",
-   "fuerza": 1.5
+   "t": "9+146",
+   "fuerza": 0.5
   }
  ],
  "noche": [],
- "cola": 30,
- "mundos": [
-  {
-   "t": "1-30",
-   "tipo": "estudio"
-  },
-  {
-   "t": "3-2",
-   "tipo": "pantano",
-   "luz": "dia"
-  },
-  {
-   "t": "11+8",
-   "tipo": "estudio"
-  }
- ],
- "planos": [
-  {
-   "t": "1-30",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "1+40",
-   "zoom": 1.6,
-   "quien": "topo",
-   "corte": true
-  },
-  {
-   "t": "1+80",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "2",
-   "zoom": 1.7,
-   "quien": "bit",
-   "corte": true
-  },
-  {
-   "t": "3-2",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "3+26",
-   "zoom": 1.8,
-   "quien": "topo",
-   "corte": true
-  },
-  {
-   "t": "3+80",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "4",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "4+62",
-   "zoom": 1.3,
-   "x": 640,
-   "y": 1100,
-   "corte": true
-  },
-  {
-   "t": "4+88",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "5",
-   "zoom": 1.6,
-   "quien": "bit",
-   "corte": true
-  },
-  {
-   "t": "5+40",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "5+68",
-   "zoom": 1.4,
-   "x": 640,
-   "y": 1100,
-   "corte": true
-  },
-  {
-   "t": "5+94",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "6",
-   "zoom": 1.8,
-   "quien": "topo",
-   "corte": true
-  },
-  {
-   "t": "6+41",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "7",
-   "zoom": 1.6,
-   "quien": "bit",
-   "corte": true
-  },
-  {
-   "t": "7+26",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "7+52",
-   "zoom": 1.3,
-   "x": 540,
-   "y": 700,
-   "corte": true
-  },
-  {
-   "t": "7+96",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "7+128",
-   "zoom": 1.6,
-   "quien": "bit",
-   "corte": true
-  },
-  {
-   "t": "8",
-   "zoom": 1.8,
-   "quien": "topo",
-   "corte": true
-  },
-  {
-   "t": "8+30",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "8+60",
-   "zoom": 1.6,
-   "quien": "topo",
-   "corte": true
-  },
-  {
-   "t": "9",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "9+20",
-   "zoom": 1.5,
-   "quien": "chispa",
-   "corte": true
-  },
-  {
-   "t": "9+48",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "9+80",
-   "zoom": 1.4,
-   "x": 640,
-   "y": 1000,
-   "corte": true
-  },
-  {
-   "t": "10",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "10+40",
-   "zoom": 1.6,
-   "quien": "topo",
-   "corte": true
-  },
-  {
-   "t": "10+66",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "10+84",
-   "zoom": 1.5,
-   "quien": "bit",
-   "corte": true
-  },
-  {
-   "t": "11+8",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "11+30",
-   "zoom": 1.4,
-   "x": 620,
-   "y": 1200,
-   "latigo": true
-  },
-  {
-   "t": "11+54",
-   "zoom": 1.0,
-   "corte": true
-  },
-  {
-   "t": "11+76",
-   "zoom": 1.4,
-   "x": 640,
-   "y": 700,
-   "corte": true
-  },
-  {
-   "t": "11+105",
-   "zoom": 1.0,
-   "latigo": true
-  }
- ],
+ "cola": 45,
  "bandas": [],
+ "mundos": [],
+ "acciones": {},
+ "estados": [],
+ "pantallas": [],
+ "vestuario": [],
+ "pintados": [
+  {
+   "t": "0",
+   "plano": "sau_niebla"
+  },
+  {
+   "t": "1+42",
+   "plano": "sau_ventana"
+  },
+  {
+   "t": "2-3",
+   "plano": "sau_barca"
+  },
+  {
+   "t": "3-3",
+   "plano": "sau_pueblo"
+  },
+  {
+   "t": "4-3",
+   "plano": "sau_estaciones"
+  },
+  {
+   "t": "5-3",
+   "plano": "sau_grifo"
+  },
+  {
+   "t": "5+50",
+   "plano": "sau_presa"
+  },
+  {
+   "t": "6-3",
+   "plano": "sau_topo"
+  },
+  {
+   "t": "7-3",
+   "plano": "sau_mudanza"
+  },
+  {
+   "t": "7+62",
+   "plano": "sau_inunda"
+  },
+  {
+   "t": "8-3",
+   "plano": "sau_vaiven"
+  },
+  {
+   "t": "9-3",
+   "plano": "sau_grietas"
+  },
+  {
+   "t": "9+64",
+   "plano": "sau_nivel_baja"
+  },
+  {
+   "t": "10-3",
+   "plano": "sau_chispa"
+  },
+  {
+   "t": "11-3",
+   "plano": "sau_entera"
+  },
+  {
+   "t": "12-3",
+   "plano": "sau_moviles"
+  },
+  {
+   "t": "12+42",
+   "plano": "sau_atasco"
+  },
+  {
+   "t": "13-3",
+   "plano": "sau_gota"
+  },
+  {
+   "t": "14-3",
+   "plano": "sau_lluvia"
+  },
+  {
+   "t": "14+80",
+   "plano": "sau_nivel_sube"
+  },
+  {
+   "t": "15-3",
+   "plano": "sau_tapa"
+  },
+  {
+   "t": "16-4",
+   "plano": "sau_final"
+  }
+ ],
+ "tomas": [
+  {
+   "t": "0",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "1+42",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "2-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "3-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "travelling",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "4-3",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "5-3",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "5+50",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_out",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "6-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "7-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "travelling",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "7+62",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "8-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "9-3",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "9+64",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "10-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "11-3",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "grua",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "12-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_out",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "12+42",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "13-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "14-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "14+80",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "15-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "16-4",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_out",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  }
+ ],
+ "subtitulos_sombra": true,
+ "elementos": [
+  {
+   "tipo": "cifra",
+   "desde": "1+16",
+   "hasta": "2-5",
+   "texto": "60 AÑOS",
+   "sub": "BAJO EL AGUA",
+   "y": 250,
+   "size": 190
+  },
+  {
+   "tipo": "cartela",
+   "desde": "3",
+   "hasta": "4-6",
+   "texto": "SAU · CATALUÑA",
+   "sub": "antes del pantano",
+   "y": 250
+  },
+  {
+   "tipo": "cifra",
+   "desde": "4+8",
+   "hasta": "5-6",
+   "texto": "1061",
+   "sub": "CONSAGRADA",
+   "y": 250,
+   "size": 210
+  },
+  {
+   "tipo": "cifra",
+   "desde": "7+68",
+   "hasta": "8-6",
+   "texto": "1962",
+   "sub": "ADIÓS AL PUEBLO",
+   "y": 250,
+   "size": 210
+  },
+  {
+   "tipo": "cifra",
+   "desde": "9+126",
+   "hasta": "10-6",
+   "texto": "< 7 %",
+   "sub": "ABRIL DE 2023",
+   "y": 250,
+   "size": 210
+  },
+  {
+   "tipo": "cifra",
+   "desde": "14+163",
+   "hasta": "15-6",
+   "texto": "1 MES",
+   "sub": "DEL 5 % AL 68 %",
+   "y": 250,
+   "size": 210
+  },
+  {
+   "tipo": "siguenos",
+   "desde": "16>-20",
+   "texto": "¿Más curiosidades que *YA PASARON*?"
+  }
+ ],
  "sonido": {
-  "bips": [
-   "2"
-  ],
+  "bips": [],
   "musica_vol": 0.6,
   "archivos": [],
+  "sfx": [
+   {
+    "t": "0",
+    "fx": "chorreo",
+    "vol": 0.13,
+    "dur": 1.6
+   },
+   {
+    "t": "1+40",
+    "fx": "burbujas",
+    "vol": 0.24,
+    "dur": 1.6
+   },
+   {
+    "t": "2-3",
+    "fx": "riada",
+    "vol": 0.12,
+    "dur": 1.4
+   },
+   {
+    "t": "3+4",
+    "fx": "campana",
+    "vol": 0.35,
+    "dur": 2.4
+   },
+   {
+    "t": "4+2",
+    "fx": "campana_hundida",
+    "vol": 0.16,
+    "dur": 2.6
+   },
+   {
+    "t": "4",
+    "fx": "viento",
+    "vol": 0.35,
+    "dur": 2.4
+   },
+   {
+    "t": "5+18",
+    "fx": "gota",
+    "vol": 0.55,
+    "dur": 0.9
+   },
+   {
+    "t": "5+44",
+    "fx": "gota",
+    "vol": 0.6,
+    "dur": 0.9
+   },
+   {
+    "t": "5+50",
+    "fx": "obra",
+    "vol": 0.26,
+    "dur": 2.2
+   },
+   {
+    "t": "7-3",
+    "fx": "motor",
+    "vol": 0.22,
+    "dur": 2.6
+   },
+   {
+    "t": "7+60",
+    "fx": "riada",
+    "vol": 0.36,
+    "dur": 3.0
+   },
+   {
+    "t": "7+72",
+    "fx": "burbujas",
+    "vol": 0.25,
+    "dur": 2.0
+   },
+   {
+    "t": "8-3",
+    "fx": "tic_tac",
+    "vol": 0.22,
+    "dur": 3.6
+   },
+   {
+    "t": "8",
+    "fx": "riada",
+    "vol": 0.16,
+    "dur": 3.4
+   },
+   {
+    "t": "9",
+    "fx": "crujido",
+    "vol": 0.24,
+    "dur": 2.4
+   },
+   {
+    "t": "9+18",
+    "fx": "viento",
+    "vol": 0.5,
+    "dur": 2.0
+   },
+   {
+    "t": "9+64",
+    "fx": "desague",
+    "vol": 0.18,
+    "dur": 2.4
+   },
+   {
+    "t": "9+146",
+    "fx": "golpe_seco",
+    "vol": 0.8,
+    "dur": 0.5
+   },
+   {
+    "t": "10-3",
+    "fx": "viento",
+    "vol": 0.6,
+    "dur": 1.4
+   },
+   {
+    "t": "11-3",
+    "fx": "campana",
+    "vol": 0.35,
+    "dur": 2.6
+   },
+   {
+    "t": "11+55",
+    "fx": "campana_hundida",
+    "vol": 0.25,
+    "dur": 3.0
+   },
+   {
+    "t": "12-3",
+    "fx": "gentio",
+    "vol": 0.24,
+    "dur": 1.7
+   },
+   {
+    "t": "12+15",
+    "fx": "clic_movil",
+    "vol": 0.4,
+    "dur": 0.25
+   },
+   {
+    "t": "12+24",
+    "fx": "clic_movil",
+    "vol": 0.45,
+    "dur": 0.25
+   },
+   {
+    "t": "12+33",
+    "fx": "clic_movil",
+    "vol": 0.4,
+    "dur": 0.25
+   },
+   {
+    "t": "12+42",
+    "fx": "bocinas",
+    "vol": 0.24,
+    "dur": 1.7
+   },
+   {
+    "t": "13+28",
+    "fx": "gota",
+    "vol": 0.6,
+    "dur": 0.9
+   },
+   {
+    "t": "13+31",
+    "fx": "trueno",
+    "vol": 0.22,
+    "dur": 2.4
+   },
+   {
+    "t": "14+6",
+    "fx": "trueno",
+    "vol": 0.42,
+    "dur": 3.0
+   },
+   {
+    "t": "14+55",
+    "fx": "trueno",
+    "vol": 0.24,
+    "dur": 3.0
+   },
+   {
+    "t": "14+80",
+    "fx": "riada",
+    "vol": 0.17,
+    "dur": 3.4
+   },
+   {
+    "t": "14+167",
+    "fx": "golpe_seco",
+    "vol": 0.8,
+    "dur": 0.5
+   },
+   {
+    "t": "15-3",
+    "fx": "riada",
+    "vol": 0.26,
+    "dur": 2.4
+   },
+   {
+    "t": "15+10",
+    "fx": "burbujas",
+    "vol": 0.28,
+    "dur": 2.0
+   },
+   {
+    "t": "16+30",
+    "fx": "campana_hundida",
+    "vol": 0.2,
+    "dur": 3.4
+   },
+   {
+    "t": "16>",
+    "fx": "burbujas",
+    "vol": 0.18,
+    "dur": 1.4
+   }
+  ],
   "musica": {
-   "estilo": "comedia",
+   "estilo": "misterio",
    "secciones": [
     {
-     "t": "1-30",
-     "estilo": "misterio",
-     "nivel": 0.6
-    },
-    {
-     "t": "2",
-     "estilo": "comedia",
-     "nivel": 0.5
-    },
-    {
-     "t": "3-2",
+     "t": "0",
      "estilo": "misterio",
      "nivel": 0.5
     },
     {
-     "t": "4+62",
+     "t": "3-3",
+     "estilo": "aventura",
+     "nivel": 0.4
+    },
+    {
+     "t": "5-3",
+     "estilo": "misterio",
+     "nivel": 0.35
+    },
+    {
+     "t": "5+50",
      "estilo": "epica",
-     "nivel": 0.65
-    },
-    {
-     "t": "5",
-     "estilo": "misterio",
      "nivel": 0.5
     },
     {
      "t": "6",
-     "estilo": "comedia",
-     "nivel": 0.5
+     "estilo": "misterio",
+     "nivel": 0.35
     },
     {
-     "t": "7+26",
-     "estilo": "tension",
-     "nivel": 0.6
+     "t": "7+60",
+     "estilo": "misterio",
+     "nivel": 0.12
     },
     {
-     "t": "8",
-     "estilo": "comedia",
+     "t": "8-3",
+     "estilo": "misterio",
      "nivel": 0.45
     },
     {
-     "t": "9",
+     "t": "9-3",
+     "estilo": "tension",
+     "nivel": 0.5
+    },
+    {
+     "t": "10-3",
+     "estilo": "misterio",
+     "nivel": 0.22
+    },
+    {
+     "t": "11-3",
+     "estilo": "epica",
+     "nivel": 0.62
+    },
+    {
+     "t": "12-3",
+     "estilo": "aventura",
+     "nivel": 0.45
+    },
+    {
+     "t": "13-3",
+     "estilo": "misterio",
+     "nivel": 0.3
+    },
+    {
+     "t": "14-3",
      "estilo": "tension",
      "nivel": 0.6
     },
     {
-     "t": "10",
-     "estilo": "comedia",
-     "nivel": 0.5
-    },
-    {
-     "t": "11+8",
-     "estilo": "comedia",
-     "nivel": 0.5
-    },
-    {
-     "t": "11+105",
+     "t": "15-3",
      "estilo": "epica",
-     "nivel": 0.9
+     "nivel": 0.55
+    },
+    {
+     "t": "16-4",
+     "estilo": "misterio",
+     "nivel": 0.5
     }
    ]
-  }
- },
- "acciones": {
-  "chispa": [
+  },
+  "ambientes": [
    {
-    "t": "1-30",
-    "accion": "sorpresa"
+    "t": "0",
+    "lugar": "lago",
+    "nivel": 0.5
    },
    {
-    "t": "1+60",
-    "accion": "rie"
+    "t": "1+42",
+    "lugar": "bajo_agua",
+    "nivel": 0.5
    },
    {
-    "t": "2",
-    "accion": "sorpresa"
+    "t": "2-3",
+    "lugar": "lago",
+    "nivel": 0.5
    },
    {
-    "t": "3",
-    "accion": "reposo",
-    "mira": [
-     1,
-     0
-    ]
+    "t": "3-3",
+    "lugar": "valle",
+    "nivel": 0.6
    },
    {
-    "t": "3+26",
-    "accion": "rie"
+    "t": "5-3",
+    "lugar": "ciudad",
+    "nivel": 0.35
    },
    {
-    "t": "4",
-    "accion": "reposo",
-    "mira": [
-     1,
-     0
-    ]
+    "t": "5+50",
+    "lugar": "valle",
+    "nivel": 0.35
    },
    {
-    "t": "4+62",
-    "accion": "sorpresa"
+    "t": "7+62",
+    "lugar": "tormenta",
+    "nivel": 0.3
    },
    {
-    "t": "5",
-    "accion": "llora"
+    "t": "8-3",
+    "lugar": "lago",
+    "nivel": 0.5
    },
    {
-    "t": "5+94",
-    "accion": "carga",
-    "objeto": "caja"
+    "t": "9-3",
+    "lugar": "sequia",
+    "nivel": 0.6
    },
    {
-    "t": "6",
-    "accion": "reposo",
-    "mira": [
-     1,
-     0
-    ]
+    "t": "12-3",
+    "lugar": "sequia",
+    "nivel": 0.35
    },
    {
-    "t": "7+26",
-    "accion": "sorpresa"
+    "t": "13-3",
+    "lugar": "sequia",
+    "nivel": 0.4
    },
    {
-    "t": "8",
-    "accion": "reposo",
-    "mira": [
-     1,
-     0
-    ]
+    "t": "14-3",
+    "lugar": "tormenta",
+    "nivel": 0.9
    },
    {
-    "t": "8+60",
-    "accion": "facepalm"
+    "t": "15-3",
+    "lugar": "bajo_agua",
+    "nivel": 0.6
    },
    {
-    "t": "9",
-    "accion": "reposo",
-    "mira": [
-     1,
-     0
-    ]
-   },
-   {
-    "t": "11+8",
-    "accion": "presenta"
-   },
-   {
-    "t": "11+30",
-    "accion": "sorpresa"
-   },
-   {
-    "t": "11+76",
-    "accion": "senala",
-    "mira": [
-     1,
-     -0.3
-    ]
-   }
-  ],
-  "topo": [
-   {
-    "t": "1-30",
-    "accion": "sorpresa"
-   },
-   {
-    "t": "2",
-    "accion": "reposo",
-    "mira": [
-     1,
-     0
-    ]
-   },
-   {
-    "t": "3",
-    "accion": "rie"
-   },
-   {
-    "t": "3+60",
-    "accion": "orgulloso"
-   },
-   {
-    "t": "4",
-    "accion": "reposo",
-    "mira": [
-     1,
-     0
-    ]
-   },
-   {
-    "t": "4+62",
-    "accion": "sorpresa"
-   },
-   {
-    "t": "5",
-    "accion": "reposo",
-    "mira": [
-     1,
-     0
-    ]
-   },
-   {
-    "t": "6",
-    "accion": "orgulloso"
-   },
-   {
-    "t": "7",
-    "accion": "reposo",
-    "mira": [
-     1,
-     0
-    ]
-   },
-   {
-    "t": "7+26",
-    "accion": "encoge"
-   },
-   {
-    "t": "8",
-    "accion": "orgulloso"
-   },
-   {
-    "t": "9",
-    "accion": "reposo",
-    "mira": [
-     1,
-     0
-    ]
-   },
-   {
-    "t": "9+16",
-    "accion": "sorpresa"
-   },
-   {
-    "t": "10",
-    "accion": "asustado"
-   },
-   {
-    "t": "11+8",
-    "accion": "reposo",
-    "mira": [
-     1,
-     0
-    ]
-   },
-   {
-    "t": "11+30",
-    "accion": "sorpresa"
-   }
-  ],
-  "bit": [
-   {
-    "t": "1-30",
-    "accion": "sorpresa"
-   },
-   {
-    "t": "1+40",
-    "accion": "piensa"
-   },
-   {
-    "t": "2",
-    "accion": "presenta"
-   },
-   {
-    "t": "3",
-    "accion": "reposo",
-    "mira": [
-     -1,
-     0
-    ]
-   },
-   {
-    "t": "4",
-    "accion": "presenta"
-   },
-   {
-    "t": "4+62",
-    "accion": "senala",
-    "mira": [
-     -1,
-     -0.4
-    ]
-   },
-   {
-    "t": "5",
-    "accion": "presenta"
-   },
-   {
-    "t": "6",
-    "accion": "reposo",
-    "mira": [
-     -1,
-     0
-    ]
-   },
-   {
-    "t": "7",
-    "accion": "presenta"
-   },
-   {
-    "t": "7+52",
-    "accion": "senala",
-    "mira": [
-     -1,
-     -0.3
-    ]
-   },
-   {
-    "t": "8",
-    "accion": "reposo",
-    "mira": [
-     -1,
-     0
-    ]
-   },
-   {
-    "t": "9",
-    "accion": "presenta"
-   },
-   {
-    "t": "10",
-    "accion": "sorpresa"
-   },
-   {
-    "t": "11+8",
-    "accion": "reposo",
-    "mira": [
-     -1,
-     0
-    ]
-   },
-   {
-    "t": "11+105",
-    "accion": "celebra"
+    "t": "16-4",
+    "lugar": "lago",
+    "nivel": 0.5
    }
   ]
- },
- "elementos": [
-  {
-   "tipo": "iglesia",
-   "desde": "1-30",
-   "hasta": "2>",
-   "x": 620,
-   "y": 1515,
-   "esc": 1.0,
-   "emerge": "1-30"
-  },
-  {
-   "tipo": "cifra",
-   "desde": "1-30",
-   "hasta": "1+70",
-   "texto": "< 7 %",
-   "sub": "¿Y SALE UNA IGLESIA?",
-   "y": 330,
-   "size": 200,
-   "delante": true
-  },
-  {
-   "tipo": "onomatopeya",
-   "desde": "1-30",
-   "texto": "¡BRRRUM!",
-   "x": 560,
-   "y": 1000,
-   "size": 100,
-   "color": "#C9A577",
-   "rot": -6,
-   "hasta": "1+22"
-  },
-  {
-   "tipo": "gag",
-   "gag": "mareo",
-   "quien": "topo",
-   "desde": "1-20",
-   "hasta": "1+60"
-  },
-  {
-   "tipo": "sello",
-   "desde": "2",
-   "hasta": "3-2",
-   "texto": "¡YA PASÓ!",
-   "y": 250
-  },
-  {
-   "tipo": "portal",
-   "desde": "2+2",
-   "hasta": "3+8",
-   "x": 540,
-   "y": 560,
-   "r": 220,
-   "absorbe": "2>",
-   "escupe": "3-2"
-  },
-  {
-   "tipo": "iglesia",
-   "desde": "3-2",
-   "hasta": "10>",
-   "x": 640,
-   "y": 1255,
-   "esc": 0.85
-  },
-  {
-   "tipo": "cartela",
-   "desde": "3+2",
-   "hasta": "3+40",
-   "texto": "PANTANO DE SAU",
-   "sub": "CATALUÑA · 2023",
-   "y": 250
-  },
-  {
-   "tipo": "rotulo",
-   "desde": "3+44",
-   "hasta": "4",
-   "texto": "ESPERA… ¡Y DESAPARECE!",
-   "y": 300,
-   "size": 72,
-   "fondo": "#FFE75A"
-  },
-  {
-   "tipo": "mapa_pin",
-   "desde": "4",
-   "hasta": "4+58",
-   "lugar": "SANT ROMÀ DE SAU",
-   "sub": "CATALUÑA",
-   "px": 0.62,
-   "py": 0.35,
-   "y": 420
-  },
-  {
-   "tipo": "cifra",
-   "desde": "4+62",
-   "hasta": "4+86",
-   "texto": "SIGLO XI",
-   "sub": "IGLESIA DE SANT ROMÀ",
-   "y": 300,
-   "size": 150
-  },
-  {
-   "tipo": "agua",
-   "desde": "4+88",
-   "hasta": "5+4",
-   "y_de": 1355,
-   "y_a": 555,
-   "dur": 22
-  },
-  {
-   "tipo": "cifra",
-   "desde": "4+104",
-   "hasta": "5",
-   "texto": "1962",
-   "sub": "BAJO EL AGUA DESDE",
-   "y": 300,
-   "size": 200
-  },
-  {
-   "tipo": "casas",
-   "desde": "5",
-   "hasta": "6",
-   "x": 640,
-   "y": 1275,
-   "n": 7,
-   "ancho": 1000,
-   "esc": 0.9
-  },
-  {
-   "tipo": "rotulo",
-   "desde": "5+16",
-   "hasta": "5+60",
-   "texto": "LA PRESA",
-   "y": 300,
-   "size": 100
-  },
-  {
-   "tipo": "agua",
-   "desde": "5+40",
-   "hasta": "6+20",
-   "y_de": 1355,
-   "y_a": 775,
-   "dur": 40
-  },
-  {
-   "tipo": "vecino",
-   "desde": "5+92",
-   "hasta": "6",
-   "x": 420,
-   "esc": 0.6,
-   "movimientos": [
-    {
-     "t": "5+96",
-     "x": 1300
-    }
-   ]
-  },
-  {
-   "tipo": "vecino",
-   "desde": "5+92",
-   "hasta": "6",
-   "x": 530,
-   "esc": 0.6,
-   "movimientos": [
-    {
-     "t": "5+101",
-     "x": 1410
-    }
-   ]
-  },
-  {
-   "tipo": "vecino",
-   "desde": "5+92",
-   "hasta": "6",
-   "x": 640,
-   "esc": 0.6,
-   "movimientos": [
-    {
-     "t": "5+106",
-     "x": 1520
-    }
-   ]
-  },
-  {
-   "tipo": "vecino",
-   "desde": "5+92",
-   "hasta": "6",
-   "x": 750,
-   "esc": 0.6,
-   "movimientos": [
-    {
-     "t": "5+111",
-     "x": 1630
-    }
-   ]
-  },
-  {
-   "tipo": "agua",
-   "desde": "6",
-   "hasta": "6+40",
-   "y_de": 775,
-   "y_a": 1355,
-   "dur": 20
-  },
-  {
-   "tipo": "sello",
-   "desde": "7+26",
-   "hasta": "7+50",
-   "texto": "¡AL REVÉS!",
-   "y": 420
-  },
-  {
-   "tipo": "nivel",
-   "desde": "7+52",
-   "hasta": "8",
-   "x": 540,
-   "y": 470,
-   "de": 100,
-   "a": 6.67,
-   "dur": 62,
-   "texto": "< 7 %",
-   "etiqueta": "SAU · ABRIL 2023"
-  },
-  {
-   "tipo": "pez",
-   "desde": "8",
-   "hasta": "9",
-   "x": 760,
-   "y": 1225,
-   "cada": 45
-  },
-  {
-   "tipo": "gag",
-   "gag": "hundido",
-   "quien": "topo",
-   "desde": "8+60",
-   "hasta": "8>",
-   "propio": true
-  },
-  {
-   "tipo": "onomatopeya",
-   "desde": "8+60",
-   "texto": "¡CHOF!",
-   "x": 620,
-   "y": 1250,
-   "size": 110,
-   "color": "#8B6B4A",
-   "rot": 6,
-   "hasta": "8+84"
-  },
-  {
-   "tipo": "aguacero",
-   "desde": "9+14",
-   "hasta": "10+40",
-   "n": 100,
-   "oscuro": 0.22
-  },
-  {
-   "tipo": "onomatopeya",
-   "desde": "9+16",
-   "texto": "¡PLIC, PLOC!",
-   "x": 540,
-   "y": 620,
-   "size": 100,
-   "color": "#BFE8FF",
-   "rot": 4,
-   "hasta": "9+44"
-  },
-  {
-   "tipo": "gag",
-   "gag": "erizada",
-   "quien": "chispa",
-   "desde": "9+20",
-   "hasta": "9+60"
-  },
-  {
-   "tipo": "dato",
-   "desde": "9+48",
-   "hasta": "9+100",
-   "valor": "2025",
-   "etiqueta": "EL AGUA LA TAPA OTRA VEZ",
-   "y": 330
-  },
-  {
-   "tipo": "agua",
-   "desde": "9+75",
-   "hasta": "10>",
-   "y_de": 1355,
-   "y_a": 555,
-   "dur": 34
-  },
-  {
-   "tipo": "agua",
-   "desde": "10+20",
-   "hasta": "10+80",
-   "y_de": 1960,
-   "y_a": 1330,
-   "dur": 16,
-   "capa": "pantalla"
-  },
-  {
-   "tipo": "fx",
-   "fx": "salpicadura",
-   "x": 540,
-   "y": 1300,
-   "desde": "10+80",
-   "hasta": "10+100"
-  },
-  {
-   "tipo": "interaccion",
-   "clase": "hombros",
-   "quien": "chispa",
-   "con": "bit",
-   "desde": "10+16",
-   "hasta": "10>"
-  },
-  {
-   "tipo": "onomatopeya",
-   "desde": "10+31",
-   "texto": "¡GLUB!",
-   "x": 560,
-   "y": 640,
-   "size": 130,
-   "color": "#7EC8E8",
-   "rot": 6,
-   "hasta": "10+60"
-  },
-  {
-   "tipo": "gag",
-   "gag": "escondido",
-   "quien": "topo",
-   "desde": "10+44",
-   "hasta": "10>",
-   "propio": true
-  },
-  {
-   "tipo": "transicion",
-   "clase": "iris",
-   "desde": "10>-10",
-   "hasta": "11+8",
-   "color": "#FFD23F"
-  },
-  {
-   "tipo": "portal",
-   "desde": "10>-8",
-   "hasta": "11+30",
-   "x": 540,
-   "y": 560,
-   "r": 220,
-   "absorbe": "10>",
-   "escupe": "11+8"
-  },
-  {
-   "tipo": "iglesia",
-   "desde": "11+28",
-   "x": 620,
-   "y": 1515,
-   "esc": 1.0,
-   "emerge": "11+30"
-  },
-  {
-   "tipo": "onomatopeya",
-   "desde": "11+30",
-   "texto": "¡BRRRUM!",
-   "x": 560,
-   "y": 860,
-   "size": 120,
-   "color": "#C9A577",
-   "rot": -6,
-   "hasta": "11+60"
-  },
-  {
-   "tipo": "grifo",
-   "desde": "11+70",
-   "x": 640,
-   "y": 560,
-   "esc": 0.9,
-   "cierra": "11+105"
-  },
-  {
-   "tipo": "sello",
-   "desde": "11+108",
-   "texto": "¡CIERRA EL GRIFO!",
-   "y": 130,
-   "size": 66
-  },
-  {
-   "tipo": "rotulo",
-   "desde": "11+114",
-   "texto": "¿La próxima? Síguenos",
-   "y": 250,
-   "size": 56,
-   "fondo": "#FFE75A"
-  }
- ]
+ }
 }

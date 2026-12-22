@@ -224,6 +224,9 @@ def ambiente(lugar: str, dur: float) -> np.ndarray:
         "mar_amanecer": lambda: _olas(n) + 0.3 * _viento(n),  # Short 19: el amerizaje
         "playa": lambda: _olas(n) + 0.25 * _viento(n),  # Short 24: el atolón
         "playa_noche": lambda: 0.8 * _olas(n) + 0.4 * _insectos(n),
+        "lago": lambda: 0.6 * _olas(n) + 0.35 * _viento(n) + 0.25 * _pajaros(n),  # Short 14: el pantano al amanecer
+        "valle": lambda: _pajaros(n) + 0.3 * _rio(n) + 0.25 * _insectos(n),  # Short 14: el pueblo antes de la presa
+        "sequia": lambda: _insectos(n) + 0.45 * _viento(n),  # Short 14: chicharras y aire seco
         "mar_tormenta": lambda: _olas(n) + _lluvia(n, 1.0) + 0.6 * _viento(n),  # Short 24: la tormenta en alta mar
     }
     x = capas.get(lugar, capas["estudio"])()
