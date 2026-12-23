@@ -1,7 +1,7 @@
 # Short 28 · El tren sin maquinista (CSX 8888)
 
 Ohio (EE. UU.), 15 de mayo de 2001. Formato «historia primero», receta de los Shorts 25-27 (`FLUJO.md` §0).
-**Estado:** guion v3, esperando el OK del usuario para las voces (≈ 390 créditos). Sin voces ni dibujo.
+**Estado:** terminado el 23-dic (guion v3, voces: 387 créditos, 35 planos, `short28_final.mp4`). Sin subir.
 
 ## Por qué esta historia
 Una persona en peligro ahora: un hombre corre pegado a un tren sin nadie dentro y solo tiene un intento. La duda («¿y si falla?») sigue abierta hasta

@@ -434,3 +434,11 @@ y el sonido de siempre (`planos3d` en `episodio.json`). Receta en `stack.md` § 
 - **«Ya lo publiqué» se comprueba:** el 27 seguía en privado cuando el usuario dijo que ya estaba. `yt-auto publish portada ID` lo dice sin tocar nada.
 - **Documento que cambia, documento que se corrige:** la regla 10 y la plantilla del estudio siguieron escritas cuatro días después de abandonarlas. Al cambiar de formato, actualizar
   `FLUJO.md` y `CLAUDE.md` en la misma sesión.
+
+## Short 28 (el tren sin maquinista, 23-dic)
+- **Vehículo que corre todo el vídeo:** el tren está quieto en el mundo y se mueve el paisaje (`Paisaje s=`, `tren_set.tsx`); así la mano y la barra nunca se separan y el
+  bucle solo necesita que la cámara vuelva a su sitio. El que corre va siempre en la misma dirección.
+- **Colores por papel:** tren fugado, morado; el que ayuda, verde; naranja solo para el protagonista. Se entiende sin leer.
+- **Sonidos nuevos:** `bocina_tren`, `frenazo`, `enganche`, `disparo` (`sonido_fx.py`) y ambientes `tren` y `tren_lento` (`sonido_cine.py`).
+  Los golpes graves (`corazon`, `enganche`) tapan la voz susurrada: `corazon` a 0,2 bajo un susurro; con 0,6 quedaba a 0 dB de margen.
+- **Fotos que no salen («unsettled top-level await»):** una acción de mascota que no existe (`celebra`), colada con `as never`. No usar `as never` en `accion`.
