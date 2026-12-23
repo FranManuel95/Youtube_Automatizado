@@ -310,9 +310,50 @@ def campana_hundida(dur: float = 3.4) -> np.ndarray:
     return filtro(w * np.clip(t / 0.03, 0, 1), "lowpass", 900, 2) * 0.5 * np.clip((dur - t) / 0.5, 0, 1)
 
 
+def hielo(dur: float = 1.2) -> np.ndarray:
+    """Losa de hielo que se parte: chasquido seco, grietas que corren y un cuerpo grave."""
+    n, t = seg(dur), _t(dur)
+    raja = filtro(ruido(n), "highpass", 2200, 2) * np.exp(-t / 0.035)
+    cuerpo = np.sin(2 * np.pi * (70 + 90 * np.exp(-t / 0.03)) * t) * np.exp(-t / 0.11)
+    grietas = np.zeros(n)
+    r = np.random.default_rng(26)
+    for t0 in np.sort(r.uniform(0.05, dur * 0.7, 16)):
+        a, m = seg(t0), seg(0.05)
+        q = filtro(r.standard_normal(m), "highpass", 2600, 2) * np.exp(-np.arange(m) / SR / 0.008) * r.uniform(0.15, 0.5) * np.exp(-t0 / (dur * 0.4))
+        grietas[a: a + m] += q[: max(0, min(m, n - a))]
+    return np.tanh(1.5 * (0.6 * _pico(raja) + 0.9 * cuerpo + 0.5 * _pico(grietas))) * np.clip((dur - t) / 0.08, 0, 1)
+
+
+def chapuzon(dur: float = 1.2) -> np.ndarray:
+    """Cuerpo que atraviesa el agua: golpe grave, salpicadura y gotas que caen."""
+    n, t = seg(dur), _t(dur)
+    golpe = np.sin(2 * np.pi * (55 + 120 * np.exp(-t / 0.05)) * t) * np.exp(-t / 0.13)
+    agua = filtro(filtro(ruido(n), "highpass", 500, 2), "lowpass", 5200, 2) * np.clip(t / 0.02, 0, 1) * np.exp(-t / (dur * 0.26)) * (0.45 + 0.55 * _lento(n, 24, 57))
+    return np.tanh(1.3 * (0.8 * golpe + 0.8 * _pico(agua))) * np.clip((dur - t) / 0.15, 0, 1)
+
+
+def monitor_plano(dur: float = 1.4) -> np.ndarray:
+    """Pitido continuo del monitor: la línea plana."""
+    t = _t(dur)
+    return (np.sin(2 * np.pi * 880 * t) + 0.12 * np.sin(2 * np.pi * 1760 * t)) * 0.6 * np.clip(t / 0.02, 0, 1) * np.clip((dur - t) / 0.2, 0, 1)
+
+
+def monitor_pip(dur: float = 0.16) -> np.ndarray:
+    """Un latido en el monitor: ¡pip!"""
+    t = _t(dur)
+    return np.sin(2 * np.pi * 988 * t) * 0.8 * np.clip(t / 0.004, 0, 1) * np.clip((dur - t) / 0.06, 0, 1)
+
+
+def corazon(dur: float = 0.5) -> np.ndarray:
+    """Un solo latido (pum-pum), para poder pararlo donde toque."""
+    t = _t(dur)
+    un = lambda a, f0, g: g * np.where(t >= a, np.sin(2 * np.pi * (f0 + 40 * np.exp(-np.maximum(t - a, 0) / 0.02)) * (t - a)) * np.exp(-np.maximum(t - a, 0) / 0.06), 0)  # noqa: E731
+    return np.tanh(1.6 * (un(0.0, 58, 1.0) + un(0.17, 72, 0.7))) * np.clip((dur - t) / 0.08, 0, 1)
+
+
 FX = {f.__name__: f for f in (meteoro, estallido_lejano, onda_expansiva, cristales, viento, alarma_coche, pitido_oidos, latido, tic_tac, pupitres,
                               vitores, campana, golpe_seco, gota, burbujas, riada, chorreo, desague, crujido, obra, motor, bocinas, clic_movil, gentio, trueno,
-                              campana_hundida)}
+                              campana_hundida, hielo, chapuzon, monitor_plano, monitor_pip, corazon)}
 
 
 def hacer(x: dict) -> np.ndarray:

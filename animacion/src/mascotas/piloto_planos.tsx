@@ -20,7 +20,7 @@ export const cur = (a: P2, c: P2, b: P2) => `M${n1(a[0])},${n1(a[1])} Q${n1(c[0]
 export const circ = (x: number, y: number, r: number) => `M${n1(x - r)},${n1(y)} a${r},${r} 0 1 0 ${2 * r},0 a${r},${r} 0 1 0 ${-2 * r},0 Z`;
 
 // ------------------------------------------------------------------ cabezas (miran a la izquierda, radio 64)
-type Ojos = 'susto' | 'fuerza' | 'cerrados' | 'calma' | 'feliz'; type Boca = 'dientes' | 'grito' | 'floja' | 'o' | 'sonrisa';
+export type Ojos = 'susto' | 'fuerza' | 'cerrados' | 'calma' | 'feliz' | 'firme'; export type Boca = 'dientes' | 'grito' | 'floja' | 'o' | 'sonrisa';
 export const Cabeza: React.FC<{x: number; y: number; esc?: number; giro?: number; piel: string; pelo: string; estilo: 'corto' | 'melena' | 'viento' | 'calvo' | 'rizo'; ojos: Ojos; boca: Boca; f: number; cascos?: boolean; suda?: boolean; mira?: P2}> = (
   {x, y, esc = 1, giro = 0, piel, pelo, estilo, ojos, boca, f, cascos, suda, mira = [-5, 0]}) => {
   const v = (k: number) => Math.sin(f * 1.5 - k * 1.1) * 12;
@@ -35,11 +35,12 @@ export const Cabeza: React.FC<{x: number; y: number; esc?: number; giro?: number
         <g key={q}>
           {ojos === 'susto' && <g><circle cx={q} cy={-6} r={19} fill="#fff" stroke={T} strokeWidth={6} /><circle cx={q + mira[0]} cy={-6 + mira[1]} r={8} fill={T} /></g>}
           {ojos === 'fuerza' && <path d={i ? `M${q + 15},-19 L${q - 9},-6 L${q + 15},7` : `M${q - 13},-19 L${q + 9},-6 L${q - 13},7`} stroke={T} strokeWidth={8} fill="none" />}
-          {ojos === 'calma' && <g><circle cx={q} cy={-4} r={16} fill="#fff" stroke={T} strokeWidth={6} /><circle cx={q + mira[0]} cy={-4 + mira[1]} r={8} fill={T} /></g>}
+          {(ojos === 'calma' || ojos === 'firme') && <g><circle cx={q} cy={-4} r={16} fill="#fff" stroke={T} strokeWidth={6} /><circle cx={q + mira[0]} cy={-4 + mira[1]} r={8} fill={T} /></g>}
           {ojos === 'feliz' && <path d={`M${q - 15},2 q15,-22 30,0`} stroke={T} strokeWidth={9} fill="none" />}
           {ojos === 'cerrados' && <path d={`M${q - 14},-8 q14,14 28,0`} stroke={T} strokeWidth={8} fill="none" />}
         </g>
       ))}
+      {ojos === 'firme' && <path d="M-60,-38 L-26,-26 M-10,-26 L26,-38" stroke={T} strokeWidth={10} />}
       {ojos === 'susto' && <path d="M-56,-32 L-28,-40 M-6,-40 L24,-32" stroke={T} strokeWidth={8} />}
       {ojos === 'fuerza' && <path d="M-56,-36 L-28,-28 M-8,-28 L22,-36" stroke={T} strokeWidth={9} />}
       {boca === 'dientes' && <g><rect x={-46} y={22} width={58} height={26} rx={10} fill="#fff" stroke={T} strokeWidth={6} /><path d="M-27,24 V46 M-8,24 V46" stroke={T} strokeWidth={4} /></g>}
@@ -55,7 +56,7 @@ export const Cabeza: React.FC<{x: number; y: number; esc?: number; giro?: number
 export const Mano: React.FC<{x: number; y: number; g?: number; piel: string; e?: number}> = ({x, y, g = 0, piel, e = 1}) => (
   <g transform={`translate(${n1(x)} ${n1(y)}) rotate(${g}) scale(${e})`}><Dib o={7} q={[{d: 'M-24,-24 H16 Q28,-22 28,0 Q28,24 14,25 H-22 Q-32,0 -24,-24 Z', c: piel}]} /><path d="M2,-10 H24 M2,4 H25" stroke={T} strokeWidth={4.5} strokeLinecap="round" /></g>
 );
-const Abierta: React.FC<{x: number; y: number; g: number; piel: string}> = ({x, y, g, piel}) => (
+export const Abierta: React.FC<{x: number; y: number; g: number; piel: string}> = ({x, y, g, piel}) => (
   <g transform={`translate(${n1(x)} ${n1(y)}) rotate(${n1(g)})`}><Dib o={7} q={[{d: circ(0, 0, 21), c: piel}, {d: 'M8,-10 L42,-27', c: piel, w: 13}, {d: 'M12,0 L50,-3', c: piel, w: 13}, {d: 'M8,10 L42,23', c: piel, w: 13}, {d: 'M-6,-12 L2,-38', c: piel, w: 13}]} /></g>
 );
 

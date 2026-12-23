@@ -4,9 +4,11 @@ import {useCurrentFrame} from 'remotion';
 import {PropsPlano} from './pintura';
 import {PLANOS_PILOTO} from './piloto_planos';
 import {PLANOS_PILOTO_2} from './piloto_escenas';
+import {PLANOS_HIELO} from './hielo_planos';
+import {PLANOS_HOSPITAL} from './hielo_hospital';
 import {PLANOS_SAU} from './sau_planos';
 
-export const PLANOS: Record<string, React.FC<PropsPlano>> = {...PLANOS_SAU, ...PLANOS_PILOTO, ...PLANOS_PILOTO_2};
+export const PLANOS: Record<string, React.FC<PropsPlano>> = {...PLANOS_SAU, ...PLANOS_PILOTO, ...PLANOS_PILOTO_2, ...PLANOS_HIELO, ...PLANOS_HOSPITAL};
 
 export const PlanoPintado: React.FC<{plano: string; dur: number; voz?: PropsPlano['voz']}> = ({plano, dur, voz = {}}) => {
   const f = useCurrentFrame();

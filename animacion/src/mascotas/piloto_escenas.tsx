@@ -7,14 +7,14 @@ import {AUX2, Aire, Avion, Cabeza, Cam, Dib, Mano, T, Viento, circ, lin, tirones
 import {Mascota, Pintado, PropsPlano, lim, mez, n1, rebote, rnd, tramo} from './pintura';
 
 const fuente = {fontFamily: 'Inter', fontWeight: 900} as const;
-const Texto: React.FC<{x: number; y: number; t: string; size: number; c?: string; borde?: number; g?: number; ancla?: 'middle' | 'start'}> = ({x, y, t, size, c = '#fff', borde = 16, g = 0, ancla = 'middle'}) => (
+export const Texto: React.FC<{x: number; y: number; t: string; size: number; c?: string; borde?: number; g?: number; ancla?: 'middle' | 'start'}> = ({x, y, t, size, c = '#fff', borde = 16, g = 0, ancla = 'middle'}) => (
   <text {...fuente} transform={`translate(${n1(x)} ${n1(y)}) rotate(${n1(g)})`} fontSize={size} textAnchor={ancla} fill={c} stroke={T} strokeWidth={borde} strokeLinejoin="round" paintOrder="stroke">{t}</text>
 );
 /** golpe de dibujo animado: rayas que salen de un punto */
-const Golpe: React.FC<{x: number; y: number; f: number; r?: number; n?: number; c?: string}> = ({x, y, f, r = 90, n = 9, c = '#fff'}) => f < 0 || f > 8 ? null : (
+export const Golpe: React.FC<{x: number; y: number; f: number; r?: number; n?: number; c?: string}> = ({x, y, f, r = 90, n = 9, c = '#fff'}) => f < 0 || f > 8 ? null : (
   <g strokeLinecap="round">{Array.from({length: n}, (_, i) => { const w = (i / n) * Math.PI * 2 + 0.3, a = r + f * 16, b = a + 70 * (1 - f / 9); return [T, c].map((q, j) => <path key={`${i}${j}`} d={lin([x + Math.cos(w) * a, y + Math.sin(w) * a], [x + Math.cos(w) * b, y + Math.sin(w) * b])} stroke={q} strokeWidth={j ? 13 : 27} />); })}</g>
 );
-const temblor = (f: number, a: number): [number, number] => (f < 0 || f > 9 ? [0, 0] : [Math.sin(f * 2.7) * a * (1 - f / 10), Math.cos(f * 3.3) * a * (1 - f / 10)]);
+export const temblor = (f: number, a: number): [number, number] => (f < 0 || f > 9 ? [0, 0] : [Math.sin(f * 2.7) * a * (1 - f / 10), Math.cos(f * 3.3) * a * (1 - f / 10)]);
 const AIRE_LIGERO: [number, number, number][] = [[250, 260, 0.9], [980, 520, 0.55]];
 
 // ------------------------------------------------------------------ 5 · un segundo antes: todo en calma… y el cristal salta
@@ -34,7 +34,7 @@ const Antes: React.FC<PropsPlano> = ({f}) => {
 };
 
 // ------------------------------------------------------------------ 6 · la radio
-const Globo: React.FC<{x: number; y: number; w: number; h: number; e: number; cola: string; c?: string; children: React.ReactNode}> = ({x, y, w, h, e, cola, c = '#fff', children}) => (
+export const Globo: React.FC<{x: number; y: number; w: number; h: number; e: number; cola: string; c?: string; children: React.ReactNode}> = ({x, y, w, h, e, cola, c = '#fff', children}) => (
   <g transform={`translate(${n1(x)} ${n1(y)}) scale(${e.toFixed(3)})`}><Dib o={9} q={[{d: cola, c}, {d: `M${-w / 2 + 50},${-h / 2} H${w / 2 - 50} Q${w / 2},${-h / 2} ${w / 2},0 Q${w / 2},${h / 2} ${w / 2 - 50},${h / 2} H${-w / 2 + 50} Q${-w / 2},${h / 2} ${-w / 2},0 Q${-w / 2},${-h / 2} ${-w / 2 + 50},${-h / 2} Z`, c}]} />{children}</g>
 );
 const Radio: React.FC<PropsPlano> = ({f}) => (
