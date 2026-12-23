@@ -11,7 +11,8 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
-1. **Short 28: falta que el usuario elija la historia.** Propuesta: el tren sin maquinista (CSX 8888, Ohio, 2001). Datos **sin verificar** todavía. Otras: `MEMORIA.md` §7.
+1. **Short 28, el tren sin maquinista** (`episodios/short-28-tren/`, rama `claude/short28-csx8888`): guion v3 y datos hechos. **Falta el OK del usuario para las voces**
+   (≈ 390 créditos); después, `FLUJO.md` desde el §3.
 2. **Medir el 25, el 26 y el 27** (desde el 25-26 dic, la API va 2 días por detrás): `yt-auto analytics curva ID` y comparar con `MEMORIA.md` §2. La duda que resuelve:
    ¿la receta funciona siempre o fue cosa del piloto?
 3. **Del usuario:** su revisión del 25, el 26 y el 27 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en los tres pone «Contenido sintético: Sí».

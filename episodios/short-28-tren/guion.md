@@ -1,65 +1,74 @@
 # Short 28 · El tren sin maquinista (CSX 8888)
 
 Ohio (EE. UU.), 15 de mayo de 2001. Formato «historia primero», receta de los Shorts 25-27 (`FLUJO.md` §0).
-**Estado:** guion verificado, esperando el OK del usuario para las voces (≈ 400 créditos).
+**Estado:** guion v3, esperando el OK del usuario para las voces (≈ 390 créditos). Sin voces ni dibujo.
 
 ## Por qué esta historia
-**v2 (23-dic):** el usuario avisó de que la v1 no seguía el modelo de los últimos. Abría con un tren vacío (una cosa) y contaba en orden. La v2 abre como el
-25, el 26 y el 27: una **persona en peligro ahora** (el hombre que va a saltar al tren), con reloj, y la duda («¿llega?») abierta hasta el final.
-No murió nadie: se puede contar entero.
+Una persona en peligro ahora: un hombre corre pegado a un tren sin nadie dentro y solo tiene un intento. La duda («¿y si falla?») sigue abierta hasta
+la frase 16. Dos hombres intentan lo mismo: al primero le resbala la mano; al segundo, no. No murió nadie: se puede contar entero.
+
+**Versiones:** v1, abría con un tren vacío y contaba en orden (el usuario: «no está siguiendo el modelo de los últimos vídeos»). v2, abría con el hombre,
+pero destapaba la causa a mitad y acababa con la película. v3, como el 25: la causa es el **giro final**, a pregunta de Topo.
+
+**Dibujo:** un solo decorado en corte de perfil (`Tren`: locomotora con la cabina abierta, vagones, vía) con estados: vacía / con alguien, rápido / lento, enganchada
+o no. El protagonista es **lo único naranja**. Locomotora genérica, sin logotipo ni colores de la compañía.
 
 ## Guion (`frases.json`)
 | # | Quién | Texto | Qué se ve |
 |---|---|---|---|
-| 1 | Chispa | ¡Va a saltar! | F0: un hombre corre pegado a una locomotora en marcha y estira la mano hacia la escalerilla |
-| 2 | Bit | Ese tren va solo. Lleva casi dos horas sin nadie dentro. | Su cara; la cámara sube a la ventanilla: cabina vacía · **2 HORAS SIN NADIE** |
-| 3 | Chispa | ¿Y quién lo conduce? | Chispa junto a la vía, con el tren pasando |
-| 4 | Bit | Nadie. Y dos de sus vagones llevan un químico tóxico. | El tren entero, en corte; dos cisternas con el rombo de peligro |
-| 5 | Bit | El maquinista se bajó un momento, a cambiar una aguja. | Patio de maniobras: el maquinista baja y mueve la aguja · OHIO, 2001 |
-| 6 | Bit | Creía que lo dejaba frenando. Pero lo dejó… acelerando. | Detalle: la palanca del acelerador en el 8 |
-| 7 | Bit | Corre detrás… y no consigue subir. | El maquinista corre; la escalerilla se le escapa |
-| 8 | Topo | ¿Y nadie lo puede parar? | Topo, pequeño, al lado de la vía |
-| 9 | Bit | Le ponen una trampa en la vía. La aparta. | El descarrilador en el carril; la rueda lo lanza fuera |
-| 10 | Bit | Un policía dispara al botón que apaga el motor. Nada. | El policía apunta; el tren pasa igual |
-| 11 | Bit | Entonces sale otra locomotora detrás. Lo alcanza… y se engancha a la cola. | La segunda locomotora por detrás; detalle del enganche al cerrarse |
-| 12 | Bit | Frena con todo. Y el tren, poco a poco, afloja. | Ruedas echando chispas; la aguja de velocidad baja |
-| 13 | Chispa | ¿Y ahora quién lo para? | Chispa mira la cabina vacía |
-| 14 | Bit | Él. Corre a su lado… y agarra la escalerilla. | Vuelve el hombre del fotograma 0: corre y agarra la escalerilla |
-| 15 | Topo | ¿Llega? | Detalle: los pies en el aire, la mano en la barra |
-| 16 | Bit | Sube. Y apaga el motor. | Entra en la cabina y corta el motor |
-| 17 | Chispa | ¡Lo ha parado! | El tren, parado; él, asomado a la ventanilla · **106 KM** |
-| 18 | Bit | No murió nadie. Y años después… hicieron una película. | Butacas y una pantalla de cine genérica, con el tren (sin título ni marca) |
-| 19 | Bit | Todo por una palanca… que no estaba donde creía el maquinista. | La palanca en el 8; por la ventanilla, el hombre corriendo → fotograma 0 (bucle) |
+| 1 | Chispa | ¡Agárrate! | F0: un hombre de chaleco naranja corre pegado a la locomotora; la mano, a un palmo de la barandilla |
+| 2 | Bit | Dentro no hay nadie. Y solo tiene un intento. | Primer plano de su cara → la cámara sube a la cabina vacía · **UN INTENTO** |
+| 3 | Chispa | ¿Y el maquinista? | Chispa junto a la vía; el tren pasa por detrás |
+| 4 | Bit | Se bajó a cambiar una aguja… y el tren se fue solo. | Antes: el maquinista en el suelo, con la palanca de la aguja; detrás, el tren arranca · OHIO, 2001 |
+| 5 | Bit | Corre, se agarra… pero la barandilla está mojada. | Detalle: la mano resbala en la barandilla con gotas; él rueda por el suelo |
+| 6 | Bit | Cuarenta y siete vagones. Y dos llevan un químico tóxico. | El tren entero cruza el cuadro; dos cisternas con el rombo de peligro · **47 VAGONES** |
+| 7 | Topo | ¿Y cómo se para eso? | Topo junto a la vía, pequeño al lado de las ruedas |
+| 8 | Bit | Ponen una trampa en la vía. El tren la aparta. | Detalle: el descarrilador sobre el carril; la rueda lo lanza fuera |
+| 9 | Bit | La policía dispara al botón de apagado. Nada. | Un agente apunta al botón; el tren pasa igual |
+| 10 | Bit | Y va demasiado rápido para subirse. | El hombre del chaleco, en una camioneta por delante del tren, niega con la cabeza |
+| 11 | Chispa | ¿Entonces? | Chispa, manos a la cabeza |
+| 12 | Bit | Otra locomotora lo persigue. Lo alcanza… ¡y se engancha a la cola! | La segunda locomotora se acerca; detalle de los dos enganches al cerrarse |
+| 13 | Bit | Frena con todo. Y el tren… afloja. | Ruedas echando chispas; la aguja del velocímetro cae |
+| 14 | Bit | Casi dos horas después, él corre a su lado. | Vuelve el hombre del fotograma 0 · **CASI 2 HORAS** |
+| 15 | Topo | Un intento… ¿y si falla? | Topo, serio; detrás, los pies del hombre junto a las ruedas |
+| 16 | Bit | Se agarra. Sube. Y apaga el motor. | Detalle de la mano que cierra → sube la escalerilla → corta el motor |
+| 17 | Chispa | ¡Lo ha parado! | El tren, quieto; él, asomado a la ventanilla · **106 KM SIN NADIE** |
+| 18 | Topo | ¿Y por qué corría tanto? | Topo dentro de la cabina, ante los mandos |
+| 19 | Bit | El maquinista creyó que lo dejaba frenando. Le faltó mover una palanca. | Los mandos: el selector del freno, sin poner; el acelerador, al máximo |
+| 20 | Bit | Y lo dejó… a toda potencia. | De la palanca, por la ventanilla, al hombre que corre → fotograma 0 (bucle) |
 
 **Cierre sin voz (historia):** `¿Más historias que *YA PASARON*?`
-**Pregunta para el comentario:** ¿tú habrías saltado a un tren en marcha?
+**Pregunta para el comentario:** ¿tú habrías saltado a ese tren?
 
 ## Verificación (skill `fact-check-datos`, 23-dic)
-La red del entorno no abre Wikipedia, kohlin.com (copia del informe de CSX) ni la prensa: los datos se han leído **a través del buscador** (resúmenes y
-extractos), no en la página completa.
+La red del entorno no abre estas webs: **no se ha leído ninguna página completa**, solo resúmenes y extractos que da el buscador. Las mejores fuentes son los
+propios protagonistas (CNN, 16-may-2001) y el informe de CSX (copia en kohlin.com).
 
-| Dato | Fuente | Estado |
+| Dato | Fuente (según el buscador) | Estado |
 |---|---|---|
-| 15 de mayo de 2001; patio Stanley (Walbridge, junto a Toledo) → cerca de Kenton, Ohio | UPI 15-may-2001; CNN 16-may-2001; informe CSX (kohlin.com) | VERIFICADO |
-| 47 vagones; dos con fenol fundido (peligroso, no inflamable, según CSX) | CNN / ABC / Deseret (cita de CSX) | VERIFICADO |
-| El maquinista bajó a cambiar una aguja; creía tener el freno dinámico y el acelerador quedó en posición 8 (potencia) | Informe CSX resumido; ABC («error humano») | VERIFICADO (detalle técnico, solo en un rótulo sencillo) |
-| Intentó volver a subir y no pudo (lo arrastró unos metros) | Informe CSX resumido; varias | VERIFICADO. La distancia del arrastre varía (80 pies / 50 yardas) → no se dice; las heridas leves tampoco |
-| Un descarrilador portátil no funcionó (salió despedido) | Informe CSX resumido; Wikipedia | VERIFICADO (secundarias) |
-| La policía disparó al botón de corte de combustible, sin efecto | Wikipedia; varias | VERIFICADO. Que los tiros dieran en el tapón del depósito lo dice menos gente → no se dice |
-| Otra locomotora lo persiguió, se enganchó a la cola y lo frenó | Inquirer 2010; Wikipedia; informe | VERIFICADO |
-| A unos 18-19 km/h (11-12 mph), un empleado de CSX corrió, subió y paró el motor, al sureste de Kenton | UPI; Wikipedia; informe | VERIFICADO → sin cifra exacta en voz |
-| Casi dos horas (12:35-14:30), unas 66 millas (106 km) | Informe CSX; Wikipedia; CNN (66-70 millas) | VERIFICADO → «casi dos horas»; rótulo 106 KM |
-| Velocidad máxima | 47 mph (CNN) / 51 mph (Wikipedia) | **NO SE DICE** (no coinciden) |
-| No murió nadie | CNN, ABC | VERIFICADO (no se dice «nadie herido»: el maquinista tuvo rasguños) |
-| Inspiró la película *Unstoppable* (2010) | Philadelphia Inquirer, 12-nov-2010; Toledo Blade 2010 | VERIFICADO (no se nombra ni se dibuja la película) |
+| 15 de mayo de 2001, de Toledo/Walbridge a las afueras de Kenton, Ohio | CNN, ABC, Deseret, Wikipedia | COINCIDEN |
+| El maquinista se bajó a cambiar una aguja y el tren se fue | Deseret 17-may-2001; ABC; informe | COINCIDEN |
+| No pudo subir: la barandilla resbalaba por la lluvia | Deseret 17-may-2001 | UNA FUENTE de prensa de la época. Lo arrastró unos metros (distancia distinta según la fuente → no se dice) |
+| 47 vagones, dos con fenol fundido (peligroso) | CNN/ABC, citando a CSX | COINCIDEN → «químico tóxico» |
+| Descarrilador portátil: el tren lo apartó | Wikipedia y otras | SOLO SECUNDARIAS |
+| La policía disparó al botón de corte de combustible, sin efecto | Wikipedia y otras | SOLO SECUNDARIAS. Dónde dieron los tiros no se dice |
+| Se adelantaron en un vehículo y vieron que era «humanamente imposible» subir a esa velocidad | CNN, chat con el jefe de tren | PROTAGONISTA |
+| Otra locomotora se enganchó a la cola y lo frenó | CNN (su maquinista); Congressional Record 2001 | PROTAGONISTA Y OFICIAL |
+| «I had one try» («tenía un intento») | CNN 16-may-2001 | PROTAGONISTA |
+| Corrió junto al tren, se agarró a la barandilla, subió y lo paró | Deseret; CNN; Congressional Record | COINCIDEN. Iba a 10-15 mph según la fuente → no se dice |
+| Casi dos horas; 66 millas (106 km) | Informe; Wikipedia. CNN/ABC: 66-70 millas y «más de dos horas» | Se usa la del informe |
+| Creyó dejar el freno dinámico, no completó la selección y el acelerador quedó al máximo (punto 8) | Informe de CSX | COINCIDE con ABC y Deseret en que fue un error con el mando |
+| Nadie muerto ni herido grave | CNN, ABC | COINCIDEN (el maquinista, rasguños) |
 
-**No decir:** nombres propios, la velocidad máxima, «nadie salió herido», que los tiros dieron en el tapón, el título de la película en pantalla.
+**No decir:** nombres propios, la velocidad máxima (47, 51 o 53 mph según la fuente), «nadie salió herido», la distancia que lo arrastró, dónde dieron los tiros.
+**En la descripción:** la historia inspiró una película de 2010 (Inquirer, Toledo Blade).
 
 ## Fuentes
-- UPI, 15-may-2001: https://www.upi.com/Archives/2001/05/15/Runaway-train-boarded-stopped/6363989899200/
-- CNN, 16-may-2001: https://www.cnn.com/2001/US/05/16/runaway.train.02/
+- CNN, chat con quien subió al tren: https://www.cnn.com/chat/transcripts/2001/05/16/hosfeld.cnna/
+- CNN, los trabajadores lo cuentan: https://www.cnn.com/2001/US/05/16/runaway.train/index.html
+- CNN, error humano: https://www.cnn.com/2001/US/05/16/runaway.train.02/
+- Deseret News, 17-may-2001: https://www.deseret.com/2001/5/17/19586665/engineer-error-is-blamed-for-runaway-train/
 - ABC News: https://abcnews.go.com/GMA/story?id=126972
-- Deseret News, 16-may-2001: https://www.deseret.com/2001/5/16/19586504/runaway-train-terrorizes-ohio/
+- Congressional Record, 2001: https://www.govinfo.gov/content/pkg/CRECB-2001-pt6/html/CRECB-2001-pt6-Pg8528-5.htm
 - Informe de CSX (copia): https://kohlin.com/CSX8888/z-final-report.htm
-- Philadelphia Inquirer, 2010: https://www.inquirer.com/philly/entertainment/20101112_Pennsylvania_man_lived_the_drama_that_inspired__Unstoppable_.html
 - Wikipedia: https://en.wikipedia.org/wiki/CSX_8888_incident
