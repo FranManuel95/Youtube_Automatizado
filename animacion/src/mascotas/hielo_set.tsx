@@ -20,8 +20,8 @@ export const Gorro: React.FC<{c: string}> = ({c}) => (
 );
 export type Gesto = {ojos?: Ojos; boca?: Boca; mira?: P2; suda?: boolean};
 /** una persona de pie, de perfil (mira a la izquierda; `flip` = -1, a la derecha). `x` = cadera, `y` = suelo. `inc` 1 = echada hacia atrás, -0.5 = hacia delante. `anda` = fase del paso. */
-export const Persona: React.FC<{f: number; x: number; y?: number; flip?: 1 | -1; ropa: Ropa; manos?: [P2, P2]; inc?: number; anda?: number; gesto?: Gesto; parte?: 'cuerpo' | 'brazos' | 'todo'; giro?: number; bata?: boolean; frio?: number}> = (
-  {f, x, y = 850, flip = 1, ropa, manos, inc = 1, anda, gesto = {}, parte = 'todo', giro, bata}) => {
+export const Persona: React.FC<{f: number; x: number; y?: number; flip?: 1 | -1; ropa: Ropa; manos?: [P2, P2]; inc?: number; anda?: number; gesto?: Gesto; parte?: 'cuerpo' | 'brazos' | 'todo'; giro?: number; bata?: boolean; frio?: number; /** sombrero u otra cosa en la cabeza, en vez del gorro */ tocado?: React.ReactNode}> = (
+  {f, x, y = 850, flip = 1, ropa, manos, inc = 1, anda, gesto = {}, parte = 'todo', giro, bata, tocado}) => {
   const loc = ([a, b]: P2): P2 => [(a - x) * flip, b - y];
   const sube = anda === undefined ? 0 : -Math.abs(Math.sin(anda * Math.PI * 2)) * 12, recto = anda === undefined && Math.abs(inc) < 0.1, C: P2 = [0, (recto ? -202 : -180) + sube], H: P2 = [74 * inc, C[1] - 172 + Math.abs(inc) * 8];
   const pisada = (u: number): P2 => { const v = ((u % 1) + 1) % 1; return v < 0.5 ? [mez(-96, 100, v / 0.5), -22] : [mez(100, -96, (v - 0.5) / 0.5), -22 - Math.sin(((v - 0.5) / 0.5) * Math.PI) * 58]; };
@@ -40,7 +40,7 @@ export const Persona: React.FC<{f: number; x: number; y?: number; flip?: 1 | -1;
         <Dib q={[{d: `M${n1(C[0] - 52)},${n1(C[1] + (bata ? 86 : 22))} L${n1(H[0] - 62)},${n1(H[1] + 6)} Q${n1(H[0])},${n1(H[1] - 34)} ${n1(H[0] + 56)},${n1(H[1] + 12)} L${n1(C[0] + 56)},${n1(C[1] + (bata ? 92 : 28))} Z`, c: manga}]} />
         {bata && <path d={`M${n1(H[0] - 34)},${n1(H[1] - 4)} L${n1(H[0] - 40)},${n1(H[1] + 70)} L${n1(C[0] - 30)},${n1(C[1] + 78)}`} stroke={T} strokeWidth={6} fill="none" />}
         {!bata && <path d={`M${n1(mez(H[0], C[0], 0.55) - 56)},${n1(mez(H[1], C[1], 0.55) + 4)} L${n1(mez(H[0], C[0], 0.55) + 54)},${n1(mez(H[1], C[1], 0.55) + 10)}`} stroke={tinte(ropa.abrigo, '#1B2040', 0.28)} strokeWidth={14} />}
-        <g transform={`translate(${n1(H[0] + 14)} ${n1(H[1] - 88)}) rotate(${n1(giro ?? 8 * inc + W * 1.6)})`}><Cabeza x={0} y={0} esc={1} piel={ropa.piel} pelo={ropa.pelo} estilo={ropa.estilo ?? 'corto'} ojos={gesto.ojos ?? 'fuerza'} boca={gesto.boca ?? 'dientes'} mira={gesto.mira} suda={gesto.suda} f={f} />{!bata && <Gorro c={ropa.gorro} />}</g>
+        <g transform={`translate(${n1(H[0] + 14)} ${n1(H[1] - 88)}) rotate(${n1(giro ?? 8 * inc + W * 1.6)})`}><Cabeza x={0} y={0} esc={1} piel={ropa.piel} pelo={ropa.pelo} estilo={ropa.estilo ?? 'corto'} ojos={gesto.ojos ?? 'fuerza'} boca={gesto.boca ?? 'dientes'} mira={gesto.mira} suda={gesto.suda} f={f} />{tocado ?? (!bata && <Gorro c={ropa.gorro} />)}</g>
       </g>}
       {parte !== 'cuerpo' && <g><Dib q={[{d: brazo(m[0]), c: manga, w: 44}]} /><Mano x={m[1][0]} y={m[1][1]} g={190} piel={ropa.piel} e={1.05} /><Mano x={m[0][0]} y={m[0][1]} g={175} piel={ropa.piel} e={1.15} /></g>}
     </g>

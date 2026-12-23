@@ -414,3 +414,15 @@ y el sonido de siempre (`planos3d` en `episodio.json`). Receta en `stack.md` § 
 - **Ids de SVG únicos:** dos `id` iguales (un recorte y un degradado) hacían que las piernas se vieran a través del agua, sin ningún error. Sufijo distinto por tipo.
 - **Efectos con golpe corto a la vez que la voz** (pala, latido, hielo): a la mitad de lo que pide el cuerpo. A la primera, 6 de 19 frases quedaban por debajo de 7 dB.
 - **También los rótulos se verifican:** «unos metros más abajo» no estaba en la tabla de datos (solo «más abajo») y se cambió por «arroyo abajo».
+
+## 23-dic · Short 27 completo en «corte limpio» (el niño del Niágara)
+- **Color identificador:** el protagonista es *lo único naranja* de todo el vídeo (chaleco). Se le encuentra a 40 px, de espaldas, en la niebla y cayendo.
+  Elegir un color así por protagonista y no usarlo en nada más.
+- **Velo de agua:** un azul al 30 % por encima del naranja da marrón y el chaleco parecía un barril. Velo claro (`#8FE3FF`, 20 %).
+- **El peligro se dibuja con los pies:** en el borde, de pie y vertical parecía que saludaba; inclinado y con los pies por delante, sobre el vacío, se entiende sin leer.
+- **Contar brazos:** cuando un brazo se dibuja aparte para que haga algo, hay que quitar el del cuerpo (`sinBrazo` en `Medio`, `niagara_set.tsx`). Al hombre le salían tres.
+- **Medir comparando:** «50 metros» con una regla que pasa, «rocas como casas» con la silueta de una casa encima. Mejor que un rótulo.
+- **Lo que hace cada uno también se verifica:** el hombre le abrochaba el chaleco al niño y ninguna fuente lo dice → se lo abrocha él.
+- **Voz:** comprobar de oído (o con Whisper) la frase del gancho antes de montar: «¡Que se cae!» se entendía mal y se cambió por «¡Se va a caer!» (12 créditos).
+  Recortar silencios internos (`silenceremove`) quitó 4,5 s sin tocar las palabras.
+- La acción «triste» de las mascotas ya dibuja la boca hacia abajo (antes sonreían).

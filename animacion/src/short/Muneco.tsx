@@ -239,7 +239,7 @@ export const Muneco: React.FC<{
   const [vw, vh] = FORMA[vis] ?? [1, 1];
   if (vis === 'M') abre = Math.max(pc.bocaO * 0.9, 0);
   else if (vis !== ' ' && habla) abre = Math.max(abre, 0.35);
-  const redonda = vis === 'O' || vis === 'U';
+  const redonda = acc === 'triste' || (vis === 'O' || vis === 'U');
 
   // --- extremidades ---
   const hombroI: [number, number] = [-150, -262], hombroD: [number, number] = [150, -262];
@@ -416,7 +416,9 @@ export const Muneco: React.FC<{
           {D.nariz && <ellipse cx={0} cy={-312} rx={34} ry={26} fill={D.nariz} stroke={TINTA} strokeWidth={L} />}
           {/* boca */}
           {abre < 0.2 ? (
-            vis === 'M'
+            acc === 'triste'
+              ? <path d="M -42 -240 Q 0 -274 42 -240" stroke={TINTA} strokeWidth={13} fill="none" strokeLinecap="round" />
+              : vis === 'M'
               ? <path d="M -40 -262 Q 0 -250 40 -262" stroke={TINTA} strokeWidth={14} fill="none" strokeLinecap="round" />
               : <path d="M -48 -268 Q 0 -232 48 -268" stroke={TINTA} strokeWidth={12} fill="none" strokeLinecap="round" />
           ) : redonda ? (
