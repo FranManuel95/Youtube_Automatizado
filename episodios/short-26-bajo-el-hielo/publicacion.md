@@ -4,7 +4,7 @@
 > en PRIVADO y marcado como contenido sintético; tú revisas, eliges título y portada y registras tu revisión (sección 5)
 > antes de hacerlo público.
 
-Archivo: `short26_final.mp4` (raíz del repo), 51,6 s. **Subido en privado el 23-dic: `NWTf-3AiQMg`** (https://studio.youtube.com/video/NWTf-3AiQMg/edit).
+Archivo: `short26_final.mp4` (raíz del repo), 51,6 s. **Público desde el 23-dic: `NWTf-3AiQMg`**, portada reaplicada (https://studio.youtube.com/video/NWTf-3AiQMg/edit).
 - **Formato:** «historia primero», 30 planos dibujados por código en **corte limpio**, sin IA: el arroyo siempre en corte
   (`animacion/src/mascotas/hielo_set.tsx` y `hielo_planos.tsx`) y el hospital (`hielo_hospital.tsx`).
 - **Gancho:** en el fotograma 0 ella está viva bajo la losa y dos amigos tiran de sus esquís; la frase 1 dura 1,5 s; cambio de
