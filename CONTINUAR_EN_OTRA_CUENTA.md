@@ -10,7 +10,7 @@ Lo que está en git viaja solo: código, guiones, voces, vídeos finales, portad
 
 | Qué falta | Quién | Cómo |
 |---|---|---|
-| **Repo** | usuario | claude.ai/code → sesión nueva → conectar GitHub con permiso de escritura en `FranManuel95/Youtube_Automatizado` y elegir la rama que dice `ESTADO.md`. Pesa unos 2 GB: el arranque tarda. |
+| **Repo** | usuario | claude.ai/code → sesión nueva → conectar GitHub con permiso de escritura en `FranManuel95/Youtube_Automatizado` y dejar la rama por defecto (`main`): está al día. Si `ESTADO.md` nombra una rama de trabajo más nueva, elegir esa. Pesa unos 2 GB: el arranque tarda. |
 | **Programas** | nadie | El hook `.claude/hooks/session-start.sh` instala Python, `.venv-voz`, ffmpeg y Remotion al abrir. En local: `bash scripts/setup.sh` (`AGENTS.md` §3). |
 | **Red** | usuario, o el agente si se le pide «configura el entorno» | Red limitada, con gestores de paquetes y servidores MCP permitidos, y los hosts de abajo. |
 | **Voces** | usuario | Conector **ElevenLabs** de claude.ai, con la **misma cuenta de ElevenLabs**: Chispa, Topo y Bit son voces diseñadas que viven allí (IDs en `animacion/public/personajes/voces_mascotas.json`). Con otra cuenta no existen: no sirve crear unas parecidas, el canal cambiaría de voz. |

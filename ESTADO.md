@@ -1,6 +1,7 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión; que no pase de 100 líneas)
 
-Actualizado: 23-dic-2026 · Rama de trabajo: `claude/setup-dev-environment-Qa16G`
+Actualizado: 23-dic-2026 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` · `main` tiene todo hasta el 23-dic (fusionado a petición del usuario):
+se puede empezar desde cualquiera de las dos, pero se trabaja en una rama, no en `main`.
 
 **Canal:** «Bip, Ya Pasó» (`UCL5598Kg1yVfNBPoufQJrPQ`), Shorts animados por código de historias reales. Sin cara ni voz del usuario.
 **Orden de lectura:** este archivo → **`FLUJO.md`** (cómo se hace un Short hoy, paso a paso, con órdenes) → `MEMORIA.md` (qué funciona y qué ha decidido el usuario).
