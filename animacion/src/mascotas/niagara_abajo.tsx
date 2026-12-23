@@ -162,9 +162,9 @@ const SombreroAgua: React.FC<{f: number; x: number; y: number; e: number}> = ({f
   <g transform={`translate(${n1(x)} ${n1(y + Math.sin(f * 0.13) * 7)}) rotate(${n1(Math.sin(f * 0.1) * 4)}) scale(${e})`}><ellipse cx={2} cy={-22} rx={170} ry={26} fill="none" stroke="#FFFFFF" strokeWidth={6} opacity={0.6} /><Sombrero /></g>
 );
 const TopoSerio: React.FC<PropsPlano> = ({f, voz}) => { const cam = {x: 540, y: 960, z: 1.06 + f * 0.0014}; return (
-  <><Pintado><Cam {...cam}><Calma f={f} id="b12" /><SombreroAgua f={f} x={790 + f * 0.5} y={1190} e={1.25} />
-    <Dib o={10} q={[{d: 'M-400,1246 H560 V1300 H-400 Z', c: '#C98A4A'}, {d: 'M60,1300 V1900 M440,1300 V1900', c: '#8F5A2C', w: 50}]} /><path d="M130,1250 V1298 M330,1250 V1298" stroke="#8F5A2C" strokeWidth={9} /></Cam></Pintado>
-    <Bicho q="topo" id="b12-t" cam={cam} en={[300, 1236]} e={1.42} voz={voz} acciones={[{f: 0, accion: 'triste', mira: [0.8, 0.5]}]} /></>
+  <><Pintado><Cam {...cam}><Calma f={f} id="b12" /><SombreroAgua f={f} x={826 + f * 0.5} y={1190} e={1.25} />
+    <Dib o={10} q={[{d: 'M-400,1246 H590 V1300 H-400 Z', c: '#C98A4A'}, {d: 'M60,1300 V1900 M440,1300 V1900', c: '#8F5A2C', w: 50}]} /><path d="M130,1250 V1298 M330,1250 V1298" stroke="#8F5A2C" strokeWidth={9} /></Cam></Pintado>
+    <Bicho q="topo" id="b12-t" cam={cam} en={[336, 1236]} e={1.26} voz={voz} acciones={[{f: 0, accion: 'triste', mira: [0.8, 0.5]}]} /></>
 ); };
 const Solo: React.FC<PropsPlano> = ({f}) => (
   <Pintado><Cam x={560} y={1010} z={1.5 + f * 0.004}><Calma f={f + 40} id="b13" /><SombreroAgua f={f + 40} x={580 + f * 0.5} y={1090} e={1.5} /></Cam></Pintado>
