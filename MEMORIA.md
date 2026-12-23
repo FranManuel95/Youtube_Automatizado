@@ -168,7 +168,7 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   1. **Bajo el hielo → ELEGIDA por el usuario y hecha: Short 26 (publicado el 23-dic).** Datos verificados en su `guion.md`. (Anna Bågenholm, Noruega, 1999): 80 min en agua helada, sus dos amigos sujetándole los esquís, bolsa de aire, corazón parado, 13,7 °C, y se
      recuperó. Primaria: Gilbert et al., *Lancet* 2000;355:375-376 (cita confirmada; artículo sin leer). Ojo: se parece al 23 (burbuja de aire, 38 % se quedan) y
      al gancho del 25 («no lo sueltes»): hay que abrir distinto.
-  2. **Niágara, 1960 → ELEGIDA por el usuario y hecha: Short 27 (23-dic, sin subir).** Datos verificados en su `guion.md`. (Roger Woodward, 7 años, solo con chaleco): a su hermana la agarran al borde; él cae y sobrevive. Murió el adulto que los llevaba: tratarlo con respeto.
+  2. **Niágara, 1960 → ELEGIDA por el usuario y hecha: Short 27 (subido en privado el 23-dic).** Datos verificados en su `guion.md`. (Roger Woodward, 7 años, solo con chaleco): a su hermana la agarran al borde; él cae y sobrevive. Murió el adulto que los llevaba: tratarlo con respeto.
   3. **Tren sin maquinista** (CSX 8888, Ohio, 2001): casi 2 h y unos 105 km sin nadie a bordo; un empleado sube en marcha. Falta el informe oficial.
   4. **Lago Peigneur, 1980:** ya en reserva; el número de mineros y de barcazas varía según la fuente (informe de la MSHA, 1981).
 - **21-dic, guiones al formato nuevo:** 09, 11, 12, 13, 14, 15 y 16 reescritos en «historia primero», con gancho de ≤ 3 s y cierre «síguenos».

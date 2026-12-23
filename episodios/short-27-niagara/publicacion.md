@@ -4,7 +4,7 @@
 > en PRIVADO y marcado como contenido sintético; tú revisas, eliges título y portada y registras tu revisión (sección 5)
 > antes de hacerlo público.
 
-Archivo: `short27_final.mp4` (raíz del repo), 54,7 s. **Sin subir.**
+Archivo: `short27_final.mp4` (raíz del repo), 54,7 s. **En privado desde el 23-dic: `jOKih6tkgwQ`** (https://studio.youtube.com/video/jOKih6tkgwQ/edit).
 - **Formato:** «historia primero», 33 planos dibujados por código en **corte limpio**, sin IA: el borde de la catarata siempre en
   corte (`animacion/src/mascotas/niagara_set.tsx`, `niagara_planos.tsx` y `niagara_abajo.tsx`).
 - **Gancho:** en el fotograma 0 el río ya se lleva al niño con los pies por encima del vacío; la frase 1 dura 1,2 s; cambio de plano en
