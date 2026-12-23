@@ -798,6 +798,52 @@ def publish_autorizar(
         console.print("  Comprueba que es el canal correcto antes de subir nada.")
 
 
+@publish_app.command("portada")
+def publish_portada(
+    video_id: str = typer.Argument(..., help="ID del vídeo (p. ej. jOKih6tkgwQ)"),
+    imagen: Path | None = typer.Argument(
+        None, help="JPG/PNG ≤ 2 MB. Sin imagen: solo dice cómo está el vídeo"
+    ),
+) -> None:
+    """Dice si el vídeo ya es público y (re)pone su portada.
+
+    Al hacerlo público, YouTube vuelve a la portada automática: hay que reaplicarla entonces.
+    Guarda la que sirve YouTube en output/portadas/vista_canal/ para mirarla.
+    """
+    import httpx
+
+    from yt_auto.publishing.uploader import (
+        credenciales,
+        estado_video,
+        poner_portada,
+        resumen_estado,
+    )
+
+    s = get_settings()
+    creds = credenciales(ROOT_DIR / s.youtube_client_secrets_file, ROOT_DIR / s.youtube_token_file)
+    item = estado_video(video_id, creds)
+    console.print(resumen_estado(item))
+    if imagen is None:
+        return
+    if not imagen.exists():
+        raise typer.BadParameter(f"No existe {imagen}")
+    poner_portada(video_id, imagen, creds)
+    console.print(f"[green]Portada puesta[/green]: {imagen.name}")
+    if item["status"]["privacyStatus"] != "public":
+        console.print(
+            "[yellow]Sigue sin ser público: habrá que repetirlo cuando lo publique.[/yellow]"
+        )
+        return
+    r = httpx.get(f"https://i.ytimg.com/vi/{video_id}/maxresdefault.jpg", timeout=20)
+    if r.status_code != 200:
+        console.print(f"[yellow]YouTube aún no la sirve ({r.status_code}). Mírala luego.[/yellow]")
+        return
+    ruta = ROOT_DIR / "output" / "portadas" / "vista_canal" / f"{video_id}.jpg"
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_bytes(r.content)
+    console.print(f"  La que sirve YouTube -> {ruta.relative_to(ROOT_DIR)} (compruébala)")
+
+
 @publish_app.command("comentar")
 def publish_comentar(
     video_id: str = typer.Argument(..., help="ID del vídeo (p. ej. 2MOjiR_OYOc)"),
@@ -962,6 +1008,44 @@ def analytics_canal(
     ruta = out / f"canal_{hasta.isoformat()}.md"
     ruta.write_text(md, encoding="utf-8")
     console.print(md)
+    console.print(f"[green]Guardado[/green] -> {ruta.relative_to(ROOT_DIR)}")
+
+
+@analytics_app.command("curva")
+def analytics_curva(
+    video_id: str = typer.Argument(..., help="ID del vídeo público"),
+    dias: int = typer.Option(28, "--dias", help="Ventana en días hasta hoy"),
+) -> None:
+    """Curva de retención de UN Short segundo a segundo -> output/analytics/curva_ID.csv.
+
+    La API va unos 2 días por detrás. El CSV vale para herramientas/retencion_episodio.py.
+    """
+    import datetime as dt
+
+    from yt_auto.analytics.canal import consultar_curva, curva_csv, puntos_curva
+    from yt_auto.publishing.uploader import credenciales
+
+    s = get_settings()
+    creds = credenciales(ROOT_DIR / s.youtube_client_secrets_file, ROOT_DIR / s.youtube_token_file)
+    hoy = dt.date.today()
+    v, interes = consultar_curva(
+        creds, video_id, (hoy - dt.timedelta(days=dias)).isoformat(), hoy.isoformat()
+    )
+    if not v.vistas:
+        console.print("[yellow]Aún sin datos: Analytics tarda unos 2 días.[/yellow]")
+        raise typer.Exit(1)
+    console.print(
+        f"«{v.titulo}» · {v.duracion_s:.0f} s · {v.vistas} vistas · se quedan "
+        f"{100 * interes / v.vistas:.0f} % · visto {v.pct_visto:.0f} % ({v.media_s:.0f} s) · "
+        f"{v.likes} me gusta · {v.subs} suscriptores"
+    )
+    if not v.retencion:
+        console.print("[yellow]Hay vistas, pero la curva aún no está.[/yellow]")
+        raise typer.Exit(1)
+    console.print("  " + puntos_curva(v.retencion, v.duracion_s))
+    ruta = ROOT_DIR / "output" / "analytics" / f"curva_{video_id}.csv"
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(curva_csv(v.retencion), encoding="utf-8")
     console.print(f"[green]Guardado[/green] -> {ruta.relative_to(ROOT_DIR)}")
 
 

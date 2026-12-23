@@ -1,0 +1,117 @@
+# FLUJO — cómo se hace un Short hoy (de la idea a la publicación)
+
+Este es el flujo con el que se hicieron los Shorts **25 (piloto), 26 (bajo el hielo) y 27 (Niágara)**, los que mejor funcionan. Si otro documento
+dice otra cosa (estudio, portales, «Bip. Ya pasó», gags), es historia antigua: **manda este**. Modelo para copiar: `episodios/short-27-niagara/`.
+
+Tiempo de trabajo del agente: una sesión. Coste: unos 400 créditos de ElevenLabs; todo lo demás es gratis (dibujo, música y sonido por código).
+
+## 0. La receta (no se negocia)
+
+1. **Fotograma 0:** una persona en peligro AHORA. Se entiende sin sonido y sin leer.
+2. **Frase 1:** una exclamación, orden o pregunta de **≤ 1,5 s** («¡No lo sueltes!», «¡Se va a caer!»). Corte de plano justo al acabar.
+3. **Una cifra o un reloj** antes del segundo 4 (22 minutos, 80 minutos, 50 metros).
+4. **Una duda que no se resuelve hasta el segundo 35 o más** («¿lo sueltan?», «¿se salva?»).
+5. **El lugar y el año, después** (segundo 5 o más) y en un rótulo, no en la voz: ahí es donde se va la gente.
+6. Uno o dos **giros finales** y el último plano **vuelve al fotograma 0** (bucle).
+7. **45-55 s**, 25-35 planos, ninguno de más de 3 s.
+8. Cierre sin voz: rótulo `¿Más historias que *YA PASARON*?` + SÍGUENOS (tabla por tipo de vídeo en `MEMORIA.md` §6).
+9. **Bit narra** (solo voz). Chispa y Topo son invitados: 2-3 planos cada uno, para preguntar lo que se pregunta quien mira. Sin gags.
+10. Si murió alguien: se dice una vez, no se dibuja, y sin nombres propios.
+
+## 1. Elegir la historia
+- Reservas y candidatas: `MEMORIA.md` §6 y §7. Proponer 2-3 al usuario **por el gancho**, no por el tema; no repetir el tema del anterior.
+- Prueba: ¿se puede dibujar el peligro en una imagen que se entienda a 100 px? Si no, otra historia.
+
+## 2. Datos y guion → `episodios/short-XX-slug/guion.md` y `frases.json`
+- Skill `fact-check-datos`, **antes** de escribir. Tabla «Dato · Fuente · Estado» y lista de «No decir». Se verifican también los rótulos y **quién hace qué**
+  en cada dibujo. Si dos fuentes no coinciden, ese detalle no se dice.
+- La red del entorno no abre casi ninguna web: se lee con el buscador (y decirlo en `guion.md`) o se pide permiso para ese host.
+- `frases.json`: `[[pausa_antes_s, "bit|chispa|topo", "[etiqueta] texto"], …]`. 18-20 frases, ≤ 12 palabras, números en letra. Etiquetas de `eleven_v3` en inglés:
+  `[shouting] [gasps] [whispers] [excited] [serious]`.
+- **Puerta:** enseñar el guion y el coste (≈ 0,5 créditos por carácter) y esperar el OK, salvo que haya pedido «el flujo completo» para esa historia.
+
+## 3. Voces (ElevenLabs, conector de claude.ai)
+1. `account_get_usage` (créditos que quedan) → `creative_create_flow` {name}.
+2. Una llamada por frase, todas en paralelo: `creative_generate_speech` {flow_id, model_id: `eleven_v3`, generations_count: 1, voice_id, prompt}.
+   `voice_id` en `animacion/public/personajes/voces_mascotas.json`. **Nunca repetir una llamada para reintentar: cobra otra vez.** Apuntar cada `session_id`.
+3. `creative_get_flow_run_status` {flow_id, session_ids (de 10 en 10)} hasta `all_completed`.
+4. Bajar, escuchar y montar:
+
+```bash
+python3 animacion/herramientas/bajar_voces.py short-XX ID1 ID2 …          # frases/NN.mp3, en orden
+.venv-voz/bin/python animacion/herramientas/oir_frases.py short-XX        # Whisper contra el guion; mirar las «REVISAR»
+python3 animacion/herramientas/recortar_silencios.py short-XX --mas 09:0.28   # quita pausas internas (gratis; guarda originales)
+.venv-voz/bin/python animacion/herramientas/armar_dialogo.py short-XX --tempo 1.08   # voz.wav, linea_tiempo, visemas, envolventes
+python3 animacion/herramientas/tiempos.py short-XX                        # fotogramas de cada frase y palabra
+```
+- La **frase 1 se comprueba antes que nada**: si no se entiende, se cambia el texto (una frase corta ≈ 12 créditos, avisando).
+- Pasa de 55 s: quitar una frase o convertirla en rótulo, no acelerar más.
+
+## 4. Dibujar: «corte limpio» → `animacion/src/mascotas/<tema>_set.tsx` y `<tema>_planos.tsx`
+**Primero el decorado, después los planos.** Un solo decorado en corte de perfil, con estados por props, da la mitad de los planos o más (`Avion` en `piloto_planos.tsx`, `Arroyo`
+en `hielo_set.tsx`, `Catarata` en `niagara_set.tsx`). Cada plano nuevo cuesta 5-10 líneas: la misma escena con otra cámara (`<Cam x y z>`) y otro estado.
+
+- Colores planos, contorno `#1B2040`, sin texturas ni filtros. **Una idea por imagen, 3 elementos como mucho.**
+- El protagonista tiene **un color que nadie más lleva** (el naranja del niño), está siempre al mismo lado y se recorta sobre otro color.
+- La acción se lee en la silueta. Primer plano = fondo liso. Dos `id` de SVG iguales rompen el dibujo sin avisar: prefijo distinto por plano.
+- Personas: `Medio` (`niagara_set.tsx`, media figura o entera) y `Persona` (`hielo_set.tsx`, con ropa de abrigo). Contar brazos, mirar rodillas y codos;
+  para andar, `pierna`/`Pierna` de `pintura.tsx`. Mascotas con `Bicho` (`hielo_planos.tsx`), **enteras dentro del cuadro** en su fotograma más ancho.
+- Rótulos dentro del plano: `Texto` y `Golpe` (`piloto_escenas.tsx`). Nunca sobre una cara, ni amarillo sobre amarillo, ni claro sobre claro.
+- Ayudas de tiempo (`pintura.tsx`): `tramo(f,a,b)` 0→1 suave, `rebote`, `mez`, `lim`, `rnd`.
+- Registrar los planos: exportar `PLANOS_<TEMA>` y añadirlo a `planos_pintados.tsx`.
+- **Los subtítulos ocupan y ≈ 1.420-1.620** (de 1.920) y los botones de YouTube el lado derecho de abajo: ahí no va nada importante.
+
+Mirar cada tanda antes de seguir (desde `animacion/`; `$S` = carpeta temporal, 10-12 fotos por orden):
+```bash
+npx tsc --noEmit
+node herramientas/fotos_planos.mjs $S/a 0.3 nia_f0:35:0,20 nia_cara:40:5,30 …     # plano:duración:fotogramas
+python3 herramientas/hoja_planos.py $S/a $S/a.png 4 nia_f0 nia_cara …             # hoja para mirarla
+```
+Preguntas al mirarla: ¿se dice qué pasa en 5 palabras?, ¿hay algo cortado o tapado?, ¿brazos y piernas bien?, ¿pasa algo que ninguna fuente dice?
+
+## 5. Montaje y sonido → `episodios/short-XX-slug/generar_episodio.py`
+Copiar el del 27 y cambiar `TOMAS` (marca, plano, tamaño, movimiento, qué se ve), `ELEMENTOS`, `MUSICA`, `SFX`, `AMBIENTES`, `golpes`, título y rutas.
+- Marcas: `"9"` inicio de la frase 9 · `"9+58"` 58 fotogramas después · `"9>"` su final · `"9-3"` 3 antes (los cortes van 3 fotogramas antes de la frase).
+- Al menos 4 tamaños de plano distintos y un `detalle` (de `gran_general`, `general`, `medio`, `primer`, `detalle`), o el render se niega. Dejar `subtitulos_y: 1455` y `subtitulos_corte: 38`.
+- Efectos disponibles: funciones de `animacion/herramientas/sonido_fx.py`; ambientes: cabecera de `sonido_cine.py`. Golpes fuertes, en el corte o en la pausa.
+
+```bash
+python3 episodios/short-XX-slug/generar_episodio.py .                     # episodio.json + planificacion.md; dice la toma más larga
+cd animacion && ../.venv-voz/bin/python herramientas/sonido_mascotas.py short-XX $S/son \
+  && ../.venv-voz/bin/python herramientas/margen_voz.py short-XX $S/son   # toda frase a ≥ 7 dB de los efectos
+```
+
+## 6. Render y auditoría (en segundo plano, 3-4 min; uno a la vez)
+```bash
+cd animacion; SIN_AUDITAR_GAGS=1 bash herramientas/render_mascotas.sh short-XX $S/v1.mp4 > $S/render.log 2>&1
+ffmpeg -i $S/v1.mp4 -vf "fps=1.2,scale=216:-1,tile=11x6:padding=4" -frames:v 1 $S/hoja.png   # el vídeo entero, con subtítulos
+.venv-voz/bin/python animacion/herramientas/oir_frases.py $S/v1.mp4                          # ¿se entiende la mezcla? (desde la raíz)
+```
+- Objetivos: 1080×1920, ≤ 60 s, −14 ± 1,5 LUFS, pico ≤ −1 dBTP, nada estático > 2,5 s, ningún hueco > 3 s, cine APTA.
+- **Siempre hay una segunda vuelta:** la hoja con subtítulos enseña cosas que las fotos sueltas no (rótulos y subtítulos que se pisan).
+- El bueno se copia a `shortXX_final.mp4` en la raíz.
+
+## 7. Portada y ficha
+- `episodios/short-XX-slug/portada.py` (copiar la del 27): un plano propio `xxx_portada` con la imagen del gancho y sitio libre arriba + `portada_kit`:
+  **cifra** amarilla (y ≈ 366), **línea** blanca (≈ 522) y **sello rojo** con la duda, centrado (≈ 702). Sin «aviso portada:» (regla 11 de `CLAUDE.md`).
+- Mirarla a 108 px de ancho **y** recortada un 12,5 % por arriba y por abajo (la cuadrícula del canal). Guardar JPG < 2 MB en `output/portadas/portada_XX_tema_v1.jpg`.
+- `publicacion.md` (copiar la del 27): la fila 1 de la tabla de títulos es la que se sube, igual que el gancho («Cayó por el NIÁGARA con 7 años… ¿se salva? 🌊😱»);
+  descripción con fuentes, hashtags, y comentario-pregunta para fijar.
+
+## 8. Entregar, subir y publicar
+1. `git add -f` del mp4, la portada y `public/short-XX/` + commit + push. Actualizar `ESTADO.md`.
+2. Enseñar el mp4 y la portada en el chat (SendUserFile) con: qué escuchar, qué dudas hay y cuánto costó. **Esperar «súbelo»** para ese vídeo.
+3. `yt-auto publish upload shortXX_final.mp4 --episodio short-XX-slug --portada output/portadas/portada_XX_tema_v1.jpg` (sube en **privado** y marcado como sintético).
+   Autorizar YouTube en una sesión nueva: `CONTINUAR_EN_OTRA_CUENTA.md`.
+4. Lo publica **el usuario** en Studio, pone y fija el comentario. Nunca programar subidas.
+5. Cuando diga «ya está»: `yt-auto publish portada ID` (¿es público de verdad? puede que Studio no guardara) y `yt-auto publish portada ID IMAGEN`
+   (**al publicar, YouTube vuelve a la portada automática**). Mirar la imagen que guarda en `output/portadas/vista_canal/`.
+6. Pedirle qué revisó y cuántos minutos, y registrarlo solo si lo dice: `yt-auto publish review short-XX-slug --stage editing --minutes N --notes "…"`.
+
+## 9. Medir y aprender (a las 48-72 h)
+```bash
+yt-auto analytics curva ID                                                # se quedan, % visto y retención segundo a segundo
+python3 animacion/herramientas/retencion_episodio.py short-XX output/analytics/curva_ID.csv   # qué frase sonaba en cada caída
+```
+Comparar «se quedan» y «% visto» con la tabla de `MEMORIA.md` §2. Lo aprendido va a `MEMORIA.md` (decisiones y datos) y a
+`.claude/skills/short-animado-pro/references/lecciones.md` (dibujo, sonido y herramientas).

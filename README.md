@@ -1,4 +1,8 @@
-# Youtube Automatizado · Pipeline de producción asistida
+# Youtube Automatizado
+
+> **¿Vienes a hacer el próximo Short?** Empieza por [`ESTADO.md`](ESTADO.md) y [`FLUJO.md`](FLUJO.md). El proyecto es hoy el canal «Bip, Ya Pasó»: Shorts
+> animados por código de historias reales. Desde otra cuenta: [`CONTINUAR_EN_OTRA_CUENTA.md`](CONTINUAR_EN_OTRA_CUENTA.md).
+> Lo que sigue describe el paquete `yt-auto` original; su nicho (inmobiliarias) está abandonado.
 
 Pipeline en Python para producir un canal de YouTube **faceless** (voz IA +
 screencast) con el máximo de automatización **sin cruzar la línea que YouTube

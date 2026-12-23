@@ -7,6 +7,7 @@ from yt_auto.publishing.uploader import (
     cuerpo_video,
     leer_publicacion,
     recortar_etiquetas,
+    resumen_estado,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,3 +38,15 @@ def test_limites() -> None:
     assert sum(len(e) + 1 for e in recortar_etiquetas(["e" * 40] * 20)) <= 450
     with pytest.raises(ValueError):
         leer_publicacion("sin nada")
+
+
+def test_resumen_estado_distingue_privado() -> None:
+    item = {
+        "snippet": {"title": "Niágara", "publishedAt": "2026-12-23T20:05:26Z"},
+        "status": {"privacyStatus": "private", "uploadStatus": "processed"},
+        "statistics": {"viewCount": "7"},
+    }
+    t = resumen_estado(item)
+    assert t.startswith("PRIVADO · processed") and "7 vistas" in t and "0 me gusta" in t
+    item["status"]["privacyStatus"] = "public"
+    assert resumen_estado(item).startswith("PÚBLICO")

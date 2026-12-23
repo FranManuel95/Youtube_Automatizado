@@ -166,6 +166,30 @@ def poner_portada(video_id: str, imagen: Path, creds: Any) -> None:  # pragma: n
     yt.thumbnails().set(videoId=video_id, media_body=media).execute()
 
 
+def resumen_estado(item: dict[str, Any]) -> str:
+    """Una línea con lo que hay que mirar tras publicar (elemento de `videos.list`)."""
+    st, n = item["status"], item.get("statistics", {})
+    estado = {"public": "PÚBLICO", "private": "PRIVADO", "unlisted": "OCULTO"}.get(
+        st["privacyStatus"], st["privacyStatus"]
+    )
+    return (
+        f"{estado} · {st.get('uploadStatus', '?')} · «{item['snippet']['title']}» · "
+        f"{n.get('viewCount', 0)} vistas · {n.get('likeCount', 0)} me gusta · "
+        f"{n.get('commentCount', 0)} comentarios · desde {item['snippet']['publishedAt']}"
+    )
+
+
+def estado_video(video_id: str, creds: Any) -> dict[str, Any]:  # pragma: no cover - red
+    """Elemento de `videos.list` (snippet, status, statistics) de un vídeo del canal."""
+    from googleapiclient.discovery import build  # type: ignore[import-untyped]
+
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    items = yt.videos().list(part="snippet,status,statistics", id=video_id).execute()["items"]
+    if not items:
+        raise ValueError(f"No existe el vídeo {video_id} (o este canal no puede verlo)")
+    return dict(items[0])
+
+
 def comentar(video_id: str, texto: str, creds: Any) -> str:  # pragma: no cover - red
     """Publica un comentario de primer nivel como el canal autorizado. Devuelve su ID."""
     from googleapiclient.discovery import build  # type: ignore[import-untyped]

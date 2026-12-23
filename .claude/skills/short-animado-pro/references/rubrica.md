@@ -1,5 +1,8 @@
 # Rúbrica "nivel pro" de un Short animado
 
+> Desde el Short 25 el criterio 1 se mide así: peligro que se entiende **sin sonido** en el fotograma 0, frase 1 de ≤ 1,5 s y una duda abierta hasta el segundo 35 o
+> más. En el 2, «contexto» va **después** del segundo 5. El resto no cambia. Resultados reales: `MEMORIA.md` §2.
+
 Puntúa 0 / 1 / 2 cada criterio. **Entregar al usuario solo con ≥ 18/22 y sin
 ningún criterio bloqueante (★) a 0.** Anota la puntuación en el
 `revision_*.md` del episodio para ver la evolución entre versiones.

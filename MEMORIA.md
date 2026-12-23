@@ -3,6 +3,15 @@
 `ESTADO.md` dice **qué toca hacer ahora**. Este archivo guarda **por qué**: lo que se ha hablado, descubierto y decidido con el usuario.
 Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aquí en una línea con la fecha.
 
+## 0. Lo esencial en un minuto (23-dic)
+- **Qué funciona:** historia real + una persona en peligro YA en el fotograma 0 + frase de ≤ 1,5 s + cifra o reloj + una duda que no se resuelve hasta casi el
+  final. Con eso, el Short 25 fue el primero en pasar del techo de ~1.390 vistas: 2.417 en un día. El 26 iba por 1.472 a las 11 h. El 27, por 642 en menos de 2 h.
+- **Qué dibujo:** «corte limpio» 2D (colores planos, contorno, una idea por imagen). El usuario rechazó el acabado «pintura» («no se entiende nada») y la IA.
+- **Qué no:** estudio de color, portales, gags de las mascotas, lugar y año al empezar, repetir el tema del anterior.
+- **Qué falta saber:** si la receta funciona siempre o fue el piloto (medir 25, 26 y 27 desde el 25-26 dic), y cómo ganar «me gusta» y suscriptores: 17 suscriptores
+  con 20.323 vistas.
+- Cómo se hace, paso a paso: `FLUJO.md`. **Ojo al leer lo que sigue: está en orden cronológico y lo último manda.**
+
 ## 1. Preferencias del usuario (fijas)
 - Trabajar **en segundo plano**, sin preguntar lo obvio. Responder en español.
 - **Subidas:**
@@ -14,6 +23,10 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
 - **Lo único que la API no puede hacer** y le toca a él en Studio: fijar comentarios, pantallas finales, publicaciones de comunidad y vincular Shorts.
 - **Al cerrar una sesión:** todo se sube a `main` (pidiéndolo él) para que otra cuenta siga sin gastar contexto.
 - **Coste:** ElevenLabs y otros servicios de pago siempre con el coste por delante y su OK.
+- **Nunca programar subidas** (18-dic: «no quiero que programes subidas ninguna»). Él publica cada vídeo en Studio.
+- **Razonar antes de gastar:** «antes de trabajar y gastar token razona y háblame en español».
+- **Las historias mandan sobre las mascotas** (19-dic: «nos centramos mucho en los personajes cuando lo importante son las historias»).
+- **Se fija mucho en:** que las portadas no salgan cortadas, que piernas y manos sean creíbles, y que cada imagen se entienda a la primera.
 
 ## 2. Cómo va nuestro canal (datos reales)
 - **17-dic, ~21 h:** cada Short se estanca en unas **1.000-1.300 vistas** (04: 1.286 · 05: 1.197 · 07: 1.109 · 06: 1.075 · 08: ~1.080).
@@ -175,14 +188,17 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   Resumen para leerlos seguidos: `episodios/GUIONES_NUEVO_FORMATO.md`. Los antiguos quedan como `*_v2`. Con voces: 13 y 14; faltan las de los otros cinco
   (≈ 2.960 créditos los siete) y la imagen de todos menos el 13.
 
-## 7. Próxima tanda: ingenio y supervivencia → [ideas verificadas](output/canales/ideas_ingenio_supervivencia_20261217.md)
-- **Orden propuesto:** Koepcke (Perú 1971) → buzón del Apolo 13 → los 33 de Atacama → edificio de Indiana Bell que giró → Okene (burbuja de aire) → Alvarenga (náufrago).
-- **Hechos (20-dic):** Koepcke (18), edificio que giró (17), Rjukan (22, extra), Okene (23) y los 33 (20 v2). **Quedan:** Apolo 13 (19, guion viejo por rehacer) y Alvarenga.
-- **Reserva:** Citigroup Center, la elevación de Chicago, la Torre de Pisa.
-- **El 17-dic quedó esperando a que el usuario elija** con cuál empezar. Cada ficha marca con ⚠️ las cifras que no hay que decir.
+## 7. Próximas historias → [ideas verificadas](output/canales/ideas_ingenio_supervivencia_20261217.md)
+- **Hechas todas las de la lista:** 17 Indiana Bell · 18 Koepcke · 19 Apolo 13 · 20 los 33 · 22 Rjukan · 23 Okene · 24 Alvarenga · 25 piloto · 26 bajo el hielo · 27 Niágara.
+- **Candidatas para el 28 (elige el usuario; todas SIN verificar):**
+  1. **Tren sin maquinista** (CSX 8888, Ohio, 2001). La propuesta. Casi 2 h sin nadie a bordo; un empleado sube en marcha. Buscar el informe oficial.
+  2. **William Rankin** (EE. UU., 1959): piloto que salta en paracaídas y queda atrapado dentro de una tormenta. Ojo: otra vez avión.
+  3. **Lago Peigneur** (Luisiana, 1980): un lago entero se cuela por un agujero en una mina. Las cifras de mineros y barcazas varían según la fuente (informe MSHA, 1981).
+  4. **Tsutomu Yamaguchi** (Japón, 1945): sobrevivió a las dos bombas atómicas. Tratarlo con mucho respeto.
+- **Reserva de ingeniería** (menos peligro, gancho más flojo): Citigroup Center, la elevación de Chicago, la Torre de Pisa.
 
 ## 8. Lecciones técnicas que costaron caro
-- **OAuth:** `token.json` no está en git y se pierde en cada sesión. El enlace de autorización sale partido en varias líneas y hay que unirlo. El usuario debe elegir el canal de marca.
+- **OAuth:** `token.json` no está en git y se pierde en cada sesión (pasos en `CONTINUAR_EN_OTRA_CUENTA.md`). El enlace de autorización sale partido en varias líneas y hay que unirlo. El usuario debe elegir el canal de marca.
 - **`uploadLimitExceeded`:** unas 3 subidas al día. Esperar y reintentar.
 - **La clave de la Data API del entorno no es válida.** `competitive` usa el token OAuth (`cliente_datos` en `competitive/client.py`).
 - **No se puede comentar en vídeos privados.**

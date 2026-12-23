@@ -1,5 +1,8 @@
 # Plantilla de episodio con mascotas (Chispa, Topo, Bit)
 
+> **Formato antiguo (Shorts 03-16, 18 y 21).** Los Shorts nuevos siguen `FLUJO.md`: sin estudio, portales ni gags. De aquí siguen valiendo las marcas de
+> tiempo, el formato de `episodio.json`, la música, los efectos y las acciones de las mascotas.
+
 Episodio de referencia: **Short 03 «diez días»** (`animacion/public/short-03/episodio.json`).
 Todo el vídeo sale de un JSON: no hay que escribir código nuevo por episodio.
 

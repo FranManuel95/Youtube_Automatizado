@@ -10,7 +10,9 @@ Esta skill es **viva**: cada revisión humana deja una lección en
 reglas de este archivo, en criterios de `references/rubrica.md` o en
 comprobaciones automáticas de `scripts/auditar_short.py`.
 
-Episodio de referencia: `episodios/short-01-melaza/` (v1 → v3).
+> **Flujo vigente del canal: [`FLUJO.md`](../../../FLUJO.md)** (raíz del repo), con los Shorts 25, 26 y 27 de modelo. Léelo primero y síguelo. De esta skill
+> siguen valiendo las reglas, el bucle de mejora y `references/lecciones.md` (leer las de los Shorts 25-27 antes de dibujar). La tabla «Flujo», la «Estructura
+> narrativa» y `references/mascotas.md` describen los formatos anteriores (documental con mapa y mascotas en el estudio): usarlos solo como consulta.
 
 ## Reglas que no se negocian
 
@@ -23,10 +25,10 @@ Episodio de referencia: `episodios/short-01-melaza/` (v1 → v3).
    público) y atribución en pantalla cuando la licencia lo pida.
 4. Nunca la voz del usuario ni la de una persona real sin consentimiento.
 5. Servicios de pago o que suben material: pedir permiso y decir el coste antes.
-6. Binarios (wav, mp4, png grandes) fuera de git; el render final se entrega
-   desde el scratchpad.
+6. Voces, vídeo final y portada van a git con `git add -f` (decisión del usuario, 18-dic); pruebas y
+   borradores, solo en el scratchpad. Claves y tokens, nunca.
 
-## Flujo (cada fase tiene una puerta)
+## Flujo antiguo: documental con mapa, Shorts 01-02 (cada fase tiene una puerta)
 
 | Fase | Qué | Herramienta | Puerta para pasar |
 |---|---|---|---|
@@ -42,13 +44,13 @@ Episodio de referencia: `episodios/short-01-melaza/` (v1 → v3).
 
 Comandos exactos y trampas del entorno: `references/stack.md`.
 
-### Episodios con mascotas (Chispa, Topo, Bit) → plantilla
+### Formato antiguo: mascotas en el estudio (Shorts 03-16, 18 y 21)
 
 Para el formato «¿Qué pasaría si…? Ya pasó» con las tres mascotas discutiendo, **no escribir código nuevo**:
 seguir `references/mascotas.md` (esqueleto → guion → voces ElevenLabs → `armar_dialogo.py` →
 `episodio.json` → hoja de contactos → `BORRADOR=1 render_mascotas.sh` para iterar → `render_mascotas.sh` final → **portada desde cero** con `portada_personaje.py` + `portada_kit.py`, skill `thumbnail-checklist` § «Flujo del canal»). Referencia: Short 03.
 
-### Estructura narrativa (lección v3: causa antes que efecto)
+### Estructura narrativa del formato antiguo (la vigente está en `FLUJO.md` §0)
 
 Orden cronológico-causal. El espectador entiende mejor la tragedia si conoce
 el defecto *antes* de verlo fallar (convierte la explicación en suspense):

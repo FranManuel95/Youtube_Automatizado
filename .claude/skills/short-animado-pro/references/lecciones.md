@@ -426,3 +426,11 @@ y el sonido de siempre (`planos3d` en `episodio.json`). Receta en `stack.md` § 
 - **Voz:** comprobar de oído (o con Whisper) la frase del gancho antes de montar: «¡Que se cae!» se entendía mal y se cambió por «¡Se va a caer!» (12 créditos).
   Recortar silencios internos (`silenceremove`) quitó 4,5 s sin tocar las palabras.
 - La acción «triste» de las mascotas ya dibuja la boca hacia abajo (antes sonreían).
+
+## 23-dic · Forma de trabajar
+- **Lo que solo vive en la carpeta temporal se pierde.** Las fotos en tanda, la hoja de planos, la descarga de voces, la escucha con Whisper y la curva de retención
+  llevaban varios Shorts reescribiéndose desde la sesión. Ahora están en `animacion/herramientas/` y en `yt-auto`. Si escribes algo útil dos veces, guárdalo allí.
+- **`ESTADO.md` corto.** Con 27 KB, el arranque solo enseñaba sus primeros ~2.000 caracteres y una sesión nueva no veía ni el siguiente paso. Con 4 KB se ve entero.
+- **«Ya lo publiqué» se comprueba:** el 27 seguía en privado cuando el usuario dijo que ya estaba. `yt-auto publish portada ID` lo dice sin tocar nada.
+- **Documento que cambia, documento que se corrige:** la regla 10 y la plantilla del estudio siguieron escritas cuatro días después de abandonarlas. Al cambiar de formato, actualizar
+  `FLUJO.md` y `CLAUDE.md` en la misma sesión.

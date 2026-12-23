@@ -1,44 +1,48 @@
-# Continuar el proyecto desde otra cuenta de Claude (sin perder calidad)
+# Continuar desde otra cuenta de Claude (u otra máquina) sin perder nada
 
-Lo que vive en git viaja solo (código, guiones, `ESTADO.md`, lecciones). Lo que **no** viaja hay que reponerlo:
+**Primer mensaje para pegar en la sesión nueva:**
 
-| Qué | Dónde se repone | Cómo |
+> Lee ESTADO.md, FLUJO.md y MEMORIA.md. Trabaja en segundo plano y respóndeme siempre en español. Sigue el flujo de FLUJO.md para el
+> próximo Short. Antes de gastar créditos de ElevenLabs, dime el coste y espera mi OK. No subas nada a YouTube sin que te lo pida para ese
+> vídeo; cuando lo subas, en privado y marcado como contenido sintético.
+
+Lo que está en git viaja solo: código, guiones, voces, vídeos finales, portadas, herramientas y todo lo aprendido. Lo demás se repone así:
+
+| Qué falta | Quién | Cómo |
 |---|---|---|
-| Repo | claude.ai/code → nueva sesión | Conectar GitHub con acceso a `FranManuel95/Youtube_Automatizado` (push incluido) y elegir la rama de trabajo (o `main` si ya está fusionada). |
-| Entorno de red | Ajustes del entorno (Claude Code en la nube) | Red **limitada** con gestores de paquetes y MCP permitidos, y estos hosts: `api.us.elevenlabs.io`, `elevenlabsusercontent.com`, `www.googleapis.com`, `www.remotion.dev`, `overpass-api.de`, `api.openstreetmap.org`, `commons.wikimedia.org`, `upload.wikimedia.org`, `elevation-tiles-prod.s3.amazonaws.com`, `huggingface.co`, `cdn-lfs.huggingface.co`, `cas-bridge.xethub.hf.co`, `cas-server.xethub.hf.co`, `cdn.hf.co`, `us.aws.cdn.hf.co`. El agente puede proponerlo él mismo si se le pide «configura el entorno». |
-| Dependencias | Nada | El hook `.claude/hooks/session-start.sh` instala Python, `.venv-voz`, ffmpeg y Remotion al abrir. |
-| Voces | Conector **ElevenLabs** de claude.ai | Conectarlo a la **misma cuenta de ElevenLabs** (las voces de Chispa, Topo y Bit viven allí; IDs en `animacion/public/personajes/voces_mascotas.json`). Con otra cuenta de ElevenLabs las voces cambian. Sin `ELEVENLABS_API_KEY` en el entorno, se generan con la herramienta `creative_generate_speech` del conector (modelo `eleven_v3`, 1 toma por frase, todas en un mismo flujo) y se descargan a `animacion/public/short-XX/frases/NN.mp3`; luego `armar_dialogo.py`. ~0,5 créditos por carácter. |
-| Clave YouTube (radar) | Secreto de red del entorno | Host `www.googleapis.com`, cabecera `X-Goog-Api-Key`. Nunca en el chat. |
-| Subida a YouTube | Adjuntar el archivo en el chat | Subir `client_secret_….json` (OAuth de escritorio) como adjunto y pedir «autoriza la subida»: el agente usa `uploader.autorizar_sin_navegador` (enlace → pegas la dirección `http://localhost/?…`). `token.json` no viaja: se re-autoriza en cada sesión nueva. |
-| Binarios (mp3/wav/mp4/png) | Nada | Desde el 18-dic el usuario pidió versionarlos con `git add -f`: voces, `shortXX_final.mp4` y portadas viajan en git. Nunca `token.json`, `client_secret.json` ni `output/_oauth_estado.json`. |
+| **Repo** | usuario | claude.ai/code → sesión nueva → conectar GitHub con permiso de escritura en `FranManuel95/Youtube_Automatizado` y elegir la rama que dice `ESTADO.md`. Pesa unos 2 GB: el arranque tarda. |
+| **Programas** | nadie | El hook `.claude/hooks/session-start.sh` instala Python, `.venv-voz`, ffmpeg y Remotion al abrir. En local: `bash scripts/setup.sh` (`AGENTS.md` §3). |
+| **Red** | usuario, o el agente si se le pide «configura el entorno» | Red limitada, con gestores de paquetes y servidores MCP permitidos, y los hosts de abajo. |
+| **Voces** | usuario | Conector **ElevenLabs** de claude.ai, con la **misma cuenta de ElevenLabs**: Chispa, Topo y Bit son voces diseñadas que viven allí (IDs en `animacion/public/personajes/voces_mascotas.json`). Con otra cuenta no existen: no sirve crear unas parecidas, el canal cambiaría de voz. |
+| **YouTube** | los dos | Ver «Autorizar YouTube». `token.json` no viaja: se repite en cada sesión nueva. |
 
-## Primer mensaje recomendado en la nueva cuenta
+## Hosts que necesita el flujo
+- Voces: `api.us.elevenlabs.io`, `elevenlabsusercontent.com`
+- YouTube: `www.googleapis.com`, `youtubeanalytics.googleapis.com`, `i.ytimg.com` (para comprobar la portada)
+- Whisper (modelo): `huggingface.co`, `cdn-lfs.huggingface.co`, `cas-bridge.xethub.hf.co`, `cas-server.xethub.hf.co`, `us.aws.cdn.hf.co`, `cdn.hf.co`
+- Render: `www.remotion.dev`
+- Solo a veces (mapas, fotos de archivo, informes, Lottie): `overpass-api.de`, `api.openstreetmap.org`, `elevation-tiles-prod.s3.amazonaws.com`, `commons.wikimedia.org`,
+  `upload.wikimedia.org`, `www.gov.uk`, `assets.publishing.service.gov.uk`, `www.sec.state.ma.us`, `lottiefiles.com`, `lottie.host`, `assets-v2.lottiefiles.com`
 
-> Lee ESTADO.md, MEMORIA.md y CONTINUAR_EN_OTRA_CUENTA.md. Trabaja en segundo plano. Siguiente: la próxima historia en
-> formato «historia primero» con el gancho reforzado, sin gastar créditos sin decirme el coste.
+Para verificar datos en otra web hay que añadir su host o leerla con el buscador.
 
-## Listón de calidad (no bajar de aquí) · actualizado 20-dic
+## Autorizar YouTube (una vez por sesión)
+1. El usuario adjunta su `client_secret_….json` (OAuth de escritorio) en el chat. El agente lo copia a la raíz como `client_secret.json` (git lo ignora).
+2. `yt-auto publish autorizar` imprime un enlace larguísimo. Sale **partido en varias líneas: unirlo** antes de dárselo.
+3. El usuario lo abre, elige **el canal de marca «Bip, Ya Pasó»** (no su cuenta personal), acepta, y pega la dirección `http://localhost/?…` de la página que «no carga».
+4. `yt-auto publish autorizar --respuesta "http://localhost/?…"` → debe decir `canal: Bip, Ya Pasó`.
 
-- **Formato vigente: «historia primero»** (decisión del usuario del 19-dic, sustituye a la regla 10 de CLAUDE.md): sin
-  estudio, sin portales y sin gags; la historia desde el fotograma 0 y bucle al final con el primer plano.
-  Referencias: **Short 22** (Rjukan), **Short 23** (Okene) y **Short 20 v2** (los 33).
-  Generador por episodio: `episodios/short-XX-*/generar_episodio.py` (tomas + elementos + sonido) y piezas propias en
-  `animacion/src/mascotas/<tema>.tsx` (`rjukan.tsx`, `okene.tsx`, `los33.tsx`).
-- **Gancho reforzado (20-dic, recomendación de YouTube Analytics):** el cuerpo retiene hasta ~35 s, pero se desliza al
-  principio. Misterio en el fotograma 0; frase 1 de ≤ 2,5-3 s (≤ 9 palabras) sin presentación; corte de plano antes
-  del segundo 3. Título #1 = la frase del gancho.
-- **Mascotas:** solo en primeros planos cuando preguntan, con el traje del tema (buzo, minero…); Bit narra.
-  Personas reales = siluetas sin rasgos.
-- **Gráficos sin IA** (el usuario la rechazó: «en los videojuegos se ha hecho siempre sin IA»): vectores SVG a mano y,
-  para manos y primeros planos difíciles, **3D por código** en `animacion/src/mascotas/tres/` (Three.js con
-  `@remotion/three`, manos WebXR con esqueleto, licencia MIT, en `animacion/public/modelos/manos/`, cel shading y
-  contorno). Ojo: en esas manos la palma es −X (derecha) / +X (izquierda): los dedos se doblan hacia la palma.
-  Render con `GL=angle`. Mojulo (npm, personajes procedurales) se probó y se descartó: manos de pocos polígonos.
-- **Portada:** fotograma del propio vídeo sin subtítulos + recorte de la mascota + cifra grande + sello rojo
-  (`episodios/short-XX-*/portada.py`, `animacion/herramientas/portada_kit.py`). Al hacerse público, **reaplicarla**
-  con `poner_portada` y poner el comentario con `yt-auto publish comentar` (no funciona en privado).
-  **Zona segura obligatoria** (regla 11 de `CLAUDE.md`): cifra a ≥ 330 px de arriba, sello rojo centrado; el kit avisa.
-- `render_mascotas.sh` exige al menos un plano `detalle` (auditar_cine).
-- Auditoría: ≤ 60 s, −14 ± 1,5 LUFS, pico ≤ −1 dBTP, ningún hueco sin cambio fuerte > 3,0 s.
-- **No subir nada a YouTube sin permiso explícito del usuario para ese vídeo concreto.**
-- Datos verificados con fuente primaria (skill `fact-check-datos`); revisión humana registrada antes de publicar.
+**Nunca en git ni en el chat:** `token.json`, `client_secret.json`, `output/_oauth_estado.json`, `.env`. Los mp4, mp3, wav y portadas sí van en git, con `git add -f`
+(decisión del usuario del 18-dic, para que otra cuenta pueda seguir).
+
+## Comprobar que todo funciona (2 minutos, sin gastar créditos)
+```bash
+python -m pytest -q
+python3 episodios/short-27-niagara/generar_episodio.py . && git status --short        # no debe cambiar nada
+cd animacion && npx tsc --noEmit
+node herramientas/fotos_planos.mjs /tmp/prueba 0.3 nia_f0:35:0 && cd ..                # mirar la foto: el niño, al borde de la catarata
+```
+
+## Listón de calidad
+Los Shorts **25, 26 y 27**. Mirar `short27_final.mp4` antes de empezar: el siguiente tiene que verse y sonar al menos así.
+Otros estilos probados: 3D por código (Short 13, receta en `stack.md` de la skill), 2D pintado (14) y «historia primero» con mascotas (17-24).

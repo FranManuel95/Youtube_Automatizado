@@ -63,6 +63,23 @@ def punto_retencion(curva: list[tuple[float, float]], ratio: float) -> float | N
     return curva[-1][1]
 
 
+def puntos_curva(curva: list[tuple[float, float]], duracion_s: float) -> str:
+    """La curva en texto: % de audiencia en los segundos que deciden un Short."""
+    segundos = [*range(1, 11), 12, 15, 20, 25, 30, 35, 40, 45, 50, 55]
+    puntos = []
+    for s in segundos:
+        v = punto_retencion(curva, s / duracion_s) if 0 < s < duracion_s else None
+        if v is not None:
+            puntos.append(f"{s}s:{100 * v:.0f}")
+    return " ".join(puntos)
+
+
+def curva_csv(curva: list[tuple[float, float]]) -> str:
+    """CSV «posición %, audiencia %», el formato que lee `retencion_episodio.py`."""
+    filas_csv = [f"{100 * r:.2f},{100 * v:.2f}" for r, v in sorted(curva)]
+    return "\n".join(["posicion,audiencia", *filas_csv]) + "\n"
+
+
 def informe(videos: list[VideoStats], desde: str, hasta: str) -> str:
     """Informe en Markdown, ordenado por vistas, con retención a los 3 s, 50 % y final."""
     total_v = sum(v.vistas for v in videos)
@@ -191,6 +208,44 @@ def consultar(  # pragma: no cover - red
         )
         v.trafico = {f["insightTrafficSourceType"]: int(f["views"]) for f in filas(t)}
     return videos
+
+
+def consultar_curva(  # pragma: no cover - red
+    creds: Any, video_id: str, desde: str, hasta: str
+) -> tuple[VideoStats, int]:
+    """Datos y curva de un vídeo. El 2.º valor son las vistas con interacción (no deslizaron)."""
+    from googleapiclient.discovery import build  # type: ignore[import-untyped]
+
+    ya = build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False)
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    comun = {
+        "ids": "channel==MINE",
+        "startDate": desde,
+        "endDate": hasta,
+        "filters": f"video=={video_id}",
+    }
+    i = yt.videos().list(part="snippet,contentDetails", id=video_id).execute()["items"][0]
+    v = VideoStats(
+        video_id,
+        titulo=i["snippet"]["title"],
+        publicado=i["snippet"]["publishedAt"][:10],
+        duracion_s=duracion_iso(i["contentDetails"]["duration"]),
+    )
+    met = "views,engagedViews,averageViewDuration,averageViewPercentage,likes,subscribersGained"
+    m = filas(ya.reports().query(**comun, metrics=met).execute())
+    if not m or not int(m[0]["views"]):
+        return v, 0
+    v.vistas, v.likes, v.subs = (int(m[0][k]) for k in ("views", "likes", "subscribersGained"))
+    v.media_s = float(m[0]["averageViewDuration"])
+    v.pct_visto = float(m[0]["averageViewPercentage"])
+    r = ya.reports().query(
+        **comun, metrics="audienceWatchRatio", dimensions="elapsedVideoTimeRatio"
+    )
+    v.retencion = [
+        (float(f["elapsedVideoTimeRatio"]), float(f["audienceWatchRatio"]))
+        for f in filas(r.execute())
+    ]
+    return v, int(m[0]["engagedViews"])
 
 
 def contadores_texto(items: list[dict[str, Any]]) -> str:

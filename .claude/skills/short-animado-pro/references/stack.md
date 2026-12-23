@@ -1,5 +1,7 @@
 # Stack y comandos (Linux/macOS/WSL, CPU)
 
+> Las órdenes del flujo vigente están en `FLUJO.md`. Aquí quedan las de las técnicas que no se usan en cada Short: voz local, mapas, 3D con Blender, parallax…
+
 Rutas relativas a la raíz del repo. `$S` = carpeta de trabajo del episodio (binarios, nunca en git).
 Instalación de todo: `bash scripts/setup.sh` (ver `AGENTS.md`). Variables:
 - `$PY_VOZ` = Python con voz/audio: `.venv-voz/bin/python` (setup.sh) o `$PY_VOZ` (nube de Claude).

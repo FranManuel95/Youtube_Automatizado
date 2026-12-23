@@ -39,3 +39,15 @@ def test_contadores_texto():
            "status": {"privacyStatus": "private"}, "statistics": {"viewCount": "9"}}]
     t = contadores_texto(it)
     assert t.index("| B |") < t.index("| A |")
+
+
+def test_curva_en_texto_y_csv():
+    from yt_auto.analytics.canal import curva_csv, puntos_curva
+
+    curva = [(0.0, 1.0), (0.5, 0.6), (1.0, 0.2)]
+    t = puntos_curva(curva, 20.0)
+    assert t.startswith("1s:96 ") and "10s:60" in t and "20s" not in t
+    assert puntos_curva(curva, 0.0) == ""
+    assert curva_csv(curva).splitlines() == [
+        "posicion,audiencia", "0.00,100.00", "50.00,60.00", "100.00,20.00",
+    ]

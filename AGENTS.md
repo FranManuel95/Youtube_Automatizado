@@ -1,8 +1,8 @@
 # AGENTS.md — Guía para cualquier agente de IA (Claude Code, ChatGPT/Codex, Cursor, Gemini CLI…)
 
 Este archivo es la **fuente única** de cómo trabajar en este repo. **Para empezar sin gastar tokens**: lee
-`ESTADO.md` (qué está hecho, qué falta y el siguiente paso), las reglas de §2 y solo la sección de tu tarea
-(§4.1 episodio nuevo · §4.2 otras tareas · §5 skills · §7 mapa). `CLAUDE.md` contiene las reglas del proyecto.
+`ESTADO.md` (qué está hecho, qué falta y el siguiente paso), las reglas de §2 y, para un Short nuevo, **`FLUJO.md`**
+(otras tareas: §4.2 · skills: §5 · mapa: §7). `CLAUDE.md` contiene las reglas del proyecto.
 Al terminar, actualiza `ESTADO.md` en pocas líneas para el siguiente agente.
 
 > Requisito: el agente tiene que poder **ejecutar comandos y editar archivos** en una copia del repo
@@ -17,18 +17,19 @@ Pipeline de producción asistida para YouTube, **faceless** (sin cara ni voz del
 - `episodios/` — guiones, frases, tablas de verificación y storyboards de cada vídeo.
 - `.claude/skills/*/SKILL.md` — **procedimientos** paso a paso (ver §5). Cualquier agente puede leerlos y seguirlos.
 
-Línea de producción activa: **Shorts «¿Qué pasaría si…? Ya pasó»** con tres mascotas animadas por código
-(Chispa, Topo, Bit) que discuten la historia. Referencia: Short 03 (`episodios/short-03-diez-dias/`).
+Línea de producción activa: canal **«Bip, Ya Pasó»**, Shorts de historias reales de peligro, dibujadas por código. Bit narra y
+Chispa y Topo aparecen un momento. Referencia: Short 27 (`episodios/short-27-niagara/`).
 
 ## 2. Reglas que no se rompen (resumen de CLAUDE.md)
 
 1. Responder al usuario **en español**.
 2. **Ningún dato sin fuente primaria** (skill `fact-check-datos`): tabla de verificación en `guion.md` antes de generar voz.
-3. **Revisión humana obligatoria** antes de publicar (`compliance.HumanReviewLog`). El agente no sube vídeos: los sube el usuario.
+3. **Revisión humana obligatoria** antes de publicar (`compliance.HumanReviewLog`). El agente solo sube a YouTube si el
+   usuario lo pide para ESE vídeo, y siempre en privado; publicarlo lo hace el usuario.
 4. **Nunca** la voz del usuario ni de una persona real. Solo voces sintéticas propias (las de las mascotas).
 5. **Servicios de pago** (ElevenLabs, APIs de imagen/vídeo): decir qué sale del equipo y cuánto cuesta **antes** de usarlos.
    No repetir una generación para «reintentar» si ya se cobró.
-6. No commitear `.env`, claves, ni binarios (mp4, mp3, wav: están en `.gitignore`).
+6. No commitear `.env`, claves ni tokens. Voces, vídeos finales y portadas sí, con `git add -f` (el `.gitignore` los oculta).
 7. No trabajar en `main`: usar una rama de trabajo.
 8. No automatizar al 100 %: el agente prepara, el usuario revisa y decide (anti «AI slop»).
 9. Solo recursos con licencia clara (MIT/Apache/CC0/CC BY/ODbL/dominio público), con atribución si la piden.
@@ -61,7 +62,12 @@ y `PY_VOZ` (Python del entorno de audio).
 
 ## 4. Qué se le puede pedir al agente y cómo hacerlo
 
-### 4.1 «Haz un episodio nuevo de las mascotas» (flujo principal)
+### 4.1 «Haz un Short nuevo» (flujo principal)
+
+**Seguir `FLUJO.md` de principio a fin.** Es el único flujo vigente. Con otro agente (sin el conector de ElevenLabs), las voces se hacen con
+`$PY_VOZ animacion/herramientas/voces_elevenlabs.py short-XX` (estima) y `--si` (genera, tras el OK); el resto es igual.
+
+### 4.1 bis Formato antiguo: mascotas en el estudio (Shorts 03-16, 18 y 21; NO usar para los nuevos)
 
 Guía completa: `.claude/skills/short-animado-pro/references/mascotas.md`. En resumen:
 
@@ -161,22 +167,24 @@ No son necesarias: todo tiene alternativa por script.
 
 - Los **voice_id** de las mascotas son de la cuenta de ElevenLabs del usuario: hace falta una API key **de esa misma
   cuenta**. Con otra cuenta habría que rediseñar las voces (Voice Design) y actualizar `voces_mascotas.json`.
-- Los audios y vídeos no están en git. En una copia nueva del repo, los episodios antiguos tienen guion, tiempos y
-  `episodio.json` (sirven de ejemplo), pero para volver a renderizarlos hay que regenerar sus voces.
+- Las voces, los vídeos finales y las portadas de los Shorts 04 al 27 están en git: se pueden volver a renderizar sin gastar créditos.
 
 ## 7. Mapa de archivos clave
 
 ```
-AGENTS.md                         ← esta guía        CLAUDE.md  ← reglas del proyecto   ESTADO.md ← dónde vamos
+ESTADO.md ← dónde vamos           FLUJO.md ← cómo se hace un Short        MEMORIA.md ← qué funciona y qué se ha decidido
+AGENTS.md ← esta guía             CLAUDE.md ← reglas del proyecto         docs/HISTORIAL.md ← detalle de cada Short antiguo
 src/yt_auto/                      ← CLI: competitive/ (radar, canal, scan), scripts/, audio/, publishing/, compliance/, analytics/
 scripts/setup.sh                  ← instalación       .env.example ← claves
-episodios/<ep>/                   ← guion.md, frases.json, storyboard.md
-animacion/src/mascotas/           ← plantilla de episodios con mascotas (tipos.ts documenta el JSON)
+episodios/<ep>/                   ← guion.md, frases.json, generar_episodio.py, planificacion.md, portada.py, publicacion.md
+animacion/src/mascotas/           ← motor (tipos.ts documenta el JSON) y dibujos: <tema>_set.tsx, <tema>_planos.tsx,
+                                    planos_pintados.tsx (registro), pintura.tsx (ayudas de movimiento y piernas)
 animacion/src/short/Muneco.tsx    ← motor de las mascotas (diseños en DISENOS)
 animacion/public/<ep>/            ← episodio.json, voz.wav, linea_tiempo.json, envolventes.json
 animacion/public/personajes/voces_mascotas.json
 animacion/herramientas/           ← voces_elevenlabs.py, armar_dialogo.py, sonido_mascotas.py,
-                                    render_mascotas.sh, hoja_contactos.mjs, mezclar_short.sh, …
+                                    render_mascotas.sh, fotos_planos.mjs + hoja_planos.py (mirar planos), bajar_voces.py,
+                                    oir_frases.py, recortar_silencios.py, tiempos.py, margen_voz.py, portada_kit.py, …
 .claude/skills/                   ← procedimientos (skills)
 ```
 

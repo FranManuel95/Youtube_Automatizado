@@ -1,7 +1,7 @@
 # Short 27 · El niño que cayó por el Niágara
 
 Cataratas del Niágara (catarata Horseshoe), 9 de julio de 1960. Formato «historia primero», receta de los Shorts 25 y 26.
-**Estado:** guion verificado (23-dic); en producción. El usuario pidió el flujo completo.
+**Estado:** público desde el 23-dic (`jOKih6tkgwQ`). La tabla describe el vídeo final.
 
 ## Por qué esta historia
 
@@ -34,8 +34,8 @@ Personas genéricas, sin nombres propios.
 | 16 | Bit | Le lanzan un flotador. Una. Dos. ¡Y a la tercera! | Tres lanzamientos |
 | 17 | Bit | Se ha tragado medio Niágara. ¿Y qué pide? Agua. | En cubierta, con una manta, pide un vaso |
 | 18 | Topo | ¿Y el hombre de la barca? | Topo, serio |
-| 19 | Bit | No sobrevivió. El último chaleco… fue para ella. | La barca vacía; la hermana con el chaleco puesto |
-| 20 | Bit | Y el niño llevaba el suyo… porque no sabía nadar. | En el muelle le abrochan el chaleco → vuelve al fotograma 0 (bucle) |
+| 19 | Bit | No sobrevivió. El último chaleco… fue para ella. | Su sombrero flotando; después la hermana, con el chaleco puesto y el sombrero en las manos |
+| 20 | Bit | Y el niño llevaba el suyo… porque no sabía nadar. | En el muelle, el niño se abrocha él mismo el chaleco → vuelve al fotograma 0 (bucle) |
 
 **Cierre sin voz (historia):** `¿Más historias que *YA PASARON*?`
 **Pregunta para el comentario:** ¿tú le habrías dado el último chaleco?
@@ -54,7 +54,7 @@ entrevistado por el *Seattle Times* (1998), AP (2010), CHCH y al.com (2015).
 | La hermana: un desconocido estira el brazo y ella le agarra el pulgar, a unos 6 m (20 pies) del borde; otro hombre ayuda a sacarla | al.com y Seattle Times (relato del protagonista) | VERIFICADO. Otra fuente dice 5 pies → la distancia no se dice |
 | Caída de unos 50 m | AP: 162 pies (49 m); Niagara Parks: 57 m del borde al río | VERIFICADO → «cincuenta metros» |
 | «Rocas como casas» | al.com, palabras del protagonista | VERIFICADO |
-| Primero que sobrevivió sin barril ni protección | al.com, Seattle Times, AP | VERIFICADO → rótulo en pantalla «EL PRIMERO SIN BARRIL» (la frase se quitó por duración) |
+| Primero que sobrevivió sin barril ni protección | al.com, Seattle Times, AP | VERIFICADO → rótulo en pantalla «EL PRIMERO en sobrevivir sin barril» (la frase se quitó por duración) |
 | Un barco de turistas (Maid of the Mist) vio el chaleco naranja | CHCH / al.com | VERIFICADO |
 | Flotador a la tercera | CHCH («they threw it to me three times»), niagarafallsinfo | VERIFICADO |
 | Pidió agua «después de beberme medio Niágara» | al.com, palabras del protagonista | VERIFICADO |
