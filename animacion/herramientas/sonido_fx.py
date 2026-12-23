@@ -351,9 +351,39 @@ def corazon(dur: float = 0.5) -> np.ndarray:
     return np.tanh(1.6 * (un(0.0, 58, 1.0) + un(0.17, 72, 0.7))) * np.clip((dur - t) / 0.08, 0, 1)
 
 
+def bocina_tren(dur: float = 1.6) -> np.ndarray:
+    """Bocina de locomotora: acorde de cinco trompetas."""
+    t, n = _t(dur), seg(dur)
+    o = np.zeros(n)
+    for k, f in enumerate((311, 370, 415, 494, 622)):
+        o += np.tanh(2.2 * np.sin(2 * np.pi * f * (1 + 0.0015 * k) * t + k)) * (1 - 0.1 * k)
+    return filtro(o, "bandpass", [240, 2600], 2) * 0.24 * np.clip(t / 0.07, 0, 1) * np.clip((dur - t) / 0.3, 0, 1)
+
+
+def frenazo(dur: float = 1.6) -> np.ndarray:
+    """Hierro contra hierro: chirrido agudo que baja, con aspereza."""
+    t, n = _t(dur), seg(dur)
+    ph = 2 * np.pi * np.cumsum(2300 - 500 * t / dur + 60 * _lento(n, 30, 8)) / SR
+    x = (np.sin(ph) + 0.5 * np.sin(1.51 * ph)) * (0.5 + 0.5 * _lento(n, 26, 9)) * 0.35 + filtro(ruido(n), "bandpass", [1800, 5200], 2) * 0.35
+    return x * np.clip(t / 0.05, 0, 1) * np.clip((dur - t) / 0.4, 0, 1) * 0.7
+
+
+def enganche(dur: float = 0.9) -> np.ndarray:
+    """Dos enganches que se cierran: golpe grave + campanazo de hierro sordo."""
+    t = _t(dur)
+    hierro = sum(g * np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, g, d in ((183, 0.9, 0.16), (447, 0.6, 0.12), (811, 0.4, 0.08), (1390, 0.25, 0.05)))
+    return np.tanh(1.5 * (hierro + 1.1 * np.sin(2 * np.pi * (52 + 60 * np.exp(-t / 0.02)) * t) * np.exp(-t / 0.13)))
+
+
+def disparo(dur: float = 0.5) -> np.ndarray:
+    """Petardazo corto de dibujo animado."""
+    t, n = _t(dur), seg(dur)
+    return np.tanh(2 * (filtro(ruido(n), "bandpass", [200, 3200], 2) * np.exp(-t / 0.035) + 0.6 * np.sin(2 * np.pi * 95 * t) * np.exp(-t / 0.05)))
+
+
 FX = {f.__name__: f for f in (meteoro, estallido_lejano, onda_expansiva, cristales, viento, alarma_coche, pitido_oidos, latido, tic_tac, pupitres,
                               vitores, campana, golpe_seco, gota, burbujas, riada, chorreo, desague, crujido, obra, motor, bocinas, clic_movil, gentio, trueno,
-                              campana_hundida, hielo, chapuzon, monitor_plano, monitor_pip, corazon)}
+                              campana_hundida, hielo, chapuzon, monitor_plano, monitor_pip, corazon, bocina_tren, frenazo, enganche, disparo)}
 
 
 def hacer(x: dict) -> np.ndarray:

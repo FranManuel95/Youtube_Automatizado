@@ -6,7 +6,7 @@ import {Gesto, dobla} from './hielo_set';
 import {mez, n1, rnd, tinte} from './pintura';
 
 export const NAR = '#FF7A2F';
-export type Quien = {camisa: string; pantalon: string; piel: string; pelo: string; estilo: 'corto' | 'melena' | 'rizo'; sombrero?: boolean; /** cabeza y torso */ cab?: number; h?: number; w?: number};
+export type Quien = {camisa: string; pantalon: string; piel: string; pelo: string; estilo: 'corto' | 'melena' | 'rizo'; sombrero?: boolean; /** pantalón largo y bota oscura (por defecto, corto y deportiva roja) */ largo?: boolean; /** cabeza y torso */ cab?: number; h?: number; w?: number};
 export const NINO: Quien = {camisa: '#FFFFFF', pantalon: '#3457B2', piel: '#F6CBA4', pelo: '#8A4B22', estilo: 'corto', cab: 1.16, h: 112, w: 58};
 export const HERMANA: Quien = {camisa: '#E8579A', pantalon: '#39415F', piel: '#F6CBA4', pelo: '#8A4B22', estilo: 'melena', cab: 1, h: 140, w: 58};
 export const HOMBRE: Quien = {camisa: '#2FA36B', pantalon: '#39415F', piel: '#D99C6E', pelo: '#33232A', estilo: 'corto', sombrero: true, cab: 1, h: 152, w: 68};
@@ -35,7 +35,7 @@ export const Medio: React.FC<PropsCuerpo> = ({f, x, y, e = 1, g = 0, flip = 1, q
   const lados = [0, 1].filter((i) => i !== sinBrazo), brazos = lados.map((i) => { const {a, b, c} = brazo(i as 0 | 1), m: P2 = [mez(a[0], c[0], 0.86), mez(a[1], c[1], 0.86)]; return <g key={i}><Dib q={[{d: lin(a, c, b), c: q.piel, w: 34}, {d: lin(a, m), c: tinte(q.camisa, '#1B2040', i ? 0 : 0.14), w: 46}]} /></g>; });
   return (
     <g transform={`translate(${n1(x)} ${n1(y)}) rotate(${n1(g)}) scale(${n1(flip * e * 1000)}e-3 ${e})`}>
-      {piernas && [1, 0].map((i) => { const sx = i ? 24 : -24, r: P2 = [sx * 1.3 + p(i * 3) * 0.4, h + 78], t: P2 = [sx * 1.2 + p(i * 3) * 1.1, h + 150]; return <Dib key={i} q={[{d: lin([sx, h - 10], r, t), c: q.piel, w: 36}, {d: lin([sx, h - 14], [mez(sx, r[0], 0.8), mez(h - 14, r[1], 0.8)]), c: tinte(q.pantalon, '#1B2040', i ? 0.25 : 0), w: 52}, {d: `M${n1(t[0] - 40)},${n1(t[1] + 22)} Q${n1(t[0] - 38)},${n1(t[1] - 6)} ${n1(t[0] - 16)},${n1(t[1] - 10)} H${n1(t[0] + 18)} V${n1(t[1] + 24)} Z`, c: '#E2483D'}]} />; })}
+      {piernas && [1, 0].map((i) => { const sx = i ? 24 : -24, r: P2 = [sx * 1.3 + p(i * 3) * 0.4, h + 78], t: P2 = [sx * 1.2 + p(i * 3) * 1.1, h + 150]; return <Dib key={i} q={[{d: lin([sx, h - 10], r, t), c: q.piel, w: 36}, {d: q.largo ? lin([sx, h - 14], r, [mez(r[0], t[0], 0.72), mez(r[1], t[1], 0.72)]) : lin([sx, h - 14], [mez(sx, r[0], 0.8), mez(h - 14, r[1], 0.8)]), c: tinte(q.pantalon, '#1B2040', i ? 0.25 : 0), w: 52}, {d: `M${n1(t[0] - 40)},${n1(t[1] + 22)} Q${n1(t[0] - 38)},${n1(t[1] - 6)} ${n1(t[0] - 16)},${n1(t[1] - 10)} H${n1(t[0] + 18)} V${n1(t[1] + 24)} Z`, c: q.largo ? '#5A3A4A' : '#E2483D'}]} />; })}
       {!manta && brazos}
       <Dib q={[{d: `M${-w},4 Q0,-30 ${w},4 L${w - 8},${h} Q0,${h + 12} ${-w + 8},${h} Z`, c: q.camisa}]} />
       {!manta && lados.map((i) => { const {a, c} = brazo(i as 0 | 1), m: P2 = [mez(a[0], c[0], 0.3), mez(a[1], c[1], 0.3)]; return <path key={i} d={lin([a[0] * 0.8, a[1] + 4], m)} stroke={tinte(q.camisa, '#1B2040', i ? 0 : 0.14)} strokeWidth={44} strokeLinecap="round" />; })}

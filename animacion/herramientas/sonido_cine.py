@@ -164,6 +164,20 @@ def _mina(n: int) -> np.ndarray:
     return x
 
 
+def _tren(n: int, paso: float) -> np.ndarray:  # Short 28: rodar grave + «tac-tac» de las juntas cada `paso` segundos
+    t = np.arange(n) / SR
+    rodar = filtro(ruido(n), "lowpass", 170, 2) * 1.5 + filtro(ruido(n), "bandpass", [300, 1400], 2) * 0.28
+    dies = np.tanh(2 * (np.sin(2 * np.pi * 36 * t) + 0.5 * np.sin(2 * np.pi * 72 * t + 0.4))) * 0.16
+    x, m = rodar * 0.5 + dies, seg(0.09)
+    tt = np.arange(m) / SR
+    for a in np.arange(0.02, n / SR, paso):
+        for d, g in ((0.0, 1.0), (paso * 0.2, 0.75)):
+            i = seg(a + d)
+            if i + m < n:
+                x[i:i + m] += g * 0.6 * (np.sin(2 * np.pi * 118 * tt) + 0.5 * np.sin(2 * np.pi * 640 * tt)) * np.exp(-tt / 0.02)
+    return x
+
+
 def _cabina(n: int) -> np.ndarray:
     """Cabina de nave (Short 19): ventiladores y bombas, zumbido eléctrico de 400 Hz muy bajo y algún relé que salta."""
     t = np.arange(n) / SR
@@ -225,6 +239,8 @@ def ambiente(lugar: str, dur: float) -> np.ndarray:
         "playa": lambda: _olas(n) + 0.25 * _viento(n),  # Short 24: el atolón
         "playa_noche": lambda: 0.8 * _olas(n) + 0.4 * _insectos(n),
         "lago": lambda: 0.6 * _olas(n) + 0.35 * _viento(n) + 0.25 * _pajaros(n),  # Short 14: el pantano al amanecer
+        "tren": lambda: _tren(n, 0.5),  # Short 28: a toda velocidad
+        "tren_lento": lambda: _tren(n, 0.875),
         "valle": lambda: _pajaros(n) + 0.3 * _rio(n) + 0.25 * _insectos(n),  # Short 14: el pueblo antes de la presa
         "sequia": lambda: _insectos(n) + 0.45 * _viento(n),  # Short 14: chicharras y aire seco
         "mar_tormenta": lambda: _olas(n) + _lluvia(n, 1.0) + 0.6 * _viento(n),  # Short 24: la tormenta en alta mar
