@@ -137,6 +137,10 @@
    "plano": "hosp_sangre"
   },
   {
+   "t": "14+61",
+   "plano": "hosp_vuelve"
+  },
+  {
    "t": "15-3",
    "plano": "hosp_late"
   },
@@ -168,7 +172,7 @@
  "tomas": [
   {
    "t": "0",
-   "tam": "general",
+   "tam": "gran_general",
    "x": 540,
    "y": 960,
    "mov": "mano",
@@ -186,7 +190,7 @@
   },
   {
    "t": "2-3",
-   "tam": "detalle",
+   "tam": "primer",
    "x": 540,
    "y": 960,
    "mov": "mano",
@@ -240,7 +244,7 @@
   },
   {
    "t": "4-3",
-   "tam": "detalle",
+   "tam": "primer",
    "x": 540,
    "y": 960,
    "mov": "dolly_in",
@@ -384,7 +388,7 @@
   },
   {
    "t": "9-3",
-   "tam": "detalle",
+   "tam": "primer",
    "x": 540,
    "y": 960,
    "mov": "dolly_in",
@@ -563,6 +567,24 @@
    }
   },
   {
+   "t": "14+61",
+   "tam": "primer",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
    "t": "15-3",
    "tam": "general",
    "x": 540,
@@ -724,7 +746,7 @@
    "desde": "10",
    "hasta": "10+49",
    "texto": "MINUTO 80",
-   "sub": "unos metros más abajo",
+   "sub": "arroyo abajo",
    "y": 190
   },
   {

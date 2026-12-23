@@ -405,3 +405,12 @@ y el sonido de siempre (`planos3d` en `episodio.json`). Receta en `stack.md` § 
 - **Subtítulos por trozos** (`subtitulos_corte: 38` en `episodio.json`): nunca más de 2 líneas ni palabras sueltas; letra a 66 px. Usarlo en todo episodio nuevo.
 - Los rótulos (cartela, cifra, «síguenos») se miran **en el plano donde caen**: taparon al piloto en la pista y salió amarillo sobre amarillo. «síguenos» admite `y`.
 - Quién hace qué también es un dato: el informe dice que el primero lo cogió por la cintura y el segundo por los tobillos, así que el del gancho es el segundo.
+
+## 23-dic · Short 26 completo en «corte limpio» (80 minutos bajo el hielo)
+- **Segundo decorado con estados que funciona** (`Arroyo` en `hielo_set.tsx`: quién tira, corriente, hueco, bolsa de aire, frío, corazón): 17 de los 30 planos salen de él.
+  El segundo decorado (`hielo_hospital.tsx`) mantiene a la protagonista con la cabeza **al mismo lado** que en el primero: no hay que volver a buscarla.
+- **Primer plano = fondo liso** (`liso`): las montañas ampliadas dejaban un pico suelto arriba que no se entendía. En un plano cerrado se quita todo lo que no se reconoce entero.
+- **Mascota invitada, entera dentro del cuadro:** Topo y Chispa salían cortados por el borde en cuatro planos (al saltar se ensanchan). Mirarlas en su fotograma más ancho.
+- **Ids de SVG únicos:** dos `id` iguales (un recorte y un degradado) hacían que las piernas se vieran a través del agua, sin ningún error. Sufijo distinto por tipo.
+- **Efectos con golpe corto a la vez que la voz** (pala, latido, hielo): a la mitad de lo que pide el cuerpo. A la primera, 6 de 19 frases quedaban por debajo de 7 dB.
+- **También los rótulos se verifican:** «unos metros más abajo» no estaba en la tabla de datos (solo «más abajo») y se cambió por «arroyo abajo».

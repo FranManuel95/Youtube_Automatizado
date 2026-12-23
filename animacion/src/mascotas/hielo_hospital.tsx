@@ -86,8 +86,8 @@ const FRIA = '#3E8FE8', CAL = '#FF4B3E';
 const Tubo: React.FC<{d: string; c: string; k: number; f: number}> = ({d, c, k, f}) => k <= 0 ? null : (
   <g fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={d} pathLength={1} strokeDasharray={`${k} 2`} stroke={T} strokeWidth={50} /><path d={d} pathLength={1} strokeDasharray={`${k} 2`} stroke={c} strokeWidth={32} />{k >= 1 && <path d={d} stroke="#FFFFFF" strokeWidth={9} strokeDasharray="30 74" strokeDashoffset={-f * 11} opacity={0.75} />}</g>
 );
-const Sangre: React.FC<PropsPlano> = ({f}) => { const a = tramo(f, 3, 26), q = tramo(f, 34, 52), b = tramo(f, 66, 88), fr = mez(0.95, 0.3, tramo(f, 80, 99)), cx = mez(mez(420, 700, tramo(f, 12, 34)), 520, tramo(f, 62, 84)), cy = mez(mez(1010, 780, tramo(f, 12, 34)), 930, tramo(f, 62, 84)), z = mez(mez(1.45, 1.42, tramo(f, 12, 34)), 1.0, tramo(f, 62, 84)); return (
-  <Pintado><Cam x={cx} y={cy} z={z}><Sala tono="#8FD0CB" />
+const Sangre: React.FC<PropsPlano & {cerca?: [number, number, number]}> = ({f, cerca}) => { const a = tramo(f, 3, 26), q = tramo(f, 34, 52), b = tramo(f, 66, 88), fr = mez(0.95, 0.3, tramo(f, 80, 99)), cx = mez(mez(420, 700, tramo(f, 12, 34)), 520, tramo(f, 62, 84)), cy = mez(mez(1010, 780, tramo(f, 12, 34)), 930, tramo(f, 62, 84)), z = mez(mez(1.45, 1.42, tramo(f, 12, 34)), 1.0, tramo(f, 62, 84)); return (
+  <Pintado><Cam x={cerca ? cerca[0] : cx} y={cerca ? cerca[1] : cy} z={cerca ? cerca[2] : z}><Sala tono="#8FD0CB" />
     <Cama f={f} x={90} y={1130} frio={fr} sabana={300} />
     <Tubo d="M430,1050 C420,900 400,700 470,640 S560,620 600,620" c={FRIA} k={a} f={f} />
     <Tubo d="M900,840 C900,960 860,980 760,960 S600,930 580,1046" c={CAL} k={b} f={f} />
@@ -98,12 +98,14 @@ const Sangre: React.FC<PropsPlano> = ({f}) => { const a = tramo(f, 3, 26), q = t
     {q > 0.3 && [0, 1, 2].map((i) => { const u = ((f + i * 7) % 21) / 21; return <path key={i} d="M0,0 q-16,-22 0,-44 t0,-44" transform={`translate(${710 + i * 90} ${n1(462 - u * 60)})`} stroke="#FF7A2F" strokeWidth={15} fill="none" strokeLinecap="round" opacity={Math.sin(u * Math.PI)} />; })}
   </Cam></Pintado>
 ); };
+/** la misma máquina, de cerca: la roja entra y a ella le vuelve el color */
+const Vuelve: React.FC<PropsPlano> = ({f}) => <Sangre f={64 + f} dur={100} voz={{}} cerca={[452, 985, 1.52 + f * 0.003]} />;
 const LATE = [2, 16, 30, 44];
 const Late: React.FC<PropsPlano> = ({f, voz}) => { const e = latido(f, LATE), g = f - 2; return (
   <><Pintado><Cam x={540} y={960} z={1.03 + (e - 1) * 0.09}><Sala tono={tinte('#7FB6CC', '#FFC97A', tramo(f, 1, 6))} />
     <Monitor f={f} x={540} y={560} w={780} h={470} late={LATE.map((q) => q - 5)} /><Dib q={[{d: 'M500,830 H580 V930 H500 Z', c: '#C9D2E6'}]} />
     <Corazon x={776} y={474} e={1.15 * e} parado={f < 2 ? 1 : 0} /><Cama f={f} x={100} y={1130} frio={0.25} /><Golpe x={776} y={468} f={g} r={104} n={11} c="#FFE75A" /></Cam></Pintado>
-    <Bicho q="chispa" id="h26-ch" cam={{x: 540, y: 960, z: 1}} en={[866, 1560]} e={1.0} ade={32} voz={voz} acciones={[{f: 0, accion: 'salta', mira: [-0.6, -1]}, {f: 20, accion: 'salta', mira: [-0.6, -1]}]} /></>
+    <Bicho q="chispa" id="h26-ch" cam={{x: 540, y: 960, z: 1}} en={[812, 1560]} e={0.96} ade={32} voz={voz} acciones={[{f: 0, accion: 'salta', mira: [-0.6, -1]}, {f: 20, accion: 'salta', mira: [-0.6, -1]}]} /></>
 ); };
 
 // ------------------------------------------------------------------ 16 · el frío le protegió el cerebro
@@ -154,4 +156,4 @@ const Batas: React.FC<PropsPlano> = ({f}) => { const g = f - 16, bata = g >= 0, 
     {bata && <g><path d="M362,1012 Q352,1084 396,1088 Q440,1086 446,1012" stroke={T} strokeWidth={11} fill="none" strokeLinecap="round" /><circle cx={396} cy={1102} r={17} fill="#C9D2E6" stroke={T} strokeWidth={7} /></g>}
     <Golpe x={390} y={1100} f={g} r={190} n={13} c="#FFE75A" /></Cam></Pintado>
 ); };
-export const PLANOS_HOSPITAL: Record<string, React.FC<PropsPlano>> = {hosp_plana: Plana, hosp_grados: Grados, hosp_medico: MedicoPara, hosp_caliente: Caliente, hosp_sangre: Sangre, hosp_late: Late, hosp_cerebro: Cerebro, hosp_nadie: Nadie, hosp_ocho: Ocho, hosp_batas: Batas};
+export const PLANOS_HOSPITAL: Record<string, React.FC<PropsPlano>> = {hosp_plana: Plana, hosp_grados: Grados, hosp_medico: MedicoPara, hosp_caliente: Caliente, hosp_sangre: Sangre, hosp_vuelve: Vuelve, hosp_late: Late, hosp_cerebro: Cerebro, hosp_nadie: Nadie, hosp_ocho: Ocho, hosp_batas: Batas};

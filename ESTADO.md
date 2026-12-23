@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión)
 
-Última actualización: 2026-12-22 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (el 3D del 13, el 2D pintado del 14 y los guiones nuevos aún no están en `main`).
+Última actualización: 2026-12-23 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (el 3D del 13, el 2D pintado del 14 y los guiones nuevos aún no están en `main`).
 
 **Memoria del proyecto (competencia, temas, decisiones, próxima tanda): `MEMORIA.md`.**
 
@@ -85,6 +85,7 @@ Es un canal faceless de **Shorts animados «¿Qué pasaría si…? Ya pasó»**:
 | **13 v3 Cheliábinsk en 3D** (44 niños bajo las mesas, 2013) | 59,3 s | «historia primero», 20 tomas de Blender sin IA (prueba suelta de estilo). Voces 459 créditos. Auditoría: −14,2 LUFS · −2,0 dBTP · 21 cortes · cine APTA; aviso: 5,9 s sin corte fuerte desde el 51,8 s (el patio). Portada v1 y `publicacion.md` hechas. **Enviado el 21-dic y otra vez el 22-dic (sonido corregido); no subido** (escuchar las frases 15 y 16) |
 | **14 v3 Sau en 2D pintado** (60 años bajo el agua) | 54,0 s | «historia primero», 22 planos pintados por código (`sau_planos.tsx`), mascotas de siempre. Voces 400 créditos. Auditoría: −14,3 LUFS · −3,4 dBTP · 25 cortes · cine APTA; aviso: 4,9 s sin corte fuerte desde el 49,1 s (el final tranquilo). Portada v1 «60 AÑOS / BAJO EL AGUA / Y SIGUE EN PIE» (`portada_14_sau_v1.jpg`). **Enviado al usuario el 22-dic; no subido** (escuchar la frase 4, «Su iglesia») |
 | **25 el piloto fuera del avión** (BAC 1-11, 1990) | 49,0 s | «historia primero» en **corte limpio** (estilo nuevo: contorno, colores planos, una idea por imagen), 26 planos en `piloto_planos.tsx` y `piloto_escenas.tsx`. Voces 369 créditos. Auditoría: −14,3 LUFS · −3,3 dBTP · 28 cortes · cine APTA; aviso: 3,3 s sin corte fuerte desde el 3,9 s. Portada v1 «22 MINUTOS / FUERA DEL AVIÓN / ¿LO SUELTAN?» (`portada_25_piloto_v1.jpg`). **Público desde el 22-dic: `F-oPRqWnU4o`** |
+| **26 bajo el hielo** (Narvik, 1999) | 51,6 s | «historia primero» en **corte limpio**, 30 planos en `hielo_planos.tsx` (arroyo) y `hielo_hospital.tsx`. Voces 391 créditos. Auditoría: −14,3 LUFS · −3,1 dBTP · 32 cortes · cine APTA; aviso: 3,1 s sin corte fuerte desde el 46,9 s (las batas). Portada v1 «80 MINUTOS / BAJO EL HIELO / ¿SIGUE VIVA?». **Sin subir: espera que el usuario lo vea.** |
 | 09 lotería | 44,4 s | confirmar 58268 / 400.000 € en loteriasyapuestas.es (host permitido) |
 | **21 botella de luz** (Moser, Brasil 2002) | 53,1 s | YA SUBIDO en privado (`yFjm1AL2YmA`). Falta que el usuario escuche las frases 08/10/14/17 (Whisper oye «lefía», «entufe», «costado», «Sería»; rehacerlas ≈143 créditos, solo con su OK) y elija título y portada (`portada_21_botella_v1/v2.png`) |
 | **22 Rjukan** (espejos de sol, Noruega 2013) | 63,0 s | «historia primero», 1.ª prueba de 60-75 s. Voces 531 créditos. Portada v1 «6 MESES SIN SOL / ¿Y CON ESPEJOS?». Final con 1,7 s de cola y fundido. **Público (lo publicó el usuario el 20-dic): `RZgGOMhbIzI`**. Portada v1 reaplicada tras publicar y comentario del canal puesto (falta que lo fije él en Studio). Rama `claude/short22-rjukan` |
@@ -184,7 +185,10 @@ que el volcán (33 %). 2) La gente **no** se va a los 22-23 s (ahí está plano)
   `node herramientas/foto2d.mjs PlanoPintado "20" DIR 0.35 '{"plano":"sau_tapa","dur":60}'`.
 - Guiones 09, 11, 12, 15 y 16 reescritos (`episodios/GUIONES_NUEVO_FORMATO.md`), sin voces.
 
-## Siguiente paso (22-dic)
+## Siguiente paso (23-dic)
+00. **Short 26, 80 minutos bajo el hielo** (`episodios/short-26-bajo-el-hielo/`): **terminado el 23-dic** (guion, voces, vídeo, portada y ficha; el usuario
+   autorizó hacerlo todo de una vez). **No está subido:** hace falta su permiso para este vídeo. Después: en privado, marcado como sintético, y portada
+   reaplicada cuando lo publique.
 0. **Short 25, el piloto fuera del avión** (`episodios/short-25-piloto-ventana/`): **publicado el 22-dic** por el usuario
    (`F-oPRqWnU4o`), portada reaplicada. **Es el más visto del canal: 1.778 vistas en 9,6 h; 69 % se quedan y ≈ 79 % visto** (Studio). Lectura y receta en
    `MEMORIA.md` (22-dic). Falta la curva de retención (API, hacia el 24-25 dic). La próxima historia debe seguir esa receta.

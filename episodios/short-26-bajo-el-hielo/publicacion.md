@@ -5,7 +5,7 @@
 > antes de hacerlo público.
 
 Archivo: `short26_final.mp4` (raíz del repo), 51,6 s.
-- **Formato:** «historia primero», 29 planos dibujados por código en **corte limpio**, sin IA: el arroyo siempre en corte
+- **Formato:** «historia primero», 30 planos dibujados por código en **corte limpio**, sin IA: el arroyo siempre en corte
   (`animacion/src/mascotas/hielo_set.tsx` y `hielo_planos.tsx`) y el hospital (`hielo_hospital.tsx`).
 - **Gancho:** en el fotograma 0 ella está viva bajo la losa y dos amigos tiran de sus esquís; la frase 1 dura 1,5 s; cambio de
   plano en el segundo 1,5 (su cara) y en el 2,5 («80 MINUTOS BAJO EL HIELO»). El final vuelve al fotograma 0 (bucle).

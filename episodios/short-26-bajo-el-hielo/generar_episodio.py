@@ -17,11 +17,11 @@ COLA = 45
 
 # (marca, plano, tamaño, movimiento, qué se ve)
 TOMAS = [
-    ("0", "hielo_f0", "general", "mano", "1 · fotograma 0: el arroyo en corte; dos tiran de los esquís y ella está debajo del hielo"),
-    ("2-3", "hielo_cara", "detalle", "mano", "2 · su cara contra la losa: está viva"),
+    ("0", "hielo_f0", "gran_general", "mano", "1 · fotograma 0: el arroyo en corte; dos tiran de los esquís y ella está debajo del hielo"),
+    ("2-3", "hielo_cara", "primer", "mano", "2 · su cara contra la losa: está viva"),
     ("2+26", "hielo_tiran", "medio", "mano", "2 · los dos tiran, sube un palmo y se les vuelve a ir · 80 MINUTOS"),
     ("3-3", "hielo_respira", "medio", "mano", "3 · Chispa, encima del hielo, la mira: «¿Y cómo respira?»"),
-    ("4-3", "hielo_bolsa", "detalle", "dolly_in", "4 · la bolsa de aire se ilumina · AIRE"),
+    ("4-3", "hielo_bolsa", "primer", "dolly_in", "4 · la bolsa de aire se ilumina · AIRE"),
     ("5-3", "hielo_esquia", "general", "travelling", "5 · unos minutos antes: baja esquiando y tropieza"),
     ("5+28", "hielo_cae", "general", "mano", "5 · atraviesa el hielo de cabeza"),
     ("6-3", "hielo_agarran", "medio", "mano", "6 · se hunde; llegan los dos y agarran los esquís"),
@@ -29,7 +29,7 @@ TOMAS = [
     ("7-3", "hielo_ayuda", "general", "travelling", "7 · llegan corriendo con una pala"),
     ("7+33", "hielo_pala", "medio", "mano", "7 · la pala de nieve se dobla contra la losa · 20 CM"),
     ("8-3", "hielo_topo", "medio", "mano", "8 · Topo, asomado: «¿Cuánto va a aguantar?»"),
-    ("9-3", "hielo_cuarenta", "detalle", "dolly_in", "9 · el reloj llega a 40 y se le cierran los ojos"),
+    ("9-3", "hielo_cuarenta", "primer", "dolly_in", "9 · el reloj llega a 40 y se le cierran los ojos"),
     ("9+45", "hielo_para", "detalle", "dolly_in", "9 · el corazón late cada vez menos y se para"),
     ("10-3", "hielo_rompe", "medio", "mano", "10 · más abajo, una pala de punta rompe la losa · MINUTO 80"),
     ("10+52", "hielo_sacan", "general", "mano", "10 · la sacan"),
@@ -38,7 +38,8 @@ TOMAS = [
     ("12+38", "hosp_grados", "detalle", "fija", "12 · el termómetro cae de 37 a 13,7"),
     ("13-3", "hosp_medico", "medio", "dolly_in", "13 · van a taparla y el médico para la sábana"),
     ("13+73", "hosp_caliente", "medio", "mano", "13 · señala la meta: 37 °C"),
-    ("14-3", "hosp_sangre", "medio", "travelling", "14 · la sangre sale azul, pasa por la máquina y vuelve roja"),
+    ("14-3", "hosp_sangre", "medio", "travelling", "14 · la sangre sale azul y la máquina la calienta"),
+    ("14+61", "hosp_vuelve", "primer", "dolly_in", "14 · vuelve roja y a ella se le va el azul de la cara"),
     ("15-3", "hosp_late", "general", "mano", "15 · la línea salta"),
     ("16-3", "hosp_cerebro", "detalle", "dolly_in", "16 · su cabeza en corte: el frío, y el cerebro protegido"),
     ("17-3", "hosp_nadie", "general", "dolly_in", "17 · nueve retratos apagados · 0 SUPERVIVIENTES"),

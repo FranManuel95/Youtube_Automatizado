@@ -54,7 +54,7 @@ const F0: React.FC<PropsPlano> = ({f}) => { const [tx, ty] = temblor(f - 13, 12)
   <Pintado><Cam x={CAM0.x + tx} y={CAM0.y + ty} z={CAM0.z + f * 0.0016}><Arroyo f={f} id="h0" s={tironHielo(f)} gente={TIRAN} ella={{gesto: {ojos: 'susto', boca: f % 12 < 7 ? 'grito' : 'o', mira: [-4, -5]}}} /></Cam></Pintado>
 ); };
 const CaraHielo: React.FC<PropsPlano> = ({f}) => (
-  <Pintado><Cam x={300} y={985} z={2.4 + f * 0.012} r={Math.sin(f * 1.4) * 0.5}><Arroyo f={f} id="h1" s={0} gente={[]} ella={{gesto: {ojos: 'susto', boca: f % 11 < 6 ? 'grito' : 'o', mira: f < 13 ? [-7, -5] : [5, -4]}}} /></Cam></Pintado>
+  <Pintado><Cam x={300} y={985} z={2.4 + f * 0.012} r={Math.sin(f * 1.4) * 0.5}><Arroyo f={f} id="h1" liso s={0} gente={[]} ella={{gesto: {ojos: 'susto', boca: f % 11 < 6 ? 'grito' : 'o', mira: f < 13 ? [-7, -5] : [5, -4]}}} /></Cam></Pintado>
 );
 const Tiran: React.FC<PropsPlano> = ({f}) => { const s = 46 * tramo(f, 1, 7) - 74 * tramo(f, 10, 22) + 40 * tramo(f, 25, 31) - 40 * tramo(f, 33, 43) + Math.sin(f * 1.3) * 3; return (
   <Pintado><Cam x={716} y={738} z={1.12 + f * 0.0015}><Arroyo f={f} id="h2" s={s} gente={TIRAN.map((g, i) => ({...g, gesto: {suda: true, boca: f > 12 && f < 24 ? (i ? 'o' : 'grito') : 'dientes', ojos: f > 14 && f < 24 ? 'susto' : 'fuerza'}}))} /></Cam></Pintado>
@@ -65,7 +65,7 @@ const Respira: React.FC<PropsPlano> = ({f, voz}) => { const cam = {x: 268, y: 88
 ); };
 const Bolsa: React.FC<PropsPlano> = ({f}) => { const k = Math.sin(f * 0.42) * 0.5 + 0.5, e = rebote(f, 17, 26); return (
   <Pintado><Cam x={282} y={962} z={mez(2.3, 2.9, tramo(f, 0, 14)) + f * 0.002}>
-    <Arroyo f={f} id="h4" gente={[]} aire={0.35 + k * 0.65} ella={{mano: 0, gesto: {ojos: 'calma', boca: f % 16 < 9 ? 'o' : 'floja', mira: [-5, -4]}}} />
+    <Arroyo f={f} id="h4" liso gente={[]} aire={0.35 + k * 0.65} ella={{mano: 0, gesto: {ojos: 'calma', boca: f % 16 < 9 ? 'o' : 'floja', mira: [-5, -4]}}} />
     {[0, 1].map((i) => { const u = ((f + i * 8) % 16) / 16; return <path key={i} d={`M${n1(312 + u * 62)},${n1(978 - u * 26 + i * 8)} q12,-9 24,0 t24,0`} stroke="#4FB0EA" strokeWidth={6} fill="none" strokeLinecap="round" opacity={Math.sin(u * Math.PI)} />; })}
   </Cam>{e > 0 && <g transform={`translate(700 455) scale(${e.toFixed(3)})`}><Texto x={0} y={0} t="AIRE" size={210} c="#FFE75A" borde={26} g={-4} /><g transform={`translate(${n1(-20 + k * 6)} ${n1(60 + k * 14)})`}><Dib o={9} q={[{d: 'M0,170 L-74,84 H-28 V0 H28 V84 H74 Z', c: '#FFE75A'}]} /></g></g>}</Pintado>
 ); };
@@ -124,13 +124,13 @@ const TopoHielo: React.FC<PropsPlano> = ({f, voz}) => { const cam = {x: 312, y: 
     <Bicho q="topo" id="h11-t" cam={cam} en={[168, 846]} e={1.3} voz={voz} acciones={[{f: 0, accion: 'piensa', mira: [0.6, 1]}]} /></>
 ); };
 const Cuarenta: React.FC<PropsPlano> = ({f}) => { const m = Math.round(40 * tramo(f, 2, 30)), a = m * 6, h = 0.45 + 0.4 * tramo(f, 0, 40), e = 1 + 0.12 * (1 - lim((f - 30) / 6)) * (f >= 30 ? 1 : 0); return (
-  <Pintado><Cam x={286} y={985} z={2.3 + f * 0.004}><Arroyo f={f} id="h12" tarde={0.35 + f * 0.006} gente={[]} ella={{frio: h, mano: 1 - tramo(f, 26, 44) * 0.25, gesto: {ojos: f > 38 || (f > 22 && f < 27) ? 'cerrados' : 'calma', boca: 'floja', mira: [-4, 0]}}} /></Cam>
+  <Pintado><Cam x={286} y={985} z={2.3 + f * 0.004}><Arroyo f={f} id="h12" liso tarde={0.35 + f * 0.006} gente={[]} ella={{frio: h, mano: 1 - tramo(f, 26, 44) * 0.25, gesto: {ojos: f > 38 || (f > 22 && f < 27) ? 'cerrados' : 'calma', boca: 'floja', mira: [-4, 0]}}} /></Cam>
     <g transform="translate(236 330)"><Dib o={11} q={[{d: circ(0, 0, 128), c: '#FFFFFF'}]} /><path d={a <= 0 ? '' : `M0,0 V-108 A108,108 0 ${a > 180 ? 1 : 0} 1 ${n1(Math.sin((a * Math.PI) / 180) * 108)},${n1(-Math.cos((a * Math.PI) / 180) * 108)} Z`} fill="#7CCBF2" />{Array.from({length: 12}, (_, i) => <path key={i} d="M0,-112 V-94" transform={`rotate(${i * 30})`} stroke={T} strokeWidth={8} strokeLinecap="round" />)}<path d="M0,16 V-88" transform={`rotate(${a})`} stroke="#E2483D" strokeWidth={14} strokeLinecap="round" /><circle r={13} fill={T} /></g>
     <g transform={`translate(718 392) scale(${e.toFixed(3)})`}><Texto x={0} y={0} t={`${m} MIN`} size={168} borde={24} /></g></Pintado>
 ); };
 const LATIDOS: [number, number][] = [[2, 0.34], [14, 0.28], [28, 0.16]];
 const Para: React.FC<PropsPlano> = ({f}) => { const e = 1 + LATIDOS.reduce((q, [a, v]) => q + (f >= a ? v * Math.exp(-(f - a) / 3) * Math.sin(Math.min(1, (f - a + 1) / 3) * Math.PI * 0.6) : 0), 0), p = tramo(f, 32, 40); return (
-  <Pintado><Cam x={mez(420, 404, p)} y={1075} z={1.86 + f * 0.003}><Arroyo f={f * (1 - p * 0.2)} id="h13" tarde={0.65} vel={11} s={-10 * p} gente={[]} ella={{frio: 0.85, corazon: e * mez(1.25, 1.1, p), parado: p, mano: 0.75 * (1 - tramo(f, 38, 54)), gesto: {ojos: 'cerrados', boca: 'floja'}, giro: -58 - 14 * tramo(f, 38, 54)}} /></Cam>
+  <Pintado><Cam x={mez(420, 404, p)} y={1075} z={1.86 + f * 0.003}><Arroyo f={f * (1 - p * 0.2)} id="h13" liso tarde={0.65} vel={11} s={-10 * p} gente={[]} ella={{frio: 0.85, corazon: e * mez(1.25, 1.1, p), parado: p, mano: 0.75 * (1 - tramo(f, 38, 54)), gesto: {ojos: 'cerrados', boca: 'floja'}, giro: -58 - 14 * tramo(f, 38, 54)}} /></Cam>
     <rect x={0} y={0} width={1080} height={1920} fill="#0E1B4A" opacity={0.3 * p} /></Pintado>
 ); };
 
@@ -154,7 +154,7 @@ const Sacan: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 0, 15), dy = 1
     {Array.from({length: 7}, (_, i) => { const u = ((f + i * 4) % 14) / 14; return <path key={i} d={`M${n1(-150 + i * 34)},${n1(800 + dy + u * 140)} q-8,16 0,20 q8,-4 0,-20 Z`} fill="#9FE0FF" stroke={T} strokeWidth={4} opacity={1 - u} />; })}
     <Persona f={f} x={-400} flip={-1} ropa={ROJO} manos={[hz, [hz[0] + 40, hz[1] + 50]]} inc={0.8} parte="brazos" /><Persona f={f + 6} x={236} ropa={ROJO2} manos={[hd, [hd[0] - 44, hd[1] + 60]]} inc={0.8} parte="brazos" /></g>} /></Cam></Pintado>
 ); };
-const Camilla: React.FC<PropsPlano> = ({f, voz}) => { const cam = {x: 486, y: 1010, z: 1.0 + f * 0.002}; return (
+const Camilla: React.FC<PropsPlano> = ({f, voz}) => { const cam = {x: 470, y: 1010, z: 1.0 + f * 0.002}; return (
   <><Pintado><Cam {...cam}><g transform="translate(0 210)"><Cielo id="h16" tarde={0.6} /></g>
     <Dib o={11} q={[{d: 'M-900,1075 Q-300,1040 300,1066 T1500,1058 T2600,1070 V2600 H-900 Z', c: '#D5E8F8'}]} />{[[120, 1420, 300], [620, 1540, 360], [-60, 1640, 260], [760, 1370, 180]].map(([x, y, w], i) => <path key={i} d={`M${x},${y} h${w}`} stroke="#F4FAFF" strokeWidth={15} strokeLinecap="round" />)}
     {/* trineo de rescate */}
@@ -164,13 +164,13 @@ const Camilla: React.FC<PropsPlano> = ({f, voz}) => { const cam = {x: 486, y: 10
     <CabezaElla f={0} x={186} y={1080} g={-70} frio={0.95} suelto={0} gesto={{ojos: 'cerrados', boca: 'floja'}} />
     <Dib q={[{d: 'M256,1206 Q250,1106 330,1092 Q470,1060 600,1110 Q700,1086 776,1104 Q822,1120 816,1206 Z', c: '#FFD23C'}]} /><path d="M400,1092 V1204 M610,1112 V1204" stroke="#E2483D" strokeWidth={26} />
   </Cam></Pintado>
-    <Bicho q="topo" id="h16-t" cam={cam} en={[872, 1410]} e={1.16} ade={24} voz={voz} acciones={[{f: 0, accion: 'piensa', mira: [-0.9, 0.2]}]} /></>
+    <Bicho q="topo" id="h16-t" cam={cam} en={[806, 1410]} e={1.06} ade={24} voz={voz} acciones={[{f: 0, accion: 'piensa', mira: [-0.9, 0.2]}]} /></>
 ); };
 
 // ------------------------------------------------------------------ 18-19 · el amigo, y la vuelta al principio
-const Amigo: React.FC<PropsPlano> = ({f, voz}) => { const cam = {x: 742, y: 720, z: 1.2 + f * 0.002}; return (
+const Amigo: React.FC<PropsPlano> = ({f, voz}) => { const cam = {x: 734, y: 720, z: 1.2 + f * 0.002}; return (
   <><Pintado><Cam {...cam}><Arroyo f={f} id="h17" s={Math.sin(f * 0.9) * 4} gente={[{...TIRAN[0], gesto: {ojos: 'fuerza', boca: 'dientes', suda: true}}]} /></Cam></Pintado>
-    <Bicho q="topo" id="h17-t" cam={cam} en={[478, 846]} e={1.14} ade={24} voz={voz} acciones={[{f: 0, accion: 'piensa', mira: [1, -0.3]}]} /></>
+    <Bicho q="topo" id="h17-t" cam={cam} en={[492, 846]} e={1.06} ade={24} voz={voz} acciones={[{f: 0, accion: 'piensa', mira: [1, -0.3]}]} /></>
 ); };
 /** acaba exactamente en el encuadre y la pose del fotograma 0 */
 const Final: React.FC<PropsPlano> = ({f, dur}) => { const k = tramo(f, 4, dur - 3), q = Math.max(0, dur - 1 - f); return (

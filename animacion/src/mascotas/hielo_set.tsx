@@ -99,10 +99,10 @@ export const Cuerpo: React.FC<{f: number; s: number; e: Ella}> = ({f, s, e}) => 
 
 // ------------------------------------------------------------------ el arroyo
 const TOP = 860, BAJO = 982;
-export const Cielo: React.FC<{id: string; tarde?: number}> = ({id, tarde = 0}) => (
-  <g><defs><linearGradient id={`${id}-c`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={tinte('#2F8FDA', '#3E4C9A', tarde)} /><stop offset="0.75" stopColor={tinte('#9BDCF7', '#F2A98F', tarde)} /></linearGradient></defs><rect x={-1600} y={-900} width={5200} height={1760} fill={`url(#${id}-c)`} />
-    <Dib o={10} q={[{d: 'M-900,900 L-420,470 L-180,640 L120,360 L430,660 L640,520 L980,760 L1290,430 L1700,720 L2100,520 L2700,900 Z', c: tinte('#5E8FCB', '#5B5C9E', tarde)}]} />
-    <path d="M-420,470 L-560,596 L-480,580 L-420,630 L-340,566 L-292,560 Z M120,360 L-40,508 L40,500 L104,560 L180,494 L268,504 Z M1290,430 L1140,572 L1216,560 L1290,620 L1370,552 L1452,546 Z M640,520 L552,584 L640,606 L734,588 Z M2100,520 L1960,606 L2100,640 L2230,600 Z" fill="#FFFFFF" /></g>
+export const Cielo: React.FC<{id: string; tarde?: number; /** sin montañas: en los primeros planos solo asomaría un pico suelto */ liso?: boolean}> = ({id, tarde = 0, liso}) => (
+  <g><defs><linearGradient id={`${id}-c`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={tinte('#2F8FDA', '#3E4C9A', tarde)} /><stop offset="0.75" stopColor={tinte('#9BDCF7', '#F2A98F', tarde)} /></linearGradient></defs><rect x={-1600} y={-900} width={5200} height={liso ? 1830 : 1760} fill={`url(#${id}-c)`} />
+    {!liso && <><Dib o={10} q={[{d: 'M-900,900 L-420,470 L-180,640 L120,360 L430,660 L640,520 L980,760 L1290,430 L1700,720 L2100,520 L2700,900 Z', c: tinte('#5E8FCB', '#5B5C9E', tarde)}]} />
+    <path d="M-420,470 L-560,596 L-480,580 L-420,630 L-340,566 L-292,560 Z M120,360 L-40,508 L40,500 L104,560 L180,494 L268,504 Z M1290,430 L1140,572 L1216,560 L1290,620 L1370,552 L1452,546 Z M640,520 L552,584 L640,606 L734,588 Z M2100,520 L1960,606 L2100,640 L2230,600 Z" fill="#FFFFFF" /></>}</g>
 );
 const borde = (x0: number, x1: number, y: number, a: number, k: number) => { const n = Math.max(2, Math.round((x1 - x0) / 90)); return Array.from({length: n + 1}, (_, i) => `L${n1(mez(x0, x1, i / n))},${n1(y + (i && i < n ? (rnd(i * 3 + k) - 0.5) * a : 0))}`).join(' '); };
 /** losa entre x0 y x1; `q0`/`q1`: cuánto se mete el corte por abajo en cada punta */
@@ -118,9 +118,9 @@ const Losa: React.FC<{x0: number; x1: number; q0?: number; q1?: number; bolsa?: 
 };
 export type Gente = {ropa: Ropa; lado: 'd' | 'i'; dx?: number; k?: number; anda?: number; gesto?: Gesto; inc?: number};
 export type PropsArroyo = {f: number; id: string; /** > 0 ganan los que tiran; < 0 gana la corriente */ s?: number; ella?: Ella | null; gente?: Gente[]; agujero?: boolean; piernas?: boolean; /** hueco de rescate, aguas abajo (0-1) */ hueco?: number;
-  bolsa?: boolean; vel?: number; flechas?: number; tarde?: number; encima?: React.ReactNode; detras?: React.ReactNode; aire?: number};
+  bolsa?: boolean; vel?: number; flechas?: number; tarde?: number; encima?: React.ReactNode; detras?: React.ReactNode; aire?: number; liso?: boolean};
 export const DOS: Gente[] = [{ropa: VERDE, lado: 'd'}, {ropa: MORADO, lado: 'i'}];
-export const Arroyo: React.FC<PropsArroyo> = ({f, id, s = 0, ella = {}, gente = DOS, agujero = true, piernas = true, hueco = 0, bolsa = true, vel = 15, flechas = 0, tarde = 0, encima, detras, aire = 0}) => {
+export const Arroyo: React.FC<PropsArroyo> = ({f, id, s = 0, ella = {}, gente = DOS, agujero = true, piernas = true, hueco = 0, bolsa = true, vel = 15, flechas = 0, tarde = 0, encima, detras, aire = 0, liso}) => {
   const g = agarre(s);
   const quien = gente.map((p) => { const k = p.k ?? 1, d = p.lado === 'd', x = (d ? 1012 : 452) + s * 0.8 + (p.dx ?? 0), h = d ? g.d : g.i, libre: [P2, P2] = d ? [[x - 120, 610], [x - 100, 580]] : [[x + 120, 610], [x + 100, 580]];
     return {p, x, flip: (d ? 1 : -1) as 1 | -1, manos: (p.anda !== undefined && k <= 0 ? undefined : h.map((q, i) => [mez(libre[i][0], q[0], k), mez(libre[i][1], q[1], k)])) as [P2, P2] | undefined}; });
@@ -128,7 +128,7 @@ export const Arroyo: React.FC<PropsArroyo> = ({f, id, s = 0, ella = {}, gente = 
   return (
     <g>
       <defs><linearGradient id={`${id}-a`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3AA0DC" /><stop offset="1" stopColor="#123F7C" /></linearGradient><linearGradient id={`${id}-v`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3AA0DC" stopOpacity={0.55} /><stop offset="1" stopColor="#3AA0DC" stopOpacity={0} /></linearGradient></defs>
-      <Cielo id={id} tarde={tarde} />{detras}
+      <Cielo id={id} tarde={tarde} liso={liso} />{detras}
       <rect x={-1600} y={TOP + 40} width={5200} height={680} fill={`url(#${id}-a)`} />
       {/* corriente: rayas que van hacia la izquierda */}
       <g strokeLinecap="round" stroke="#9FDCF8">{Array.from({length: 12}, (_, i) => { const y = 1030 + ((i * 47) % 340), l = 90 + rnd(i) * 150, x = 1500 - ((rnd(i + 3) * 1900 + f * vel * (0.7 + rnd(i + 8) * 0.6)) % 1900); return <path key={i} d={`M${n1(x)},${y} q${n1(l / 4)},-12 ${n1(l / 2)},0 t${n1(l / 2)},0`} fill="none" strokeWidth={9} opacity={0.75} />; })}</g>
