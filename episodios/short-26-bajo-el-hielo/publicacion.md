@@ -4,7 +4,7 @@
 > en PRIVADO y marcado como contenido sintético; tú revisas, eliges título y portada y registras tu revisión (sección 5)
 > antes de hacerlo público.
 
-Archivo: `short26_final.mp4` (raíz del repo), 51,6 s.
+Archivo: `short26_final.mp4` (raíz del repo), 51,6 s. **Subido en privado el 23-dic: `NWTf-3AiQMg`** (https://studio.youtube.com/video/NWTf-3AiQMg/edit).
 - **Formato:** «historia primero», 30 planos dibujados por código en **corte limpio**, sin IA: el arroyo siempre en corte
   (`animacion/src/mascotas/hielo_set.tsx` y `hielo_planos.tsx`) y el hospital (`hielo_hospital.tsx`).
 - **Gancho:** en el fotograma 0 ella está viva bajo la losa y dos amigos tiran de sus esquís; la frase 1 dura 1,5 s; cambio de
@@ -37,14 +37,11 @@ La fila 1 es la que lee la subida. Todos los datos están en la tabla de verific
 ```
 Cayó de cabeza en un arroyo helado y quedó atrapada bajo 20 centímetros de hielo. Sus amigos la agarraban por los esquís. 🧊😱
 
-Narvik (Noruega), 20 de mayo de 1999. Encontró una bolsa de aire y aguantó unos 40 minutos despierta. Después se le paró el
-corazón. A los 80 minutos por fin abrieron otro hueco en el hielo y la sacaron: sin pulso y a 13,7 °C.
+Narvik (Noruega), 20 de mayo de 1999. Encontró una bolsa de aire y aguantó unos 40 minutos despierta. Después se le paró el corazón. A los 80 minutos por fin abrieron otro hueco en el hielo y la sacaron: sin pulso y a 13,7 °C.
 
-En el hospital de Tromsø no la dieron por muerta. Le sacaron la sangre, la calentaron en una máquina y se la devolvieron… y
-el corazón volvió a latir. El frío había protegido su cerebro.
+En el hospital de Tromsø no la dieron por muerta. Le sacaron la sangre, la calentaron en una máquina y se la devolvieron… y el corazón volvió a latir. El frío había protegido su cerebro.
 
-La recuperación fue larga (pasó meses sin poder moverse), pero volvió a trabajar. Hoy es médica en ese mismo hospital. Y uno
-de los amigos que la sujetaban, también.
+La recuperación fue larga (pasó meses sin poder moverse), pero volvió a trabajar. Hoy es médica en ese mismo hospital. Y uno de los amigos que la sujetaban, también.
 
 Antes de ella, allí nadie había sobrevivido a algo así. Hasta 2013 lo consiguieron ocho personas más.
 
