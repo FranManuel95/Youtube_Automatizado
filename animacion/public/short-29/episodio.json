@@ -1,0 +1,1289 @@
+{
+ "titulo": "El salto sin paracaídas",
+ "voz": "short-29/voz.wav",
+ "nombres": false,
+ "reparto": {
+  "bit": {
+   "x": 200,
+   "aparece": "0"
+  },
+  "chispa": {
+   "x": 330,
+   "aparece": "0"
+  },
+  "topo": {
+   "x": 450,
+   "aparece": "0"
+  }
+ },
+ "golpe_cada_turno": 0,
+ "golpes": [
+  {
+   "t": "6-3",
+   "fuerza": 0.4
+  },
+  {
+   "t": "10+14",
+   "fuerza": 0.4
+  },
+  {
+   "t": "13+5",
+   "fuerza": 0.5
+  },
+  {
+   "t": "13+27",
+   "fuerza": 0.5
+  },
+  {
+   "t": "13+83",
+   "fuerza": 0.9
+  },
+  {
+   "t": "17+48",
+   "fuerza": 0.4
+  },
+  {
+   "t": "22+16",
+   "fuerza": 0.5
+  }
+ ],
+ "noche": [],
+ "cola": 42,
+ "bandas": [],
+ "mundos": [],
+ "acciones": {},
+ "estados": [],
+ "pantallas": [],
+ "vestuario": [],
+ "pintados": [
+  {
+   "t": "0",
+   "plano": "sal_f0"
+  },
+  {
+   "t": "2-3",
+   "plano": "sal_cara"
+  },
+  {
+   "t": "2+18",
+   "plano": "sal_alto"
+  },
+  {
+   "t": "3-3",
+   "plano": "sal_chispa"
+  },
+  {
+   "t": "4-3",
+   "plano": "sal_arde"
+  },
+  {
+   "t": "5-3",
+   "plano": "sal_topo"
+  },
+  {
+   "t": "6-3",
+   "plano": "sal_mochila"
+  },
+  {
+   "t": "7-3",
+   "plano": "sal_edad"
+  },
+  {
+   "t": "7+40",
+   "plano": "sal_solo"
+  },
+  {
+   "t": "7+77",
+   "plano": "sal_pies"
+  },
+  {
+   "t": "8-3",
+   "plano": "sal_topo2"
+  },
+  {
+   "t": "9-3",
+   "plano": "sal_quema"
+  },
+  {
+   "t": "9+42",
+   "plano": "sal_abajo"
+  },
+  {
+   "t": "10-3",
+   "plano": "sal_suelta"
+  },
+  {
+   "t": "10+14",
+   "plano": "sal_cae1"
+  },
+  {
+   "t": "11-3",
+   "plano": "sal_cae2"
+  },
+  {
+   "t": "11+38",
+   "plano": "sal_cae3"
+  },
+  {
+   "t": "11+62",
+   "plano": "sal_caecara"
+  },
+  {
+   "t": "12-3",
+   "plano": "sal_chispa2"
+  },
+  {
+   "t": "13-3",
+   "plano": "sal_ramas"
+  },
+  {
+   "t": "13+72",
+   "plano": "sal_nieve"
+  },
+  {
+   "t": "14-3",
+   "plano": "sal_topo3"
+  },
+  {
+   "t": "15-3",
+   "plano": "sal_mueve"
+  },
+  {
+   "t": "16-3",
+   "plano": "sal_vivo"
+  },
+  {
+   "t": "17-3",
+   "plano": "sal_mira"
+  },
+  {
+   "t": "17+36",
+   "plano": "sal_cojea"
+  },
+  {
+   "t": "18-3",
+   "plano": "sal_captura"
+  },
+  {
+   "t": "18+33",
+   "plano": "sal_nadie"
+  },
+  {
+   "t": "19-3",
+   "plano": "sal_restos"
+  },
+  {
+   "t": "19+50",
+   "plano": "sal_halla"
+  },
+  {
+   "t": "19+99",
+   "plano": "sal_pasma"
+  },
+  {
+   "t": "20-3",
+   "plano": "sal_topo4"
+  },
+  {
+   "t": "21-3",
+   "plano": "sal_siete"
+  },
+  {
+   "t": "22-3",
+   "plano": "sal_firma"
+  },
+  {
+   "t": "22+50",
+   "plano": "sal_ensena"
+  },
+  {
+   "t": "22>-4",
+   "plano": "sal_final"
+  }
+ ],
+ "tomas": [
+  {
+   "t": "0",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "2-3",
+   "tam": "primer",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "2+18",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_out",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "3-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "4-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "travelling",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "5-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "6-3",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "7-3",
+   "tam": "primer",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "7+40",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "7+77",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "8-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "9-3",
+   "tam": "primer",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "9+42",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "10-3",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "10+14",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "11-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "11+38",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "11+62",
+   "tam": "primer",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "12-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "13-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "travelling",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "13+72",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "14-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "15-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "16-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "17-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "17+36",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "18-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "18+33",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "19-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "travelling",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "19+50",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "19+99",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "20-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "21-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "22-3",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "22+50",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "22>-4",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  }
+ ],
+ "subtitulos_sombra": true,
+ "subtitulos_y": 1455,
+ "subtitulos_corte": 38,
+ "elementos": [
+  {
+   "tipo": "cartela",
+   "desde": "7",
+   "hasta": "7+38",
+   "texto": "ALEMANIA, 1944",
+   "sub": "24 de marzo, de noche",
+   "y": 170
+  },
+  {
+   "tipo": "siguenos",
+   "desde": "22>-2",
+   "texto": "¿Más historias que *YA PASARON*?",
+   "y": 130
+  }
+ ],
+ "sonido": {
+  "bips": [],
+  "musica_vol": 0.6,
+  "archivos": [],
+  "sfx": [
+   {
+    "t": "0",
+    "fx": "viento",
+    "vol": 0.4,
+    "dur": 1.7
+   },
+   {
+    "t": "0+9",
+    "fx": "golpe_seco",
+    "vol": 0.3,
+    "dur": 0.4
+   },
+   {
+    "t": "2+18",
+    "fx": "viento",
+    "vol": 0.3,
+    "dur": 1.4
+   },
+   {
+    "t": "4-3",
+    "fx": "crujido",
+    "vol": 0.12,
+    "dur": 1.2
+   },
+   {
+    "t": "6-3",
+    "fx": "crujido",
+    "vol": 0.14,
+    "dur": 0.7
+   },
+   {
+    "t": "7+77",
+    "fx": "crujido",
+    "vol": 0.12,
+    "dur": 1.1
+   },
+   {
+    "t": "8+20",
+    "fx": "corazon",
+    "vol": 0.25,
+    "dur": 0.5
+   },
+   {
+    "t": "9+44",
+    "fx": "corazon",
+    "vol": 0.3,
+    "dur": 0.5
+   },
+   {
+    "t": "9+58",
+    "fx": "corazon",
+    "vol": 0.35,
+    "dur": 0.5
+   },
+   {
+    "t": "9>+4",
+    "fx": "corazon",
+    "vol": 0.4,
+    "dur": 0.5
+   },
+   {
+    "t": "10+14",
+    "fx": "viento",
+    "vol": 0.6,
+    "dur": 1.4
+   },
+   {
+    "t": "11-3",
+    "fx": "viento",
+    "vol": 0.45,
+    "dur": 1.3
+   },
+   {
+    "t": "11+62",
+    "fx": "viento",
+    "vol": 0.5,
+    "dur": 1.0
+   },
+   {
+    "t": "12+10",
+    "fx": "viento",
+    "vol": 0.2,
+    "dur": 1.0
+   },
+   {
+    "t": "13+5",
+    "fx": "crujido",
+    "vol": 0.2,
+    "dur": 0.6
+   },
+   {
+    "t": "13+5",
+    "fx": "golpe_seco",
+    "vol": 0.5,
+    "dur": 0.4
+   },
+   {
+    "t": "13+16",
+    "fx": "golpe_seco",
+    "vol": 0.5,
+    "dur": 0.4
+   },
+   {
+    "t": "13+27",
+    "fx": "crujido",
+    "vol": 0.2,
+    "dur": 0.6
+   },
+   {
+    "t": "13+27",
+    "fx": "golpe_seco",
+    "vol": 0.5,
+    "dur": 0.4
+   },
+   {
+    "t": "13+38",
+    "fx": "golpe_seco",
+    "vol": 0.5,
+    "dur": 0.4
+   },
+   {
+    "t": "13+83",
+    "fx": "golpe_seco",
+    "vol": 0.9,
+    "dur": 0.5
+   },
+   {
+    "t": "15+2",
+    "fx": "golpe_seco",
+    "vol": 0.25,
+    "dur": 0.3
+   },
+   {
+    "t": "15+37",
+    "fx": "golpe_seco",
+    "vol": 0.25,
+    "dur": 0.3
+   },
+   {
+    "t": "15+75",
+    "fx": "golpe_seco",
+    "vol": 0.25,
+    "dur": 0.3
+   },
+   {
+    "t": "16-3",
+    "fx": "vitores",
+    "vol": 0.14,
+    "dur": 1.3
+   },
+   {
+    "t": "17+48",
+    "fx": "golpe_seco",
+    "vol": 0.5,
+    "dur": 0.4
+   },
+   {
+    "t": "18-3",
+    "fx": "clic_movil",
+    "vol": 0.5,
+    "dur": 0.3
+   },
+   {
+    "t": "19+12",
+    "fx": "golpe_seco",
+    "vol": 0.2,
+    "dur": 0.3
+   },
+   {
+    "t": "19+30",
+    "fx": "golpe_seco",
+    "vol": 0.2,
+    "dur": 0.3
+   },
+   {
+    "t": "19+54",
+    "fx": "golpe_seco",
+    "vol": 0.4,
+    "dur": 0.4
+   },
+   {
+    "t": "22+16",
+    "fx": "golpe_seco",
+    "vol": 0.6,
+    "dur": 0.4
+   },
+   {
+    "t": "22>-4",
+    "fx": "viento",
+    "vol": 0.45,
+    "dur": 1.5
+   }
+  ],
+  "musica": {
+   "estilo": "tension",
+   "secciones": [
+    {
+     "t": "0",
+     "estilo": "tension",
+     "nivel": 0.85
+    },
+    {
+     "t": "3-3",
+     "estilo": "misterio",
+     "nivel": 0.35
+    },
+    {
+     "t": "4-3",
+     "estilo": "tension",
+     "nivel": 0.75
+    },
+    {
+     "t": "5-3",
+     "estilo": "misterio",
+     "nivel": 0.3
+    },
+    {
+     "t": "6-3",
+     "estilo": "tension",
+     "nivel": 0.8
+    },
+    {
+     "t": "7+40",
+     "estilo": "misterio",
+     "nivel": 0.45
+    },
+    {
+     "t": "7+77",
+     "estilo": "tension",
+     "nivel": 0.8
+    },
+    {
+     "t": "8-3",
+     "estilo": "misterio",
+     "nivel": 0.2
+    },
+    {
+     "t": "9-3",
+     "estilo": "tension",
+     "nivel": 0.6
+    },
+    {
+     "t": "9+42",
+     "estilo": "misterio",
+     "nivel": 0.1
+    },
+    {
+     "t": "10+14",
+     "estilo": "tension",
+     "nivel": 0.9
+    },
+    {
+     "t": "12-3",
+     "estilo": "misterio",
+     "nivel": 0.3
+    },
+    {
+     "t": "13-3",
+     "estilo": "aventura",
+     "nivel": 0.85
+    },
+    {
+     "t": "13+80",
+     "estilo": "misterio",
+     "nivel": 0.0
+    },
+    {
+     "t": "14-3",
+     "estilo": "misterio",
+     "nivel": 0.15
+    },
+    {
+     "t": "15-3",
+     "estilo": "misterio",
+     "nivel": 0.35
+    },
+    {
+     "t": "16-3",
+     "estilo": "epica",
+     "nivel": 0.85
+    },
+    {
+     "t": "17+36",
+     "estilo": "misterio",
+     "nivel": 0.3
+    },
+    {
+     "t": "18-3",
+     "estilo": "tension",
+     "nivel": 0.6
+    },
+    {
+     "t": "18+33",
+     "estilo": "misterio",
+     "nivel": 0.35
+    },
+    {
+     "t": "19-3",
+     "estilo": "misterio",
+     "nivel": 0.5
+    },
+    {
+     "t": "19+50",
+     "estilo": "epica",
+     "nivel": 0.6
+    },
+    {
+     "t": "20-3",
+     "estilo": "misterio",
+     "nivel": 0.2
+    },
+    {
+     "t": "22-3",
+     "estilo": "epica",
+     "nivel": 0.65
+    },
+    {
+     "t": "22>-4",
+     "estilo": "tension",
+     "nivel": 0.85
+    }
+   ]
+  },
+  "ambientes": [
+   {
+    "t": "0",
+    "lugar": "avion",
+    "nivel": 0.7
+   },
+   {
+    "t": "2+18",
+    "lugar": "avion",
+    "nivel": 0.5
+   },
+   {
+    "t": "3-3",
+    "lugar": "avion",
+    "nivel": 0.45
+   },
+   {
+    "t": "4-3",
+    "lugar": "avion",
+    "nivel": 0.65
+   },
+   {
+    "t": "8-3",
+    "lugar": "avion",
+    "nivel": 0.45
+   },
+   {
+    "t": "9+42",
+    "lugar": "cielo",
+    "nivel": 0.4
+   },
+   {
+    "t": "10+14",
+    "lugar": "cielo",
+    "nivel": 0.9
+   },
+   {
+    "t": "12-3",
+    "lugar": "cielo",
+    "nivel": 0.4
+   },
+   {
+    "t": "13-3",
+    "lugar": "cielo",
+    "nivel": 0.6
+   },
+   {
+    "t": "13+84",
+    "lugar": "barrio_noche",
+    "nivel": 0.12
+   },
+   {
+    "t": "16-3",
+    "lugar": "barrio_noche",
+    "nivel": 0.2
+   },
+   {
+    "t": "18+33",
+    "lugar": "casa",
+    "nivel": 0.35
+   },
+   {
+    "t": "19-3",
+    "lugar": "barrio",
+    "nivel": 0.3
+   },
+   {
+    "t": "19+99",
+    "lugar": "casa",
+    "nivel": 0.35
+   },
+   {
+    "t": "20-3",
+    "lugar": "barrio",
+    "nivel": 0.2
+   },
+   {
+    "t": "22-3",
+    "lugar": "casa",
+    "nivel": 0.35
+   },
+   {
+    "t": "22>-4",
+    "lugar": "avion",
+    "nivel": 0.75
+   }
+  ]
+ }
+}

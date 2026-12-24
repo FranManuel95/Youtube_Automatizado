@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión; que no pase de 100 líneas)
 
-Actualizado: 23-dic-2026 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` · `main` tiene todo hasta el 23-dic (fusionado a petición del usuario):
+Actualizado: 24-dic-2026 · Rama de trabajo: `claude/short28-csx8888` · `main` tiene todo hasta el 23-dic (fusionado a petición del usuario):
 se puede empezar desde cualquiera de las dos, pero se trabaja en una rama, no en `main`.
 
 **Canal:** «Bip, Ya Pasó» (`UCL5598Kg1yVfNBPoufQJrPQ`), Shorts animados por código de historias reales. Sin cara ni voz del usuario.
@@ -12,7 +12,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 
 ## Siguiente paso
 1. **El usuario rechazó el Short 28 (tren) el 24-dic** al verlo («Valiente mierda de video») y pidió otro tema. No dijo qué falló. No subirlo.
-   **Short 29, el salto sin paracaídas** (`episodios/short-29-sin-paracaidas/`), elegida por él: guion v3 (tras analizar todos los publicados, `MEMORIA.md` §2) y datos hechos. **Falta su OK para las voces** (≈ 370 créditos).
+   **Short 29, el salto sin paracaídas** (`episodios/short-29-sin-paracaidas/`), elegida por él: guion v3, voces (OK del usuario, 370 créditos), dibujo, montaje y portada hechos. **Falta: repasar el render y enseñárselo. No subir sin que lo pida.**
 2. **Medir el 25, el 26 y el 27** (desde el 25-26 dic, la API va 2 días por detrás): `yt-auto analytics curva ID` y comparar con `MEMORIA.md` §2. La duda que resuelve:
    ¿la receta funciona siempre o fue cosa del piloto?
 3. **Del usuario:** su revisión del 25, el 26 y el 27 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en los tres pone «Contenido sintético: Sí».

@@ -7,10 +7,11 @@ import {PLANOS_PILOTO_2} from './piloto_escenas';
 import {PLANOS_HIELO} from './hielo_planos';
 import {PLANOS_HOSPITAL} from './hielo_hospital';
 import {PLANOS_NIAGARA} from './niagara_planos';
+import {PLANOS_SALTO} from './salto_planos';
 import {PLANOS_SAU} from './sau_planos';
 import {PLANOS_TREN} from './tren_planos';
 
-export const PLANOS: Record<string, React.FC<PropsPlano>> = {...PLANOS_SAU, ...PLANOS_PILOTO, ...PLANOS_PILOTO_2, ...PLANOS_HIELO, ...PLANOS_HOSPITAL, ...PLANOS_NIAGARA, ...PLANOS_TREN};
+export const PLANOS: Record<string, React.FC<PropsPlano>> = {...PLANOS_SAU, ...PLANOS_PILOTO, ...PLANOS_PILOTO_2, ...PLANOS_HIELO, ...PLANOS_HOSPITAL, ...PLANOS_NIAGARA, ...PLANOS_TREN, ...PLANOS_SALTO};
 
 export const PlanoPintado: React.FC<{plano: string; dur: number; voz?: PropsPlano['voz']}> = ({plano, dur, voz = {}}) => {
   const f = useCurrentFrame();
