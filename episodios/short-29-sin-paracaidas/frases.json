@@ -7,32 +7,37 @@
  [
   0.15,
   "bit",
-  "Tiene veintiún años. Y eso son cinco mil quinientos metros."
+  "Y está a cinco mil quinientos metros."
  ],
  [
   0.15,
   "chispa",
-  "¿Y por qué quiere saltar?"
+  "¿Y por qué no se queda dentro?"
  ],
  [
   0.15,
   "bit",
-  "Porque el avión se quema. Y él va solo, en la cola."
+  "Porque dentro está ardiendo."
+ ],
+ [
+  0.15,
+  "topo",
+  "¿Y el paracaídas?"
  ],
  [
   0.2,
   "bit",
-  "Ahí no cabe con el paracaídas puesto. Así que lo deja dentro."
+  "También."
  ],
  [
   0.2,
   "bit",
-  "Va a por él… y está ardiendo."
+  "Tiene veintiún años. Va solo en la cola. Y el fuego se acerca."
  ],
  [
   0.2,
   "topo",
-  "[whispers] ¿Y qué hace?"
+  "[serious] Entonces… ¿salta?"
  ],
  [
   0.2,
@@ -82,22 +87,17 @@
  [
   0.2,
   "bit",
-  "Lo captura el enemigo. Y él les cuenta la verdad."
- ],
- [
-  0.2,
-  "topo",
-  "[serious] ¿Sin paracaídas? Ya, claro."
+  "Lo captura el enemigo. Y nadie le cree."
  ],
  [
   0.2,
   "bit",
-  "No le creen. Hasta que buscan en los restos… y ahí está. Quemado."
+  "Hasta que buscan en los restos del avión… y ahí está. Quemado."
  ],
  [
   0.2,
   "topo",
-  "[serious] ¿Y los demás del avión?"
+  "[serious] ¿Y los demás?"
  ],
  [
   0.2,

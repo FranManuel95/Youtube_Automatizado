@@ -448,8 +448,8 @@ El usuario: «Valiente mierda de video» y «estás haciendo lo q te da la gana�
 - **La cara manda.** En el 27 la cara del protagonista llena la pantalla en el segundo 1 y vuelve en cada etapa: susto, tos, risa, pena. En el 28 hay palancas, relojes, ruedas y una pared morada.
 - **Un solo protagonista, siempre presente.** En el 28 el del fotograma 0 casi desaparece entre el segundo 6 y el 31, y en medio hay otro hombre haciendo lo mismo.
 - **Personas entre sí.** Amigos que tiran, un brazo desconocido, un chaleco que se da. En el 28 cada uno está solo con una máquina.
-- **Cada etapa, un sitio y un color.** 27: borde, barca, bajo el agua, barandilla, caída, prismáticos, cubierta, atardecer. 28: el mismo lado del mismo tren, 25 planos.
+- **Corregido tras ver el 25:** no hace falta cambiar de sitio (el 25, el más visto, pasa casi entero en el mismo avión) ni un momento cómico. Hace falta que **alguien sujete, busque o ceda algo a otro**, que se vean sus caras y que cada respuesta empeore la situación.
 - **Un respiro cómico y uno triste** (pide agua / el sombrero que flota). El 28 no tiene ninguno.
 - **Los datos se dibujan con cosas** (regla, casa, chalecos), no con indicadores.
 - **La historia también cuenta:** si el peligro es de una máquina y no de una persona, no sirve, aunque el hecho sea espectacular.
-**Prueba nueva, antes de pedir voces:** columna «Qué se ve» completa; en ≥ 60 % de los planos hay una cara con emoción; ≥ 5 sitios o luces distintos; un momento cómico y uno triste.
+**Prueba nueva, antes de pedir voces:** columna «Qué se ve» completa; en ≥ 60 % de los planos hay una cara con emoción; cada frase de Bit hasta la mitad empeora la situación; nada de lugar, año ni explicaciones en la voz entre los segundos 5 y 10.

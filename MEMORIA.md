@@ -58,6 +58,19 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
      **Confirmado segundo a segundo con el 17:** de 115 % (s 4) a 61 % (s 10), justo durante «Indianápolis, mil novecientos treinta. La telefónica
      quería una sede más grande…». Después del s 20 casi no pierde a nadie (40 → 26 %).
 
+- **24-dic, todos los publicados antes del 27, comparados (API; el 25, el 26 y el 27 aún sin curva).** Vistas a las 10:20 UTC: 25 = 2.449 · 26 = 1.840 · 27 = 1.245 en 14 h; los demás, 1.044-1.390.
+  | | Públicos anteriores (17-24) | 25 · 26 · 27 |
+  |---|---|---|
+  | Frase 1 | 2,5-5,4 s, cuenta un hecho | 1,2-1,5 s, un grito sobre alguien en peligro |
+  | Palabras por frase | 8,6-11,4 | 7,3-7,6 |
+  | Lugar y año | dichos en la frase 3 (s 5-10) | en un rótulo |
+  | Personas | pequeñas, a lo lejos; caras de mascota | caras grandes con emoción, siempre |
+  | Decorado | oscuro, mapas y esquemas | claro, en corte, siempre el mismo eje |
+
+  1. **La fuga está medida segundo a segundo:** el 24 cae de 104 a 59 % entre el s 5 y el 10, justo en «Costa de México, finales de dos mil doce…»; el 23, de 109 a 67 % en «Nigeria, mayo de dos mil trece…».
+  2. **Los que más se ven enteros** (volcán 69 %, cinta del Apolo 63 %) encadenan problemas: cada respuesta trae uno peor. El 25 hace lo mismo: ¿quién conduce? → uno solo → no oye → se le congelan los brazos → se escurre → ¿lo sueltan?
+  3. **Aviso:** el 18 (Koepcke, «cayó de un avión») es de los que menos se quedan (39 %). El tema de la caída no basta: manda el arranque.
+
 ## 3. Competencia: canales establecidos (17-dic) → [informe](output/canales/informe_competencia_20261217.md)
 - **Canales analizados:** El Calacas (678 k), Empty M (CO, 6,7 vídeos/día), KyzenDatos (PE, nostalgia «¿Te acuerdas cuando…?»), LOKIRO (mascotas fijas), Efecto Infinito (HN, monigotes, 30-45 s), Con Razón, Duda Infinita (MX, «TACOS a los VIKINGOS»).
 - **Lo que se repite:**
