@@ -12,7 +12,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 
 ## Siguiente paso
 1. **El usuario rechazó el Short 28 (tren) el 24-dic** al verlo («Valiente mierda de video») y pidió otro tema. No dijo qué falló. No subirlo.
-   **Short 29, el salto sin paracaídas** (`episodios/short-29-sin-paracaidas/`), elegida por él: guion v1 y datos hechos. **Falta su OK para las voces** (≈ 390 créditos).
+   **Short 29, el salto sin paracaídas** (`episodios/short-29-sin-paracaidas/`), elegida por él: guion v2 (esquema del 26 y el 27) y datos hechos. **Falta su OK para las voces** (≈ 420 créditos).
 2. **Medir el 25, el 26 y el 27** (desde el 25-26 dic, la API va 2 días por detrás): `yt-auto analytics curva ID` y comparar con `MEMORIA.md` §2. La duda que resuelve:
    ¿la receta funciona siempre o fue cosa del piloto?
 3. **Del usuario:** su revisión del 25, el 26 y el 27 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en los tres pone «Contenido sintético: Sí».

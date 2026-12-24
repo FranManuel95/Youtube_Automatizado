@@ -41,7 +41,7 @@ la segunda («¿está vivo?») la releva. El giro: el paracaídas quemado, que n
 | Artillero de cola de un Lancaster en llamas, sobre Alemania, 24-mar-1944 | Wikipedia; archivo IBCC (Univ. de Lincoln) | COINCIDEN |
 | El paracaídas no cabía puesto en la torreta | RAF Museum | UNA FUENTE, museo |
 | Se quemó y saltó sin él; 18.000 pies = 5.490 m | IBCC; Smithsonian (cita el certificado); Wikipedia | COINCIDEN |
-| Fue a por él y ya ardía (frase 6) | El certificado dice que se quemó en el avión; que fuera a cogerlo, solo relatos secundarios | COMPROBAR antes de las voces |
+| Fue a por él y ya ardía (frase 6) | El certificado dice que se quemó en el avión; abrió la puerta para cogerlo y lo vio arder: migflug, warhistoryonline y otras | COINCIDEN (secundarias) |
 | Árboles y nieve profunda | Smithsonian; Wikipedia | COINCIDEN (abetos o pinos: decir «ramas») |
 | Movía brazos y piernas; solo una pierna torcida | Wikipedia. El certificado dice «sin heridas»; una web dice «rota» | DISCREPANCIA menor; se usa la versión mayoritaria |
 | La Gestapo no le creyó hasta hallar el paracaídas en los restos | Wikipedia | SOLO SECUNDARIA |
