@@ -453,3 +453,9 @@ El usuario: «Valiente mierda de video» y «estás haciendo lo q te da la gana�
 - **Los datos se dibujan con cosas** (regla, casa, chalecos), no con indicadores.
 - **La historia también cuenta:** si el peligro es de una máquina y no de una persona, no sirve, aunque el hecho sea espectacular.
 **Prueba nueva, antes de pedir voces:** columna «Qué se ve» completa; en ≥ 60 % de los planos hay una cara con emoción; cada frase de Bit hasta la mitad empeora la situación; nada de lugar, año ni explicaciones en la voz entre los segundos 5 y 10.
+
+## Short 29 (salto sin paracaídas, 24-dic): dibujo
+- `salto_set.tsx` → `Cuerpo`: muñeco por pose (hombros, cadera, manos y pies) que sirve para protagonista y soldados. De frente, `ancho` separa los hombros; sin eso el brazo cruza el pecho o la cara.
+- Una mano levantada delante de la cabeza tapa la cara: el brazo que se agarra arriba va por detrás.
+- Al alejar la cámara, el zoom se interpola en logaritmo y con el punto de interés como origen; si no, el personaje se sale del cuadro.
+- Suelos altos: los pies por encima de y ≈ 1400, para que el subtítulo (1455) no los pise.

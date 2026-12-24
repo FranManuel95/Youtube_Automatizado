@@ -1,7 +1,7 @@
 # Short 29 · El salto sin paracaídas (Nicholas Alkemade)
 
 Alemania, noche del 24 de marzo de 1944. Formato «historia primero» (`FLUJO.md` §0). Elegida por el usuario el 24-dic, tras rechazar el 28 (tren).
-**Estado:** voces hechas (22 frases, 370 créditos), dibujo y montaje hechos; render en marcha. Sin subir.
+**Estado:** terminado (`short29_final.mp4`, 50,9 s; portada v1). Pendiente de que el usuario lo vea. Sin subir.
 
 **Por qué:** un hombre solo, con una decisión que cualquiera entiende: quemarse o saltar. Como «¿lo sueltan?» en el 25. La primera duda («¿salta?») se cierra a mitad;
 la segunda («¿está vivo?») la releva. El giro: el paracaídas quemado, que no pudo usar, es la prueba que le da la razón.

@@ -19,7 +19,7 @@ const Cara: React.FC<PropsPlano> = ({f}) => (
 );
 const Alto: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 0, 16); return (
   <Pintado><Noche f={f} id="s2" luna={[220, 260]} r={80} nubes={[[180, 760, 0.5]]} vel={12} />
-    <Dib o={7} q={[{d: 'M-60,1560 Q300,1500 620,1540 T1140,1510 V2000 H-60 Z', c: '#3E63A8'}]} /><Dib o={5} q={Array.from({length: 26}, (_, i) => { const x = 10 + i * 43, y = 1586 + (i % 3) * 34; return {d: `M${x - 17},${y} L${x},${y - 52} L${x + 17},${y} Z`, c: '#2F9A86'}; })} />
+    <Dib o={7} q={[{d: 'M-60,1560 Q300,1500 620,1540 T1140,1510 V2000 H-60 Z', c: '#3E63A8'}]} /><Dib o={5} q={Array.from({length: 78}, (_, i) => { const x = 10 + (i % 26) * 43 + (i % 5) * 6, y = 1586 + (i % 3) * 34 + Math.floor(i / 26) * 116; return {d: `M${x - 17},${y} L${x},${y - 52} L${x + 17},${y} Z`, c: '#2F9A86'}; })} />
     <AvionLejos f={f} id="s2a" x={mez(560, 900, k)} y={mez(960, 560, k)} e={Math.exp(mez(Math.log(1.9), Math.log(0.22), k))} g={2} fuera={<EnBorde f={f} />} />
     <g opacity={tramo(f, 12, 20)}><path d={`M900,640 V${n1(mez(640, 1500, tramo(f, 12, 32)))}`} stroke="#FFFFFF" strokeWidth={10} strokeDasharray="30 20" /><Dib o={6} q={[{d: 'M872,1476 L900,1530 L928,1476 Z', c: '#FFFFFF'}]} /></g>
     <g transform={`translate(520 1130) scale(${rebote(f, 14, 26).toFixed(3)})`}><Texto x={0} y={0} t="5.500" size={210} c="#FFE75A" borde={26} /><Texto x={0} y={128} t="METROS" size={118} borde={20} /></g></Pintado>
@@ -97,10 +97,11 @@ const Chispa2: React.FC<PropsPlano> = ({f, voz}) => (
     <Bicho q="chispa" id="s18-ch" cam={c12} en={[540, 1190]} e={1.3} voz={voz} acciones={[{f: 0, accion: 'sorpresa', mira: [0.5, -1]}]} /></>
 );
 /** él entra en el bosque y rompe ramas: la cámara baja con él */
-const ROT = [8, 19, 30, 41];
-const Ramas: React.FC<PropsPlano> = ({f}) => { const y = 200 + ROT.reduce((s, a) => s, 0) + f * 46 - f * f * 0.24, g = ROT.reduce((s, a, i) => s + (i % 2 ? -1 : 1) * 46 * tramo(f, a, a + 6), 0), tb = ROT.map((a) => temblor(f - a, 16)).reduce((s, q) => [s[0] + q[0], s[1] + q[1]], [0, 0]); return (
+const ROT = [8, 19, 30, 41, 52, 63];
+const Ramas: React.FC<PropsPlano> = ({f}) => { const y = 200 + f * 46 - f * f * 0.24, g = ROT.reduce((s, a, i) => s + (i % 2 ? -1 : 1) * 46 * tramo(f, a, a + 6), 0), tb = ROT.map((a) => temblor(f - a, 16)).reduce((s, q) => [s[0] + q[0], s[1] + q[1]], [0, 0]); return (
   <Pintado><Noche f={f} id="s19" luna={[230, 260]} a="#1F2A86" b="#4E6FC4" />
     <Cam x={540 + tb[0]} y={y + 180 + tb[1]} z={1.02}>{[-40, 330, 800, 1140].map((x, i) => <g key={x}><Dib q={[{d: `M${x},-300 V4200`, c: '#4A3F86', w: 90 - (i % 2) * 26}]} /></g>)}
+      {Array.from({length: 14}, (_, i) => <g key={i} transform={`translate(${i % 2 ? 330 : 800} ${-100 + i * 260}) scale(${i % 2 ? 1 : -1} 1)`}><path d="M-330,20 Q-120,-60 190,30 Q60,40 30,78 Q-30,44 -70,84 Q-130,48 -180,86 Q-240,50 -330,70 Z" fill="#3E5AA8" /></g>)}
       <Dib o={12} q={[{d: 'M190,-200 V4300', c: '#8A5A48', w: 92}, {d: 'M930,-200 V4300', c: '#8A5A48', w: 104}]} />
       {ROT.map((a, i) => { const Y = 200 + (a + 2) * 46 - (a + 2) * (a + 2) * 0.24 + 130, izq = i % 2 === 0, b = f >= a, q = Math.max(0, f - a); const rama = (l: number, k: string) => <g key={k}><Dib o={9} q={[{d: `M0,0 Q${l * 0.5},-20 ${l},30`, c: '#8A5A48', w: 36}]} />{[0.3, 0.55, 0.8, 1].filter((t) => t * 480 <= l + 20).map((t) => <Dib key={t} o={8} q={[{d: `M${n1(t * 480 - 90)},10 Q${n1(t * 480)},${n1(96)} ${n1(t * 480 + 80)},14 Q${n1(t * 480)},-66 ${n1(t * 480 - 90)},10 Z`, c: t > 0.7 ? '#3AA88F' : '#2F9A86'}, {d: `M${n1(t * 480 - 60)},-10 Q${n1(t * 480)},-70 ${n1(t * 480 + 54)},-6 Q${n1(t * 480)},-20 ${n1(t * 480 - 60)},-10 Z`, c: '#FFFFFF'}]} />)}</g>; return (
         <g key={a} transform={`translate(${izq ? 210 : 910} ${n1(Y)}) scale(${izq ? 1 : -1} 1)`}>{!b ? rama(480, 'r') : <g><g transform={`rotate(${n1(24 * rebote(f, a, a + 9))})`}>{rama(150, 'm')}</g><g transform={`translate(${n1(230 + q * 9)} ${n1(q * 22 + q * q * 1.4)}) rotate(${q * 13})`}>{rama(230, 'p')}</g>{Array.from({length: 7}, (_, j) => <circle key={j} cx={n1(300 + (rnd(j + i) - 0.5) * 30 * q)} cy={n1(-20 - rnd(j) * 14 * q + q * q * 1.3)} r={n1(26 * lim(1 - q / 22))} fill="#FFFFFF" stroke={T} strokeWidth={5} />)}</g>}</g>); })}
@@ -118,7 +119,7 @@ const Topo3: React.FC<PropsPlano> = ({f, voz}) => (
     <Bicho q="topo" id="s21-t" cam={hC} en={[800, 1012]} e={0.98} ade={22} voz={voz} acciones={[{f: 0, accion: 'piensa', mira: [-0.9, 1]}]} /></>
 );
 const Mueve: React.FC<PropsPlano> = ({f}) => { const a = rebote(f, 5, 17), b = rebote(f, 40, 52), c = rebote(f, 78, 90); return (
-  <Pintado><Fondo f={f} id="s22" /><Cam x={mez(500, 590, tramo(f, 70, 82))} y={1090} z={mez(1.5, 1.42, tramo(f, 70, 82)) + f * 0.0008}><Claro hoyo><Tumbado f={f} a={a} b={b} c={c} gesto={{ojos: f > 58 ? 'susto' : 'cerrados', boca: f > 58 ? 'o' : 'floja', mira: [-4, 0]}} />
+  <Pintado><Fondo f={f} id="s22" /><Cam x={f < 37 ? 480 : f < 75 ? 420 : 770} y={f < 37 ? 1090 : f < 75 ? 1120 : 1100} z={(f < 37 ? 1.5 : f < 75 ? 2.3 : 1.75) + f * 0.0008}><Claro hoyo><Tumbado f={f} a={a} b={b} c={c} gesto={{ojos: f > 58 ? 'susto' : 'cerrados', boca: f > 58 ? 'o' : 'floja', mira: [-4, 0]}} />
     {[[5, 480, 1060], [40, 560, 1050], [78, 760, 1100]].map(([t, x, y]) => <g key={t}><Polvareda x={x} y={y} f={f - t} e={0.62} n={9} /></g>)}</Claro></Cam><Copos f={f} n={16} /></Pintado>
 ); };
 const vC = {x: 500, y: 960, z: 1.1};

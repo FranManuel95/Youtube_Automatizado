@@ -28,12 +28,12 @@ const Captura: React.FC<PropsPlano> = ({f}) => { const k = rebote(f, 0, 9); retu
     <Cuerpo f={f} x={810} y={1010} abiertas nieve gesto={{ojos: 'susto', boca: 'o', mira: [-9, 0]}} p={{...PIE, manos: [[-168, -440], [168, -440]], codo: [1, -1], ancho: 46}} />
     {[{x: 150, q: SOLD2, e: 0.98}, {x: 300, q: SOLD, e: 1.04}].map(({x, q, e}, i) => <g key={x}><Cuerpo f={f + i * 7} x={mez(x - 380, x, k)} y={1010} e={e} flip={-1} q={q} gesto={{ojos: 'firme', boca: 'dientes', mira: [-6, 0]}} p={{...PIE, manos: [[-112, -226], [60, -190]]}} /><g transform={`translate(${n1(mez(x - 380, x, k) + 122 * e)} ${n1(1010 - 226 * e)})`}><Dib o={7} q={[{d: 'M-26,-15 H30 L52,-28 V28 L30,15 H-26 Z', c: '#39415F'}]} /></g></g>)}</Cam></Pintado>
 ); };
-const Sala: React.FC = () => <g><rect width={1080} height={1920} fill="#2F8F94" /><path d="M0,1180 H1080" stroke="#24747A" strokeWidth={90} /><Dib o={9} q={[{d: 'M-40,1500 H1120 V2000 H-40 Z', c: '#A8683F'}]} /></g>;
+const Sala: React.FC = () => <g><rect width={1080} height={1920} fill="#2F8F94" /><path d="M0,1060 H1080" stroke="#24747A" strokeWidth={90} /><Dib o={9} q={[{d: 'M-40,1370 H1120 V2000 H-40 Z', c: '#A8683F'}]} /></g>;
 /** lo cuenta con las manos; dos que no se lo tragan */
 const NadieCree: React.FC<PropsPlano> = ({f}) => { const c = (f % 26) / 26, y = mez(-360, -180, c), firme: Gesto = {ojos: 'firme', boca: 'floja', mira: [7, 0]}; return (
-  <Pintado><Sala /><g transform={`translate(330 400) scale(${rebote(f, 0, 9).toFixed(3)})`}><Dib o={10} q={[{d: 'M-20,150 L60,150 L10,300 Z', c: '#FFFFFF'}, {d: 'M-220,-190 H220 Q270,-190 270,-140 V130 Q270,180 220,180 H-220 Q-270,180 -270,130 V-140 Q-270,-190 -220,-190 Z', c: '#FFFFFF'}]} />
+  <Pintado><Sala /><g transform={`translate(330 330) scale(${rebote(f, 0, 9).toFixed(3)})`}><Dib o={10} q={[{d: 'M-20,150 L60,150 L10,300 Z', c: '#FFFFFF'}, {d: 'M-220,-190 H220 Q270,-190 270,-140 V130 Q270,180 220,180 H-220 Q-270,180 -270,130 V-140 Q-270,-190 -220,-190 Z', c: '#FFFFFF'}]} />
       <g transform="translate(-60 -110) scale(1.25)"><Dib o={6} q={[{d: 'M-90,0 Q-80,-20 60,-14 L78,-48 L92,-48 L88,8 Q0,20 -90,0 Z', c: '#A9B8F0'}]} /><circle cx={40} cy={-12} r={12} fill="#FF7A1F" /></g><g transform={`translate(110 ${n1(mez(-70, 90, c))}) scale(0.27)`}><Cayendo f={f} x={0} y={0} g={20} /></g></g>
-    <Cam x={540} y={960} z={1}><Cuerpo f={f} x={230} y={1560} e={1.35} flip={-1} abiertas gesto={{ojos: 'susto', boca: f % 9 < 5 ? 'grito' : 'o', mira: [-6, -3]}} p={{...PIE, manos: [[-150, y], [-120, -330]], codo: [-1, -1]}} />
+    <Cam x={540} y={1100} z={1}><Cuerpo f={f} x={230} y={1560} e={1.35} flip={-1} abiertas gesto={{ojos: 'susto', boca: f % 9 < 5 ? 'grito' : 'o', mira: [-6, -3]}} p={{...PIE, manos: [[-150, y], [-120, -330]], codo: [-1, -1]}} />
       {[{x: 910, q: SOLD2, d: 0}, {x: 715, q: SOLD, d: 1}].map(({x, q, d}) => <Cuerpo key={x} f={f} x={x} y={1560} e={d ? 1.38 : 1.3} q={q} gesto={{...firme, mira: [-7, 0]}} p={{...PIE, manos: [[58, -262], [-58, -236]], codo: [-1, 1], giro: Math.sin(f * 0.45 + d) * 8}} />)}</Cam></Pintado>
 ); };
 /** la cola del avión, clavada en la nieve */
@@ -52,7 +52,7 @@ const Halla: React.FC<PropsPlano> = ({f}) => { const k = rebote(f, 4, 15); retur
     <Dib o={12} q={[{d: `M-40,${n1(1540)} Q200,1440 420,1520 T820,1500 T1120,1560 V2000 H-40 Z`, c: '#FFFFFF'}]} />{[0, 1, 2, 3].map((i) => <circle key={i} cx={470 + i * 52 + Math.sin(f * 0.2 + i) * 14} cy={n1(500 - ((f * 5 + i * 60) % 260))} r={22 + i * 5} fill="#7E7A94" opacity={0.55} />)}</Pintado>
 ); };
 const Pasma: React.FC<PropsPlano> = ({f}) => (
-  <Pintado><Sala /><Cam x={540} y={960} z={1 + f * 0.003}>
+  <Pintado><Sala /><Cam x={540} y={1100} z={1 + f * 0.003}>
     <Cuerpo f={f} x={190} y={1560} e={1.34} flip={-1} gesto={{ojos: 'feliz', boca: 'sonrisa'}} p={{...PIE, manos: [[-46, -262], [46, -236]], codo: [-1, 1], giro: 6}} />
     <Mochila x={510} y={1210} e={1.1} quemada /><Dib o={10} q={[{d: 'M330,1310 H700 V1356 H330 Z M380,1356 H420 V1560 H380 Z M610,1356 H650 V1560 H610 Z', c: '#C98A4A'}]} />
     {[{x: 930, q: SOLD2, e: 1.26}, {x: 780, q: SOLD, e: 1.36}].map(({x, q, e}, i) => <Cuerpo key={x} f={f} x={x} y={1560} e={e} q={q} gesto={{ojos: 'susto', boca: 'grito', mira: [-8, 6]}} p={{...PIE, manos: [i ? [-70, -196] : [-60, -180], [64, -180]], giro: -4}} />)}<Golpe x={510} y={1200} f={f - 2} r={150} c="#FFE75A" /></Cam></Pintado>
@@ -65,7 +65,7 @@ const Fila: React.FC<{f: number; k: number}> = ({f, k}) => (
 );
 const c20 = {x: 540, y: 960, z: 1};
 const TopoFila: React.FC<PropsPlano> = ({f, voz}) => (
-  <><Pintado><Fila f={f} k={0} /></Pintado><Bicho q="topo" id="t8-t" cam={c20} en={[540, 1560]} e={1.05} voz={voz} acciones={[{f: 0, accion: 'piensa', mira: [0.8, -0.8]}]} /></>
+  <><Pintado><Fila f={f} k={0} /></Pintado><Bicho q="topo" id="t8-t" cam={c20} en={[540, 1440]} e={0.86} voz={voz} acciones={[{f: 0, accion: 'piensa', mira: [0.8, -0.8]}]} /></>
 );
 const Siete: React.FC<PropsPlano> = ({f}) => <Pintado><Cam x={540} y={1000} z={1 + f * 0.0012}><Fila f={f} k={tramo(f, 22, 40)} /></Cam></Pintado>;
 const Papel: React.FC<{sello: number}> = ({sello}) => (
@@ -77,7 +77,7 @@ const Firma: React.FC<PropsPlano> = ({f}) => { const g = f - 19, y = g < 0 ? mez
     <g transform={`translate(${n1(712 + y * -0.5)} ${n1(1170 + y)})`}><Dib o={13} q={[{d: lin([420, -420], [70, -170]), c: SOLD.traje, w: 180}]} /><Dib o={12} q={[{d: 'M-34,-190 H34 L40,-40 H-40 Z', c: '#C98A4A'}, {d: 'M-96,-44 H96 V8 H-96 Z', c: '#39415F'}]} /><g transform="translate(20 -156) scale(3.2)"><Mano x={0} y={0} g={196} piel={SOLD.piel} /></g></g><Golpe x={690} y={1180} f={g} r={140} c="#FFE75A" /></Cam></Pintado>
 ); };
 const Ensena: React.FC<PropsPlano> = ({f}) => { const k = rebote(f, 0, 10); return (
-  <Pintado><rect width={1080} height={1920} fill="#38A5E8" /><path d="M0,1500 H1080 V1920 H0 Z" fill="#F4F7FF" /><Cam x={540} y={960} z={1 + f * 0.002}><Cuerpo f={f} x={640} y={1850} e={2.1} parte="atras" p={{...PIE, manos: [[-130, -400], [120, -420]]}} /><Cuerpo f={f} x={640} y={1850} e={2.1} parte="delante" gesto={{ojos: 'feliz', boca: 'sonrisa'}} p={{...PIE, manos: [[-100, -250], [120, -420]], giro: 5}} />
+  <Pintado><rect width={1080} height={1920} fill="#38A5E8" /><path d="M0,1500 H1080 V1920 H0 Z" fill="#F4F7FF" /><Cam x={540} y={1110} z={1 + f * 0.002}><Cuerpo f={f} x={640} y={1850} e={2.1} parte="atras" p={{...PIE, manos: [[-130, -400], [120, -420]]}} /><Cuerpo f={f} x={640} y={1850} e={2.1} parte="delante" gesto={{ojos: 'feliz', boca: 'sonrisa'}} p={{...PIE, manos: [[-100, -250], [120, -420]], giro: 5}} />
     <g transform={`translate(290 ${n1(mez(1600, 1270, k))}) rotate(${n1(-8 + Math.sin(f * 0.3) * 2)}) scale(0.82)`}><Papel sello={1} /></g><g transform={`translate(420 ${n1(mez(1700, 1330, k))}) scale(2.1)`}><Mano x={0} y={0} g={186} piel={EL.piel} /></g></Cam></Pintado>
 ); };
 const Final: React.FC<PropsPlano> = ({f, dur}) => <Pintado><F0Salto f={Math.min(8, Math.max(0, dur - 1 - f) * 0.3)} id="tf" /></Pintado>;

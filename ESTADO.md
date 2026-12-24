@@ -12,7 +12,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 
 ## Siguiente paso
 1. **El usuario rechazó el Short 28 (tren) el 24-dic** al verlo («Valiente mierda de video») y pidió otro tema. No dijo qué falló. No subirlo.
-   **Short 29, el salto sin paracaídas** (`episodios/short-29-sin-paracaidas/`), elegida por él: guion v3, voces (OK del usuario, 370 créditos), dibujo, montaje y portada hechos. **Falta: repasar el render y enseñárselo. No subir sin que lo pida.**
+   **Short 29, el salto sin paracaídas** (`episodios/short-29-sin-paracaidas/`), elegida por él: guion v3, voces (OK del usuario, 370 créditos), dibujo, montaje y portada hechos. **Terminado (`short29_final.mp4`) y enseñado en el chat; falta su opinión. No subir sin que lo pida.**
 2. **Medir el 25, el 26 y el 27** (desde el 25-26 dic, la API va 2 días por detrás): `yt-auto analytics curva ID` y comparar con `MEMORIA.md` §2. La duda que resuelve:
    ¿la receta funciona siempre o fue cosa del piloto?
 3. **Del usuario:** su revisión del 25, el 26 y el 27 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en los tres pone «Contenido sintético: Sí».
@@ -39,6 +39,7 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
+| 29 el salto sin paracaídas (50,9 s) | terminado el 24-dic, pendiente de que el usuario lo vea. Portada v1 y `publicacion.md` listos |
 | 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |
