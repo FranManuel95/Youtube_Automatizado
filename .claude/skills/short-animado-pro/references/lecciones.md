@@ -442,3 +442,14 @@ y el sonido de siempre (`planos3d` en `episodio.json`). Receta en `stack.md` § 
 - **Sonidos nuevos:** `bocina_tren`, `frenazo`, `enganche`, `disparo` (`sonido_fx.py`) y ambientes `tren` y `tren_lento` (`sonido_cine.py`).
   Los golpes graves (`corazon`, `enganche`) tapan la voz susurrada: `corazon` a 0,2 bajo un susurro; con 0,6 quedaba a 0 dB de margen.
 - **Fotos que no salen («unsettled top-level await»):** una acción de mascota que no existe (`celebra`), colada con `as never`. No usar `as never` en `accion`.
+
+## 24-dic · Por qué el 28 no está a la altura del 26 y el 27 (comparados plano a plano)
+El usuario: «Valiente mierda de video» y «estás haciendo lo q te da la gana». El 28 cumplía la lista de `FLUJO.md` §0 y aun así falla. Lo que el 26 y el 27 tienen y él no:
+- **La cara manda.** En el 27 la cara del protagonista llena la pantalla en el segundo 1 y vuelve en cada etapa: susto, tos, risa, pena. En el 28 hay palancas, relojes, ruedas y una pared morada.
+- **Un solo protagonista, siempre presente.** En el 28 el del fotograma 0 casi desaparece entre el segundo 6 y el 31, y en medio hay otro hombre haciendo lo mismo.
+- **Personas entre sí.** Amigos que tiran, un brazo desconocido, un chaleco que se da. En el 28 cada uno está solo con una máquina.
+- **Cada etapa, un sitio y un color.** 27: borde, barca, bajo el agua, barandilla, caída, prismáticos, cubierta, atardecer. 28: el mismo lado del mismo tren, 25 planos.
+- **Un respiro cómico y uno triste** (pide agua / el sombrero que flota). El 28 no tiene ninguno.
+- **Los datos se dibujan con cosas** (regla, casa, chalecos), no con indicadores.
+- **La historia también cuenta:** si el peligro es de una máquina y no de una persona, no sirve, aunque el hecho sea espectacular.
+**Prueba nueva, antes de pedir voces:** columna «Qué se ve» completa; en ≥ 60 % de los planos hay una cara con emoción; ≥ 5 sitios o luces distintos; un momento cómico y uno triste.

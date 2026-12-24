@@ -2,47 +2,42 @@
  [
   0,
   "chispa",
-  "[shouting] ¡No saltes!"
+  "[shouting] ¡No lleva paracaídas!"
  ],
  [
   0.15,
   "bit",
-  "No lleva paracaídas. Y su avión está ardiendo."
+  "Tiene veintiún años. Y eso son cinco mil quinientos metros."
  ],
  [
   0.15,
   "chispa",
-  "¿Y dónde está el paracaídas?"
+  "¿Y por qué quiere saltar?"
  ],
  [
   0.15,
   "bit",
-  "Dentro del avión. En llamas."
+  "Porque el avión se quema. Y él va solo, en la cola."
  ],
  [
   0.2,
   "bit",
-  "Es el artillero de cola. Y en su torreta no cabía con él puesto."
+  "Ahí no cabe con el paracaídas puesto. Así que lo deja dentro."
  ],
  [
   0.2,
   "bit",
-  "Tiene veintiún años. Y dos opciones: el fuego… o el vacío."
+  "Va a por él… y está ardiendo."
  ],
  [
   0.2,
   "topo",
-  "[whispers] ¿A qué altura van?"
+  "[whispers] ¿Y qué hace?"
  ],
  [
   0.2,
   "bit",
-  "A cinco mil quinientos metros."
- ],
- [
-  0.25,
-  "topo",
-  "[serious] Entonces… ¿salta?"
+  "Si se queda, se quema. Y si salta…"
  ],
  [
   0.35,
@@ -52,12 +47,17 @@
  [
   0.3,
   "bit",
-  "De noche. Sin nada. Y abajo… un bosque."
+  "Cinco mil quinientos metros. De noche. Sin nada."
+ ],
+ [
+  0.2,
+  "chispa",
+  "[gasps] ¿Y abajo qué hay?"
  ],
  [
   0.2,
   "bit",
-  "Las ramas lo frenan. Y debajo hay nieve. Mucha nieve."
+  "Un bosque. Las ramas lo van frenando… y debajo, nieve."
  ],
  [
   0.3,
@@ -65,9 +65,9 @@
   "[whispers] ¿Está vivo?"
  ],
  [
-  0.35,
+  0.3,
   "bit",
-  "Mueve los brazos. Mueve las piernas."
+  "Mueve un brazo. El otro. Las piernas…"
  ],
  [
   0.2,
@@ -77,12 +77,12 @@
  [
   0.2,
   "bit",
-  "Cinco mil quinientos metros… y solo se ha torcido una pierna."
+  "Se cae de un avión… y se tuerce una pierna."
  ],
  [
   0.2,
   "bit",
-  "Pero están en guerra. El enemigo lo captura… y no le cree."
+  "Lo captura el enemigo. Y él les cuenta la verdad."
  ],
  [
   0.2,
@@ -92,16 +92,21 @@
  [
   0.2,
   "bit",
-  "Hasta que registran los restos del avión. Y ahí está. Quemado."
+  "No le creen. Hasta que buscan en los restos… y ahí está. Quemado."
+ ],
+ [
+  0.2,
+  "topo",
+  "[serious] ¿Y los demás del avión?"
  ],
  [
   0.2,
   "bit",
-  "De siete, vivieron tres. Y a él le firmaron un papel…"
+  "Eran siete. Vivieron tres."
  ],
  [
-  0.2,
+  0.25,
   "bit",
-  "para que alguien le creyera."
+  "Y a él le firmaron un papel… porque nadie se lo iba a creer."
  ]
 ]
