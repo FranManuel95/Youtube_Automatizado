@@ -11,8 +11,8 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
-1. **Short 28, el tren sin maquinista** (`episodios/short-28-tren/`, rama `claude/short28-csx8888`): **terminado, sin subir**. `short28_final.mp4` (49,7 s), portada v1 y ficha.
-   Falta que el usuario lo vea y, si lo pide, subirlo (en privado, sintético). Escuchar las frases 1, 5 y 16. Datos leídos en extractos del buscador: abrir las fuentes de CNN.
+1. **El usuario rechazó el Short 28 (tren) el 24-dic** al verlo («Valiente mierda de video») y pidió otro tema. No dijo qué falló. No subirlo.
+   **Siguiente historia, pendiente de que elija:** el buzo en la boca de la ballena (propuesta), el salto sin paracaídas o el ascensor del Empire State (`MEMORIA.md` §7).
 2. **Medir el 25, el 26 y el 27** (desde el 25-26 dic, la API va 2 días por detrás): `yt-auto analytics curva ID` y comparar con `MEMORIA.md` §2. La duda que resuelve:
    ¿la receta funciona siempre o fue cosa del piloto?
 3. **Del usuario:** su revisión del 25, el 26 y el 27 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en los tres pone «Contenido sintético: Sí».
@@ -39,7 +39,7 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
-| **28 el tren sin maquinista (49,7 s)** | **listo, esperando al usuario**; auditoría apta |
+| 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |
 | 11 apagón · 12 Filomena · 15 Valdivia · 16 Skylab | mp4 en formato antiguo. Guion nuevo escrito (`episodios/GUIONES_NUEVO_FORMATO.md`), sin voces nuevas |

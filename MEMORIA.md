@@ -191,10 +191,15 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
 ## 7. Próximas historias → [ideas verificadas](output/canales/ideas_ingenio_supervivencia_20261217.md)
 - **Hechas todas las de la lista:** 17 Indiana Bell · 18 Koepcke · 19 Apolo 13 · 20 los 33 · 22 Rjukan · 23 Okene · 24 Alvarenga · 25 piloto · 26 bajo el hielo · 27 Niágara.
 - **Candidatas para el 29 (elige el usuario; todas SIN verificar):**
-  1. **Tren sin maquinista → hecha: Short 28 (23-dic, sin subir).** Datos en su `guion.md`.
+  1. **Tren sin maquinista → hecha: Short 28. RECHAZADO por el usuario al verlo (24-dic), sin explicar el motivo.** No subir ni repetir trenes.
   2. **William Rankin** (EE. UU., 1959): piloto que salta en paracaídas y queda atrapado dentro de una tormenta. Ojo: otra vez avión.
   3. **Lago Peigneur** (Luisiana, 1980): un lago entero se cuela por un agujero en una mina. Las cifras de mineros y barcazas varían según la fuente (informe MSHA, 1981).
   4. **Tsutomu Yamaguchi** (Japón, 1945): sobrevivió a las dos bombas atómicas. Tratarlo con mucho respeto.
+- **Propuestas del 24-dic (primera búsqueda, solo extractos; falta verificar):**
+  1. **Buzo en la boca de una ballena** (Michael Packard, Cape Cod, 2021), la recomendada: unos 30 s dentro según él (su hermana dijo 20) y la ballena lo escupe. NPR, Smithsonian, WBUR.
+     Decir «en la boca», no «tragado»: por la garganta no cabe una persona.
+  2. **Salto sin paracaídas** (Nicholas Alkemade, 1944): 5.500 m, pinos y nieve; la Gestapo no le cree hasta ver los restos. RAF Museum, Smithsonian. Ojo: avión y guerra.
+  3. **Ascensor del Empire State** (Betty Lou Oliver, 1945): choca un avión y luego cae 75 pisos en ascensor. Guinness. Murió gente; por qué sobrevivió no está claro.
 - **Reserva de ingeniería** (menos peligro, gancho más flojo): Citigroup Center, la elevación de Chicago, la Torre de Pisa.
 
 ## 8. Lecciones técnicas que costaron caro
