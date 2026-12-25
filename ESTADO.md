@@ -11,6 +11,9 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
+0. **Short 30, el niño que cayó al foso de los gorilas** (`episodios/short-30-gorila/`, pedido el 25-dic: «Haz otra historia»): datos verificados, guion de 21 frases
+   y decorado con 7 planos de muestra (`gorila_set.tsx`, `gorila_planos.tsx`; `output/muestras/short30_muestra.png`). **Falta su OK para las voces (≈ 370 créditos).**
+   Después: voces (`FLUJO.md` §3), el resto de planos, montaje, sonido, portada.
 1. **El usuario rechazó el Short 28 (tren) el 24-dic** al verlo («Valiente mierda de video») y pidió otro tema. No dijo qué falló. No subirlo.
    **Short 29, el salto sin paracaídas** (`episodios/short-29-sin-paracaidas/`): el usuario revisó la v1 el 25-dic («le sigue dando mucho protagonismo a los tres
    personajes»). **Hecha la v2 (`short29_final.mp4`, 46 s), sin gastar créditos:** las mascotas pasan de 7 planos a 1 y sus preguntas van en off sobre él.

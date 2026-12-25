@@ -27,9 +27,9 @@ export const Chaleco: React.FC<{h?: number; w?: number}> = ({h = 128, w = 76}) =
   </g>
 );
 /** media figura (o entera, flotando): origen = centro de los hombros. Mira a la izquierda; `flip` = -1, a la derecha */
-export type PropsCuerpo = {f: number; x: number; y: number; e?: number; g?: number; flip?: 1 | -1; q: Quien; gesto?: Gesto; manos?: [P2, P2]; abiertas?: boolean; chaleco?: boolean; piernas?: boolean; giro?: number; sinSombrero?: boolean; manta?: string; /** brazo que se dibuja aparte (0 = el del lado al que mira) */ sinBrazo?: 0 | 1};
-export const Medio: React.FC<PropsCuerpo> = ({f, x, y, e = 1, g = 0, flip = 1, q, gesto = {}, manos = [[-128, -70], [120, -84]], abiertas = false, chaleco, piernas, giro = 0, sinSombrero, manta, sinBrazo}) => {
-  const w = q.w ?? 64, h = q.h ?? 150, cab = q.cab ?? 1, L = h * 0.56, p = (k: number) => Math.sin(f * 0.55 + k) * 30;
+export type PropsCuerpo = {f: number; x: number; y: number; e?: number; g?: number; flip?: 1 | -1; q: Quien; gesto?: Gesto; manos?: [P2, P2]; abiertas?: boolean; chaleco?: boolean; piernas?: boolean; giro?: number; sinSombrero?: boolean; manta?: string; /** brazo que se dibuja aparte (0 = el del lado al que mira) */ sinBrazo?: 0 | 1; /** de pie: las piernas no flotan */ quietas?: boolean};
+export const Medio: React.FC<PropsCuerpo> = ({f, x, y, e = 1, g = 0, flip = 1, q, gesto = {}, manos = [[-128, -70], [120, -84]], abiertas = false, chaleco, piernas, giro = 0, sinSombrero, manta, sinBrazo, quietas}) => {
+  const w = q.w ?? 64, h = q.h ?? 150, cab = q.cab ?? 1, L = h * 0.56, p = (k: number) => (quietas ? 0 : Math.sin(f * 0.55 + k) * 30);
   const brazo = (i: 0 | 1) => { const a: P2 = [(i ? 1 : -1) * (w - 6), 14], b = manos[i], c = dobla(a, b, L, L, i ? 1 : -1); return {a, b, c}; };
   const mano = (i: 0 | 1) => { const {b, c} = brazo(i), ang = (Math.atan2(b[1] - c[1], b[0] - c[0]) * 180) / Math.PI; return abiertas ? <Abierta x={b[0]} y={b[1]} g={ang} piel={q.piel} /> : <Mano x={b[0]} y={b[1]} g={ang} piel={q.piel} e={0.9} />; };
   const lados = [0, 1].filter((i) => i !== sinBrazo), brazos = lados.map((i) => { const {a, b, c} = brazo(i as 0 | 1), m: P2 = [mez(a[0], c[0], 0.86), mez(a[1], c[1], 0.86)]; return <g key={i}><Dib q={[{d: lin(a, c, b), c: q.piel, w: 34}, {d: lin(a, m), c: tinte(q.camisa, '#1B2040', i ? 0 : 0.14), w: 46}]} /></g>; });

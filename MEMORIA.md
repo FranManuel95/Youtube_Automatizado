@@ -214,6 +214,7 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
      Decir «en la boca», no «tragado»: por la garganta no cabe una persona.
   2. **Salto sin paracaídas** (Nicholas Alkemade, 1944): 5.500 m, pinos y nieve; la Gestapo no le cree hasta ver los restos. RAF Museum, Smithsonian. Ojo: avión y guerra.
   3. **Ascensor del Empire State** (Betty Lou Oliver, 1945): choca un avión y luego cae 75 pisos en ascensor. Guinness. Murió gente; por qué sobrevivió no está claro.
+- **25-dic:** hechas la 29 (salto sin paracaídas) y elegida la 30: **el niño que cayó al foso de los gorilas** (Jersey, 1986). Fuentes: Durrell y Jersey Evening Post.
 - **Reserva de ingeniería** (menos peligro, gancho más flojo): Citigroup Center, la elevación de Chicago, la Torre de Pisa.
 
 ## 8. Lecciones técnicas que costaron caro
