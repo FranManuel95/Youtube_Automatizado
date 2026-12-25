@@ -1,6 +1,6 @@
 # Short 31 · El hombre atrapado en la grúa, sobre el incendio (Atlanta, 12-abr-1999)
 
-**Propuesta del 26-dic, pendiente del OK del usuario (guion y voces).** Por qué esta: el peligro se entiende en una imagen (un hombre en la punta de una grúa y todo ardiendo debajo),
+**Propuesta del 25-dic, pendiente del OK del usuario (guion y voces).** Por qué esta: el peligro se entiende en una imagen (un hombre en la punta de una grúa y todo ardiendo debajo),
 cada frase empeora la anterior y el final contesta a la primera. Nadie muere. No repite niño, agua, hielo ni caída.
 **Demanda:** no aparece en español al buscar en YouTube; en inglés acaban de salir dos Shorts (20 y 23-dic-2026), uno con 10.700 vistas en dos días.
 
@@ -22,7 +22,7 @@ cada frase empeora la anterior y el final contesta a la primera. Nadie muere. No
 | 19-20 | salen volando los dos; los bajan en un cementerio | (alivio, con escalofrío) |
 | 21-23 | tuvo tiempo de bajar y se quedó para ayudar | nada: emoción, y vuelta a empezar |
 
-## Verificación (26-dic-2026)
+## Verificación (25-dic-2026)
 La red de este entorno no abre las webs: leído con el buscador (extractos), no la página entera.
 
 | Dato | Fuente | Estado |
