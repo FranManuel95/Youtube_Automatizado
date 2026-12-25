@@ -1,6 +1,6 @@
 [
   [0.0, "chispa", "[nervous] ¡Que no se despierte!"],
-  [0.1, "bit", "[serious] Tiene cinco años. Y eso que lo mira… pesa más de cien kilos."],
+  [0.1, "bit", "[serious] Tiene cinco años."],
   [0.15, "bit", "[serious] Con un gorila hay una regla: ni moverse… ni gritar."],
   [0.15, "bit", "[softly] Él la está cumpliendo. Porque está inconsciente."],
   [0.2, "bit", "[serious] Pero en cualquier momento… va a abrir los ojos."],
@@ -18,8 +18,8 @@
   [0.5, "bit", "[gasps] Y grita."],
   [0.8, "bit", "[serious] Y el gorila… sale corriendo."],
   [0.2, "bit", "Se lleva dentro a los suyos. Pero uno… se queda fuera."],
-  [0.1, "bit", "[nervous] Uno de la ambulancia salta al foso. Un cuidador frena al gorila… con un palo."],
-  [0.15, "bit", "[excited] ¡Y lo suben! ¡Vivo!"],
+  [0.15, "bit", "[nervous] Un cuidador frena al gorila… con un palo."],
+  [0.25, "bit", "[excited] ¡Y lo suben! ¡Vivo!"],
   [0.4, "chispa", "¿Y por qué no le hizo nada?"],
   [0.15, "bit", "[softly] Nadie lo sabe. Pero aquel gorila… ya era padre."],
   [0.3, "bit", "[softly] Y aquel niño… hoy también."]
