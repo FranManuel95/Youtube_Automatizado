@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión; que no pase de 100 líneas)
 
-Actualizado: 24-dic-2026 · Rama de trabajo: `claude/short28-csx8888` · `main` tiene todo hasta el 23-dic (fusionado a petición del usuario):
+Actualizado: 25-dic-2026 · Rama de trabajo: `claude/short28-csx8888` · `main` tiene todo hasta el Short 29 (25-dic) (fusionado a petición del usuario):
 se puede empezar desde cualquiera de las dos, pero se trabaja en una rama, no en `main`.
 
 **Canal:** «Bip, Ya Pasó» (`UCL5598Kg1yVfNBPoufQJrPQ`), Shorts animados por código de historias reales. Sin cara ni voz del usuario.
