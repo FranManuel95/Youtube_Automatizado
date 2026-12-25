@@ -43,7 +43,8 @@ la 4 recortada y las mascotas en **un solo plano** (antes 7). Las preguntas que 
 | Fue a por él y ya ardía (frases 4-5) | El certificado dice que se quemó en el avión; abrió la puerta para cogerlo y lo vio arder: migflug, warhistoryonline y otras | COINCIDEN (secundarias) |
 | Árboles y nieve profunda | Smithsonian; Wikipedia | COINCIDEN (abetos o pinos: decir «ramas») |
 | Movía brazos y piernas; solo una pierna torcida | Wikipedia. El certificado dice «sin heridas»; una web dice «rota» | DISCREPANCIA menor; se usa la versión mayoritaria |
-| La Gestapo no le creyó hasta hallar el paracaídas en los restos | Wikipedia | SOLO SECUNDARIA |
+| No le creyeron hasta mirar los restos del avión | Wikipedia y controltowers.co.uk (25-dic); migflug añade que la anilla seguía sin tirar | COINCIDEN (secundarias) en lo que dice el vídeo |
+| Quién firmó el papel | RAF Museum, citado por migflug: tres presos británicos, 25-abr-1944, en Dulag Luft. Wikipedia: se lo dieron los alemanes | En la voz, «le firmaron un papel»; en el dibujo, manga azul de la RAF |
 | Certificado alemán: lo que dice «es cierto en todos los aspectos» | Smithsonian | CITA TEXTUAL en el extracto |
 | 21 años | nacido en dic-1922 (día 10 o 20) | CALCULADO |
 | Siete a bordo, cuatro muertos | Wikipedia; migflug | COINCIDEN |
