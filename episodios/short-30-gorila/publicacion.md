@@ -4,7 +4,7 @@
 > en PRIVADO y marcado como contenido sintético; tú revisas, eliges título y portada y registras tu revisión (sección 5)
 > antes de hacerlo público.
 
-Archivo: `short30_final.mp4` (raíz del repo).
+Archivo: `short30_final.mp4` (raíz del repo). **Subido en PRIVADO el 25-dic, con portada y marcado como sintético:** `3-zpjZfISqw` (https://studio.youtube.com/video/3-zpjZfISqw/edit).
 - **Formato:** «historia primero», 38 planos dibujados por código en **corte limpio**, sin IA: siempre el mismo foso, con la gente arriba
   (`animacion/src/mascotas/gorila_set.tsx`, `gorila_planos.tsx` y `gorila_planos2.tsx`).
 - **Gancho:** en el fotograma 0 el gorila acerca la mano al niño dormido y se oye «¡Que no se despierte!». El final vuelve ahí (bucle).
