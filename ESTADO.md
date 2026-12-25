@@ -14,20 +14,20 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 1. **El usuario rechazó el Short 28 (tren) el 24-dic** al verlo («Valiente mierda de video») y pidió otro tema. No dijo qué falló. No subirlo.
    **Short 29, el salto sin paracaídas** (`episodios/short-29-sin-paracaidas/`): el usuario revisó la v1 el 25-dic («le sigue dando mucho protagonismo a los tres
    personajes»). **Hecha la v2 (`short29_final.mp4`, 46 s), sin gastar créditos:** las mascotas pasan de 7 planos a 1 y sus preguntas van en off sobre él.
-   **Subido en PRIVADO el 25-dic a petición suya: `_BUDPvro5fo`**, con la portada v2. Lo publica él; cuando avise: reaplicar la portada (`yt-auto publish portada
-   _BUDPvro5fo output/portadas/portada_29_salto_v2.jpg`) y poner el comentario de `publicacion.md` (el permiso ya deja comentar por API; fijarlo, solo él).
+   **Público desde el 25-dic, 15:34 UTC: `_BUDPvro5fo`** (lo publicó el usuario). Portada v2 reaplicada y comentario puesto por API; fijarlo, solo él en Studio.
    Datos contrastados otra vez el 25-dic (`guion.md`); la manga de quien firma el papel pasa a azul de la RAF. La regla nueva está en `FLUJO.md` §0.9 y `auditar_cine.py` la vigila.
-2. **Medir el 25, el 26 y el 27** (desde el 25-26 dic, la API va 2 días por detrás): `yt-auto analytics curva ID` y comparar con `MEMORIA.md` §2. La duda que resuelve:
+2. **Medir el 26, el 27 y el 29** (el 25 ya tiene curva: se quedan 51 %, visto 78 %) (desde el 25-26 dic, la API va 2 días por detrás): `yt-auto analytics curva ID` y comparar con `MEMORIA.md` §2. La duda que resuelve:
    ¿la receta funciona siempre o fue cosa del piloto?
 3. **Del usuario:** su revisión del 25, el 26 y el 27 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en los tres pone «Contenido sintético: Sí».
 
 ## Shorts públicos (del más nuevo al más antiguo)
-| Short | ID | Publicado | Vistas (23-dic, 19:45 UTC) | Formato |
+| Short | ID | Publicado | Vistas (25-dic, 15:35 UTC, las cinco primeras; el resto, 23-dic) | Formato |
 |---|---|---|---:|---|
-| 27 el niño del Niágara | `jOKih6tkgwQ` | 23-dic, 20:05 UTC | 642 en sus 2 primeras horas | corte limpio, receta |
-| 26 bajo el hielo | `NWTf-3AiQMg` | 23-dic | 1.472 en 11 h | corte limpio, receta |
-| 25 el piloto fuera del avión | `F-oPRqWnU4o` | 22-dic | **2.417** | corte limpio, receta |
-| 24 Alvarenga, náufrago | `BfHBmQVUi8A` | 21-dic | 1.103 | historia primero |
+| 29 el salto sin paracaídas | `_BUDPvro5fo` | 25-dic, 15:34 UTC | recién publicado | corte limpio, receta (mascotas en 1 plano) |
+| 27 el niño del Niágara | `jOKih6tkgwQ` | 23-dic, 20:05 UTC | 1.338 (15 me gusta) | corte limpio, receta |
+| 26 bajo el hielo | `NWTf-3AiQMg` | 23-dic | 1.961 (28 me gusta) | corte limpio, receta |
+| 25 el piloto fuera del avión | `F-oPRqWnU4o` | 22-dic | **2.463** (6 me gusta) | corte limpio, receta |
+| 24 Alvarenga, náufrago | `BfHBmQVUi8A` | 21-dic | 1.108 (11 me gusta) | historia primero |
 | 19 Apolo 13 y la cinta | `ddVUZ50LdT8` | 21-dic | 1.043 | historia primero |
 | 20 los 33 | `ujsr3DrKxBo` | 20-dic | 1.314 | historia primero |
 | 23 Okene, burbuja de aire | `Mk05lEtrSZM` | 20-dic | 1.311 | historia primero |
@@ -43,7 +43,6 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
-| 29 el salto sin paracaídas (v2, 46 s) | **en YouTube, PRIVADO: `_BUDPvro5fo`** (25-dic). Falta que el usuario lo publique |
 | 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |

@@ -4,7 +4,7 @@
 > en PRIVADO y marcado como contenido sintético; tú revisas, eliges título y portada y registras tu revisión (sección 5)
 > antes de hacerlo público.
 
-Archivo: `short29_final.mp4` (raíz del repo). **Subido en PRIVADO el 25-dic a petición del usuario:** `_BUDPvro5fo` (https://studio.youtube.com/video/_BUDPvro5fo/edit).
+Archivo: `short29_final.mp4` (raíz del repo). **Público desde el 25-dic, 15:34 UTC (lo publicó el usuario), con portada v2 y comentario puestos:** `_BUDPvro5fo` (https://studio.youtube.com/video/_BUDPvro5fo/edit).
 - **Formato:** «historia primero», 32 planos dibujados por código en **corte limpio**, sin IA: la cola del avión siempre en corte
   (`animacion/src/mascotas/salto_set.tsx`, `salto_planos.tsx` y `salto_tierra.tsx`).
 - **Gancho:** en el fotograma 0 está agarrado al borde de la cola, sobre el vacío, con el fuego detrás. El final vuelve ahí (bucle).
