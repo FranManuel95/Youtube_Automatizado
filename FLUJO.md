@@ -29,8 +29,21 @@ Tiempo de trabajo del agente: una sesión. Coste: unos 400 créditos de ElevenLa
 - Skill `fact-check-datos`, **antes** de escribir. Tabla «Dato · Fuente · Estado» y lista de «No decir». Se verifican también los rótulos y **quién hace qué**
   en cada dibujo. Si dos fuentes no coinciden, ese detalle no se dice.
 - La red del entorno no abre casi ninguna web: se lee con el buscador (y decirlo en `guion.md`) o se pide permiso para ese host.
-- `frases.json`: `[[pausa_antes_s, "bit|chispa|topo", "[etiqueta] texto"], …]`. 18-20 frases (de Chispa y Topo, 5-6 en total), ≤ 12 palabras, números en letra. Etiquetas de `eleven_v3` en inglés:
+- `frases.json`: `[[pausa_antes_s, "bit|chispa|topo", "[etiqueta] texto"], …]`. 18-20 frases (de Chispa y Topo, 4-6 en total), ≤ 12 palabras, números en letra. Etiquetas de `eleven_v3` en inglés:
   `[shouting] [gasps] [whispers] [excited] [serious]`.
+- **Cómo se cuenta** (25-dic, el usuario: «tiene que haber más tensión y contar las cosas para que haya más interés»). El guion no es una lista de hechos:
+  1. **La bomba bajo la mesa.** Antes del segundo 9, quien mira sabe algo terrible que el protagonista no sabe («ni moverse… ni gritar» · «va a abrir los ojos»).
+     Desde ahí no espera datos: espera que estalle. Si la historia no tiene bomba, buscarla en las fuentes o cambiar de historia.
+  2. **Prohibido parar para explicar cómo empezó** antes del segundo 15. Es la mayor caída de todos los vídeos medidos (s 5-10), también del 25
+     («UN SEGUNDO ANTES»). El origen se ve en el dibujo o va en un rótulo.
+  3. **Las preguntas de las mascotas son miedos, no dudas** («No… ahora no…», no «¿Y qué hace ahí?»), y no se contestan en la frase siguiente.
+  4. **Frases unidas por «pero» o «hasta que», nunca por «y luego».** Cada alivio trae algo peor.
+  5. **Al llegar al clímax, el tiempo se frena:** frases de 2-4 palabras, un silencio de 0,5-0,8 s antes del golpe, la música callada.
+  6. **Bit actúa:** al menos la mitad de sus frases con etiqueta (`[whispers]` `[softly]` `[serious]` `[nervous]`). Del 25 al 29, 51 frases suyas y ninguna la llevaba.
+  7. **La última imagen cambia el sentido de la primera frase.** El bucle no solo encaja: se entiende otra cosa al oírla de nuevo.
+
+  En `guion.md`, tabla «mapa de tensión»: qué teme quien mira en cada frase. Si en dos seguidas teme lo mismo o nada, sobra una. Comprobar antes de pagar voces:
+  `python3 animacion/herramientas/revisar_tension.py episodios/short-XX-slug/frases.json`
 - **Puerta:** enseñar el guion y el coste (≈ 0,5 créditos por carácter) y esperar el OK, salvo que haya pedido «el flujo completo» para esa historia.
 
 ## 3. Voces (ElevenLabs, conector de claude.ai)

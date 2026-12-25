@@ -27,6 +27,9 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
 - **Razonar antes de gastar:** «antes de trabajar y gastar token razona y háblame en español».
 - **Las historias mandan sobre las mascotas** (19-dic: «nos centramos mucho en los personajes cuando lo importante son las historias»; 25-dic, sobre el 29: «le sigue
   dando mucho protagonismo a los tres personajes»). Medido: 25 = 3 planos, 10 % del tiempo; 26 = 5, 14 %; 27 = 4, 11 %; 29 v1 = 7, 18 %, tres antes del segundo 15. Tope en `FLUJO.md` §0.9.
+- **La forma de contar es lo que falta para «el boom definitivo»** (25-dic: «nos falla un poco el cómo contamos la historia… tiene que haber más tensión y contar las cosas para
+  que haya más interés»). Diagnóstico con datos: en el 19, el 23, el 24 y el 25 la mayor caída (s 5-10) coincide con la frase que explica el origen; Bit no actúa nunca (0 de 51 frases
+  con emoción del 25 al 29) y casi no hay silencios. Reglas nuevas en `FLUJO.md` §2 «Cómo se cuenta»; el Short 30 es la primera prueba: compararlo con la curva del 25.
 - **Se fija mucho en:** que las portadas no salgan cortadas, que piernas y manos sean creíbles, y que cada imagen se entienda a la primera.
 
 ## 2. Cómo va nuestro canal (datos reales)

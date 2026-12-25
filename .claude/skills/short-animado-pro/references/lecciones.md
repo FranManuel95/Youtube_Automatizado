@@ -470,3 +470,10 @@ El usuario: «no está siguiendo los pasos de los últimos vídeos que nosotros 
 - **Recortar una frase pagada:** «Porque dentro está ardiendo» → «Está ardiendo», cortando el mp3 antes de «está» (0,74 s) y comprobándolo con Whisper.
 - **Cambiar el orden de los mp3:** renumerar también `frases_orig/`, o `recortar_silencios.py` mezclará frases.
 - **Noche clara:** azul vivo arriba y lila claro abajo (`Noche`, `salto_set.tsx`). La noche casi negra apagaba los dos primeros tercios.
+
+## 25-dic · Short 30, guion v1 → v2: contar con tensión
+- Usuario: «nos falla un poco el cómo contamos la historia… tiene que haber más tensión». Causa: el guion era una lista de hechos bien ordenada; pregunta de mascota y respuesta inmediata.
+- La misma historia cambia entera con una sola pieza: decir pronto qué NO puede pasar («ni moverse… ni gritar») y que va a pasar («va a abrir los ojos»).
+- El gancho pasa de «¡Que no lo toque!» (se resuelve en 15 s) a «¡Que no se despierte!» (se resuelve en 35 s y al final significa otra cosa: un padre mirando dormir a su hijo).
+- Dibujo: el plano de más tensión es el que casi no se mueve (la carota a un palmo; el ojo con el gorila dentro). El corte por parecido pide el mismo encuadre: mismo sitio, misma postura, misma mano.
+- Herramienta nueva: `animacion/herramientas/revisar_tension.py` (antes de pagar las voces).

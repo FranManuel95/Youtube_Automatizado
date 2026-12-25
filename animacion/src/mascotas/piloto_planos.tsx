@@ -20,7 +20,7 @@ export const cur = (a: P2, c: P2, b: P2) => `M${n1(a[0])},${n1(a[1])} Q${n1(c[0]
 export const circ = (x: number, y: number, r: number) => `M${n1(x - r)},${n1(y)} a${r},${r} 0 1 0 ${2 * r},0 a${r},${r} 0 1 0 ${-2 * r},0 Z`;
 
 // ------------------------------------------------------------------ cabezas (miran a la izquierda, radio 64)
-export type Ojos = 'susto' | 'fuerza' | 'cerrados' | 'calma' | 'feliz' | 'firme'; export type Boca = 'dientes' | 'grito' | 'floja' | 'o' | 'sonrisa';
+export type Ojos = 'susto' | 'fuerza' | 'cerrados' | 'calma' | 'feliz' | 'firme'; export type Boca = 'dientes' | 'grito' | 'floja' | 'o' | 'sonrisa' | 'leve';
 export const Cabeza: React.FC<{x: number; y: number; esc?: number; giro?: number; piel: string; pelo: string; estilo: 'corto' | 'melena' | 'viento' | 'calvo' | 'rizo'; ojos: Ojos; boca: Boca; f: number; cascos?: boolean; suda?: boolean; mira?: P2}> = (
   {x, y, esc = 1, giro = 0, piel, pelo, estilo, ojos, boca, f, cascos, suda, mira = [-5, 0]}) => {
   const v = (k: number) => Math.sin(f * 1.5 - k * 1.1) * 12;
@@ -47,6 +47,7 @@ export const Cabeza: React.FC<{x: number; y: number; esc?: number; giro?: number
       {boca === 'grito' && <g><ellipse cx={-17} cy={35} rx={19} ry={20} fill="#7A1F2C" stroke={T} strokeWidth={6} /><ellipse cx={-17} cy={45} rx={10} ry={6} fill="#FF7F7A" /></g>}
       {boca === 'o' && <circle cx={-17} cy={33} r={10} fill="#7A1F2C" stroke={T} strokeWidth={5} />}
       {boca === 'sonrisa' && <g><path d="M-46,20 Q-18,30 14,18 Q8,58 -18,58 Q-42,56 -46,20 Z" fill="#7A1F2C" stroke={T} strokeWidth={6} /><path d="M-41,26 Q-18,34 9,25 L6,36 Q-18,42 -37,37 Z" fill="#fff" /></g>}
+      {boca === 'leve' && <path d="M-40,28 Q-18,46 6,26" stroke={T} strokeWidth={8} fill="none" />}
       {boca === 'floja' && <path d="M-36,36 Q-18,26 2,38" stroke={T} strokeWidth={8} fill="none" />}
       {cascos && <g><path d="M-6,-80 Q62,-84 60,-6" stroke={T} strokeWidth={12} fill="none" /><rect x={40} y={-16} width={32} height={46} rx={14} fill="#E2483D" stroke={T} strokeWidth={7} /><path d="M52,30 Q36,64 -2,54" stroke={T} strokeWidth={7} fill="none" /><circle cx={-6} cy={53} r={8} fill={T} /></g>}
       {suda && [0, 1].map((i) => { const q = ((f + i * 11) % 22) / 22; return <path key={i} d={`M${n1(60 + q * 46)},${n1(-60 - i * 26 + q * 44)} q-11,18 0,24 q11,-6 0,-24 Z`} fill="#8FE0FF" stroke={T} strokeWidth={4} opacity={1 - q * 0.6} />; })}

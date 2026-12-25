@@ -41,4 +41,29 @@ const Hoy: React.FC<PropsPlano> = ({f}) => (
     <Medio f={f} x={640} y={902} e={1.34} q={HOY} piernas quietas gesto={{ojos: 'feliz', boca: 'sonrisa'}} manos={[[-136, 158], [74, 170]]} /></Foso></Cam></Pintado>
 );
 
-export const PLANOS_GORILA: Record<string, React.FC<PropsPlano>> = {gor_f0: F0, gor_toca: Toca, gor_nino: CaraNino, gor_jambo: CaraJambo, gor_medio: EnMedio, gor_padre: Padre, gor_grita: Grita, gor_hoy: Hoy};
+/** sentado a su lado, mirándolo: la carota a un palmo de la suya. Casi no se mueve nada; solo respira */
+const Mira: React.FC<PropsPlano> = ({f}) => { const r = Math.sin(f * 0.13) * 5; return (
+  <Pintado><Cam x={420 + f * 0.1} y={1060} z={1.62 + f * 0.0026}><Foso f={f} id="g6" liso><Sombra x={600} y={1306} rx={560} o={0.28} /><Gorila f={f} x={860} e={1.3} cab={[-86, 176 + r, -14]} inc={0} animo="duro" mira={[-10, 12]} parpado={f % 74 > 68 ? 1.6 : 0} mano={[-10, 0]} /><Tirado f={f} x={330} e={1.12} /></Foso></Cam></Pintado>
+); };
+/** el ojo se abre y dentro está él */
+const Ojo: React.FC<PropsPlano> = ({f}) => { const k = rebote(f, 6, 14), h = mez(6, 330, k); return (
+  <Pintado><rect x={-100} y={-100} width={1280} height={2120} fill={NENE.piel} />
+    <defs><clipPath id="g7o"><ellipse cx={540} cy={900} rx={400} ry={n1(h)} /></clipPath></defs>
+    <ellipse cx={540} cy={900} rx={400} ry={n1(h)} fill="#FFFFFF" />
+    <g clipPath="url(#g7o)"><circle cx={540} cy={890} r={252} fill="#7A4A2B" stroke={T} strokeWidth={14} /><circle cx={540} cy={890} r={196} fill="#1B2040" /><CabezaG x={552} y={908} e={0.92} animo="duro" mira={[-3, 8]} pelo="#5D658F" /><circle cx={410} cy={760} r={38} fill="#fff" /></g>
+    <ellipse cx={540} cy={900} rx={400} ry={n1(h)} fill="none" stroke={T} strokeWidth={26} />
+    <path d={`M150,${n1(560 - k * 90)} Q520,${n1(380 - k * 120)} 900,${n1(560 - k * 60)}`} stroke={NENE.pelo} strokeWidth={62} fill="none" strokeLinecap="round" /></Pintado>
+); };
+/** aquel niño, hoy: su hijo duerme y él le pone la mano en la espalda. Misma postura y mismo sitio que el fotograma 0 (corte por parecido) */
+const Duerme: React.FC<PropsPlano> = ({f}) => (
+  <Pintado><Cam x={540} y={930} z={1.02 + f * 0.0012}><rect x={-300} y={-300} width={1700} height={2600} fill="#4A5BB0" />
+    <g><rect x={90} y={250} width={330} height={400} rx={22} fill="#26337C" stroke={T} strokeWidth={12} /><circle cx={300} cy={380} r={56} fill="#FFF3C4" /><path d="M255,250 V650 M90,450 H420" stroke={T} strokeWidth={10} /></g>
+    <Medio f={f} x={720} y={880} e={1.7} q={HOY} sinBrazo={0} gesto={{ojos: 'calma', boca: 'leve', mira: [-8, 8]}} manos={[[-172, 128], [70, 150]]} giro={-12} />
+    <Dib q={[{d: 'M-60,1250 H1140 V1500 H-60 Z', c: '#F4F0FF'}, {d: 'M20,1290 Q30,1170 190,1180 Q330,1186 330,1290 Z', c: '#FFFFFF'}]} />
+    <Tirado f={f} x={330} y={1300} e={1.3} gesto={{ojos: 'cerrados', boca: 'leve'}} />
+    <Dib q={[{d: 'M430,1330 Q430,1190 560,1196 H1140 V1560 H400 Z', c: '#FFD23C'}]} /><path d="M452,1262 H1140" stroke="#E0A91E" strokeWidth={16} />
+    {(() => { const a: P2 = [632, 912], b: P2 = [396, 1164 + Math.sin(f * 0.14) * 3], c: P2 = [470, 1010]; return <g><Dib q={[{d: lin(a, c, b), c: NENE.piel, w: 58}, {d: lin(a, [mez(a[0], c[0], 0.86), mez(a[1], c[1], 0.86)]), c: ROJO, w: 80}]} /><Mano x={b[0]} y={b[1]} g={122} piel={NENE.piel} e={1.55} /></g>; })()}
+    <rect x={-300} y={1480} width={1700} height={900} fill="#7C5AA8" stroke={T} strokeWidth={10} /></Cam></Pintado>
+);
+
+export const PLANOS_GORILA: Record<string, React.FC<PropsPlano>> = {gor_f0: F0, gor_toca: Toca, gor_nino: CaraNino, gor_jambo: CaraJambo, gor_medio: EnMedio, gor_padre: Padre, gor_grita: Grita, gor_hoy: Hoy, gor_mira: Mira, gor_ojo: Ojo, gor_duerme: Duerme};
