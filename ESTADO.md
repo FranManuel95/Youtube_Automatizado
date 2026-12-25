@@ -14,7 +14,8 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 1. **El usuario rechazó el Short 28 (tren) el 24-dic** al verlo («Valiente mierda de video») y pidió otro tema. No dijo qué falló. No subirlo.
    **Short 29, el salto sin paracaídas** (`episodios/short-29-sin-paracaidas/`): el usuario revisó la v1 el 25-dic («le sigue dando mucho protagonismo a los tres
    personajes»). **Hecha la v2 (`short29_final.mp4`, 46 s), sin gastar créditos:** las mascotas pasan de 7 planos a 1 y sus preguntas van en off sobre él.
-   **El 25-dic pidió subirlo** («¿Tú puedes subirlo?»): en privado y sintético. El permiso de YouTube caducó; se le ha dado el enlace para renovarlo.
+   **Subido en PRIVADO el 25-dic a petición suya: `_BUDPvro5fo`**, con la portada v2. Lo publica él; cuando avise: reaplicar la portada (`yt-auto publish portada
+   _BUDPvro5fo output/portadas/portada_29_salto_v2.jpg`) y poner el comentario de `publicacion.md` (el permiso ya deja comentar por API; fijarlo, solo él).
    Datos contrastados otra vez el 25-dic (`guion.md`); la manga de quien firma el papel pasa a azul de la RAF. La regla nueva está en `FLUJO.md` §0.9 y `auditar_cine.py` la vigila.
 2. **Medir el 25, el 26 y el 27** (desde el 25-26 dic, la API va 2 días por detrás): `yt-auto analytics curva ID` y comparar con `MEMORIA.md` §2. La duda que resuelve:
    ¿la receta funciona siempre o fue cosa del piloto?
@@ -42,7 +43,7 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
-| 29 el salto sin paracaídas (v2, 46 s) | rehecho el 25-dic tras su revisión, pendiente de que lo vea. Portada y `publicacion.md` listos |
+| 29 el salto sin paracaídas (v2, 46 s) | **en YouTube, PRIVADO: `_BUDPvro5fo`** (25-dic). Falta que el usuario lo publique |
 | 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |
@@ -56,5 +57,5 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 - 12: verificar «−12 °C en Getafe» (AEMET) antes de usarlo. 16: ¿multa «a la NASA» o «a EE. UU.»?
 
 ## YouTube desde aquí
-`token.json` y `client_secret.json` no están en git: en cada sesión nueva hay que autorizar otra vez (`CONTINUAR_EN_OTRA_CUENTA.md`). El permiso actual sirve
-para subir, poner portada y leer datos; comentar por API necesita el acceso completo (`yt-auto publish autorizar`). Fijar comentarios, solo el usuario en Studio.
+`token.json` y `client_secret.json` no están en git: en cada sesión nueva hay que autorizar otra vez (`CONTINUAR_EN_OTRA_CUENTA.md`). El permiso del 25-dic es
+el completo: subir, portada, datos y comentar. Caduca a los pocos días («invalid_grant»): se renueva con `yt-auto publish autorizar`. Fijar comentarios, solo el usuario en Studio.
