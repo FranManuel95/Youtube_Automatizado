@@ -459,3 +459,14 @@ El usuario: «Valiente mierda de video» y «estás haciendo lo q te da la gana�
 - Una mano levantada delante de la cabeza tapa la cara: el brazo que se agarra arriba va por detrás.
 - Al alejar la cámara, el zoom se interpola en logaritmo y con el punto de interés como origen; si no, el personaje se sale del cuadro.
 - Suelos altos: los pies por encima de y ≈ 1400, para que el subtítulo (1455) no los pise.
+
+## 25-dic · Short 29 v1 → v2: las mascotas se comían la historia
+El usuario: «no está siguiendo los pasos de los últimos vídeos que nosotros hicimos, le sigue dando mucho protagonismo a los tres personajes». Tenía razón y se podía medir:
+7 planos con Chispa o Topo (18 % del tiempo), tres antes del segundo 15, subidos al avión en llamas y al lado de él en «¡Está vivo!». El 25 y el 27 tienen 3-4 planos y el 10-11 %.
+- **Causa:** `FLUJO.md` §0.9 decía «2-3 planos cada uno» (hasta 6) y el auditor no lo miraba. Ahora dice 3-4 en total y `auditar_cine.py` corta el render si se pasa.
+- **Arreglo sin gastar créditos:** la voz de la mascota se queda **en off** y el plano pasa a ser del protagonista: «¿Y el paracaídas?» sobre él mirando adentro y la cámara
+  que llega a la mochila; «¡Está vivo!» sobre su cara llenando la pantalla; «¿Y los demás?» sobre su cara, serio, ante los cascos.
+- **Preguntas que sobran:** «¿Y por qué no se queda dentro?», «Entonces… ¿salta?», «¿Y abajo qué hay?». Si la imagen ya lo pregunta, la frase se quita: 51 → 46 s y más ritmo.
+- **Recortar una frase pagada:** «Porque dentro está ardiendo» → «Está ardiendo», cortando el mp3 antes de «está» (0,74 s) y comprobándolo con Whisper.
+- **Cambiar el orden de los mp3:** renumerar también `frases_orig/`, o `recortar_silencios.py` mezclará frases.
+- **Noche clara:** azul vivo arriba y lila claro abajo (`Noche`, `salto_set.tsx`). La noche casi negra apagaba los dos primeros tercios.

@@ -32,7 +32,8 @@ repetitivo y el usuario revisa, decide y sube. NO convertir esto en generación 
    se le enseña el mp4 aquí (SendUserFile) y solo se sube si lo pide.
 10. **Estructura de los Shorts: «historia primero»** (decisión del usuario del 19-dic; sustituye a la del estudio y el portal). El fotograma 0
     es ya el peligro de la historia, la primera frase dura ≤ 1,5 s, el lugar y el año llegan después, y el último plano vuelve al
-    primero (bucle). Sin estudio, sin portales, sin gags. Receta completa: `FLUJO.md` §0.
+    primero (bucle). Sin estudio, sin portales, sin gags. **Las mascotas no son las protagonistas** (el usuario lo ha repetido el 19 y el 25-dic): Chispa y
+    Topo, 3-4 planos en total como mucho; sus preguntas, en off sobre el protagonista. Receta completa: `FLUJO.md` §0.
 
 11. **Portadas (regla del usuario, 20-dic): todo el texto ENTERO dentro de la zona segura.** La cuadrícula de Shorts del
     canal recorta arriba y abajo: la cifra grande empieza a ≥ 330 px del borde superior (centro, como el «3 KM» del 18),

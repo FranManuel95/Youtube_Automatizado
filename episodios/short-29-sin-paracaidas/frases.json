@@ -1,112 +1,20 @@
 [
- [
-  0,
-  "chispa",
-  "[shouting] ¡No lleva paracaídas!"
- ],
- [
-  0.15,
-  "bit",
-  "Y está a cinco mil quinientos metros."
- ],
- [
-  0.15,
-  "chispa",
-  "¿Y por qué no se queda dentro?"
- ],
- [
-  0.15,
-  "bit",
-  "Porque dentro está ardiendo."
- ],
- [
-  0.15,
-  "topo",
-  "¿Y el paracaídas?"
- ],
- [
-  0.2,
-  "bit",
-  "También."
- ],
- [
-  0.2,
-  "bit",
-  "Tiene veintiún años. Va solo en la cola. Y el fuego se acerca."
- ],
- [
-  0.2,
-  "topo",
-  "[serious] Entonces… ¿salta?"
- ],
- [
-  0.2,
-  "bit",
-  "Si se queda, se quema. Y si salta…"
- ],
- [
-  0.5,
-  "bit",
-  "Salta."
- ],
- [
-  0.85,
-  "bit",
-  "Cinco mil quinientos metros. De noche. Sin nada."
- ],
- [
-  0.2,
-  "chispa",
-  "[gasps] ¿Y abajo qué hay?"
- ],
- [
-  0.2,
-  "bit",
-  "Un bosque. Las ramas lo van frenando… y debajo, nieve."
- ],
- [
-  0.3,
-  "topo",
-  "[whispers] ¿Está vivo?"
- ],
- [
-  0.3,
-  "bit",
-  "Mueve un brazo. El otro. Las piernas…"
- ],
- [
-  0.2,
-  "chispa",
-  "[excited] ¡Está vivo!"
- ],
- [
-  0.2,
-  "bit",
-  "Se cae de un avión… y se tuerce una pierna."
- ],
- [
-  0.25,
-  "bit",
-  "Lo captura el enemigo. Y nadie le cree."
- ],
- [
-  0.2,
-  "bit",
-  "Hasta que buscan en los restos del avión… y ahí está. Quemado."
- ],
- [
-  0.2,
-  "topo",
-  "[serious] ¿Y los demás?"
- ],
- [
-  0.2,
-  "bit",
-  "Eran siete. Vivieron tres."
- ],
- [
-  0.25,
-  "bit",
-  "Y a él le firmaron un papel… porque nadie se lo iba a creer."
- ]
+ [0, "chispa", "[shouting] ¡No lleva paracaídas!"],
+ [0.15, "bit", "Y está a cinco mil quinientos metros."],
+ [0.2, "bit", "Tiene veintiún años. Va solo en la cola. Y el fuego se acerca."],
+ [0.2, "topo", "¿Y el paracaídas?"],
+ [0.2, "bit", "Está ardiendo."],
+ [0.62, "bit", "Si se queda, se quema. Y si salta…"],
+ [0.5, "bit", "Salta."],
+ [0.85, "bit", "Cinco mil quinientos metros. De noche. Sin nada."],
+ [0.3, "bit", "Un bosque. Las ramas lo van frenando… y debajo, nieve."],
+ [0.3, "topo", "[whispers] ¿Está vivo?"],
+ [0.3, "bit", "Mueve un brazo. El otro. Las piernas…"],
+ [0.2, "chispa", "[excited] ¡Está vivo!"],
+ [0.2, "bit", "Se cae de un avión… y se tuerce una pierna."],
+ [0.25, "bit", "Lo captura el enemigo. Y nadie le cree."],
+ [0.2, "bit", "Hasta que buscan en los restos del avión… y ahí está. Quemado."],
+ [0.35, "topo", "[serious] ¿Y los demás?"],
+ [0.2, "bit", "Eran siete. Vivieron tres."],
+ [0.3, "bit", "Y a él le firmaron un papel… porque nadie se lo iba a creer."]
 ]

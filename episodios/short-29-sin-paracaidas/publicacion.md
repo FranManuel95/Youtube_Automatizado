@@ -5,11 +5,12 @@
 > antes de hacerlo público.
 
 Archivo: `short29_final.mp4` (raíz del repo). **Sin subir.**
-- **Formato:** «historia primero», 36 planos dibujados por código en **corte limpio**, sin IA: la cola del avión siempre en corte
+- **Formato:** «historia primero», 32 planos dibujados por código en **corte limpio**, sin IA: la cola del avión siempre en corte
   (`animacion/src/mascotas/salto_set.tsx`, `salto_planos.tsx` y `salto_tierra.tsx`).
 - **Gancho:** en el fotograma 0 está agarrado al borde de la cola, sobre el vacío, con el fuego detrás. El final vuelve ahí (bucle).
 - **Dudas:** «¿salta?» se cierra a mitad y la releva «¿está vivo?». Giro final: el paracaídas quemado es su prueba.
-- **Voces:** 22 frases, 370 créditos.
+- **Versión 2 (25-dic):** 46 s; Topo y Chispa salen en un solo plano (antes 7) y la historia la lleva la cara de él.
+- **Voces:** 18 frases de las 22 ya pagadas (370 créditos); la v2 no gastó nada.
 
 ## 1. Títulos para el A/B
 
@@ -18,7 +19,7 @@ La fila 1 es la que lee la subida. Todos los datos están en la tabla de verific
 | # | Estilo | Título | Car. | Por qué |
 |---|---|---|---|---|
 | 1 | Gancho = título | Saltó de un avión SIN paracaídas… ¿se salva? 🔥😱 | 48 | La portada y el primer segundo dicen lo mismo |
-| 2 | Dilema | Quemarse o saltar sin paracaídas 🔥 | 34 | La decisión del segundo 15 |
+| 2 | Dilema | Quemarse o saltar sin paracaídas 🔥 | 34 | La decisión del segundo 11 |
 | 3 | Paradoja | Cayó 5.500 metros… y nadie le creyó 😳 | 38 | El segundo giro |
 
 **A/B recomendado:** 1 · 2.
@@ -71,7 +72,7 @@ Los personajes son dibujos genéricos: no retratan a las personas reales.
 
 ```bash
 yt-auto publish review short-29-sin-paracaidas --stage script --minutes <N> --notes "Aprobé guion y verificación"
-yt-auto publish review short-29-sin-paracaidas --stage audio --minutes <N> --notes "Escuché las 22 frases"
+yt-auto publish review short-29-sin-paracaidas --stage audio --minutes <N> --notes "Escuché las 18 frases"
 yt-auto publish review short-29-sin-paracaidas --stage editing --minutes <N> --notes "Revisé el montaje: <qué cambié>"
 yt-auto publish review short-29-sin-paracaidas --stage publishing --minutes <N> --notes "Título <x>, portada <y>, casilla IA"
 ```

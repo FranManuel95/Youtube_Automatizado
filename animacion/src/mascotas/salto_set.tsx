@@ -62,14 +62,14 @@ export const Pavesas: React.FC<{f: number; x: number; y: number; w?: number; h?:
 export const NubeN: React.FC<{x: number; y: number; e: number; c?: string}> = ({x, y, e, c = '#8D93EA'}) => (
   <g transform={`translate(${n1(x)} ${n1(y)}) scale(${e})`}><Dib o={7} q={[{d: 'M-150,40 Q-190,38 -182,2 Q-170,-32 -128,-24 Q-112,-78 -52,-66 Q-12,-112 46,-74 Q104,-84 118,-28 Q176,-34 180,8 Q184,40 148,40 Z', c}]} /><path d="M-118,-14 Q-96,-56 -50,-50 Q-8,-92 44,-58" stroke="#C9CCFF" strokeWidth={13} fill="none" strokeLinecap="round" /></g>
 );
-export const Noche: React.FC<{f: number; id: string; luna?: P2 | null; r?: number; nubes?: [number, number, number][]; vel?: number; a?: string; b?: string}> = ({f, id, luna = [850, 260], r = 96, nubes = [], vel = 20, a = '#1F2A86', b = '#6F6AD6'}) => (
+export const Noche: React.FC<{f: number; id: string; luna?: P2 | null; r?: number; nubes?: [number, number, number][]; vel?: number; a?: string; b?: string}> = ({f, id, luna = [850, 260], r = 96, nubes = [], vel = 20, a = '#2B44BE', b = '#93A0F4'}) => (
   <g><defs><linearGradient id={`${id}-n`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs><rect x={-100} y={-100} width={1280} height={2120} fill={`url(#${id}-n)`} />
     {Array.from({length: 16}, (_, i) => <circle key={i} cx={n1(rnd(i + 3) * 1080)} cy={n1(rnd(i * 5 + 2) * 1000)} r={n1(4 + rnd(i) * 4)} fill="#E9ECFF" />)}
     {luna && <g><circle cx={luna[0]} cy={luna[1]} r={r * 1.5} fill="#FFF6D0" opacity={0.16} /><Dib q={[{d: circ(luna[0], luna[1], r), c: '#FFF6D0'}]} /><circle cx={luna[0] - r * 0.3} cy={luna[1] - r * 0.2} r={r * 0.2} fill="#EBDDA6" /><circle cx={luna[0] + r * 0.34} cy={luna[1] + r * 0.32} r={r * 0.14} fill="#EBDDA6" /></g>}
     {nubes.map(([x, y, e], i) => <NubeN key={i} x={((x + 300 + f * vel * e) % 1700) - 310} y={y} e={e} />)}</g>
 );
 /** manto de nubes visto desde arriba, muy abajo */
-export const Manto: React.FC<{f: number; y: number; v?: number; c?: string}> = ({f, y, v = 6, c = '#8D93EA'}) => (
+export const Manto: React.FC<{f: number; y: number; v?: number; c?: string}> = ({f, y, v = 6, c = '#C3CBFF'}) => (
   <g><Dib o={7} q={[{d: `M-200,${y} H1300 V2100 H-200 Z`, c}, ...Array.from({length: 11}, (_, i) => ({d: circ(((i * 160 + f * v) % 1760) - 260, y + 6, 66 + rnd(i) * 46), c}))]} /><g stroke="#C9CCFF" strokeWidth={13} strokeLinecap="round" fill="none">{Array.from({length: 9}, (_, i) => <path key={i} d={`M${n1(((i * 220 + f * v) % 1760) - 260)},${n1(y + 70 + (i % 3) * 90)} q60,-34 120,0`} />)}</g></g>
 );
 

@@ -15,7 +15,10 @@ Tiempo de trabajo del agente: una sesión. Coste: unos 400 créditos de ElevenLa
 6. Uno o dos **giros finales** y el último plano **vuelve al fotograma 0** (bucle).
 7. **45-55 s**, 25-35 planos, ninguno de más de 3 s.
 8. Cierre sin voz: rótulo `¿Más historias que *YA PASARON*?` + SÍGUENOS (tabla por tipo de vídeo en `MEMORIA.md` §6).
-9. **Bit narra** (solo voz). Chispa y Topo son invitados: 2-3 planos cada uno, para preguntar lo que se pregunta quien mira. Sin gags.
+9. **La historia es de quien está en peligro; las mascotas, un momento.** Bit narra y no sale. Chispa y Topo: **3-4 planos EN TOTAL entre los dos** (mejor 1-2),
+   de 1-2 s, menos del 12 % del vídeo y como mucho uno antes del segundo 15. Preguntan lo que se pregunta quien mira, pero **su pregunta va casi siempre en off,
+   con la cara del protagonista en pantalla**. No se meten en la acción, no comparten plano con él en los momentos fuertes y no le quitan la reacción
+   («¡Está vivo!» es la cara de él). Sin gags. El auditor lo mide y corta el render si se pasa.
 10. Si murió alguien: se dice una vez, no se dibuja, y sin nombres propios.
 
 ## 1. Elegir la historia
@@ -26,7 +29,7 @@ Tiempo de trabajo del agente: una sesión. Coste: unos 400 créditos de ElevenLa
 - Skill `fact-check-datos`, **antes** de escribir. Tabla «Dato · Fuente · Estado» y lista de «No decir». Se verifican también los rótulos y **quién hace qué**
   en cada dibujo. Si dos fuentes no coinciden, ese detalle no se dice.
 - La red del entorno no abre casi ninguna web: se lee con el buscador (y decirlo en `guion.md`) o se pide permiso para ese host.
-- `frases.json`: `[[pausa_antes_s, "bit|chispa|topo", "[etiqueta] texto"], …]`. 18-20 frases, ≤ 12 palabras, números en letra. Etiquetas de `eleven_v3` en inglés:
+- `frases.json`: `[[pausa_antes_s, "bit|chispa|topo", "[etiqueta] texto"], …]`. 18-20 frases (de Chispa y Topo, 5-6 en total), ≤ 12 palabras, números en letra. Etiquetas de `eleven_v3` en inglés:
   `[shouting] [gasps] [whispers] [excited] [serious]`.
 - **Puerta:** enseñar el guion y el coste (≈ 0,5 créditos por carácter) y esperar el OK, salvo que haya pedido «el flujo completo» para esa historia.
 
@@ -67,7 +70,7 @@ npx tsc --noEmit
 node herramientas/fotos_planos.mjs $S/a 0.3 nia_f0:35:0,20 nia_cara:40:5,30 …     # plano:duración:fotogramas
 python3 herramientas/hoja_planos.py $S/a $S/a.png 4 nia_f0 nia_cara …             # hoja para mirarla
 ```
-Preguntas al mirarla: ¿se dice qué pasa en 5 palabras?, ¿hay algo cortado o tapado?, ¿brazos y piernas bien?, ¿pasa algo que ninguna fuente dice?
+Preguntas al mirarla: ¿en cuántos planos hay mascota (máx. 4)?, ¿vuelve la cara del protagonista en cada etapa?, ¿se dice qué pasa en 5 palabras?, ¿hay algo cortado o tapado?, ¿brazos y piernas bien?, ¿pasa algo que ninguna fuente dice?
 
 ## 5. Montaje y sonido → `episodios/short-XX-slug/generar_episodio.py`
 Copiar el del 27 y cambiar `TOMAS` (marca, plano, tamaño, movimiento, qué se ve), `ELEMENTOS`, `MUSICA`, `SFX`, `AMBIENTES`, `golpes`, título y rutas.

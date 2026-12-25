@@ -1,7 +1,6 @@
 // Short 29 · segunda parte: vivo, prisionero y con el paracaídas quemado como prueba. Decorado en `salto_set.tsx`.
 // Los soldados son genéricos (sin insignias). Los que murieron no se dibujan: solo sus cascos, que se quedan en sombra.
 import React from 'react';
-import {Bicho} from './hielo_planos';
 import {Golpe, Texto, temblor} from './piloto_escenas';
 import {Abierta, Cam, Dib, Mano, P2, T, circ, lin} from './piloto_planos';
 import {Pintado, PropsPlano, lim, mez, n1, rebote, tinte, tramo} from './pintura';
@@ -9,7 +8,7 @@ import {AMA, Casco, Cayendo, Copos, Cuerpo, EL, Gesto, Mochila, Nieve, Noche, Pi
 import {F0Salto} from './salto_planos';
 
 const PIE: Pose = {sh: [0, -330], hip: [0, -190], manos: [[-60, -180], [66, -180]], pies: [[-26, -24], [30, -24]], codo: [-1, -1], rod: [1, 1]};
-const Alba: React.FC<{f: number; id: string}> = ({f, id}) => <Noche f={f} id={id} luna={[860, 250]} a="#2B3AA6" b="#8FA6F0" />;
+const Alba: React.FC<{f: number; id: string}> = ({f, id}) => <Noche f={f} id={id} luna={[860, 250]} a="#3553CC" b="#A9BEF8" />;
 const PinosF: React.FC = () => <g><Pino x={-60} y={1000} e={1.05} c="#4E86B8" /><Pino x={300} y={1000} e={0.8} c="#4E86B8" /><Pino x={800} y={1000} e={0.86} c="#4E86B8" /><Pino x={1130} y={1000} e={1.1} c="#4E86B8" /></g>;
 /** de pie, mira hacia arriba: allí arriba arde una luz */
 const Mira: React.FC<PropsPlano> = ({f}) => (
@@ -63,9 +62,11 @@ const Fila: React.FC<{f: number; k: number}> = ({f, k}) => (
     <Dib o={11} q={[{d: 'M130,720 V1420 M950,720 V1420', c: '#8A5444', w: 44}, {d: 'M70,800 H1010 V850 H70 Z', c: '#A8683F'}, {d: 'M30,1150 H1050 V1200 H30 Z', c: '#A8683F'}]} />
     {[[260, 0], [540, 0], [820, 0], [150, 1], [410, 1], [670, 1], [930, 1]].map(([x, b]) => <g key={`${x}${b}`} transform={`translate(${x} ${b ? 1076 : 726}) scale(1.36)`}><Casco vacio />{b > 0 && k > 0 && <g opacity={k}><Dib o={7} q={[{d: 'M-60,-30 Q-64,-94 6,-94 Q82,-88 80,12 Q78,66 44,78 Q-44,64 -60,-30 Z', c: '#5A4A92'}]} /></g>}</g>)}</g>
 );
-const c20 = {x: 540, y: 960, z: 1};
-const TopoFila: React.FC<PropsPlano> = ({f, voz}) => (
-  <><Pintado><Fila f={f} k={0} /></Pintado><Bicho q="topo" id="t8-t" cam={c20} en={[540, 1440]} e={0.86} voz={voz} acciones={[{f: 0, accion: 'piensa', mira: [0.8, -0.8]}]} /></>
+/** «¿Y los demás?», en off: él, con su casco en la mano, ante los siete */
+const SIN: Q = {...EL, tocado: 'nada'};
+const Demas: React.FC<PropsPlano> = ({f}) => (
+  <Pintado><Cam x={600} y={930} z={1.16 + f * 0.0004}><Fila f={f} k={0} /></Cam>
+    <Cuerpo f={f} x={250} y={1900} e={3 + f * 0.004} flip={-1} q={SIN} gesto={{ojos: 'calma', boca: 'floja', mira: [-8, -2]}} p={{sh: [0, -250], hip: [10, -90], manos: [[-66, -128], [-30, -110]], pies: [[-26, 60], [30, 60]], codo: [1, 1], giro: 7}} /></Pintado>
 );
 const Siete: React.FC<PropsPlano> = ({f}) => <Pintado><Cam x={540} y={1000} z={1 + f * 0.0012}><Fila f={f} k={tramo(f, 22, 40)} /></Cam></Pintado>;
 const Papel: React.FC<{sello: number}> = ({sello}) => (
@@ -81,4 +82,4 @@ const Ensena: React.FC<PropsPlano> = ({f}) => { const k = rebote(f, 0, 10); retu
     <g transform={`translate(290 ${n1(mez(1600, 1270, k))}) rotate(${n1(-8 + Math.sin(f * 0.3) * 2)}) scale(0.82)`}><Papel sello={1} /></g><g transform={`translate(420 ${n1(mez(1700, 1330, k))}) scale(2.1)`}><Mano x={0} y={0} g={186} piel={EL.piel} /></g></Cam></Pintado>
 ); };
 const Final: React.FC<PropsPlano> = ({f, dur}) => <Pintado><F0Salto f={Math.min(8, Math.max(0, dur - 1 - f) * 0.3)} id="tf" /></Pintado>;
-export const PLANOS_TIERRA: Record<string, React.FC<PropsPlano>> = {sal_mira: Mira, sal_cojea: Cojea, sal_captura: Captura, sal_nadie: NadieCree, sal_restos: Restos, sal_halla: Halla, sal_pasma: Pasma, sal_topo4: TopoFila, sal_siete: Siete, sal_firma: Firma, sal_ensena: Ensena, sal_final: Final};
+export const PLANOS_TIERRA: Record<string, React.FC<PropsPlano>> = {sal_mira: Mira, sal_cojea: Cojea, sal_captura: Captura, sal_nadie: NadieCree, sal_restos: Restos, sal_halla: Halla, sal_pasma: Pasma, sal_demas: Demas, sal_siete: Siete, sal_firma: Firma, sal_ensena: Ensena, sal_final: Final};

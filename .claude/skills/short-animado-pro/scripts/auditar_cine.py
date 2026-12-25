@@ -6,6 +6,8 @@ Solo se aplica si episodio.json tiene «tomas» (los episodios antiguos pasan si
   - no hay ningún plano detalle (inserto de objeto)
   - más de 4 s seguidos de plano «teatral»: general/medio frontal (ángulo normal), cámara quieta y todos en fila
   - una pausa dramática dura más de 0,8 s (24 fotogramas)
+  - en los episodios de planos pintados, las mascotas mandan demasiado (Short 29 v1, 25-dic-2026: «le sigue dando mucho protagonismo a los tres
+    personajes»): más de 4 planos con ellas, más del 12 % del tiempo, o más de 1 antes del segundo 15. SIN_AUDITAR_MASCOTAS=1 para saltarlo.
 AVISA (no falla) si una toma quieta dura más de 3 s (la plantilla pide un cambio fuerte cada ≤ 3 s).
 render_mascotas.sh lo lanza solo; SIN_AUDITAR_CINE=1 para saltarlo.
 """
@@ -13,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from collections import Counter
@@ -81,6 +84,42 @@ def auditar(datos: dict, tl: list[dict]) -> tuple[list[str], list[str], str]:
     return fallos, avisos, resumen
 
 
+MAX_PLANOS, MAX_PARTE, MAX_PRONTO, PRONTO = 4, 0.12, 1, 15  # 25: 3 planos, 10 %; 26: 5, 14 %; 27: 4, 11 %; todos 0-1 antes del segundo 15
+
+
+def planos_con_mascota(carpeta: Path) -> set[str]:
+    """Nombres de plano cuyo componente dibuja una mascota (<Bicho> o <Mascota>), leídos de los .tsx."""
+    con: set[str] = set()
+    for p in carpeta.glob("*.tsx"):
+        txt = p.read_text()
+        trozos = re.split(r"(?m)^(?:export )?const (\w+)", txt)
+        comps = {n for n, cuerpo in zip(trozos[1::2], trozos[2::2]) if re.search(r"<(Bicho|Mascota)\b", cuerpo)}
+        for registro in re.findall(r"PLANOS_\w+: Record<[^=]*= \{(.*?)\};", txt, re.S):
+            con |= {clave for clave, comp in re.findall(r"(\w+): (\w+)", registro) if comp in comps}
+    return con
+
+
+def protagonismo(datos: dict, tl: list[dict], con: set[str]) -> tuple[list[str], str]:
+    """La historia es de quien está en peligro: las mascotas, un momento."""
+    pintados = sorted((resolver(p["t"], tl), p["plano"]) for p in datos.get("pintados", []))
+    if not pintados:
+        return [], ""
+    total = round(tl[-1]["fin"] * FPS) + datos.get("cola", 15)
+    finales = [f for f, _ in pintados[1:]] + [total]
+    suyos = [(ini, fin - ini, n) for (ini, n), fin in zip(pintados, finales) if n in con]
+    parte = sum(d for _, d, _ in suyos) / total
+    pronto = [n for ini, _, n in suyos if ini < PRONTO * FPS]
+    fallos = []
+    if len(suyos) > MAX_PLANOS:
+        fallos.append(f"{len(suyos)} planos con mascota (máx. {MAX_PLANOS} EN TOTAL): {', '.join(n for *_, n in suyos)}. Deja su pregunta en off sobre el protagonista")
+    if parte > MAX_PARTE:
+        fallos.append(f"las mascotas salen el {parte:.0%} del tiempo (máx. {MAX_PARTE:.0%})")
+    if len(pronto) > MAX_PRONTO:
+        fallos.append(f"{len(pronto)} planos con mascota antes del segundo {PRONTO} (máx. {MAX_PRONTO}): {', '.join(pronto)}")
+    voces = sum(li["quien"] != "bit" for li in tl if "quien" in li)
+    return fallos, f"mascotas: {len(suyos)} planos, {parte:.0%} del tiempo, {len(pronto)} antes del segundo {PRONTO}, {voces} de {len(tl)} frases"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("ep")
@@ -94,6 +133,11 @@ def main() -> None:
     tl = json.loads((pub / "linea_tiempo.json").read_text())
     fallos, avisos, resumen = auditar(datos, tl)
     print(f"auditar_cine {a.ep}: {resumen}")
+    if not os.environ.get("SIN_AUDITAR_MASCOTAS"):
+        mas, dato = protagonismo(datos, tl, planos_con_mascota(Path(a.raiz).parent / "src/mascotas"))
+        fallos += mas
+        if dato:
+            print(" ", dato)
     for x in avisos:
         print("  AVISO", x)
     for x in fallos:

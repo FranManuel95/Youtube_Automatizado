@@ -18,7 +18,7 @@ Pipeline de producción asistida para YouTube, **faceless** (sin cara ni voz del
 - `.claude/skills/*/SKILL.md` — **procedimientos** paso a paso (ver §5). Cualquier agente puede leerlos y seguirlos.
 
 Línea de producción activa: canal **«Bip, Ya Pasó»**, Shorts de historias reales de peligro, dibujadas por código. Bit narra y
-Chispa y Topo aparecen un momento. Referencia: Short 27 (`episodios/short-27-niagara/`).
+Chispa y Topo aparecen un momento (3-4 planos en total como mucho). Referencia: Short 27 (`episodios/short-27-niagara/`).
 
 ## 2. Reglas que no se rompen (resumen de CLAUDE.md)
 

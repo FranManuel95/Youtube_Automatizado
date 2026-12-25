@@ -25,7 +25,8 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
 - **Coste:** ElevenLabs y otros servicios de pago siempre con el coste por delante y su OK.
 - **Nunca programar subidas** (18-dic: «no quiero que programes subidas ninguna»). Él publica cada vídeo en Studio.
 - **Razonar antes de gastar:** «antes de trabajar y gastar token razona y háblame en español».
-- **Las historias mandan sobre las mascotas** (19-dic: «nos centramos mucho en los personajes cuando lo importante son las historias»).
+- **Las historias mandan sobre las mascotas** (19-dic: «nos centramos mucho en los personajes cuando lo importante son las historias»; 25-dic, sobre el 29: «le sigue
+  dando mucho protagonismo a los tres personajes»). Medido: 25 = 3 planos, 10 % del tiempo; 26 = 5, 14 %; 27 = 4, 11 %; 29 v1 = 7, 18 %, tres antes del segundo 15. Tope en `FLUJO.md` §0.9.
 - **Se fija mucho en:** que las portadas no salgan cortadas, que piernas y manos sean creíbles, y que cada imagen se entienda a la primera.
 
 ## 2. Cómo va nuestro canal (datos reales)
