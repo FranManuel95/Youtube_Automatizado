@@ -18,7 +18,7 @@ ANIM = RAIZ / "animacion"
 sys.path.insert(0, str(ANIM / "herramientas"))
 import portada_kit as K  # noqa: E402
 
-SALIDA = Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "output/portadas/portada_29_salto_v1.png"
+SALIDA = Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ / "output/portadas/portada_29_salto_v2.png"
 CIFRA = sys.argv[2] if len(sys.argv) > 2 else "5.500 METROS"
 LINEA = sys.argv[3] if len(sys.argv) > 3 else "SIN PARACAÍDAS"
 SUB = sys.argv[4] if len(sys.argv) > 4 else "¿SE SALVA?"

@@ -66,7 +66,8 @@ const Fila: React.FC<{f: number; k: number}> = ({f, k}) => (
 const SIN: Q = {...EL, tocado: 'nada'};
 const Demas: React.FC<PropsPlano> = ({f}) => (
   <Pintado><Cam x={600} y={930} z={1.16 + f * 0.0004}><Fila f={f} k={0} /></Cam>
-    <Cuerpo f={f} x={250} y={1900} e={3 + f * 0.004} flip={-1} q={SIN} gesto={{ojos: 'calma', boca: 'floja', mira: [-8, -2]}} p={{sh: [0, -250], hip: [10, -90], manos: [[-66, -128], [-30, -110]], pies: [[-26, 60], [30, 60]], codo: [1, 1], giro: 7}} /></Pintado>
+    <Cuerpo f={f} x={250} y={1900} e={3 + f * 0.004} flip={-1} q={SIN} gesto={{ojos: 'calma', boca: 'floja', mira: [-8, -2]}} p={{sh: [0, -250], hip: [10, -90], manos: [[-66, -128], [-30, -110]], pies: [[-26, 60], [30, 60]], codo: [1, 1], giro: 7}} />
+    <Dib o={9} q={[{d: 'M-60,1400 Q260,1350 560,1388 T1140,1370 V2000 H-60 Z', c: '#C9B8EE'}]} /></Pintado>
 );
 const Siete: React.FC<PropsPlano> = ({f}) => <Pintado><Cam x={540} y={1000} z={1 + f * 0.0012}><Fila f={f} k={tramo(f, 22, 40)} /></Cam></Pintado>;
 const Papel: React.FC<{sello: number}> = ({sello}) => (

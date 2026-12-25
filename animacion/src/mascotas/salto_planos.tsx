@@ -20,7 +20,7 @@ const Cara: React.FC<PropsPlano> = ({f}) => (
 const Alto: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 0, 16); return (
   <Pintado><Noche f={f} id="s2" luna={[220, 260]} r={80} nubes={[[180, 760, 0.5]]} vel={12} />
     <Dib o={7} q={[{d: 'M-60,1560 Q300,1500 620,1540 T1140,1510 V2000 H-60 Z', c: '#3E63A8'}]} /><Dib o={5} q={Array.from({length: 78}, (_, i) => { const x = 10 + (i % 26) * 43 + (i % 5) * 6, y = 1586 + (i % 3) * 34 + Math.floor(i / 26) * 116; return {d: `M${x - 17},${y} L${x},${y - 52} L${x + 17},${y} Z`, c: '#2F9A86'}; })} />
-    <AvionLejos f={f} id="s2a" x={mez(560, 900, k)} y={mez(960, 560, k)} e={Math.exp(mez(Math.log(1.9), Math.log(0.22), k))} g={2} fuera={<EnBorde f={f} />} />
+    <AvionLejos f={f} id="s2a" x={mez(560, 900, k)} y={mez(960, 560, k)} e={Math.exp(mez(Math.log(1.9), Math.log(0.22), k))} g={2} humo={tramo(f, 8, 16)} fuera={<EnBorde f={f} />} />
     <g opacity={tramo(f, 12, 20)}><path d={`M900,640 V${n1(mez(640, 1500, tramo(f, 12, 32)))}`} stroke="#FFFFFF" strokeWidth={10} strokeDasharray="30 20" /><Dib o={6} q={[{d: 'M872,1476 L900,1530 L928,1476 Z', c: '#FFFFFF'}]} /></g>
     <g transform={`translate(520 1130) scale(${rebote(f, 14, 26).toFixed(3)})`}><Texto x={0} y={0} t="5.500" size={210} c="#FFE75A" borde={26} /><Texto x={0} y={128} t="METROS" size={118} borde={20} /></g></Pintado>
 ); };
@@ -84,9 +84,9 @@ const CaeCara: React.FC<PropsPlano> = ({f}) => (
 const ROT = [8, 19, 30, 41, 52, 63];
 const Ramas: React.FC<PropsPlano> = ({f}) => { const y = 200 + f * 46 - f * f * 0.24, g = ROT.reduce((s, a, i) => s + (i % 2 ? -1 : 1) * 46 * tramo(f, a, a + 6), 0), tb = ROT.map((a) => temblor(f - a, 16)).reduce((s, q) => [s[0] + q[0], s[1] + q[1]], [0, 0]); return (
   <Pintado><Noche f={f} id="s19" luna={[230, 260]} a="#2B44BE" b="#86A2EE" />
-    <Cam x={540 + tb[0]} y={y + 180 + tb[1]} z={1.02}>{[-40, 330, 800, 1140].map((x, i) => <g key={x}><Dib q={[{d: `M${x},-300 V4200`, c: '#4A3F86', w: 90 - (i % 2) * 26}]} /></g>)}
+    <Cam x={540 + tb[0]} y={y + 180 + tb[1]} z={1.02}>{[-40, 330, 800, 1140].map((x, i) => <g key={x}><Dib q={[{d: `M${x},-1100 V4200`, c: '#4A3F86', w: 90 - (i % 2) * 26}]} /></g>)}
       {Array.from({length: 14}, (_, i) => <g key={i} transform={`translate(${i % 2 ? 330 : 800} ${-100 + i * 260}) scale(${i % 2 ? 1 : -1} 1)`}><path d="M-330,20 Q-120,-60 190,30 Q60,40 30,78 Q-30,44 -70,84 Q-130,48 -180,86 Q-240,50 -330,70 Z" fill="#3E5AA8" /></g>)}
-      <Dib o={12} q={[{d: 'M190,-200 V4300', c: '#8A5A48', w: 92}, {d: 'M930,-200 V4300', c: '#8A5A48', w: 104}]} />
+      <Dib o={12} q={[{d: 'M190,-1100 V4300', c: '#8A5A48', w: 92}, {d: 'M930,-1100 V4300', c: '#8A5A48', w: 104}]} />
       {ROT.map((a, i) => { const Y = 200 + (a + 2) * 46 - (a + 2) * (a + 2) * 0.24 + 130, izq = i % 2 === 0, b = f >= a, q = Math.max(0, f - a); const rama = (l: number, k: string) => <g key={k}><Dib o={9} q={[{d: `M0,0 Q${l * 0.5},-20 ${l},30`, c: '#8A5A48', w: 36}]} />{[0.3, 0.55, 0.8, 1].filter((t) => t * 480 <= l + 20).map((t) => <Dib key={t} o={8} q={[{d: `M${n1(t * 480 - 90)},10 Q${n1(t * 480)},${n1(96)} ${n1(t * 480 + 80)},14 Q${n1(t * 480)},-66 ${n1(t * 480 - 90)},10 Z`, c: t > 0.7 ? '#3AA88F' : '#2F9A86'}, {d: `M${n1(t * 480 - 60)},-10 Q${n1(t * 480)},-70 ${n1(t * 480 + 54)},-6 Q${n1(t * 480)},-20 ${n1(t * 480 - 60)},-10 Z`, c: '#FFFFFF'}]} />)}</g>; return (
         <g key={a} transform={`translate(${izq ? 210 : 910} ${n1(Y)}) scale(${izq ? 1 : -1} 1)`}>{!b ? rama(480, 'r') : <g><g transform={`rotate(${n1(24 * rebote(f, a, a + 9))})`}>{rama(150, 'm')}</g><g transform={`translate(${n1(230 + q * 9)} ${n1(q * 22 + q * q * 1.4)}) rotate(${q * 13})`}>{rama(230, 'p')}</g>{Array.from({length: 7}, (_, j) => <circle key={j} cx={n1(300 + (rnd(j + i) - 0.5) * 30 * q)} cy={n1(-20 - rnd(j) * 14 * q + q * q * 1.3)} r={n1(26 * lim(1 - q / 22))} fill="#FFFFFF" stroke={T} strokeWidth={5} />)}</g>}</g>); })}
       <Cayendo f={f} x={540 + Math.sin(f * 0.28) * 50} y={y} e={1.12} g={-14 + g} gesto={{ojos: 'fuerza', boca: 'dientes'}} />{ROT.map((a, i) => <Golpe key={a} x={i % 2 ? 640 : 440} y={y + 110} f={f - a} r={90} c="#FFE75A" />)}</Cam></Pintado>
@@ -113,8 +113,9 @@ const Mueve: React.FC<PropsPlano> = ({f}) => { const a = rebote(f, 5, 17), b = r
 /** «¡Está vivo!», en off: su cara llena la pantalla */
 const Vivo: React.FC<PropsPlano> = ({f}) => { const k = rebote(f, 0, 9), w = Math.sin(f * 0.9) * 9; return (
   <Pintado><Fondo f={f} id="s23" /><Pino x={60} y={1330} e={1.5} c="#4E86B8" /><Pino x={1030} y={1330} e={1.5} c="#4E86B8" />
-    <g transform={`translate(540 ${n1(mez(2050, 1370, k))}) scale(${(2.75 + f * 0.006).toFixed(3)})`}><Cuerpo f={f} x={0} y={0} abiertas nieve gesto={{ojos: 'feliz', boca: 'sonrisa'}} p={{sh: [0, -100], hip: [0, 40], manos: [[-142, -226 + w], [146, -232 - w]], pies: [[-24, 130], [30, 130]], codo: [1, -1], ancho: 44}} /></g>
-    <Dib o={12} q={[{d: 'M-60,1420 Q160,1340 330,1396 T760,1380 T1140,1400 V2000 H-60 Z', c: '#F4F7FF'}]} /><path d="M-60,1600 Q300,1530 600,1590 T1140,1560 V2000 H-60 Z" fill="#CBD5F6" /><Polvareda x={540} y={1400} f={f - 1} e={2.4} n={19} /><Copos f={f} n={16} /></Pintado>
+    <Polvareda x={540} y={1400} f={f - 1} e={2.4} n={19} />
+    <g transform={`translate(540 ${n1(mez(2050, 1370, k))}) scale(${(2.75 + f * 0.006).toFixed(3)})`}><Cuerpo f={f} x={0} y={0} abiertas nieve gesto={{ojos: 'feliz', boca: 'sonrisa'}} p={{sh: [0, -100], hip: [0, 40], manos: [[-158, -196 + w], [158, -200 - w]], pies: [[-24, 130], [30, 130]], codo: [1, -1], ancho: 60}} /></g>
+    <Dib o={12} q={[{d: 'M-60,1420 Q160,1340 330,1396 T760,1380 T1140,1400 V2000 H-60 Z', c: '#F4F7FF'}]} /><path d="M-60,1600 Q300,1530 600,1590 T1140,1560 V2000 H-60 Z" fill="#CBD5F6" /><Copos f={f} n={16} /></Pintado>
 ); };
 /** para la portada: el gancho con sitio arriba */
 const Portada: React.FC<PropsPlano> = ({f}) => (

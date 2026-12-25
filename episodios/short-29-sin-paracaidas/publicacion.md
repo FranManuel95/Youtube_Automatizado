@@ -26,8 +26,8 @@ La fila 1 es la que lee la subida. Todos los datos están en la tabla de verific
 
 ## 2. Portada
 
-**Hecha (v1):** `output/portadas/portada_29_salto_v1.jpg` (generador `portada.py`, plano `sal_portada`). Subir con
-`--portada output/portadas/portada_29_salto_v1.jpg` y **reaplicarla al hacerlo público**.
+**Hecha (v2, mismo cielo que el vídeo):** `output/portadas/portada_29_salto_v2.jpg` (generador `portada.py`, plano `sal_portada`). Subir con
+`--portada output/portadas/portada_29_salto_v2.jpg` y **reaplicarla al hacerlo público**.
 
 - Texto: «5.500 METROS / SIN PARACAÍDAS» y sello rojo «¿SE SALVA?». Zona segura (regla 11): cifra en y 366, segunda línea en 522 y sello
   centrado en 702; sin avisos de `portada_kit`.

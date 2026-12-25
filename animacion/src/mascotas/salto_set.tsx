@@ -135,7 +135,7 @@ export const Copos: React.FC<{f: number; n?: number; vy?: number}> = ({f, n = 26
 export const Polvareda: React.FC<{x: number; y: number; f: number; e?: number; n?: number}> = ({x, y, f, e = 1, n = 14}) => f < 0 || f > 26 ? null : <Dib o={7} q={Array.from({length: n}, (_, i) => { const a = -Math.PI * (0.04 + (0.92 * i) / (n - 1)), w = (30 + rnd(i) * 26) * e, r = (34 + rnd(i + 3) * 44) * e * Math.max(0, 1 - f / 27); return {d: circ(x + Math.cos(a) * w * Math.sqrt(f) * 2.4, y + Math.sin(a) * w * Math.sqrt(f) * 2.6 + f * f * 0.5, r), c: '#FFFFFF'}; })} />;
 /** el avión entero y pequeño, para los planos lejanos */
 /** (x, y) = dónde queda él, en el borde de la cola */
-export const AvionLejos: React.FC<{f: number; id: string; x: number; y: number; e: number; g?: number; fuera?: React.ReactNode}> = ({f, id, x, y, e, g = 0, fuera}) => (
+export const AvionLejos: React.FC<{f: number; id: string; x: number; y: number; e: number; g?: number; humo?: number; fuera?: React.ReactNode}> = ({f, id, x, y, e, g = 0, humo = 1, fuera}) => (
   <g transform={`translate(${n1(x)} ${n1(y)}) rotate(${g}) scale(${e}) translate(-600 -1040)`}><Cola f={f} id={id} entero fuego={-120} fuera={fuera} />
-    {[0, 1, 2, 3, 4].map((i) => <circle key={i} cx={n1(720 + i * 330 + ((f * 34) % 330))} cy={n1(980 - i * 40 + Math.sin(f * 0.3 + i) * 30)} r={130 + i * 26} fill="#4A4596" opacity={0.6 - i * 0.1} />)}</g>
+    {[0, 1, 2, 3, 4].map((i) => <circle key={i} cx={n1(720 + i * 330 + ((f * 34) % 330))} cy={n1(980 - i * 40 + Math.sin(f * 0.3 + i) * 30)} r={130 + i * 26} fill="#4A4596" opacity={(0.6 - i * 0.1) * humo} />)}</g>
 );
