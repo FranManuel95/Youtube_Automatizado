@@ -486,3 +486,7 @@ El usuario: «no está siguiendo los pasos de los últimos vídeos que nosotros 
 - **Niño en brazos:** la cabeza del niño por debajo de la barbilla del adulto y el brazo que sujeta, dibujado delante (`EnBrazos`, `gorila_planos2.tsx`).
 - **Texto de frase pagada:** «Y eso que lo mira… pesa más de cien kilos» y «Uno de la ambulancia salta al foso» se quitaron cortando el mp3; el dato pasó a rótulo o a imagen (59,6 → 54,4 s).
 - Sonidos nuevos en `sonido_fx.py`: `bufido`, `grunido`. Ambientes nuevos en `sonido_cine.py`: `zoo`, `zoo_gente`.
+
+## 25-dic · Curvas del 26 y el 27: la frase tranquila es la que echa a la gente
+- Mismo dibujo, misma receta y casi los mismos que se quedan (55 y 56 %), pero el 26 se ve al 76 % y el 27 al 48 %. La diferencia está en 3 segundos: «¿Y qué hace ahí?» → «Iba en barca, con su hermana y un amigo de la familia» (−33 puntos).
+- **Hipótesis:** el origen se puede decir si él mismo es un golpe («cayó de cabeza en un arroyo helado», −14 en 4 s). Prueba para cada frase de los segundos 5-15: ¿la situación empeora al decirla? Si no, a rótulo o fuera.

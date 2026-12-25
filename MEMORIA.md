@@ -73,6 +73,16 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
 
   1. **La fuga está medida segundo a segundo:** el 24 cae de 104 a 59 % entre el s 5 y el 10, justo en «Costa de México, finales de dos mil doce…»; el 23, de 109 a 67 % en «Nigeria, mayo de dos mil trece…».
   2. **Los que más se ven enteros** (volcán 69 %, cinta del Apolo 63 %) encadenan problemas: cada respuesta trae uno peor. El 25 hace lo mismo: ¿quién conduce? → uno solo → no oye → se le congelan los brazos → se escurre → ¿lo sueltan?
+  4. **25-dic, curvas del 25, 26 y 27 (la misma receta):**
+     | Short | Vistas | Se quedan | Visto | Retención a 3 / 5 / 10 / 20 s |
+     |---|---:|---:|---:|---|
+     | 25 piloto | 2.466 | 51 % | 78 % | 128 / 121 / 96 / 74 |
+     | 26 hielo | 1.961 | 55 % | 76 % | 114 / 109 / 91 / 76 |
+     | 27 Niágara | 1.338 | 56 % | **48 %** | 112 / 104 / **60** / 45 |
+
+     El 27 arranca igual de bien que el 26 y se hunde en una sola frase: de 104 % (s 5) a 71 % (s 8) en «Iba en barca, con su hermana y un amigo de la familia», justo tras
+     «¿Y qué hace ahí?». El 26 también cuenta el origen ahí («Esquiaba… y cayó de cabeza en un arroyo helado») y solo pierde unos 14 puntos (s 5-9): su origen **ya es un accidente**.
+     Lo que echa a la gente parece ser la frase tranquila, no el origen en sí. Son tres vídeos: pista fuerte, no prueba. El que más se ve entero es el que más vistas tiene.
   3. **Aviso:** el 18 (Koepcke, «cayó de un avión») es de los que menos se quedan (39 %). El tema de la caída no basta: manda el arranque.
 
 ## 3. Competencia: canales establecidos (17-dic) → [informe](output/canales/informe_competencia_20261217.md)

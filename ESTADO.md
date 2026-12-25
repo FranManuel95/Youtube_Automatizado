@@ -11,26 +11,26 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
-0. **Short 30, el niño que cayó al foso de los gorilas** (`episodios/short-30-gorila/`): **subido en PRIVADO el 25-dic a petición del usuario: `3-zpjZfISqw`** (`short30_final.mp4`, 55 s,
-   38 planos, 500 créditos). Es la primera prueba de «contar con tensión» (`FLUJO.md` §2). Portada v1 y ficha hechas (`publicacion.md`). **Falta que el usuario lo publique en Studio; entonces, reaplicar la portada**
-   (`yt-auto publish portada -- 3-zpjZfISqw output/portadas/portada_30_gorila_v1.jpg`) y mirar si ya ha puesto el comentario.
-   Que escuche las frases 7, 10 y 18: son las que peor entendió Whisper.
+0. **Short 30, el niño que cayó al foso de los gorilas: PÚBLICO desde el 25-dic, 21:59 UTC, `3-zpjZfISqw`** (lo publicó el usuario; portada reaplicada y comentario
+   suyo puesto). 424 vistas y 6 me gusta en la primera media hora. Es la primera prueba de «contar con tensión» (`FLUJO.md` §2): **medir su curva desde el 27-dic** y compararla con el 25,
+   el 26 y el 27 (`MEMORIA.md` §2); lo que hay que mirar es si aguanta del segundo 5 al 10.
 1. **El usuario rechazó el Short 28 (tren) el 24-dic** al verlo («Valiente mierda de video») y pidió otro tema. No dijo qué falló. No subirlo.
    **Short 29, el salto sin paracaídas** (`episodios/short-29-sin-paracaidas/`): el usuario revisó la v1 el 25-dic («le sigue dando mucho protagonismo a los tres
    personajes»). **Hecha la v2 (`short29_final.mp4`, 46 s), sin gastar créditos:** las mascotas pasan de 7 planos a 1 y sus preguntas van en off sobre él.
    **Público desde el 25-dic, 15:34 UTC: `_BUDPvro5fo`** (lo publicó el usuario). Portada v2 reaplicada; el comentario lo puso él (antes de comentar por API, mirar si ya hay uno justo en ese momento).
    Datos contrastados otra vez el 25-dic (`guion.md`); la manga de quien firma el papel pasa a azul de la RAF. La regla nueva está en `FLUJO.md` §0.9 y `auditar_cine.py` la vigila.
-2. **Medir el 26, el 27 y el 29** (el 25 ya tiene curva: se quedan 51 %, visto 78 %) (desde el 25-26 dic, la API va 2 días por detrás): `yt-auto analytics curva ID` y comparar con `MEMORIA.md` §2. La duda que resuelve:
-   ¿la receta funciona siempre o fue cosa del piloto?
-3. **Del usuario:** su revisión del 25, el 26 y el 27 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en los tres pone «Contenido sintético: Sí».
+2. **Medir el 29 y el 30** (la API va 2 días por detrás): `yt-auto analytics curva -- ID`. El 26 y el 27 ya están: el 26 se ve al 76 %, casi como el 25 (78 %); el 27, al 48 %,
+   porque se hunde en la frase tranquila que explica el origen. La receta del dibujo no basta: manda no parar a explicar.
+3. **Del usuario:** su revisión del 25, 26, 27, 29 y 30 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en todos pone «Contenido sintético: Sí».
 
 ## Shorts públicos (del más nuevo al más antiguo)
-| Short | ID | Publicado | Vistas (25-dic, 15:35 UTC, las cinco primeras; el resto, 23-dic) | Formato |
+| Short | ID | Publicado | Vistas (25-dic, 22:30 UTC, las seis primeras; el resto, 23-dic) | Formato |
 |---|---|---|---:|---|
-| 29 el salto sin paracaídas | `_BUDPvro5fo` | 25-dic, 15:34 UTC | recién publicado | corte limpio, receta (mascotas en 1 plano) |
+| 30 el niño y el gorila | `3-zpjZfISqw` | 25-dic, 21:59 UTC | 424 en 30 min (6 me gusta) | corte limpio, contado con tensión |
+| 29 el salto sin paracaídas | `_BUDPvro5fo` | 25-dic, 15:34 UTC | 1.176 en 7 h (14 me gusta) | corte limpio, receta (mascotas en 1 plano) |
 | 27 el niño del Niágara | `jOKih6tkgwQ` | 23-dic, 20:05 UTC | 1.338 (15 me gusta) | corte limpio, receta |
 | 26 bajo el hielo | `NWTf-3AiQMg` | 23-dic | 1.961 (28 me gusta) | corte limpio, receta |
-| 25 el piloto fuera del avión | `F-oPRqWnU4o` | 22-dic | **2.463** (6 me gusta) | corte limpio, receta |
+| 25 el piloto fuera del avión | `F-oPRqWnU4o` | 22-dic | **2.466** (6 me gusta) | corte limpio, receta |
 | 24 Alvarenga, náufrago | `BfHBmQVUi8A` | 21-dic | 1.108 (11 me gusta) | historia primero |
 | 19 Apolo 13 y la cinta | `ddVUZ50LdT8` | 21-dic | 1.043 | historia primero |
 | 20 los 33 | `ujsr3DrKxBo` | 20-dic | 1.314 | historia primero |

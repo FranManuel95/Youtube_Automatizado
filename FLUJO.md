@@ -35,7 +35,8 @@ Tiempo de trabajo del agente: una sesión. Coste: unos 400 créditos de ElevenLa
   1. **La bomba bajo la mesa.** Antes del segundo 9, quien mira sabe algo terrible que el protagonista no sabe («ni moverse… ni gritar» · «va a abrir los ojos»).
      Desde ahí no espera datos: espera que estalle. Si la historia no tiene bomba, buscarla en las fuentes o cambiar de historia.
   2. **Prohibido parar para explicar cómo empezó** antes del segundo 15. En los cuatro vídeos mirados frase a frase (19, 23, 24 y 25) ahí hay una caída
-     fuerte (s 5-10); en el 23 y el 24 es la mayor. Es una coincidencia repetida, no una prueba: el Short 30 la pone a prueba. El origen se ve en el dibujo o va en un rótulo.
+     fuerte (s 5-10); en el 23 y el 24 es la mayor. El 27 es el caso más claro: 33 puntos en tres segundos con «Iba en barca, con su hermana…»; el 26 aguanta porque su origen ya es un accidente
+     («cayó de cabeza en un arroyo helado»). Es una coincidencia repetida, no una prueba: el Short 30 la pone a prueba. El origen se ve en el dibujo o va en un rótulo.
   3. **Las preguntas de las mascotas son miedos, no dudas** («No… ahora no…», no «¿Y qué hace ahí?»), y no se contestan en la frase siguiente.
   4. **Frases unidas por «pero» o «hasta que», nunca por «y luego».** Cada alivio trae algo peor.
   5. **Al llegar al clímax, el tiempo se frena:** frases de 2-4 palabras, un silencio de 0,5-0,8 s antes del golpe, la música callada.
