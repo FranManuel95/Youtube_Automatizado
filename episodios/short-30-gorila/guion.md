@@ -10,6 +10,8 @@ segundo 35 y hay giro doble. No repite avión, agua, hielo ni tren. Nadie muere.
 - **Bucle:** el niño, ya adulto, le pone la mano en la espalda a su hijo dormido → corte por parecido al gorila con la mano en la espalda del niño → «¡Que no se despierte!»,
   que la segunda vez suena a padre.
 - Cómo llegó ahí no se dice: se ve (el muro, la gente arriba) y va en rótulo hacia el s 6: «SE CAYÓ AL FOSO · JERSEY, 1986».
+- **Recorte tras las voces (gratis):** la frase 2 se queda en «Tiene cinco años.» (el peso pasa al rótulo «+100 KG») y la 20 en «Un cuidador frena al gorila… con un palo.»
+  (el de la ambulancia se ve con el niño en brazos). De 59,6 a 54,4 s de voz. Los audios enteros: `frases_orig/02_entera.mp3` y `20_entera.mp3`.
 - **Sonido:** música muy baja desde la frase 6, corazón desde la 7, silencio total antes de la 14 y de la 17; 0,8 s sin nada tras el grito.
 
 ## Mapa de tensión

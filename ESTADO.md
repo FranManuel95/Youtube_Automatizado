@@ -11,10 +11,9 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
-0. **Short 30, el niño que cayó al foso de los gorilas** (`episodios/short-30-gorila/`, pedido el 25-dic: «Haz otra historia»): datos verificados y
-   10 planos dibujados (`gorila_set.tsx`, `gorila_planos.tsx`). El usuario pidió **más tensión al contar**: guion v2 de 24 frases con «la bomba bajo la mesa» (`FLUJO.md` §2;
-   muestra en `output/muestras/short30_muestra_v2.png`). **Falta su OK para las voces (≈ 500 créditos).**
-   Después: voces (`FLUJO.md` §3), el resto de planos, montaje, sonido, portada.
+0. **Short 30, el niño que cayó al foso de los gorilas** (`episodios/short-30-gorila/`): **terminado, enseñado al usuario y sin subir** (`short30_final.mp4`, 55 s,
+   38 planos, 500 créditos). Es la primera prueba de «contar con tensión» (`FLUJO.md` §2). Portada v1 y ficha hechas (`publicacion.md`). **Falta que lo vea y diga si se sube.**
+   Que escuche las frases 7, 10 y 18: son las que peor entendió Whisper.
 1. **El usuario rechazó el Short 28 (tren) el 24-dic** al verlo («Valiente mierda de video») y pidió otro tema. No dijo qué falló. No subirlo.
    **Short 29, el salto sin paracaídas** (`episodios/short-29-sin-paracaidas/`): el usuario revisó la v1 el 25-dic («le sigue dando mucho protagonismo a los tres
    personajes»). **Hecha la v2 (`short29_final.mp4`, 46 s), sin gastar créditos:** las mascotas pasan de 7 planos a 1 y sus preguntas van en off sobre él.
@@ -47,6 +46,7 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
+| **30 el niño y el gorila (55 s)** | **listo; pendiente de que el usuario lo vea** |
 | 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |

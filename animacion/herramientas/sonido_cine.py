@@ -211,6 +211,13 @@ def _control_mision(n: int) -> np.ndarray:
 _LARGO = {"ciudad": 8.0, "oficina": 8.0, "bajo_agua": 8.0, "mina": 8.0, "control_mision": 8.0}  # lugares con sucesos sueltos: bucle más largo para que no se note
 
 
+def _gente(n: int) -> np.ndarray:
+    """Gente al aire libre, sin palabras (el «gentio» de sonido_fx, sin sus fundidos para que haga bucle)."""
+    from sonido_fx import gentio
+    x = gentio(n / SR + 0.8)[seg(0.3):]
+    return x[:n] / (np.max(np.abs(x)) + 1e-9)
+
+
 def ambiente(lugar: str, dur: float) -> np.ndarray:
     n = seg(_LARGO.get(lugar, 4.0))
     capas: dict[str, Callable[[], np.ndarray]] = {
@@ -243,6 +250,8 @@ def ambiente(lugar: str, dur: float) -> np.ndarray:
         "tren_lento": lambda: _tren(n, 0.875),
         "valle": lambda: _pajaros(n) + 0.3 * _rio(n) + 0.25 * _insectos(n),  # Short 14: el pueblo antes de la presa
         "sequia": lambda: _insectos(n) + 0.45 * _viento(n),  # Short 14: chicharras y aire seco
+        "zoo": lambda: 0.8 * _pajaros(n) + 0.3 * _viento(n) + 1.5 * _sala(n),  # Short 30: el foso, con pájaros
+        "zoo_gente": lambda: 0.5 * _pajaros(n) + 0.25 * _viento(n) + 0.9 * _gente(n),  # Short 30: la gente asustada, arriba
         "mar_tormenta": lambda: _olas(n) + _lluvia(n, 1.0) + 0.6 * _viento(n),  # Short 24: la tormenta en alta mar
     }
     x = capas.get(lugar, capas["estudio"])()

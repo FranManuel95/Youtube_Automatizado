@@ -477,3 +477,12 @@ El usuario: «no está siguiendo los pasos de los últimos vídeos que nosotros 
 - El gancho pasa de «¡Que no lo toque!» (se resuelve en 15 s) a «¡Que no se despierte!» (se resuelve en 35 s y al final significa otra cosa: un padre mirando dormir a su hijo).
 - Dibujo: el plano de más tensión es el que casi no se mueve (la carota a un palmo; el ojo con el gorila dentro). El corte por parecido pide el mismo encuadre: mismo sitio, misma postura, misma mano.
 - Herramienta nueva: `animacion/herramientas/revisar_tension.py` (antes de pagar las voces).
+
+## 25-dic · Short 30: dibujar la tensión
+- **Sembrar y recoger:** la regla se dibuja con dos planos fijos (la mano quieta, la boca cerrada) y, cuando se rompe, vuelven **los mismos encuadres** con el dedo que se mueve y la boca
+  abierta. No hace falta explicar nada. Igual con el retrato del gorila: «+100 KG» en el s 3 y, en el 48, el mismo plano con otras cejas.
+- **Silencio con imagen:** tras el grito, 0,8 s sin voz ni música con el gorila asustado. Los latidos se ponen en los huecos de la voz: encima de un susurro la tapan (3,7 dB).
+- **Grupo de animales iguales:** el mismo tamaño y ~430 px entre uno y otro; si se amontonan, solo se ve un bulto. El protagonista, el único con el color oscuro y la espalda plateada.
+- **Niño en brazos:** la cabeza del niño por debajo de la barbilla del adulto y el brazo que sujeta, dibujado delante (`EnBrazos`, `gorila_planos2.tsx`).
+- **Texto de frase pagada:** «Y eso que lo mira… pesa más de cien kilos» y «Uno de la ambulancia salta al foso» se quitaron cortando el mp3; el dato pasó a rótulo o a imagen (59,6 → 54,4 s).
+- Sonidos nuevos en `sonido_fx.py`: `bufido`, `grunido`. Ambientes nuevos en `sonido_cine.py`: `zoo`, `zoo_gente`.

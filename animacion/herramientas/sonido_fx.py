@@ -381,9 +381,25 @@ def disparo(dur: float = 0.5) -> np.ndarray:
     return np.tanh(2 * (filtro(ruido(n), "bandpass", [200, 3200], 2) * np.exp(-t / 0.035) + 0.6 * np.sin(2 * np.pi * 95 * t) * np.exp(-t / 0.05)))
 
 
+def bufido(dur: float = 0.8) -> np.ndarray:
+    """Respiración honda de un animal grande: aire grave que entra o sale."""
+    t, n = _t(dur), seg(dur)
+    b = np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 1.4
+    return (filtro(ruido(n), "bandpass", [140, 520], 2) + 0.45 * filtro(ruido(n), "bandpass", [600, 1500], 2)) * b * (0.8 + 0.2 * _lento(n, 18, 5))
+
+
+def grunido(dur: float = 0.9) -> np.ndarray:
+    """Gruñido grave de gorila: voz ronca de 70-95 Hz que aletea, con garganta."""
+    t, n = _t(dur), seg(dur)
+    ph = 2 * np.pi * np.cumsum(92 - 22 * t / dur + 9 * _lento(n, 14, 3)) / SR
+    voz = sum(np.sin(k * ph) / k ** 0.8 for k in range(1, 9)) * (0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 27 * t)) * _lento(n, 40, 6))
+    x = filtro(voz + 0.5 * ruido(n), "bandpass", [70, 900], 2)
+    return np.tanh(1.3 * x) * np.clip(t / 0.06, 0, 1) * np.clip((dur - t) / 0.25, 0, 1) * 0.8
+
+
 FX = {f.__name__: f for f in (meteoro, estallido_lejano, onda_expansiva, cristales, viento, alarma_coche, pitido_oidos, latido, tic_tac, pupitres,
                               vitores, campana, golpe_seco, gota, burbujas, riada, chorreo, desague, crujido, obra, motor, bocinas, clic_movil, gentio, trueno,
-                              campana_hundida, hielo, chapuzon, monitor_plano, monitor_pip, corazon, bocina_tren, frenazo, enganche, disparo)}
+                              campana_hundida, hielo, chapuzon, monitor_plano, monitor_pip, corazon, bocina_tren, frenazo, enganche, disparo, bufido, grunido)}
 
 
 def hacer(x: dict) -> np.ndarray:

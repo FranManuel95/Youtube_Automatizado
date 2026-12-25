@@ -86,7 +86,7 @@ python3 herramientas/hoja_planos.py $S/a $S/a.png 4 nia_f0 nia_cara …         
 Preguntas al mirarla: ¿en cuántos planos hay mascota (máx. 4)?, ¿vuelve la cara del protagonista en cada etapa?, ¿se dice qué pasa en 5 palabras?, ¿hay algo cortado o tapado?, ¿brazos y piernas bien?, ¿pasa algo que ninguna fuente dice?
 
 ## 5. Montaje y sonido → `episodios/short-XX-slug/generar_episodio.py`
-Copiar el del 27 y cambiar `TOMAS` (marca, plano, tamaño, movimiento, qué se ve), `ELEMENTOS`, `MUSICA`, `SFX`, `AMBIENTES`, `golpes`, título y rutas.
+Copiar el del 30 y cambiar `TOMAS` (marca, plano, tamaño, movimiento, qué se ve), `ELEMENTOS`, `MUSICA`, `SFX`, `AMBIENTES`, `golpes`, título y rutas.
 - Marcas: `"9"` inicio de la frase 9 · `"9+58"` 58 fotogramas después · `"9>"` su final · `"9-3"` 3 antes (los cortes van 3 fotogramas antes de la frase).
 - Al menos 4 tamaños de plano distintos y un `detalle` (de `gran_general`, `general`, `medio`, `primer`, `detalle`), o el render se niega. Dejar `subtitulos_y: 1455` y `subtitulos_corte: 38`.
 - Efectos disponibles: funciones de `animacion/herramientas/sonido_fx.py`; ambientes: cabecera de `sonido_cine.py`. Golpes fuertes, en el corte o en la pausa.
