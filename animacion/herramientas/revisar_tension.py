@@ -26,7 +26,7 @@ def revisar(frases: list[list]) -> list[tuple[bool, str]]:
     actua = sum("[" in x for x in bit)
     silencios = sum(p >= 0.5 for p, _, _ in frases[1:])
     pasado = [(i + 1, x) for i, x in enumerate(limpio) if inicio[i] < 15 and PASADO.search(x)]
-    zona = [n for n, s in zip(palabras, inicio) if 0.45 * t <= s <= 0.72 * t]
+    zona = [n for n, s in zip(palabras, inicio) if 0.45 * t <= s <= 0.85 * t]
     corta = min((sum(zona[i:i + 3]) / 3 for i in range(max(1, len(zona) - 2))), default=99)
     media = sum(palabras) / len(palabras)
     return [
