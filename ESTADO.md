@@ -11,11 +11,10 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
--1. **Short 31, el hombre atrapado en la grúa sobre el incendio** (Atlanta, 1999; `episodios/short-31-grua/`): **subido en PRIVADO el 26-dic, `ZLRkKbn8I_U`** (lo pidió el usuario), con portada y
-   enviado como contenido sintético (la API no devuelve esa marca en ningún vídeo: solo se confirma en Studio). Falta que el usuario lo publique en Studio y ponga el comentario; cuando lo diga: comprobar que es público y **reaplicar la portada**
-   (`yt-auto publish portada ZLRkKbn8I_U output/portadas/portada_31_grua_v1.jpg`). Es la segunda prueba de «contar con tensión».
-0. **Short 30, el niño que cayó al foso de los gorilas: PÚBLICO desde el 25-dic, 21:59 UTC, `3-zpjZfISqw`** (lo publicó el usuario; portada reaplicada y comentario
-   suyo puesto). 424 vistas y 6 me gusta en la primera media hora. Es la primera prueba de «contar con tensión» (`FLUJO.md` §2): **medir su curva desde el 27-dic** y compararla con el 25,
+-1. **Short 31, el hombre atrapado en la grúa sobre el incendio: PÚBLICO desde el 26-dic, 22:23 UTC, `ZLRkKbn8I_U`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto).
+   Segunda prueba de «contar con tensión»: **medir su curva desde el 28-dic**.
+0. **Short 30, el niño que cayó al foso de los gorilas** (`3-zpjZfISqw`, público desde el 25-dic, 21:59 UTC): **2.432 vistas y 20 me gusta en su primer día**, casi lo mismo que el 25, el más visto
+   (2.466 en cuatro días). Es la primera prueba de «contar con tensión» (`FLUJO.md` §2). Falta su curva (el 26-dic aún sin datos): **medirla desde el 27-28 dic** y compararla con el 25,
    el 26 y el 27 (`MEMORIA.md` §2); lo que hay que mirar es si aguanta del segundo 5 al 10.
 1. **El usuario rechazó el Short 28 (tren) el 24-dic** al verlo («Valiente mierda de video») y pidió otro tema. No dijo qué falló. No subirlo.
    **Short 29, el salto sin paracaídas** (`episodios/short-29-sin-paracaidas/`): el usuario revisó la v1 el 25-dic («le sigue dando mucho protagonismo a los tres
@@ -27,12 +26,13 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 3. **Del usuario:** su revisión del 25, 26, 27, 29, 30 y 31 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en todos pone «Contenido sintético: Sí».
 
 ## Shorts públicos (del más nuevo al más antiguo)
-| Short | ID | Publicado | Vistas (25-dic, 22:30 UTC, las seis primeras; el resto, 23-dic) | Formato |
+| Short | ID | Publicado | Vistas (26-dic, 22:24 UTC, las seis primeras; el resto, 23-25 dic) | Formato |
 |---|---|---|---:|---|
-| 30 el niño y el gorila | `3-zpjZfISqw` | 25-dic, 21:59 UTC | 424 en 30 min (6 me gusta) | corte limpio, contado con tensión |
-| 29 el salto sin paracaídas | `_BUDPvro5fo` | 25-dic, 15:34 UTC | 1.176 en 7 h (14 me gusta) | corte limpio, receta (mascotas en 1 plano) |
-| 27 el niño del Niágara | `jOKih6tkgwQ` | 23-dic, 20:05 UTC | 1.338 (15 me gusta) | corte limpio, receta |
-| 26 bajo el hielo | `NWTf-3AiQMg` | 23-dic | 1.961 (28 me gusta) | corte limpio, receta |
+| 31 el hombre de la grúa | `ZLRkKbn8I_U` | 26-dic, 22:23 UTC | recién publicado | corte limpio, contado con tensión |
+| 30 el niño y el gorila | `3-zpjZfISqw` | 25-dic, 21:59 UTC | **2.432** en 24 h (20 me gusta) | corte limpio, contado con tensión |
+| 29 el salto sin paracaídas | `_BUDPvro5fo` | 25-dic, 15:34 UTC | 1.208 (12 me gusta) | corte limpio, receta (mascotas en 1 plano) |
+| 27 el niño del Niágara | `jOKih6tkgwQ` | 23-dic, 20:05 UTC | 1.340 (15 me gusta) | corte limpio, receta |
+| 26 bajo el hielo | `NWTf-3AiQMg` | 23-dic | 1.967 (27 me gusta) | corte limpio, receta |
 | 25 el piloto fuera del avión | `F-oPRqWnU4o` | 22-dic | **2.466** (6 me gusta) | corte limpio, receta |
 | 24 Alvarenga, náufrago | `BfHBmQVUi8A` | 21-dic | 1.108 (11 me gusta) | historia primero |
 | 19 Apolo 13 y la cinta | `ddVUZ50LdT8` | 21-dic | 1.043 | historia primero |
@@ -50,7 +50,6 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
-| **31 el hombre de la grúa (55 s)** | **subido en privado el 26-dic (`ZLRkKbn8I_U`); falta que el usuario lo publique** |
 | 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |

@@ -30,6 +30,7 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
 - **La forma de contar es lo que falta para «el boom definitivo»** (25-dic: «nos falla un poco el cómo contamos la historia… tiene que haber más tensión y contar las cosas para
   que haya más interés»). Diagnóstico con datos: en el 19, el 23, el 24 y el 25 hay una caída fuerte (s 5-10) justo en la frase que explica el origen (la mayor en el 23 y el 24; en el 19 pesa más la pregunta de Chispa y en el 25, el segundo 1-2); Bit no actúa nunca (0 de 51 frases
   con emoción del 25 al 29) y casi no hay silencios. Reglas nuevas en `FLUJO.md` §2 «Cómo se cuenta»; el Short 30 es la primera prueba: compararlo con la curva del 25.
+  **Primer dato (26-dic):** 2.432 vistas y 20 me gusta en 24 h, el doble que el 29 (1.208, 12) y casi como el 25 en cuatro días. Buena señal, pero es un solo vídeo y falta la curva. El 31 es la segunda prueba.
 - **Se fija mucho en:** que las portadas no salgan cortadas, que piernas y manos sean creíbles, y que cada imagen se entienda a la primera.
 
 ## 2. Cómo va nuestro canal (datos reales)
