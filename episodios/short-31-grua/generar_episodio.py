@@ -64,7 +64,7 @@ TOMAS = [
 
 ELEMENTOS = [
     {"tipo": "cartela", "desde": "5+9", "hasta": "6-4", "texto": "ATLANTA, 1999", "sub": "Una fábrica en obras", "y": 170},
-    {"tipo": "cartela", "desde": "17+21", "hasta": "18-4", "texto": "90 SEGUNDOS", "sub": "para ponérselo", "y": 170},
+    {"tipo": "cartela", "desde": "17-2", "hasta": "18-4", "texto": "90 SEGUNDOS", "sub": "para ponérselo", "y": 170},
     {"tipo": "siguenos", "desde": "23+56", "texto": "¿Más historias que *YA PASARON*?", "y": 130},
 ]
 

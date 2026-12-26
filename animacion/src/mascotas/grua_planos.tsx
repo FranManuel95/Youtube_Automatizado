@@ -15,13 +15,14 @@ const Vapor: React.FC<{x: number; y: number; f: number; n?: number; e?: number; 
 // ------------------------------------------------------------------ 1 · el gancho (y el final)
 type G = NonNullable<React.ComponentProps<typeof Hombre>['gesto']>;
 /** él, asomado a la cabina, y debajo todo ardiendo. `sin` fuego = el flashback */
-export const Asomado: React.FC<{f: number; id: string; gesto: G; manos?: [P2, P2]; y?: number; giro?: number}> = ({f, id, gesto, manos = [[-96, 58], [96, 58]], y = 0, giro = 0}) => (
+export const Asomado: React.FC<{f: number; id: string; gesto: G; manos?: [P2, P2]; y?: number; giro?: number; alto?: boolean}> = ({f, id, gesto, alto, manos = [[-96, 58], [96, 58]], y = 0, giro = 0}) => (
   <g>
     <Cielo id={id} /><Humo f={f} x={60} y={1960} r={150} alto={2300} dir={-40} /><Humo f={f + 77} x={1010} y={1980} r={165} alto={2300} dir={50} />
     <Llamas f={f + 9} x0={-160} x1={1240} y={1830} h={760} n={5} s={4} baja={500} />
     <Dib o={7} q={[{d: lin([540, 330], [540, -200]), c: ACERO, w: 34}, {d: lin([-300, 1000], [540, -60], [1400, 1000]), c: '#3A3F5C', w: 6}]} />
     <Viga id={`${id}-t`} a={[540, 1240]} b={[540, 1990]} w={300} w2={130} n={8} g={28} o={9} calor={[[ACERO, 0], [ACERO, 0.18], ['#FF9B7A', 0.45], ['#FF5A2E', 0.8]]} />
     <Llamas f={f} x0={-60} x1={1140} y={1960} h={360} n={6} s={11} baja={200} />
+    {alto && <g><Llamas f={f} x0={-300} x1={1380} y={1190} h={760} n={8} s={3} baja={620} /><Viga a={[540, 1240]} b={[540, 1990]} w={300} w2={200} n={6} g={28} o={9} c="#FF9B7A" /><Llamas f={f + 9} x0={-330} x1={1410} y={1640} h={430} n={8} s={12} baja={600} /></g>}
     <Viga a={[-200, 1212]} b={[1280, 1212]} w={132} n={9} g={24} o={9} /><Dib o={9} q={[{d: 'M-200,1112 H1280 V1146 H-200 Z', c: '#DAD7EC'}]} />
     <Cabina f={f} x={540} y={1112} e={1.78} dentro={<Hombre f={f} x={0} y={-222 + y} e={1.12} gesto={gesto} giro={giro} manos={manos} />} delante={<Agarra f={f} />} />
     <Chispas f={f} n={26} />
@@ -31,8 +32,8 @@ export const Asomado: React.FC<{f: number; id: string; gesto: G; manos?: [P2, P2
 const Agarra: React.FC<{f: number}> = ({f}) => <g>{[-104, 104].map((x, i) => <Dib key={x} o={6} q={[0, 1, 2, 3].map((j) => ({d: lin([x - 27 + j * 18, -178], [x - 27 + j * 18, -146 + (i ? j : 3 - j) * 1.5 + Math.sin(f * 1.3) * 0.8]), c: EL.piel, w: 16}))} />)}</g>;
 const F0: React.FC<PropsPlano> = ({f}) => { const [tx, ty] = tiembla(f, 2.5); return <Pintado><Cam x={540 + tx} y={920 + ty + f * 0.9} z={1.03 + f * 0.003}><Asomado f={f} id="u0" gesto={{ojos: 'susto', boca: f > 3 ? 'grito' : 'o', mira: [-3, 10]}} giro={-5} /></Cam></Pintado>; };
 /** el mismo sitio, al final: ya no tiene cara de susto. Está ahí porque quiere */
-const Final: React.FC<PropsPlano> = ({f, dur}) => { const k = tramo(f, dur - 9, dur - 1); return <Pintado><Cam x={540} y={920} z={1.03}><Asomado f={f} id="u0b" gesto={k > 0.5 ? {ojos: 'susto', boca: 'o', mira: [-3, 10]} : {ojos: 'firme', boca: 'floja', mira: [-3, 6]}} giro={-5} /></Cam></Pintado>; };
-const Portada: React.FC<PropsPlano> = () => <Pintado><Cam x={540} y={690} z={0.96}><Asomado f={6} id="u0p" gesto={{ojos: 'susto', boca: 'grito', mira: [-3, 10]}} giro={-5} /></Cam></Pintado>;
+const Final: React.FC<PropsPlano> = ({f, dur}) => { const k = tramo(f, dur - 9, dur - 1); return <Pintado><Cam x={540} y={920} z={1.03}><Asomado f={f} id="u0b" gesto={k > 0.5 ? {ojos: 'susto', boca: 'o', mira: [-3, 10]} : {ojos: 'calma', boca: 'floja', mira: [-2, 5]}} giro={-5} /></Cam></Pintado>; };
+const Portada: React.FC<PropsPlano> = () => <Pintado><Cam x={540} y={396} z={0.8}><Asomado f={6} alto id="u0p" gesto={{ojos: 'susto', boca: 'grito', mira: [-3, 10]}} giro={-5} /></Cam></Pintado>;
 
 // ------------------------------------------------------------------ 2 · «No puede. Debajo arde todo.»
 /** la escalera de la torre: las llamas se la comen y él retira el pie */

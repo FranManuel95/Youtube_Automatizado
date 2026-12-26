@@ -204,7 +204,7 @@ const SeQueda: React.FC<PropsPlano> = ({f}) => { const k = rebote(f, 4, 13), h: 
     <path d="M-300,500 Q540,330 1400,500 V620 Q540,450 -300,620 Z" fill="#6B5C93" />
     <Dib o={12} q={[{d: 'M-200,1240 H760 L860,2200 H-200 Z', c: '#D4D0EA'}, {d: 'M80,1180 H640 V1290 H80 Z', c: '#3A3F5C'}]} />{[[200, 1420, '#2FB765'], [360, 1420, '#FFD23C'], [520, 1420, '#2FB765']].map(([x, y, c]) => <Dib key={x} o={9} q={[{d: circ(x as number, y as number, 44), c: c as string}]} />)}
     <Dib o={11} q={[{d: lin([360, 1200], [360, 960]), c: '#8C93B4', w: 38}, {d: circ(360, 900, 76), c: '#E2483D'}]} />
-    <Hombre f={f} x={800} y={990} e={1.95} gesto={{ojos: 'firme', boca: 'floja', mira: [-8, -3]}} sinBrazo={0} manos={[[0, 0], [70, 150]]} giro={-3} />
+    <Hombre f={f} x={800} y={990} e={1.95} gesto={{ojos: f < 8 ? 'susto' : 'calma', boca: 'floja', mira: [-8, f < 8 ? -9 : 0]}} sinBrazo={0} manos={[[0, 0], [70, 150]]} giro={-3} />
     <Dib o={11} q={[{d: lin([696, 1050], [570, 1170], [h[0] + 40, h[1] + 10]), c: EL.piel, w: 68}, {d: lin([696, 1050], [592, 1152]), c: tinte(AZ, T, 0.12), w: 94}]} /><Mano x={h[0]} y={h[1] - 14} g={200} piel={EL.piel} e={2.1} /></Cam></Pintado>
 ); };
 /** lo que él pensaba: la grúa ayudando a apagar el fuego. Va en un bocadillo, porque no llegó a pasar */
@@ -215,13 +215,13 @@ const Ayuda: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 16, 30), x = 3
       <Dib o={16} q={[[250, 330, 230], [560, 250, 250], [850, 350, 220], [930, 640, 190], [900, 960, 220], [840, 1230, 210], [520, 1330, 230], [230, 1230, 220], [130, 940, 200], [120, 620, 190], [540, 800, 480]].map(([a, b, r]) => ({d: circ(a, b, r), c: '#FFFFFF'}))} />
       <defs><clipPath id="z3c"><rect x={110} y={250} width={860} height={1090} rx={190} /></clipPath></defs>
       <g clipPath="url(#z3c)"><Cam x={540} y={960} z={1}><rect x={0} y={0} width={1080} height={1920} fill="#D5F1FE" />
-        <g transform="translate(700 1240) scale(0.62)"><GruaLejos f={f} id="z3g" x={0} y={0} gesto={{ojos: 'firme', boca: 'sonrisa', mira: [-6, 8]}} gancho={<g />} /></g>
-        <path d="M0,1238 H1080 V1500 H0 Z" fill="#8CCB6A" stroke={T} strokeWidth={8} /><Cable a={[409, 490]} b={[x + 79, 690]} w={7} /><g transform={`translate(${x + 79} 690) rotate(${n1(-46 * k)})`}><Dib o={8} q={[{d: 'M-84,40 H84 L62,170 H-62 Z', c: AMAR}, {d: lin([-72, 44], [0, 0], [72, 44]), c: '#3A3F5C', w: 9}]} /></g>
+        <g transform="translate(720 1240) scale(0.5)"><GruaLejos f={f} id="z3g" x={0} y={0} gesto={{ojos: 'firme', boca: 'sonrisa', mira: [-6, 8]}} gancho={<g />} /></g>
+        <path d="M0,1238 H1080 V1500 H0 Z" fill="#8CCB6A" stroke={T} strokeWidth={8} /><Cable a={[409, 634]} b={[x + 79, 740]} w={7} /><g transform={`translate(${x + 79} 740) rotate(${n1(-46 * k)})`}><Dib o={8} q={[{d: 'M-84,40 H84 L62,170 H-62 Z', c: AMAR}, {d: lin([-72, 44], [0, 0], [72, 44]), c: '#3A3F5C', w: 9}]} /></g>
         <Fabrica f={f} x0={40} x1={600} y={1090} alto={400} fuego={mez(230, 0, tramo(f, 26, 70))} e={0.8} s={2} />
-        {agua && <Dib o={7} q={[{d: `M${x + 34},756 Q${x - 40},790 ${x - 74 + Math.sin(f) * 6},${n1(mez(830, 1092, tramo(f, 18, 28)))} H${x + 70 + Math.sin(f * 1.3) * 6} Q${x + 60},850 ${x + 70},806 Z`, c: '#5AB8F0'}]} />}
+        {agua && <Dib o={7} q={[{d: `M${x + 34},806 Q${x - 40},840 ${x - 74 + Math.sin(f) * 6},${n1(mez(880, 1092, tramo(f, 18, 28)))} H${x + 70 + Math.sin(f * 1.3) * 6} Q${x + 60},896 ${x + 70},856 Z`, c: '#5AB8F0'}]} />}
         {f > 28 && <Dib o={6} q={Array.from({length: 7}, (_, i) => { const t = (f + i * 5) % 14; return {d: circ(x + 10 + (i - 3) * (18 + t * 5), 1070 - t * 13 + t * t * 0.9, 13), c: '#8FD6FA'}; })} />}</Cam></g>
       <rect x={110} y={250} width={860} height={1090} rx={190} fill="none" stroke={T} strokeWidth={13} /></g>
-    <Hombre f={f} x={900} y={1960} e={1.75} gesto={{ojos: 'firme', boca: 'sonrisa', mira: [-7, -9]}} giro={-5} manos={[[-84, 150], [84, 150]]} /></Pintado>
+    <Hombre f={f} x={900} y={1960} e={1.75} gesto={{ojos: 'calma', boca: 'leve', mira: [-6, -7]}} giro={-5} manos={[[-84, 150], [84, 150]]} /></Pintado>
 ); };
 
 export const PLANOS_GRUA2: Record<string, React.FC<PropsPlano>> = {gru_llega1: Llega1, gru_piloto: Piloto, gru_seva: SeVa, gru_solo: Solo, gru_hora: Hora, gru_despierta: Despierta, gru_llega2: Llega2, gru_trae: Trae, gru_cuelga: Cuelga, gru_traga: Traga, gru_vertigo: Vertigo, gru_gira: Gira, gru_choca: Choca, gru_nollega: NoLlega, gru_agarra: SeAgarra, gru_juntos: Juntos, gru_clic: Clic, gru_pulgar: Pulgar, gru_despegan: Despegan, gru_vuelan: Vuelan, gru_losdos: LosDos, gru_bajan: Bajan, gru_tumbas: Tumbas, gru_vivos: Vivos, gru_asoman: Asoman, gru_tiempo: Tiempo, gru_sequeda: SeQueda, gru_ayuda: Ayuda};

@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión; que no pase de 100 líneas)
 
-Actualizado: 25-dic-2026 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (parte de `main`, que llega hasta el Short 29 **v1**; la v2 y la guía
+Actualizado: 26-dic-2026 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (parte de `main`, que llega hasta el Short 29 **v1**; la v2 y la guía
 corregida están solo en la rama hasta que el usuario pida pasarlas a `main`). Se trabaja en una rama, no en `main`.
 
 **Canal:** «Bip, Ya Pasó» (`UCL5598Kg1yVfNBPoufQJrPQ`), Shorts animados por código de historias reales. Sin cara ni voz del usuario.
@@ -11,8 +11,8 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
--1. **Short 31, el hombre atrapado en la grúa sobre el incendio** (Atlanta, 1999; `episodios/short-31-grua/`): guion verificado y revisado el 25-dic. **Esperando el OK del usuario
-   al guion y a las voces (unos 500 créditos; quedan 23.357).** Con el OK: `FLUJO.md` §3 en adelante.
+-1. **Short 31, el hombre atrapado en la grúa sobre el incendio** (Atlanta, 1999; `episodios/short-31-grua/`): **HECHO el 26-dic, sin subir.** `short31_final.mp4` (55 s, 43 planos),
+   portada `output/portadas/portada_31_grua_v1.jpg` y ficha `publicacion.md`. Voces aprobadas por el usuario (459 créditos; quedan unos 22.900). **Esperando que lo vea y diga «súbelo».**
 0. **Short 30, el niño que cayó al foso de los gorilas: PÚBLICO desde el 25-dic, 21:59 UTC, `3-zpjZfISqw`** (lo publicó el usuario; portada reaplicada y comentario
    suyo puesto). 424 vistas y 6 me gusta en la primera media hora. Es la primera prueba de «contar con tensión» (`FLUJO.md` §2): **medir su curva desde el 27-dic** y compararla con el 25,
    el 26 y el 27 (`MEMORIA.md` §2); lo que hay que mirar es si aguanta del segundo 5 al 10.
@@ -49,6 +49,7 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
+| **31 el hombre de la grúa (55 s)** | **recién hecho, esperando el visto bueno del usuario.** Escuchar las frases 3, 5 y 18 |
 | 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |

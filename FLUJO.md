@@ -78,16 +78,14 @@ en `hielo_set.tsx`, `Catarata` en `niagara_set.tsx`). Cada plano nuevo cuesta 5-
 - Registrar los planos: exportar `PLANOS_<TEMA>` y añadirlo a `planos_pintados.tsx`.
 - **Los subtítulos ocupan y ≈ 1.420-1.620** (de 1.920) y los botones de YouTube el lado derecho de abajo: ahí no va nada importante.
 
-Mirar cada tanda antes de seguir (desde `animacion/`; `$S` = carpeta temporal, 10-12 fotos por orden):
+Mirar cada tanda antes de seguir (`S` = carpeta temporal; 10-12 fotos por orden, ~20 s; se pueden lanzar dos a la vez):
 ```bash
-npx tsc --noEmit
-node herramientas/fotos_planos.mjs $S/a 0.3 nia_f0:35:0,20 nia_cara:40:5,30 …     # plano:duración:fotogramas
-python3 herramientas/hoja_planos.py $S/a $S/a.png 4 nia_f0 nia_cara …             # hoja para mirarla
+S=/ruta/temporal bash animacion/herramientas/ver_planos.sh a 6 gru_f0:31:0,28 gru_entera:38:30 …     # NOMBRE COLUMNAS plano:duración:fotogramas → $S/a.png
 ```
 Preguntas al mirarla: ¿en cuántos planos hay mascota (máx. 4)?, ¿vuelve la cara del protagonista en cada etapa?, ¿se dice qué pasa en 5 palabras?, ¿hay algo cortado o tapado?, ¿brazos y piernas bien?, ¿pasa algo que ninguna fuente dice?
 
 ## 5. Montaje y sonido → `episodios/short-XX-slug/generar_episodio.py`
-Copiar el del 30 y cambiar `TOMAS` (marca, plano, tamaño, movimiento, qué se ve), `ELEMENTOS`, `MUSICA`, `SFX`, `AMBIENTES`, `golpes`, título y rutas.
+Copiar el del 31 (o el del 30) y cambiar `TOMAS` (marca, plano, tamaño, movimiento, qué se ve), `ELEMENTOS`, `MUSICA`, `SFX`, `AMBIENTES`, `golpes`, título y rutas.
 - Marcas: `"9"` inicio de la frase 9 · `"9+58"` 58 fotogramas después · `"9>"` su final · `"9-3"` 3 antes (los cortes van 3 fotogramas antes de la frase).
 - Al menos 4 tamaños de plano distintos y un `detalle` (de `gran_general`, `general`, `medio`, `primer`, `detalle`), o el render se niega. Dejar `subtitulos_y: 1455` y `subtitulos_corte: 38`.
 - Efectos disponibles: funciones de `animacion/herramientas/sonido_fx.py`; ambientes: cabecera de `sonido_cine.py`. Golpes fuertes, en el corte o en la pausa.

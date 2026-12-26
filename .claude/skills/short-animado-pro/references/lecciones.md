@@ -490,3 +490,17 @@ El usuario: «no está siguiendo los pasos de los últimos vídeos que nosotros 
 ## 25-dic · Curvas del 26 y el 27: la frase tranquila es la que echa a la gente
 - Mismo dibujo, misma receta y casi los mismos que se quedan (55 y 56 %), pero el 26 se ve al 76 % y el 27 al 48 %. La diferencia está en 3 segundos: «¿Y qué hace ahí?» → «Iba en barca, con su hermana y un amigo de la familia» (−33 puntos).
 - **Hipótesis:** el origen se puede decir si él mismo es un golpe («cayó de cabeza en un arroyo helado», −14 en 4 s). Prueba para cada frase de los segundos 5-15: ¿la situación empeora al decirla? Si no, a rótulo o fuera.
+
+## 26-dic · Short 31: fuego, altura y acero en corte limpio
+- **El peligro se ve en el color del objeto, no en un rótulo:** la grúa es blanca y se pone roja desde abajo (`Viga` con `calor`, degradado por altura; `alRojo(k)`). En dos segundos se entiende que el fuego sube.
+- **«Lo que pasaría» sin mentir:** la grúa nunca cayó, así que la caída se dibuja como una **copia transparente** que se vuelca con él dentro y una flecha roja; la de verdad sigue en pie. A rayas no se
+  entendía. Lo que alguien piensa, en un **bocadillo** con él debajo.
+- **Fuego desde arriba:** llamas sueltas con dos puntas parecen hojas de otoño. Filas de llamas de verdad, una detrás de otra (`MarFuego`). Y en fuego macizo, más lenguas por dentro, o queda una mancha amarilla lisa.
+- **Manos y cabeza:** a menos de ~100 px del centro de la cabeza, la mano tapa los ojos. Colgado de un cable: las dos manos en el arnés y la anilla por encima de las cabezas (`Par`).
+- **«firme» parece enfado** en primer plano. Decisión serena: `ojos: 'calma'` + `boca: 'floja'`; sonrisa pequeña, `leve`.
+- **No añadir drama que no consta:** el guion no dice que la mano resbale; se dibuja que busca el borde y no llega, y luego se agarra.
+- **Portada:** la cuadrícula recorta abajo; si el peligro (el fuego) está en el tercio inferior, desaparece. Tiene que subir por los lados, a la altura del protagonista.
+- **«Síguenos» tapa de y 110 a 340** durante los últimos 3 s: en ese plano, nada importante ahí arriba.
+- Sonidos nuevos: `llamarada`, `chamusca`, `mosqueton`, `acero` (`sonido_fx.py`); ambientes `incendio`, `incendio_heli`, `campo_heli`, `cabina_grua` (`sonido_cine.py`). El gemido de acero ocupa la misma zona
+  que la voz: por debajo de 0,12 de volumen si se habla encima.
+- Herramienta nueva: `animacion/herramientas/ver_planos.sh` (tsc + fotos + hoja en una orden, ~20 s). Se pueden lanzar dos a la vez.
