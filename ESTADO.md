@@ -12,7 +12,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 
 ## Siguiente paso
 -1. **Short 31, el hombre atrapado en la grúa sobre el incendio** (Atlanta, 1999; `episodios/short-31-grua/`): **subido en PRIVADO el 26-dic, `ZLRkKbn8I_U`** (lo pidió el usuario), con portada y
-   marcado como sintético. Falta que el usuario lo publique en Studio y ponga el comentario; cuando lo diga: comprobar que es público y **reaplicar la portada**
+   enviado como contenido sintético (la API no devuelve esa marca en ningún vídeo: solo se confirma en Studio). Falta que el usuario lo publique en Studio y ponga el comentario; cuando lo diga: comprobar que es público y **reaplicar la portada**
    (`yt-auto publish portada ZLRkKbn8I_U output/portadas/portada_31_grua_v1.jpg`). Es la segunda prueba de «contar con tensión».
 0. **Short 30, el niño que cayó al foso de los gorilas: PÚBLICO desde el 25-dic, 21:59 UTC, `3-zpjZfISqw`** (lo publicó el usuario; portada reaplicada y comentario
    suyo puesto). 424 vistas y 6 me gusta en la primera media hora. Es la primera prueba de «contar con tensión» (`FLUJO.md` §2): **medir su curva desde el 27-dic** y compararla con el 25,
