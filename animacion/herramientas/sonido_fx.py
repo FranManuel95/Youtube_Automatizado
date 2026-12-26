@@ -397,9 +397,43 @@ def grunido(dur: float = 0.9) -> np.ndarray:
     return np.tanh(1.3 * x) * np.clip(t / 0.06, 0, 1) * np.clip((dur - t) / 0.25, 0, 1) * 0.8
 
 
+def llamarada(dur: float = 1.2) -> np.ndarray:
+    """¡FUUUM!: algo que prende de golpe. Soplo grave que se abre y se queda crepitando."""
+    t, n = _t(dur), seg(dur)
+    cuerpo = filtro(ruido(n, "marron"), "lowpass", 380, 2)
+    aire = filtro(ruido(n), "bandpass", [350, 2600], 2)
+    b = np.clip(t / 0.05, 0, 1) * np.exp(-t / (dur * 0.38))
+    return np.tanh(1.6 * (cuerpo / (np.abs(cuerpo).max() + 1e-9) * 1.1 + 0.5 * aire / (np.abs(aire).max() + 1e-9) * np.exp(-t / 0.22) + 0.6 * np.sin(2 * np.pi * (46 + 50 * np.exp(-t / 0.07)) * t)) * b)
+
+
+def chamusca(dur: float = 0.8) -> np.ndarray:
+    """¡Tsss!: carne o goma contra metal al rojo."""
+    t, n = _t(dur), seg(dur)
+    x = filtro(ruido(n), "highpass", 2600, 2) * (0.65 + 0.35 * _lento(n, 45, 8))
+    return x / (np.abs(x).max() + 1e-9) * np.clip(t / 0.015, 0, 1) * np.exp(-t / (dur * 0.33)) * 0.8
+
+
+def mosqueton(dur: float = 0.35) -> np.ndarray:
+    """¡Clic-clac! de un mosquetón que se cierra."""
+    t = _t(dur)
+    def tin(t0: float, g: float) -> np.ndarray:
+        u = np.clip(t - t0, 0, None)
+        return (t >= t0) * g * sum(a * np.sin(2 * np.pi * f * u) * np.exp(-u / d) for f, a, d in ((1870, 0.7, 0.03), (3120, 0.5, 0.022), (5230, 0.35, 0.012), (640, 0.5, 0.02)))
+    return tin(0.0, 0.6) + tin(0.085, 1.0)
+
+
+def acero(dur: float = 1.4) -> np.ndarray:
+    """Estructura de acero que se queja: gemido grave que resbala, con chirrido."""
+    t, n = _t(dur), seg(dur)
+    ph = 2 * np.pi * np.cumsum(118 - 34 * (t / dur) ** 2 + 7 * _lento(n, 9, 11)) / SR
+    x = sum(np.sin(k * ph) / k ** 0.6 for k in (1, 2.02, 3.1, 4.7, 6.3)) * (0.5 + 0.5 * _lento(n, 26, 12))
+    return np.tanh(filtro(x, "bandpass", [80, 1500], 2)) * np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 0.7 * 0.7
+
+
 FX = {f.__name__: f for f in (meteoro, estallido_lejano, onda_expansiva, cristales, viento, alarma_coche, pitido_oidos, latido, tic_tac, pupitres,
                               vitores, campana, golpe_seco, gota, burbujas, riada, chorreo, desague, crujido, obra, motor, bocinas, clic_movil, gentio, trueno,
-                              campana_hundida, hielo, chapuzon, monitor_plano, monitor_pip, corazon, bocina_tren, frenazo, enganche, disparo, bufido, grunido)}
+                              campana_hundida, hielo, chapuzon, monitor_plano, monitor_pip, corazon, bocina_tren, frenazo, enganche, disparo, bufido, grunido,
+                              llamarada, chamusca, mosqueton, acero)}
 
 
 def hacer(x: dict) -> np.ndarray:

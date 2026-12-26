@@ -71,13 +71,13 @@ export const Cria: React.FC<{x: number; y: number; e?: number; g?: number}> = ({
 export const NENE: Quien = {camisa: ROJO, pantalon: '#3457B2', piel: '#F6CBA4', pelo: '#8A4B22', estilo: 'corto', cab: 1.16, h: 104, w: 54};
 export type Gesto = {ojos?: Ojos; boca?: Boca; mira?: P2; suda?: boolean};
 /** tumbado boca abajo, la cabeza a la izquierda y la cara hacia nosotros; origen = centro de la espalda, y = suelo */
-export const Tirado: React.FC<{f: number; x: number; y?: number; e?: number; gesto?: Gesto; alza?: number}> = ({f, x, y = SUELO, e = 1, gesto = {ojos: 'cerrados', boca: 'floja'}, alza = 0}) => { const r = Math.sin(f * 0.14) * 2; return (
+export const Tirado: React.FC<{f: number; x: number; y?: number; e?: number; gesto?: Gesto; alza?: number; /** otra persona, con pantalón largo y botas si q.largo */ q?: Quien}> = ({f, x, y = SUELO, e = 1, gesto = {ojos: 'cerrados', boca: 'floja'}, alza = 0, q = NENE}) => { const r = Math.sin(f * 0.14) * 2; return (
   <g transform={`translate(${n1(x)} ${n1(y)}) scale(${e})`}>
-    <Dib q={[{d: lin([84, -34], [152, -30], [214, -24]), c: NENE.piel, w: 34}, {d: lin([80, -38], [146, -34]), c: tinte(NENE.pantalon, T, 0.25), w: 50}, {d: 'M206,-46 H240 Q256,-20 246,2 H206 Z', c: '#FFFFFF'}]} />
-    <Dib q={[{d: lin([84, -34], [138, -52], [186, -20]), c: NENE.piel, w: 34}, {d: lin([80, -38], [132, -48]), c: NENE.pantalon, w: 52}, {d: 'M178,-40 H212 Q230,-14 220,4 H178 Z', c: '#FFFFFF'}]} />
-    <Dib q={[{d: `M-66,${n1(-14 - alza * 0.6)} Q-74,${n1(-82 - alza + r)} -20,${n1(-92 - alza * 0.7 + r)} Q50,${n1(-98 + r)} 104,-74 Q118,-30 98,-6 H-54 Z`, c: ROJO}]} />
-    <Dib q={[{d: lin([-44, -40 - alza * 0.7], [-120, -10], [-206, -12]), c: NENE.piel, w: 30}, {d: lin([-44, -40 - alza * 0.7], [-96, -20]), c: tinte(ROJO, T, 0.12), w: 42}]} /><Mano x={-222} y={-14} g={180} piel={NENE.piel} e={0.74} />
-    <g transform={`translate(-118 ${n1(-66 - alza)}) rotate(${n1(-38 + alza * 0.7)}) scale(1.08)`}><Cabeza x={0} y={0} piel={NENE.piel} pelo={NENE.pelo} estilo="corto" ojos={gesto.ojos ?? 'cerrados'} boca={gesto.boca ?? 'floja'} mira={gesto.mira} suda={gesto.suda} f={f} /></g>
+    <Dib q={[{d: lin([84, -34], [152, -30], [214, -24]), c: q.piel, w: 34}, {d: q.largo ? lin([80, -38], [150, -30], [196, -26]) : lin([80, -38], [146, -34]), c: tinte(q.pantalon, T, 0.25), w: 50}, {d: 'M206,-46 H240 Q256,-20 246,2 H206 Z', c: q.largo ? '#4A3140' : '#FFFFFF'}]} />
+    <Dib q={[{d: lin([84, -34], [138, -52], [186, -20]), c: q.piel, w: 34}, {d: q.largo ? lin([80, -38], [138, -52], [172, -30]) : lin([80, -38], [132, -48]), c: q.pantalon, w: 52}, {d: 'M178,-40 H212 Q230,-14 220,4 H178 Z', c: q.largo ? '#4A3140' : '#FFFFFF'}]} />
+    <Dib q={[{d: `M-66,${n1(-14 - alza * 0.6)} Q-74,${n1(-82 - alza + r)} -20,${n1(-92 - alza * 0.7 + r)} Q50,${n1(-98 + r)} 104,-74 Q118,-30 98,-6 H-54 Z`, c: q.camisa}]} />
+    <Dib q={[{d: lin([-44, -40 - alza * 0.7], [-120, -10], [-206, -12]), c: q.piel, w: 30}, {d: lin([-44, -40 - alza * 0.7], [-96, -20]), c: tinte(q.camisa, T, 0.12), w: 42}]} /><Mano x={-222} y={-14} g={180} piel={q.piel} e={0.74} />
+    <g transform={`translate(-118 ${n1(-66 - alza)}) rotate(${n1(-38 + alza * 0.7)}) scale(1.08)`}><Cabeza x={0} y={0} piel={q.piel} pelo={q.pelo} estilo={q.estilo} ojos={gesto.ojos ?? 'cerrados'} boca={gesto.boca ?? 'floja'} mira={gesto.mira} suda={gesto.suda} f={f} /></g>
   </g>); };
 type SinQ = Omit<PropsCuerpo, 'q'>;
 export const Nene: React.FC<SinQ> = (p) => <Medio {...p} q={NENE} />;

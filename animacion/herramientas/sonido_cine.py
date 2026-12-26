@@ -208,7 +208,7 @@ def _control_mision(n: int) -> np.ndarray:
     return x
 
 
-_LARGO = {"ciudad": 8.0, "oficina": 8.0, "bajo_agua": 8.0, "mina": 8.0, "control_mision": 8.0}  # lugares con sucesos sueltos: bucle más largo para que no se note
+_LARGO = {"ciudad": 8.0, "oficina": 8.0, "bajo_agua": 8.0, "mina": 8.0, "control_mision": 8.0, "incendio": 8.0, "incendio_heli": 8.0}  # lugares con sucesos sueltos: bucle más largo para que no se note
 
 
 def _gente(n: int) -> np.ndarray:
@@ -216,6 +216,31 @@ def _gente(n: int) -> np.ndarray:
     from sonido_fx import gentio
     x = gentio(n / SR + 0.8)[seg(0.3):]
     return x[:n] / (np.max(np.abs(x)) + 1e-9)
+
+
+def _incendio(n: int) -> np.ndarray:
+    """Incendio grande: rugido grave que respira + crepitar suelto (Short 31)."""
+    t = np.arange(n) / SR
+    soplo = filtro(ruido(n, "marron"), "lowpass", 420, 2)
+    soplo = soplo / (np.max(np.abs(soplo)) + 1e-9) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.5 * t))
+    aire = filtro(ruido(n), "bandpass", [500, 2200], 2)
+    chasquidos = np.zeros(n)
+    for k in rng.integers(0, n - seg(0.02), int(n / SR * 16)):
+        m = seg(0.012)
+        chasquidos[k:k + m] += rng.uniform(0.2, 1.0) * ruido(m) * env(m, 0.0005, 0.01, 3)
+    chasquidos = filtro(chasquidos, "highpass", 1200, 2)
+    return soplo + 0.12 * aire / (np.max(np.abs(aire)) + 1e-9) + 0.3 * chasquidos / (np.max(np.abs(chasquidos)) + 1e-9)
+
+
+def _helicoptero(n: int, hz: float = 11.0) -> np.ndarray:
+    """Rotor: «flap-flap» de palas (hz enteros para que el bucle cierre) + turbina (Short 31)."""
+    t = np.arange(n) / SR
+    fase = (t * hz) % 1.0
+    pala = np.exp(-fase * 7.0) * (1 - np.exp(-fase * 90.0))
+    grave = filtro(ruido(n, "marron"), "lowpass", 260, 2)
+    medio = filtro(ruido(n), "bandpass", [300, 1400], 2)
+    x = pala * (grave / (np.max(np.abs(grave)) + 1e-9) + 0.45 * medio / (np.max(np.abs(medio)) + 1e-9) + 0.5 * np.sin(2 * np.pi * 62 * t))
+    return x / (np.max(np.abs(x)) + 1e-9) + 0.03 * np.sin(2 * np.pi * 410 * t)
 
 
 def ambiente(lugar: str, dur: float) -> np.ndarray:
@@ -252,6 +277,10 @@ def ambiente(lugar: str, dur: float) -> np.ndarray:
         "sequia": lambda: _insectos(n) + 0.45 * _viento(n),  # Short 14: chicharras y aire seco
         "zoo": lambda: 0.8 * _pajaros(n) + 0.3 * _viento(n) + 1.5 * _sala(n),  # Short 30: el foso, con pájaros
         "zoo_gente": lambda: 0.5 * _pajaros(n) + 0.25 * _viento(n) + 0.9 * _gente(n),  # Short 30: la gente asustada, arriba
+        "incendio": lambda: _incendio(n),  # Short 31: la fábrica ardiendo debajo
+        "incendio_heli": lambda: 0.45 * _incendio(n) + 0.8 * _helicoptero(n),
+        "campo_heli": lambda: 0.55 * _helicoptero(n) + 0.4 * _pajaros(n),
+        "cabina_grua": lambda: 0.35 * _incendio(n) + 2.0 * _sala(n) + 0.3 * _viento(n),
         "mar_tormenta": lambda: _olas(n) + _lluvia(n, 1.0) + 0.6 * _viento(n),  # Short 24: la tormenta en alta mar
     }
     x = capas.get(lugar, capas["estudio"])()

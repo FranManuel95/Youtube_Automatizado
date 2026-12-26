@@ -27,8 +27,8 @@ export const Chaleco: React.FC<{h?: number; w?: number}> = ({h = 128, w = 76}) =
   </g>
 );
 /** media figura (o entera, flotando): origen = centro de los hombros. Mira a la izquierda; `flip` = -1, a la derecha */
-export type PropsCuerpo = {f: number; x: number; y: number; e?: number; g?: number; flip?: 1 | -1; q: Quien; gesto?: Gesto; manos?: [P2, P2]; abiertas?: boolean; chaleco?: boolean; piernas?: boolean; giro?: number; sinSombrero?: boolean; manta?: string; /** brazo que se dibuja aparte (0 = el del lado al que mira) */ sinBrazo?: 0 | 1; /** de pie: las piernas no flotan */ quietas?: boolean};
-export const Medio: React.FC<PropsCuerpo> = ({f, x, y, e = 1, g = 0, flip = 1, q, gesto = {}, manos = [[-128, -70], [120, -84]], abiertas = false, chaleco, piernas, giro = 0, sinSombrero, manta, sinBrazo, quietas}) => {
+export type PropsCuerpo = {f: number; x: number; y: number; e?: number; g?: number; flip?: 1 | -1; q: Quien; gesto?: Gesto; manos?: [P2, P2]; abiertas?: boolean; chaleco?: boolean; piernas?: boolean; giro?: number; sinSombrero?: boolean; manta?: string; /** brazo que se dibuja aparte (0 = el del lado al que mira) */ sinBrazo?: 0 | 1; /** de pie: las piernas no flotan */ quietas?: boolean; /** lo que lleva sobre el torso (arnés, bandas) y en la cabeza (casco) */ pecho?: React.ReactNode; tocado?: React.ReactNode};
+export const Medio: React.FC<PropsCuerpo> = ({f, x, y, e = 1, g = 0, flip = 1, q, gesto = {}, manos = [[-128, -70], [120, -84]], abiertas = false, chaleco, piernas, giro = 0, sinSombrero, manta, sinBrazo, quietas, pecho, tocado}) => {
   const w = q.w ?? 64, h = q.h ?? 150, cab = q.cab ?? 1, L = h * 0.56, p = (k: number) => (quietas ? 0 : Math.sin(f * 0.55 + k) * 30);
   const brazo = (i: 0 | 1) => { const a: P2 = [(i ? 1 : -1) * (w - 6), 14], b = manos[i], c = dobla(a, b, L, L, i ? 1 : -1); return {a, b, c}; };
   const mano = (i: 0 | 1) => { const {b, c} = brazo(i), ang = (Math.atan2(b[1] - c[1], b[0] - c[0]) * 180) / Math.PI; return abiertas ? <Abierta x={b[0]} y={b[1]} g={ang} piel={q.piel} /> : <Mano x={b[0]} y={b[1]} g={ang} piel={q.piel} e={0.9} />; };
@@ -39,13 +39,14 @@ export const Medio: React.FC<PropsCuerpo> = ({f, x, y, e = 1, g = 0, flip = 1, q
       {!manta && brazos}
       <Dib q={[{d: `M${-w},4 Q0,-30 ${w},4 L${w - 8},${h} Q0,${h + 12} ${-w + 8},${h} Z`, c: q.camisa}]} />
       {!manta && lados.map((i) => { const {a, c} = brazo(i as 0 | 1), m: P2 = [mez(a[0], c[0], 0.3), mez(a[1], c[1], 0.3)]; return <path key={i} d={lin([a[0] * 0.8, a[1] + 4], m)} stroke={tinte(q.camisa, '#1B2040', i ? 0 : 0.14)} strokeWidth={44} strokeLinecap="round" />; })}
+      {pecho}
       {chaleco && <Chaleco h={h * (q === NINO ? 1.16 : 0.92)} w={q === NINO ? w + 18 : w + 10} />}
       {chaleco && <Dib q={[{d: 'M-60,-6 Q-66,-46 -34,-44 L-14,2 Z', c: NAR}, {d: 'M60,-6 Q66,-46 34,-44 L14,2 Z', c: NAR}]} />}
       {/* arropado de pie: los hombros, el cuello del chaleco a la vista y los pies asomando por debajo */}
       {manta && <g><Dib q={[-1, 1].map((k) => ({d: `M${k * 46 - 34},${h + 150} Q${k * 46 - 34},${h + 118} ${k * 46 - 6},${h + 116} H${k * 46 + 24} V${h + 152} Z`, c: '#E2483D'}))} />
         <Dib q={[{d: `M${-w - 52},${h + 122} Q${-w - 62},30 -54,-20 L0,62 L56,-20 Q${w + 64},30 ${w + 54},${h + 122} Q0,${h + 146} ${-w - 52},${h + 122} Z`, c: manta}]} /><path d={`M0,62 Q-14,${h * 0.8} 8,${h + 126}`} stroke={T} strokeWidth={8} fill="none" /><path d={`M${-w - 48},${h + 84} Q0,${h + 110} ${w + 50},${h + 84}`} stroke="#FFF3DC" strokeWidth={15} fill="none" />
         <Mano x={-6} y={78} g={-100} piel={q.piel} e={0.9} /></g>}
-      <g transform={`translate(-2 ${n1(-64 * cab - 14)}) rotate(${n1(giro + Math.sin(f * 0.5) * 1.5)}) scale(${cab})`}><Cabeza x={0} y={0} piel={q.piel} pelo={q.pelo} estilo={q.estilo} ojos={gesto.ojos ?? 'susto'} boca={gesto.boca ?? 'grito'} mira={gesto.mira} suda={gesto.suda} f={f} />{q.sombrero && !sinSombrero && <Sombrero />}</g>
+      <g transform={`translate(-2 ${n1(-64 * cab - 14)}) rotate(${n1(giro + Math.sin(f * 0.5) * 1.5)}) scale(${cab})`}><Cabeza x={0} y={0} piel={q.piel} pelo={q.pelo} estilo={q.estilo} ojos={gesto.ojos ?? 'susto'} boca={gesto.boca ?? 'grito'} mira={gesto.mira} suda={gesto.suda} f={f} />{q.sombrero && !sinSombrero && <Sombrero />}{tocado}</g>
       {!manta && lados.map((i) => <g key={i}>{mano(i as 0 | 1)}</g>)}
     </g>
   );
