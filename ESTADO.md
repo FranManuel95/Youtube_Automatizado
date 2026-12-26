@@ -11,8 +11,9 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
--1. **Short 31, el hombre atrapado en la grúa sobre el incendio** (Atlanta, 1999; `episodios/short-31-grua/`): **HECHO el 26-dic, sin subir.** `short31_final.mp4` (55 s, 43 planos),
-   portada `output/portadas/portada_31_grua_v1.jpg` y ficha `publicacion.md`. Voces aprobadas por el usuario (459 créditos; quedan unos 22.900). **Esperando que lo vea y diga «súbelo».**
+-1. **Short 31, el hombre atrapado en la grúa sobre el incendio** (Atlanta, 1999; `episodios/short-31-grua/`): **subido en PRIVADO el 26-dic, `ZLRkKbn8I_U`** (lo pidió el usuario), con portada y
+   marcado como sintético. Falta que el usuario lo publique en Studio y ponga el comentario; cuando lo diga: comprobar que es público y **reaplicar la portada**
+   (`yt-auto publish portada ZLRkKbn8I_U output/portadas/portada_31_grua_v1.jpg`). Es la segunda prueba de «contar con tensión».
 0. **Short 30, el niño que cayó al foso de los gorilas: PÚBLICO desde el 25-dic, 21:59 UTC, `3-zpjZfISqw`** (lo publicó el usuario; portada reaplicada y comentario
    suyo puesto). 424 vistas y 6 me gusta en la primera media hora. Es la primera prueba de «contar con tensión» (`FLUJO.md` §2): **medir su curva desde el 27-dic** y compararla con el 25,
    el 26 y el 27 (`MEMORIA.md` §2); lo que hay que mirar es si aguanta del segundo 5 al 10.
@@ -23,7 +24,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
    Datos contrastados otra vez el 25-dic (`guion.md`); la manga de quien firma el papel pasa a azul de la RAF. La regla nueva está en `FLUJO.md` §0.9 y `auditar_cine.py` la vigila.
 2. **Medir el 29 y el 30** (la API va 2 días por detrás): `yt-auto analytics curva -- ID`. El 26 y el 27 ya están: el 26 se ve al 76 %, casi como el 25 (78 %); el 27, al 48 %,
    porque se hunde en la frase tranquila que explica el origen. La receta del dibujo no basta: manda no parar a explicar.
-3. **Del usuario:** su revisión del 25, 26, 27, 29 y 30 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en todos pone «Contenido sintético: Sí».
+3. **Del usuario:** su revisión del 25, 26, 27, 29, 30 y 31 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en todos pone «Contenido sintético: Sí».
 
 ## Shorts públicos (del más nuevo al más antiguo)
 | Short | ID | Publicado | Vistas (25-dic, 22:30 UTC, las seis primeras; el resto, 23-dic) | Formato |
@@ -49,7 +50,7 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
-| **31 el hombre de la grúa (55 s)** | **recién hecho, esperando el visto bueno del usuario.** Escuchar las frases 3, 5 y 18 |
+| **31 el hombre de la grúa (55 s)** | **subido en privado el 26-dic (`ZLRkKbn8I_U`); falta que el usuario lo publique** |
 | 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |

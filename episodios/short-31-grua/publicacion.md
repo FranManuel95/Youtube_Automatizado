@@ -4,7 +4,7 @@
 > en PRIVADO y marcado como contenido sintético; tú revisas, eliges título y portada y registras tu revisión (sección 5)
 > antes de hacerlo público.
 
-Archivo: `short31_final.mp4` (raíz del repo). **Sin subir.**
+Archivo: `short31_final.mp4` (raíz del repo). **Subido en PRIVADO el 26-dic, con portada:** `ZLRkKbn8I_U` (https://studio.youtube.com/video/ZLRkKbn8I_U/edit).
 - **Formato:** «historia primero», 43 planos dibujados por código en **corte limpio**, sin IA: siempre la misma grúa sobre la fábrica en llamas
   (`animacion/src/mascotas/grua_set.tsx`, `grua_planos.tsx` y `grua_planos2.tsx`).
 - **Gancho:** en el fotograma 0 él está asomado a la cabina, con todo ardiendo debajo, y se oye «¡¿Por qué no baja?!». El final vuelve ahí (bucle).
