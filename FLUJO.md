@@ -13,7 +13,7 @@ Tiempo de trabajo del agente: una sesión. Coste: unos 400 créditos de ElevenLa
 4. **Una duda que no se resuelve hasta el segundo 35 o más** («¿lo sueltan?», «¿se salva?»).
 5. **El lugar y el año, después** (segundo 5 o más) y en un rótulo, no en la voz: ahí es donde se va la gente.
 6. Uno o dos **giros finales** y el último plano **vuelve al fotograma 0** (bucle).
-7. **45-55 s**, 25-35 planos, ninguno de más de 3 s.
+7. **45-55 s**, 25-35 planos, ninguno de más de 3 s. (Si el usuario pide «más historia», hasta 75 s y unos 50 planos: Short 32, en prueba.)
 8. Cierre sin voz: rótulo `¿Más historias que *YA PASARON*?` + SÍGUENOS (tabla por tipo de vídeo en `MEMORIA.md` §6).
 9. **La historia es de quien está en peligro; las mascotas, un momento.** Bit narra y no sale. Chispa y Topo: **3-4 planos EN TOTAL entre los dos** (mejor 1-2),
    de 1-2 s, menos del 12 % del vídeo y como mucho uno antes del segundo 15. Preguntan lo que se pregunta quien mira, pero **su pregunta va casi siempre en off,
@@ -56,9 +56,9 @@ Tiempo de trabajo del agente: una sesión. Coste: unos 400 créditos de ElevenLa
 4. Bajar, escuchar y montar:
 
 ```bash
-python3 animacion/herramientas/bajar_voces.py short-XX ID1 ID2 …          # frases/NN.mp3, en orden
-.venv-voz/bin/python animacion/herramientas/oir_frases.py short-XX        # Whisper contra el guion; mirar las «REVISAR»
-python3 animacion/herramientas/recortar_silencios.py short-XX --mas 09:0.28   # quita pausas internas (gratis; guarda originales)
+python3 animacion/herramientas/bajar_voces.py short-XX ID1 ID2 …          # frases/NN.mp3, en orden. Si el estado del flujo salió a un archivo por largo: --transcripcion ARCHIVO
+.venv-voz/bin/python animacion/herramientas/oir_frases.py short-XX        # Whisper contra el guion; mirar las «REVISAR» (con susurros, MODELO=medium delante: el pequeño se equivoca mucho)
+python3 animacion/herramientas/recortar_silencios.py short-XX --mas 09:0.28   # quita pausas internas (gratis; guarda originales). Susurros: --umbral -34
 .venv-voz/bin/python animacion/herramientas/armar_dialogo.py short-XX --tempo 1.08   # voz.wav, linea_tiempo, visemas, envolventes
 python3 animacion/herramientas/tiempos.py short-XX                        # fotogramas de cada frase y palabra
 ```
@@ -81,7 +81,7 @@ en `hielo_set.tsx`, `Catarata` en `niagara_set.tsx`). Cada plano nuevo cuesta 5-
 
 Mirar cada tanda antes de seguir (`S` = carpeta temporal; 10-12 fotos por orden, ~20 s; se pueden lanzar dos a la vez):
 ```bash
-S=/ruta/temporal bash animacion/herramientas/ver_planos.sh a 6 gru_f0:31:0,28 gru_entera:38:30 …     # NOMBRE COLUMNAS plano:duración:fotogramas → $S/a.png
+S=/ruta/temporal bash animacion/herramientas/ver_planos.sh a 6 gru_f0:31:0,28 gru_entera:38:30 …     # NOMBRE COLUMNAS plano:duración:fotogramas → $S/a.png (dos hojas a la vez: SIN_TSC=1)
 ```
 Preguntas al mirarla: ¿en cuántos planos hay mascota (máx. 4)?, ¿vuelve la cara del protagonista en cada etapa?, ¿se dice qué pasa en 5 palabras?, ¿hay algo cortado o tapado?, ¿brazos y piernas bien?, ¿pasa algo que ninguna fuente dice?
 

@@ -77,16 +77,17 @@ const Focos: React.FC<PropsPlano> = ({f}) => (
     {[[300, 420, 0.055, 0], [300, 1120, 0.07, 2], [300, 1820, 0.05, 4]].map(([x, y, v, d], i) => { const g = Math.sin(f * v * 1.6 + d) * 46 + (i % 2 ? 12 : -8); return <g key={i}><g transform={`translate(${x} ${y}) rotate(${n1(g)})`}><path d="M0,-20 L760,-130 A150,150 0 0 1 760,130 L0,20 Z" fill="#FFF9E6" opacity={0.6} /></g><Dib o={9} q={[{d: `M${x - 64},${y - 64} h128 v128 h-128 Z`, c: '#8B84AE'}, {d: circ(x, y, 30), c: '#FFFFFF'}]} /></g>; })}
     <g transform={`translate(${n1(330 + f * 7)} ${n1(860 - f * 1.5)}) rotate(${f * 0.8})`}>{Array.from({length: 24}, (_, i) => { const n = i % 12, r1 = i < 12 ? 190 : 100, a = n * 30, c = Math.cos(0.5236) * r1, s = Math.sin(0.5236) * r1; return <path key={i} d={`M0,0 L${r1},0 A${r1},${r1} 0 0 1 ${n1(c)},${n1(s)} Z`} transform={`rotate(${a})`} fill={RETAL[(n * 3 + (i < 12 ? 0 : 4)) % 8]} stroke={T} strokeWidth={8} />; })}<circle r={34} fill="#3A2668" stroke={T} strokeWidth={8} /></g></Cam></Pintado>
 );
-/** los ocho, agachados y quietos; el foco sube y pasa rozando */
+/** los ocho, agachados y quietos; los focos barren justo por debajo y no los alcanzan (así fue: guion.md) */
 const Rozan: React.FC<PropsPlano> = ({f, dur}) => { const g = mez(-128, -56, f / dur); const [a, b] = OCHO('quieto', f, {manos: [[-60, 100], [70, 110]], gesto: {ojos: 'susto', boca: 'floja', mira: [mez(-8, 8, f / dur), 9]}}); const agacha = (s: Sitio): Sitio => ({...s, manos: [[-60, 96], [62, 100]]}); return (
   <Pintado><Cam x={540} y={960} z={1.03}><Cielo id="d8" /><Globo f={f} id="d8g" x={540} y={1240} e={1.2} g={Math.sin(f * 0.1) * 1.5} floja={0.1} llama={0.3} gente={[a.map(agacha), b.map((s, i) => (i ? agacha(s) : s))]} neneG={{ojos: 'cerrados', boca: 'floja'}} />
-    <Haz x={420} y={2500} g={g} largo={2900} ancho={5.5} o={0.55} /></Cam></Pintado>
+    <defs><linearGradient id="d8h" x1="0" x2="1000" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.3" stopColor="#FFF9E6" stopOpacity="0.85" /><stop offset="1" stopColor="#FFF9E6" stopOpacity="0" /></linearGradient></defs>
+    {[[300, 2320, g + 6], [860, 2360, -180 - g], [560, 2340, -90 + (g + 92) * 0.5]].map(([x, y, a], i) => <path key={i} d="M0,-24 L1000,-170 V170 L0,24 Z" fill="url(#d8h)" transform={`translate(${x} ${y}) rotate(${n1(a)})`} />)}</Cam></Pintado>
 ); };
 /** el único plano de Chispa y Topo: escondidos detrás de una nube */
 const Nube18: React.FC<PropsPlano> = ({f, voz}) => (
   <AbsoluteFill><Pintado><Cielo id="d9" luna={[860, 330]} f={f} /><Haz x={200} y={2300} g={mez(-116, -66, lim(f / 42))} largo={2700} ancho={6} o={0.5} /></Pintado>
     <AbsoluteFill><Mascota ade={12} diseno={DISENOS.topo} id="d9-topo" x={760} y={1390} escala={1.3} acciones={[{f: 0, accion: 'triste', mira: [-0.7, 0.7]}]} {...(voz.topo ?? {})} /></AbsoluteFill>
-    <AbsoluteFill><Mascota ade={4} diseno={DISENOS.chispa} id="d9-chispa" x={330} y={1390} escala={1.3} acciones={[{f: 0, accion: 'sorpresa', mira: [0.6, 0.8]}]} {...(voz.chispa ?? {})} /></AbsoluteFill>
+    <AbsoluteFill><Mascota ade={4} diseno={DISENOS.chispa} id="d9-chispa" x={335} y={1390} escala={1.2} acciones={[{f: 0, accion: 'sorpresa', mira: [0.6, 0.8]}]} {...(voz.chispa ?? {})} /></AbsoluteFill>
     <Pintado><Dib o={11} q={[...[60, 220, 390, 560, 730, 900, 1040].map((x, i) => ({d: circ(x, 1470 + (i % 2) * 34 + Math.sin(f * 0.1 + i) * 5, 140 + (i % 3) * 16), c: '#A9B0F4'})), {d: 'M-60,1490 H1140 V2000 H-60 Z', c: '#A9B0F4'}]} /><path d="M120,1420 q90,-90 190,-16 M470,1390 q100,-96 210,0 M830,1410 q80,-76 170,-6" stroke="#DDE0FF" strokeWidth={20} fill="none" strokeLinecap="round" /></Pintado></AbsoluteFill>
 );
 
@@ -127,7 +128,7 @@ const Esconden: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 0, 16); ret
 const Andan: React.FC<PropsPlano> = ({f}) => { const s = f * 5, u = f * 0.033; return (
   <Pintado><Cielo id="d15" a="#141E62" b="#4858B8" luna={[230, 330]} r={74} /><g transform={`translate(${n1(-s * 0.4)} 0)`}><Bosque y={1300} e={1.05} s={7} c="#28468A" x0={-160} x1={1700} /></g><Suelo y={1440} c="#1B4A62" />
     <Persona f={f} x={360} y={1490} flip={-1} ropa={PETER_R} anda={u} inc={0.6} tocado={NADA} gesto={{ojos: 'susto', boca: 'floja', mira: [f % 40 < 20 ? -7 : 5, -1]}} /><Persona f={f} x={690} y={1490} flip={-1} ropa={AMIGO_R} anda={u + 0.35} inc={0.6} tocado={NADA} gesto={{ojos: 'susto', boca: 'floja', mira: [f % 34 < 17 ? 6 : -7, 0]}} />
-    <g transform={`translate(${n1(-s * 1.8)} 0)`}>{[260, 960, 1500].map((x, i) => <Dib key={x} o={12} q={[{d: `M${x - 62},-100 L${x - 78},2100 H${x + 82} L${x + 60},-100 Z`, c: '#141B4E'}, {d: lin([x + 40, 520 + i * 90], [x + 230, 380 + i * 90]), c: '#141B4E', w: 40}]} />)}</g></Pintado>
+    <g transform={`translate(${n1(-s * 1.8)} 0)`}>{[190, 1010, 1640].map((x, i) => <Dib key={x} o={12} q={[{d: `M${x - 38},-100 L${x - 50},2100 H${x + 52} L${x + 36},-100 Z`, c: '#141B4E'}, {d: lin([x + 40, 520 + i * 90], [x + 230, 380 + i * 90]), c: '#141B4E', w: 40}]} />)}</g></Pintado>
 ); };
 
 // ------------------------------------------------------------------ 23-24 · «Unos faros. Un coche. Bajan dos policías.» · «Ay, no…»
@@ -167,8 +168,8 @@ const ClaroQueSi: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 0, 7); re
     <Agente f={f} x={540} y={1240} e={mez(3.6, 3.9, k)} gesto={{ojos: f < 4 ? 'calma' : 'feliz', boca: 'sonrisa', mira: [-3, 0]}} giro={Math.sin(f * 0.5) * 4} manos={[[-150, 140], [150, 140]]} /><rect width={1080} height={1920} fill="#1B2158" opacity={0.85 * (1 - k)} /></Pintado>
 ); };
 /** otra vez la frontera del principio: el rastro cruza la valla y acaba en el Oeste */
-const Oeste: React.FC<PropsPlano> = ({f, dur}) => { const k = tramo(f, 4, dur - 14), P = (u: number): [number, number] => [(1 - u) * (1 - u) * 60 + 2 * u * (1 - u) * 470 + u * u * 860, (1 - u) * (1 - u) * 1060 + 2 * u * (1 - u) * 60 + u * u * 1230], n = Math.floor(k * 22), [x, y] = P(k); return (
-  <Pintado><Cam x={540} y={960} z={1.02}><Cielo id="d23" luna={[880, 250]} f={f} /><Frontera f={f} x={520} y={1330} e={0.82} verde={tramo(f, dur - 22, dur - 12)} focos={[-128, 0]} />
+const Oeste: React.FC<PropsPlano> = ({f, dur}) => { const k = tramo(f, 4, dur - 14), P = (u: number): [number, number] => [(1 - u) * (1 - u) * 60 + 2 * u * (1 - u) * 470 + u * u * 860, (1 - u) * (1 - u) * 910 + 2 * u * (1 - u) * 60 + u * u * 1080], n = Math.floor(k * 22), [x, y] = P(k); return (
+  <Pintado><Cam x={540} y={960} z={1.02}><Cielo id="d23" luna={[880, 250]} f={f} /><Frontera f={f} x={520} y={1180} e={0.82} verde={tramo(f, dur - 22, dur - 12)} focos={[-128, 0]} />
     {Array.from({length: n}, (_, i) => { const [a, b] = P(i / 22); return <Dib key={i} o={6} q={[{d: circ(a, b, 14), c: '#FFFFFF'}]} />; })}<Globo f={f} id="d23g" fino x={x} y={y + 90} e={0.2} g={8} floja={k > 0.6 ? 0.8 : 0.1} gente={OCHO('cae', f)} />
     {k > 0.98 && <g stroke="#fff" strokeWidth={17} strokeLinecap="round">{[-150, -115, -65, -30].map((g) => <path key={g} d={`M0,0`} transform={`translate(860 1240) rotate(${g})`} />)}</g>}</Cam></Pintado>
 ); };

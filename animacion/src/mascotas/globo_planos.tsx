@@ -20,6 +20,13 @@ export const Cayendo: React.FC<{f: number; id: string; humor?: 'cae' | 'feliz'; 
 );
 const F0: React.FC<PropsPlano> = ({f}) => { const [tx, ty] = tiembla(f, 3); return <Pintado><Cam x={540 + tx} y={960 + ty} z={1 + f * 0.0025}><Cayendo f={f} id="b0" suelo={f * 4} /></Cam></Pintado>; };
 
+/** la portada: los ocho cayendo entre el ESTE (rojo) y el OESTE (verde) */
+const Portada: React.FC<PropsPlano> = ({f}) => (
+  <Pintado><Cielo id="bp" f={f} y1={1500} /><Caida f={f} xs={[40, 122, 968, 1046]} /><Dib o={12} q={[{d: 'M-60,1470 H540 V2100 H-60 Z', c: '#E2483D'}, {d: 'M540,1470 H1140 V2100 H540 Z', c: '#3FA06E'}]} />
+    <Globo f={f} id="bpg" x={556} y={1420} e={1.12} g={-9} floja={0.8} lado={0.05} humito gente={OCHO('cae', f)} neneG={{ojos: 'cerrados', boca: 'grito'}} />
+    <Texto x={250} y={1606} t="ESTE" size={130} c="#FFFFFF" borde={34} /><Texto x={806} y={1606} t="OESTE" size={130} c="#FFFFFF" borde={34} /></Pintado>
+);
+
 /** el cierre: la misma imagen, un instante antes; el último fotograma encaja con el primero */
 const Final: React.FC<PropsPlano> = ({f, dur}) => { const [tx, ty] = tiembla(f, 3); return <Pintado><Cam x={540 + tx} y={960 + ty} z={1}><Cayendo f={f + 400} id="bz" suelo={(f - dur) * 4} /></Cam></Pintado>; };
 
@@ -50,14 +57,14 @@ const Gas: React.FC<PropsPlano> = ({f}) => { const v = f < 7 ? 1 - f * 0.06 : f 
 
 // ------------------------------------------------------------------ 3-4 · la bomba: a este lado, la cárcel; y no saben de qué lado van a caer
 const Borde: React.FC<PropsPlano> = ({f, dur}) => { const k = f / dur; return (
-  <Pintado><Cam x={540} y={960} z={1.02}><Cielo id="b4" luna={[880, 250]} f={f} /><Frontera f={f} x={560} y={1330} e={0.82} rojo={tramo(f, 8, 22)} focos={[-132 + 16 * Math.sin(f * 0.06), 0]} />
-    <Globo f={f} id="b4g" fino x={mez(500, 530, k)} y={mez(800, 930, k)} e={0.42} g={-7 + Math.sin(f * 0.2) * 4} floja={0.8} humito gente={OCHO('cae', f)} /></Cam></Pintado>
+  <Pintado><Cam x={540} y={960} z={1.02}><Cielo id="b4" luna={[880, 250]} f={f} /><Frontera f={f} x={560} y={1180} e={0.82} rojo={tramo(f, 8, 22)} focos={[-132 + 16 * Math.sin(f * 0.06), 0]} />
+    <Globo f={f} id="b4g" fino x={mez(500, 530, k)} y={mez(730, 850, k)} e={0.36} g={-7 + Math.sin(f * 0.2) * 4} floja={0.8} humito gente={OCHO('cae', f)} /></Cam></Pintado>
 ); };
 const Carcel: React.FC<PropsPlano> = ({f}) => { const y = mez(-1500, 0, lim(f / 7)), [tx, ty] = f > 7 && f < 15 ? tiembla(f, 9) : [0, 0]; return (
   <Pintado><rect width={1080} height={1920} fill="#A8352F" /><path d="M150,1500 H930 L1080,1920 H0 Z" fill="#7E2530" /><path d="M700,250 h210 v230 h-210 Z" fill="#8C9AF2" stroke={T} strokeWidth={12} /><path d="M752,250 v230 M806,250 v230 M860,250 v230" stroke={T} strokeWidth={14} />
     <Peter f={f} x={540} y={960} e={2.1} piernas quietas gesto={{ojos: 'susto', boca: 'floja', mira: [-4, 4]}} giro={-3} manos={[[-128, 40], [128, 40]]} />
     <g transform={`translate(${n1(tx)} ${n1(y + ty)})`}><Dib o={13} q={[...[90, 271, 452, 633, 814, 995].map((x) => ({d: lin([x, -200], [x, 2100]), c: '#5E6796', w: 46})), {d: lin([-60, 330], [1140, 330]), c: '#5E6796', w: 58}, {d: lin([-60, 1560], [1140, 1560]), c: '#5E6796', w: 58}]} />
-      {[271, 814].map((x, i) => <Dib key={x} o={10} q={[0, 1, 2, 3].map((j) => ({d: lin([x - 52, 974 + j * 36], [x + 50, 970 + j * 36 + (i ? 3 : -3)]), c: PETER.piel, w: 32}))} />)}</g></Pintado>
+      {f > 6 && [271, 814].map((x, i) => <Dib key={x} o={10} q={[0, 1, 2, 3].map((j) => ({d: lin([x - 52, 974 + j * 36], [x + 50, 970 + j * 36 + (i ? 3 : -3)]), c: PETER.piel, w: 32}))} />)}</g></Pintado>
 ); };
 /** lo que ven: las punteras asomando al borde y, debajo, nada */
 const Abismo: React.FC<PropsPlano> = ({f}) => { const [tx, ty] = tiembla(f, 5); return (
@@ -71,5 +78,5 @@ const Mira: React.FC<PropsPlano> = ({f}) => { const [tx, ty] = tiembla(f, 4); re
   <Pintado><Cielo id="b6" /><Caida f={f} xs={[70, 220, 900, 1010]} o={0.7} /><g transform={`translate(${n1(tx)} ${n1(ty)})`}><Peter f={f} x={540} y={1350} e={3.7 + f * 0.006} gesto={{ojos: 'susto', boca: 'floja', mira: [f < 14 ? -8 : 7, 9], suda: true}} giro={f < 14 ? -5 : 5} manos={[[-190, 140], [190, 140]]} /></g></Pintado>
 ); };
 
-export const PLANOS_GLOBO: Record<string, React.FC<PropsPlano>> = {glo_f0: F0, glo_final: Final, glo_familias: Familias, glo_retales: RetalesC, glo_gas: Gas, glo_borde: Borde, glo_carcel: Carcel, glo_abismo: Abismo, glo_mira: Mira, ...PLANOS_GLOBO2, ...PLANOS_GLOBO3};
+export const PLANOS_GLOBO: Record<string, React.FC<PropsPlano>> = {glo_f0: F0, glo_portada: Portada, glo_final: Final, glo_familias: Familias, glo_retales: RetalesC, glo_gas: Gas, glo_borde: Borde, glo_carcel: Carcel, glo_abismo: Abismo, glo_mira: Mira, ...PLANOS_GLOBO2, ...PLANOS_GLOBO3};
 export {ALTO, BOCA_Y, Base, H15, H5, HIERRO, MAMA1, Pino, Suelo, Tela, rebote, rnd};

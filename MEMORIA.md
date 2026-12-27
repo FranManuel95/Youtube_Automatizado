@@ -230,8 +230,8 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   3. **Ascensor del Empire State** (Betty Lou Oliver, 1945): choca un avión y luego cae 75 pisos en ascensor. Guinness. Murió gente; por qué sobrevivió no está claro.
 - **25-dic:** hechas la 29 (salto sin paracaídas) y elegida la 30: **el niño que cayó al foso de los gorilas** (Jersey, 1986). Fuentes: Durrell y Jersey Evening Post.
 - **26-dic, hecha la 31: el hombre atrapado en la grúa sobre el incendio** (Atlanta, 1999), elegida por el usuario. En reserva: el niño del balcón de París (2018; menor reconocible) y la tumbona con globos (1982).
-- **27-dic, propuesta la 32: el globo cosido en casa** (Alemania Oriental, 1979; `episodios/short-32-globo/guion.md`), por encargo del usuario: «un vídeo que te cuente más la historia, pero teniendo en cuenta
-  los giros de guion, suspense, etc.». Unos 68 s: gancho en plena caída, cómo han llegado ahí, vuelta a la caída y final. En reserva: la cuerda del Siula Grande (guion escrito, pero muy contada) y el teleférico de Pakistán
+- **27-dic, hecha la 32 (sin subir): el globo cosido en casa** (Alemania Oriental, 1979; `episodios/short-32-globo/guion.md`), por encargo del usuario: «un vídeo que te cuente más la historia, pero teniendo en cuenta
+  los giros de guion, suspense, etc.». Se quedó en 75,7 s porque Bit susurra más despacio: gancho en plena caída, cómo han llegado ahí, vuelta a la caída y final. En reserva: la cuerda del Siula Grande (guion escrito, pero muy contada) y el teleférico de Pakistán
   (2023; casi nadie lo ha contado, pero se parece a la grúa).
 - **Antes de elegir, mirar si está quemada:** `python animacion/herramientas/demanda_youtube.py "búsqueda|es"`. En noviembre y diciembre las historias conocidas salen diez veces en un mes, casi siempre con 1.000-5.000 vistas.
 - **La hora de publicar no parece influir** (19 vídeos, 25-dic): a las 14:30, uno hizo 1.268 y otro 2.466; a la 1:32 de la madrugada, 1.278. Sí conviene no sacar dos a la vez.

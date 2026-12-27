@@ -37,7 +37,7 @@ Cada toma es un plano de `animacion/src/mascotas/globo_planos.tsx`, `globo_plano
 | `16-2` | 1346-1384 | `glo_agujero` | detalle | 16 · arriba, un agujero: el aire caliente se escapa |
 | `16+36` | 1384-1428 | `glo_aguja` | detalle | 16 · la aguja del gas llega a cero |
 | `17-2` | 1428-1459 | `glo_focos` | gran_general | 17 · desde muy arriba: el globo cruza la franja de la frontera entre los focos |
-| `17+29` | 1459-1486 | `glo_rozan` | general | 17 · un foco les pasa por encima; nadie se mueve |
+| `17+29` | 1459-1486 | `glo_rozan` | general | 17 · los focos barren justo por debajo de ellos; nadie se mueve |
 | `18-3` | 1486-1533 | `glo_mascotas` | medio | 18 · Chispa y Topo, escondidos detrás de una nube (su único plano) |
 | `18>+3` | 1533-1605 | `glo_apaga` | medio | 19 · las ocho caras miran la llama, que se apaga |
 | `19+57` | 1605-1629 | `glo_cae` | gran_general | 19 · caen y se los tragan los pinos; golpe y silencio |

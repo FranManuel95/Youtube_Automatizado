@@ -24,7 +24,7 @@ const Metros: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 4, 18); retur
   <Pintado><Cam x={540} y={960} z={1 + f * 0.0014}><Cielo id="c2" a="#3A2A86" b="#C08AD8" /><Frontera f={f} x={930} y={1180} e={0.78} rotulos={false} focos={null} arboles={false} /><Torre x={640} y={1180} e={0.7} foco={-30 - 20 * Math.sin(f * 0.05)} />
     <Suelo y={1180} c="#2F6B78" /><path d={`M330,1290 H${n1(mez(340, 830, k))}`} stroke={T} strokeWidth={36} strokeLinecap="round" /><path d={`M330,1290 H${n1(mez(340, 830, k))}`} stroke="#FFFFFF" strokeWidth={16} strokeLinecap="round" />
     <g opacity={k}>{[330, 830].map((x) => <g key={x}><path d={`M${x},1240 V1340`} stroke={T} strokeWidth={36} strokeLinecap="round" /><path d={`M${x},1240 V1340`} stroke="#fff" strokeWidth={16} strokeLinecap="round" /></g>)}</g>
-    <g transform={`translate(540 640) scale(${rebote(f, 8, 18).toFixed(3)}) rotate(-3)`}><Texto x={0} y={0} t="200" size={300} c="#FFFFFF" borde={44} /><Texto x={0} y={130} t="METROS" size={130} c="#FFFFFF" borde={32} /></g>
+    <g transform={`translate(540 480) scale(${rebote(f, 8, 18).toFixed(3)}) rotate(-3)`}><Texto x={0} y={0} t="200" size={300} c="#FFFFFF" borde={44} /><Texto x={0} y={130} t="METROS" size={130} c="#FFFFFF" borde={32} /></g>
     <Peter f={f} x={200} y={1180} e={1.32} flip={-1} gesto={{ojos: 'susto', boca: 'o', mira: [-8, 0]}} manos={[[-86, 40], [60, 100]]} />
     <Dib o={10} q={[60, 170, 280, 380, 120, 250, 350].map((x, i) => ({d: circ(x - 30, 1470 - (i % 3) * 56, 96), c: i % 2 ? '#2B8C84' : '#1F7F7A'}))} /></Cam></Pintado>
 ); };

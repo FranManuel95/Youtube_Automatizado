@@ -504,3 +504,16 @@ El usuario: «no está siguiendo los pasos de los últimos vídeos que nosotros 
 - Sonidos nuevos: `llamarada`, `chamusca`, `mosqueton`, `acero` (`sonido_fx.py`); ambientes `incendio`, `incendio_heli`, `campo_heli`, `cabina_grua` (`sonido_cine.py`). El gemido de acero ocupa la misma zona
   que la voz: por debajo de 0,12 de volumen si se habla encima.
 - Herramienta nueva: `animacion/herramientas/ver_planos.sh` (tsc + fotos + hoja en una orden, ~20 s). Se pueden lanzar dos a la vez.
+
+## 27-dic · Short 32: ocho personas, una historia larga y mucha noche
+- **Ocho personajes en un sitio se dibujan una vez** (`OCHO(humor, f, peter)`, `globo_set.tsx`): dos filas, la de atrás más alta, cada uno con un color, y el «humor» cambia las ocho caras a la vez
+  (cae, quieto, mira, feliz). `Globo` lleva la tela, la plataforma y la gente, y vale para el primer plano y para verlo a 200 px.
+- **Una pregunta geográfica necesita dos colores fijos:** ESTE a la izquierda y en rojo, OESTE a la derecha y en verde, desde el segundo 5. Al final, el mismo dibujo contesta la pregunta sin una palabra de más.
+- **Ocultar sin mentir:** los policías salen a contraluz (`Silueta`, todo de un color con dos faros detrás) y solo se ve el uniforme en la frase 26.
+- **Fuego que trepa:** dibujar primero las llamas de arriba y luego las de abajo, que les tapan el pie. Al revés parecen piñas flotando.
+- **Celebrar en grupo:** la fila de atrás, brazos arriba y pegados a la cabeza; la de delante, brazos bajos. Si no, las manos tapan las caras del vecino.
+- **Revisar los dibujos contra la tabla de datos, no solo el guion:** el foco les daba de lleno y la fuente dice que no los alcanzó. Se vio al releer `guion.md` antes del render final.
+- **De noche, el cielo es azul vivo** (`Cielo`: #2438A6 → #8C9AF2) y solo se oscurece cuando la historia lo pide (la llama se apaga, el bosque). Con todo oscuro no se ve nada en el móvil.
+- **Portada:** dos textos bastan (cifra y sello) si el dibujo lleva la pregunta: suelo partido en ESTE rojo y OESTE verde. Con tres líneas arriba, el globo desaparecía.
+- Sonidos nuevos: `quemador`, `sin_gas`, `papel`, `maquina_coser`, `tela`, `extintor`, `buho` (`sonido_fx.py`); ambientes `bosque_noche`, `globo`, `globo_cae` (`sonido_cine.py`).
+- Un latido encima de un susurro de Topo lo tapa entero (−2,4 dB): los latidos, en el hueco de después.
