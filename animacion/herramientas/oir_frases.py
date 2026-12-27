@@ -5,9 +5,11 @@ Uso (con .venv-voz):
   .venv-voz/bin/python animacion/herramientas/oir_frases.py short-28            # todas las frases contra frases.json
   .venv-voz/bin/python animacion/herramientas/oir_frases.py short-28 1 7 12     # solo esas
   .venv-voz/bin/python animacion/herramientas/oir_frases.py short28_final.mp4   # la mezcla, con tiempos
+Con MODELO=medium oye mejor (más lento): úsalo solo con las dudosas.
 Las frases de menos de 1 s (gritos, «¿Y el niño?») se le dan mal a Whisper: si salen marcadas, compruébalas también en la mezcla.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -42,7 +44,7 @@ def main() -> None:
         return
     guion = json.loads(next((RAIZ / "episodios").glob(f"{que}-*/frases.json")).read_text(encoding="utf-8"))
     nums = [int(n) for n in sys.argv[2:]] or list(range(1, len(guion) + 1))
-    m = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=1, num_workers=4)
+    m = WhisperModel(os.environ.get("MODELO", "small"), device="cpu", compute_type="int8", cpu_threads=1, num_workers=4)
 
     def una(n: int) -> str:
         p = RAIZ / "animacion/public" / que / "frases" / f"{n:02d}.mp3"

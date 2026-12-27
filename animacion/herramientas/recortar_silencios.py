@@ -4,6 +4,7 @@ En el Short 27 quitó 4,5 s sin tocar una palabra. Guarda los originales en publ
 ellos, así que se puede repetir con otros valores. Después hay que volver a pasar armar_dialogo.py.
 
 Uso: python3 animacion/herramientas/recortar_silencios.py short-28 [--k 0.2] [--mas 09:0.28,17:0.36]
+  --umbral  dB por debajo de los que cuenta como silencio (-40; con voces susurradas, -34: el aire de la respiración no baja de -40)
   --k    segundos que se dejan en cada silencio · --mas  frases donde la pausa es dramática y se deja más larga
 """
 import argparse
@@ -24,6 +25,7 @@ def main() -> None:
     ap.add_argument("episodio")
     ap.add_argument("--k", type=float, default=0.2)
     ap.add_argument("--mas", default="")
+    ap.add_argument("--umbral", type=int, default=-40)
     a = ap.parse_args()
     mas = {q.split(":")[0].zfill(2): float(q.split(":")[1]) for q in a.mas.split(",") if q}
     fr = RAIZ / "animacion/public" / a.episodio / "frases"
@@ -36,7 +38,7 @@ def main() -> None:
             shutil.copy2(p, o)
         k = mas.get(p.stem, a.k)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(o), "-af",
-                        f"silenceremove=stop_periods=-1:stop_duration={k}:stop_silence={k}:stop_threshold=-40dB:detection=rms:window=0.02",
+                        f"silenceremove=stop_periods=-1:stop_duration={k}:stop_silence={k}:stop_threshold={a.umbral}dB:detection=rms:window=0.02",
                         "-b:a", "192k", str(p)], check=True)
         x, y = dura(o), dura(p)
         antes, despues = antes + x, despues + y

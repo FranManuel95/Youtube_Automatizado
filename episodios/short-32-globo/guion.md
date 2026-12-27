@@ -1,7 +1,7 @@
 # Short 32 · El globo cosido en casa (Alemania Oriental, 16-sep-1979)
 
-**Guion del 27-dic-2026, pendiente del OK del usuario. Voces sin generar.** Encargo del usuario: «un vídeo que te cuente más la historia, pero teniendo en cuenta los giros de guion,
-suspense, etc.». Por eso este dura más (unos 65-68 s, frente a 55) y va así: **gancho en plena caída → cómo han llegado ahí → vuelta a la caída → final**.
+**Guion aprobado por el usuario el 27-dic-2026; voces generadas ese día (658 créditos).** Encargo del usuario: «un vídeo que te cuente más la historia, pero teniendo en cuenta los giros de guion,
+suspense, etc.». Por eso este dura más (unos 75 s, frente a 55) y va así: **gancho en plena caída → cómo han llegado ahí → vuelta a la caída → final**.
 Es la primera prueba de «historia más larga»: comparar su curva con la del 30 y el 31.
 
 - **Protagonista:** Peter, un color que nadie más lleva. Mascotas: 1 plano como mucho; sus 4 frases, en off. Nadie muere.
