@@ -11,7 +11,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
--3. **Short 33: el usuario tiene que elegir historia.** Recomendada: arenas movedizas en Zion, «¡No te duermas!» (`MEMORIA.md` §7, con las otras dos). 45-55 s, objetivo ≥ 70 % visto. Aún sin guion ni voces.
+-3. **Short 33, arenas movedizas en Zion, «¡No te duermas!»** (`episodios/short-33-arenas/`): **guion escrito y verificado; esperando el OK del usuario al guion y a las voces (unos 515 créditos).** 23 frases, unos 52 s; objetivo ≥ 70 % visto.
 -2. **Short 32, el globo cosido en casa: PÚBLICO desde el 27-dic, 21:16 UTC, `pp1fJ7CA_ns`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 75,7 s: primera prueba de
    «historia más larga» (la pidió el usuario). **Medir su curva desde el 29-30 dic** y compararla con el 30: ¿se pierde más gente por durar 20 s más? ¿Aguantan los segundos 10-25, que cuentan el primer intento?
 -1. **Short 31, el hombre atrapado en la grúa sobre el incendio: PÚBLICO desde el 26-dic, 22:23 UTC, `ZLRkKbn8I_U`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto).
