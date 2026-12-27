@@ -15,7 +15,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
    «historia más larga» (la pidió el usuario). **Medir su curva desde el 29-30 dic** y compararla con el 30: ¿se pierde más gente por durar 20 s más? ¿Aguantan los segundos 10-25, que cuentan el primer intento?
 -1. **Short 31, el hombre atrapado en la grúa sobre el incendio: PÚBLICO desde el 26-dic, 22:23 UTC, `ZLRkKbn8I_U`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto).
    Segunda prueba de «contar con tensión»: **medir su curva desde el 28-dic**.
-0. **Short 30, el niño y los gorilas** (`3-zpjZfISqw`): **el más visto del canal, 2.925 el 27-dic (22 UTC)**. Curva leída (primeras 1.620 vistas): se quedan 57 % (el mejor de los seis últimos), visto 67 %.
+0. **Short 30, el niño y los gorilas** (`3-zpjZfISqw`): **el más visto del canal, 2.925 el 27-dic (21:30 UTC)**. Curva leída (primeras 1.620 vistas): se quedan 57 % (el mejor de los cinco medidos, del 25 al 30), visto 67 %.
    Aguanta del 5 al 10 mejor que el 29 y el 27, pero menos que el 26: ver `MEMORIA.md` §2. Pierde gente en la explicación «Con un gorila hay una regla…» (s 4-7).
 1. **El usuario rechazó el Short 28 (tren) el 24-dic** al verlo («Valiente mierda de video») y pidió otro tema. No dijo qué falló. No subirlo.
    **Short 29, el salto sin paracaídas** (`episodios/short-29-sin-paracaidas/`): el usuario revisó la v1 el 25-dic («le sigue dando mucho protagonismo a los tres
@@ -27,7 +27,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 3. **Del usuario:** su revisión del 25, 26, 27, 29, 30, 31 y 32 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en todos pone «Contenido sintético: Sí».
 
 ## Shorts públicos (del más nuevo al más antiguo)
-| Short | ID | Publicado | Vistas (27-dic, 22 UTC, las siete primeras; el resto, 23-25 dic) | Formato |
+| Short | ID | Publicado | Vistas (27-dic, 21:30 UTC, las siete primeras; el resto, 23-25 dic) | Formato |
 |---|---|---|---:|---|
 | 32 el globo cosido en casa | `pp1fJ7CA_ns` | 27-dic, 21:16 UTC | recién publicado | corte limpio, tensión, historia larga (75,7 s) |
 | 31 el hombre de la grúa | `ZLRkKbn8I_U` | 26-dic, 22:23 UTC | 1.322 en 24 h (16 me gusta) | corte limpio, contado con tensión |
