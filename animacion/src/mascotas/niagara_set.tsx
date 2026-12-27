@@ -46,7 +46,7 @@ export const Medio: React.FC<PropsCuerpo> = ({f, x, y, e = 1, g = 0, flip = 1, q
       {manta && <g><Dib q={[-1, 1].map((k) => ({d: `M${k * 46 - 34},${h + 150} Q${k * 46 - 34},${h + 118} ${k * 46 - 6},${h + 116} H${k * 46 + 24} V${h + 152} Z`, c: '#E2483D'}))} />
         <Dib q={[{d: `M${-w - 52},${h + 122} Q${-w - 62},30 -54,-20 L0,62 L56,-20 Q${w + 64},30 ${w + 54},${h + 122} Q0,${h + 146} ${-w - 52},${h + 122} Z`, c: manta}]} /><path d={`M0,62 Q-14,${h * 0.8} 8,${h + 126}`} stroke={T} strokeWidth={8} fill="none" /><path d={`M${-w - 48},${h + 84} Q0,${h + 110} ${w + 50},${h + 84}`} stroke="#FFF3DC" strokeWidth={15} fill="none" />
         <Mano x={-6} y={78} g={-100} piel={q.piel} e={0.9} /></g>}
-      <g transform={`translate(-2 ${n1(-64 * cab - 14)}) rotate(${n1(giro + Math.sin(f * 0.5) * 1.5)}) scale(${cab})`}><Cabeza x={0} y={0} piel={q.piel} pelo={q.pelo} estilo={q.estilo} ojos={gesto.ojos ?? 'susto'} boca={gesto.boca ?? 'grito'} mira={gesto.mira} suda={gesto.suda} f={f} />{q.sombrero && !sinSombrero && <Sombrero />}{tocado}</g>
+      <g transform={`translate(-2 ${n1(-64 * cab - 14)}) rotate(${n1(giro + Math.sin(f * 0.5) * 1.5)}) scale(${cab})`}><Cabeza x={0} y={0} piel={q.piel} pelo={q.pelo} estilo={q.estilo} ojos={gesto.ojos ?? 'susto'} boca={gesto.boca ?? 'grito'} mira={gesto.mira} suda={gesto.suda} cierre={gesto.cierre} f={f} />{q.sombrero && !sinSombrero && <Sombrero />}{tocado}</g>
       {!manta && lados.map((i) => <g key={i}>{mano(i as 0 | 1)}</g>)}
     </g>
   );

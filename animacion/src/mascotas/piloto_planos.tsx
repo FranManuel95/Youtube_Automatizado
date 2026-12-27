@@ -20,9 +20,14 @@ export const cur = (a: P2, c: P2, b: P2) => `M${n1(a[0])},${n1(a[1])} Q${n1(c[0]
 export const circ = (x: number, y: number, r: number) => `M${n1(x - r)},${n1(y)} a${r},${r} 0 1 0 ${2 * r},0 a${r},${r} 0 1 0 ${-2 * r},0 Z`;
 
 // ------------------------------------------------------------------ cabezas (miran a la izquierda, radio 64)
-export type Ojos = 'susto' | 'fuerza' | 'cerrados' | 'calma' | 'feliz' | 'firme'; export type Boca = 'dientes' | 'grito' | 'floja' | 'o' | 'sonrisa' | 'leve';
-export const Cabeza: React.FC<{x: number; y: number; esc?: number; giro?: number; piel: string; pelo: string; estilo: 'corto' | 'melena' | 'viento' | 'calvo' | 'rizo'; ojos: Ojos; boca: Boca; f: number; cascos?: boolean; suda?: boolean; mira?: P2}> = (
-  {x, y, esc = 1, giro = 0, piel, pelo, estilo, ojos, boca, f, cascos, suda, mira = [-5, 0]}) => {
+export type Ojos = 'susto' | 'fuerza' | 'cerrados' | 'calma' | 'feliz' | 'firme' | 'sueno'; export type Boca = 'dientes' | 'grito' | 'floja' | 'o' | 'sonrisa' | 'leve';
+/** ojo con el párpado a medio bajar: k = 0 abierto, 1 cerrado */
+const Parpado: React.FC<{q: number; k: number; piel: string; mira: P2}> = ({q, k, piel, mira}) => { const r = 19, l = -r + 2 * r * k, w = Math.sqrt(Math.max(1, r * r - l * l)); return (
+  <g><circle cx={q} cy={-5} r={r} fill="#fff" stroke={T} strokeWidth={6} /><circle cx={q + mira[0]} cy={-5 + Math.max(mira[1], l * 0.55 + 3)} r={8} fill={T} />
+    <path d={`M${n1(q - w)},${n1(-5 + l)} A${r},${r} 0 ${l > 0 ? 1 : 0} 1 ${n1(q + w)},${n1(-5 + l)} Z`} fill={tinte(piel, T, 0.14)} stroke={T} strokeWidth={6} strokeLinejoin="round" /></g>
+); };
+export const Cabeza: React.FC<{x: number; y: number; esc?: number; giro?: number; piel: string; pelo: string; estilo: 'corto' | 'melena' | 'viento' | 'calvo' | 'rizo'; ojos: Ojos; boca: Boca; f: number; cascos?: boolean; suda?: boolean; mira?: P2; /** con ojos «sueno»: cuánto han bajado los párpados (0-1) */ cierre?: number}> = (
+  {x, y, esc = 1, giro = 0, piel, pelo, estilo, ojos, boca, f, cascos, suda, mira = [-5, 0], cierre = 0.5}) => {
   const v = (k: number) => Math.sin(f * 1.5 - k * 1.1) * 12;
   return (
     <g transform={`translate(${n1(x)} ${n1(y)}) rotate(${n1(giro)}) scale(${esc})`} strokeLinecap="round" strokeLinejoin="round">
@@ -36,6 +41,7 @@ export const Cabeza: React.FC<{x: number; y: number; esc?: number; giro?: number
           {ojos === 'susto' && <g><circle cx={q} cy={-6} r={19} fill="#fff" stroke={T} strokeWidth={6} /><circle cx={q + mira[0]} cy={-6 + mira[1]} r={8} fill={T} /></g>}
           {ojos === 'fuerza' && <path d={i ? `M${q + 15},-19 L${q - 9},-6 L${q + 15},7` : `M${q - 13},-19 L${q + 9},-6 L${q - 13},7`} stroke={T} strokeWidth={8} fill="none" />}
           {(ojos === 'calma' || ojos === 'firme') && <g><circle cx={q} cy={-4} r={16} fill="#fff" stroke={T} strokeWidth={6} /><circle cx={q + mira[0]} cy={-4 + mira[1]} r={8} fill={T} /></g>}
+          {ojos === 'sueno' && (cierre > 0.93 ? <path d={`M${q - 17},-3 q17,15 34,0`} stroke={T} strokeWidth={8} fill="none" /> : <Parpado q={q} k={cierre} piel={piel} mira={mira} />)}
           {ojos === 'feliz' && <path d={`M${q - 15},2 q15,-22 30,0`} stroke={T} strokeWidth={9} fill="none" />}
           {ojos === 'cerrados' && <path d={`M${q - 14},-8 q14,14 28,0`} stroke={T} strokeWidth={8} fill="none" />}
         </g>
