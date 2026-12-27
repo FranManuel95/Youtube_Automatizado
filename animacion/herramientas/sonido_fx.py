@@ -430,10 +430,67 @@ def acero(dur: float = 1.4) -> np.ndarray:
     return np.tanh(filtro(x, "bandpass", [80, 1500], 2)) * np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 0.7 * 0.7
 
 
+def quemador(dur: float = 1.6) -> np.ndarray:
+    """¡FRRRR!: el quemador del globo, un chorro de gas ardiendo que se mantiene."""
+    t, n = _t(dur), seg(dur)
+    x = filtro(ruido(n, "marron"), "lowpass", 420, 2)
+    y = filtro(ruido(n), "bandpass", [500, 2400], 2)
+    x = x / (np.abs(x).max() + 1e-9) + 0.4 * y / (np.abs(y).max() + 1e-9)
+    return np.tanh(1.4 * x * (0.75 + 0.25 * _lento(n, 18, 21))) * np.clip(t / 0.08, 0, 1) * np.clip((dur - t) / 0.18, 0, 1) * 0.8
+
+
+def sin_gas(dur: float = 1.4) -> np.ndarray:
+    """El quemador que tose: ¡frr!… ¡fr!… y un siseo que se muere."""
+    t, n = _t(dur), seg(dur)
+    r = filtro(ruido(n), "bandpass", [300, 1900], 2)
+    tos = sum(g * np.exp(-((t - a * dur) / 0.045) ** 2) for a, g in ((0.05, 1.0), (0.24, 0.8), (0.4, 0.45)))
+    s = filtro(ruido(n), "highpass", 3600, 2)
+    return _pico(r / (np.abs(r).max() + 1e-9) * tos + 0.28 * s / (np.abs(s).max() + 1e-9) * np.exp(-t / (dur * 0.35)))
+
+
+def papel(dur: float = 0.6) -> np.ndarray:
+    """Una hoja de periódico que se abre."""
+    t, n = _t(dur), seg(dur)
+    x = filtro(ruido(n), "bandpass", [1500, 7000], 2) * _lento(n, 60, 31) ** 3
+    return _pico(x * np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 0.6)
+
+
+def maquina_coser(dur: float = 1.6) -> np.ndarray:
+    """¡Tacatacatá!: la aguja (15 puntadas por segundo) y el pedal."""
+    t, n = _t(dur), seg(dur)
+    u = (t * 15) % 1 / 15
+    x = np.exp(-u / 0.008) * (0.7 * filtro(ruido(n), "bandpass", [900, 4200], 2) * 3 + 0.5 * np.sin(2 * np.pi * 310 * u))
+    return _pico(x + 0.18 * np.sin(2 * np.pi * 95 * t)) * np.clip(t / 0.05, 0, 1) * np.clip((dur - t) / 0.1, 0, 1)
+
+
+def tela(dur: float = 0.9) -> np.ndarray:
+    """¡Flap, flap!: la tela del globo, floja, sacudida por el aire."""
+    t, n = _t(dur), seg(dur)
+    x = filtro(ruido(n), "bandpass", [140, 1500], 2)
+    g = np.clip(np.sin(2 * np.pi * 7.5 * t + 1.6 * np.sin(2 * np.pi * 1.3 * t)), 0, 1) ** 3
+    return _pico(x * g * np.clip((dur - t) / 0.15, 0, 1))
+
+
+def extintor(dur: float = 0.9) -> np.ndarray:
+    """¡PSSSHHH!: el chorro del extintor."""
+    t, n = _t(dur), seg(dur)
+    x = filtro(ruido(n), "bandpass", [900, 6500], 2)
+    return _pico(x * np.clip(t / 0.02, 0, 1) * np.clip((dur - t) / 0.3, 0, 1) * (0.8 + 0.2 * _lento(n, 20, 6)))
+
+
+def buho(dur: float = 1.1) -> np.ndarray:
+    """Uh-uuuh: un búho, lejos."""
+    t = _t(dur)
+    def uh(a: float, d: float) -> np.ndarray:
+        u = t - a
+        return np.where((u > 0) & (u < d), np.sin(2 * np.pi * (352 * u - 26 * u * u)) * np.sin(np.pi * np.clip(u / d, 0, 1)) ** 0.8, 0)
+    return 0.6 * uh(0.0, 0.2) + 0.75 * uh(0.36, 0.6)
+
+
 FX = {f.__name__: f for f in (meteoro, estallido_lejano, onda_expansiva, cristales, viento, alarma_coche, pitido_oidos, latido, tic_tac, pupitres,
                               vitores, campana, golpe_seco, gota, burbujas, riada, chorreo, desague, crujido, obra, motor, bocinas, clic_movil, gentio, trueno,
                               campana_hundida, hielo, chapuzon, monitor_plano, monitor_pip, corazon, bocina_tren, frenazo, enganche, disparo, bufido, grunido,
-                              llamarada, chamusca, mosqueton, acero)}
+                              llamarada, chamusca, mosqueton, acero, quemador, sin_gas, papel, maquina_coser, tela, extintor, buho)}
 
 
 def hacer(x: dict) -> np.ndarray:
