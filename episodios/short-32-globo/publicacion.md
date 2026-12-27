@@ -4,7 +4,7 @@
 > en PRIVADO y marcado como contenido sintético; tú revisas, eliges título y portada y registras tu revisión (sección 5)
 > antes de hacerlo público.
 
-Archivo: `short32_final.mp4` (raíz del repo), 75,7 s. **Sin subir.**
+Archivo: `short32_final.mp4` (raíz del repo), 75,7 s. **Subido en privado el 27-dic: `pp1fJ7CA_ns`** (con portada y marcado como sintético).
 - **Formato:** «historia primero», 52 planos dibujados por código en **corte limpio**, sin IA (`animacion/src/mascotas/globo_set.tsx`, `globo_planos.tsx`, `globo_planos2.tsx` y `globo_planos3.tsx`).
 - **Encargo:** «un vídeo que te cuente más la historia, con giros y suspense». Va así: la caída → cómo han llegado ahí → otra vez la caída → final. Es la primera prueba de historia más larga.
 - **Gancho:** en el fotograma 0 ocho personas caen de noche en un globo sin llama y se oye «¡Nos caemos!». El final vuelve ahí (bucle).

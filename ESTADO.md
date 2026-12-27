@@ -11,7 +11,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
--2. **Short 32, el globo cosido en casa** (Alemania Oriental, 1979; `episodios/short-32-globo/`): **HECHO, sin subir: esperando que el usuario lo vea y decida.** `short32_final.mp4` (75,7 s, 52 planos),
+-2. **Short 32, el globo cosido en casa** (Alemania Oriental, 1979; `episodios/short-32-globo/`): **SUBIDO EN PRIVADO el 27-dic, `pp1fJ7CA_ns`** (lo pidió el usuario). Falta que lo publique él en Studio; después, reaplicar la portada y el comentario. `short32_final.mp4` (75,7 s, 52 planos),
    portada `output/portadas/portada_32_globo_v1.jpg` y ficha `publicacion.md`. Primera prueba de «historia más larga» (la pidió el usuario). Que escuche las frases 9 («O huye ya…») y 20 («Los ocho»), muy susurradas.
 -1. **Short 31, el hombre atrapado en la grúa sobre el incendio: PÚBLICO desde el 26-dic, 22:23 UTC, `ZLRkKbn8I_U`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto).
    Segunda prueba de «contar con tensión»: **medir su curva desde el 28-dic**.
@@ -52,7 +52,7 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
-| **32 el globo cosido en casa (75,7 s)** | **listo; esperando el visto bueno del usuario** |
+| **32 el globo cosido en casa (75,7 s)** | **subido en privado, `pp1fJ7CA_ns`; lo publica el usuario** |
 | 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |
