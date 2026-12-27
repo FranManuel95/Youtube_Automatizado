@@ -40,7 +40,7 @@ export const FondoR: React.FC<{d?: number; g?: number; k?: number}> = ({d = 0, g
   <g><rect x={-600} y={-600} width={2400} height={3200} fill={roca(d, k)} /><g transform={`rotate(${g} 540 960)`} fill="none" strokeLinecap="round">{[140, 420, 760, 1060, 1420, 1760].map((y, i) => <path key={y} d={`M-400,${y} Q200,${y - 50} 600,${y + 12} T1600,${y}`} stroke={roca(d, i % 2 ? 2 : 3)} strokeWidth={i % 2 ? 90 : 50} opacity={0.75} />)}</g></g>
 );
 export const Nieve: React.FC<{f: number; n?: number; v?: number; viento?: number; r?: number; s?: number; o?: number}> = ({f, n = 46, v = 5, viento = -1.4, r = 9, s = 0, o = 1}) => (
-  <g fill="#FFFFFF" opacity={o}>{Array.from({length: n}, (_, i) => { const e = 0.5 + rnd(i + s) * 0.9, L = 2060, x = (((rnd(i * 2 + 1 + s) * 1240 + f * viento * e * v * 0.5 + Math.sin(f * 0.09 + i) * 16) % 1240) + 1240) % 1240 - 80; return <circle key={i} cx={n1(x)} cy={n1(((rnd(i * 5 + s) * L + f * v * e) % L) - 70)} r={n1(r * e)} />; })}</g>
+  <g fill="#FFFFFF" opacity={o}>{Array.from({length: n}, (_, i) => { const e = 0.5 + rnd(i + s) * 0.9, L = 2060, x = (((rnd(i * 2 + 1 + s) * 1240 + f * viento * e * v * 0.5 + Math.sin(f * 0.09 + i) * 16) % 1240) + 1240) % 1240 - 80; return <circle key={i} cx={n1(x)} cy={n1((((rnd(i * 5 + s) * L + f * v * e) % L) + L) % L - 70)} r={n1(r * e)} />; })}</g>
 );
 export const Vaho: React.FC<{f: number; x: number; y: number; e?: number; cada?: number}> = ({f, x, y, e = 1, cada = 34}) => <g fill="#FFFFFF">{[0, 1, 2].map((i) => { const u = ((f + i * 5) % cada) / cada; return <circle key={i} cx={n1(x - (30 + u * 120 + i * 26) * e)} cy={n1(y + (i * 14 - 12 - u * 50) * e)} r={n1((16 + u * 34 - i * 3) * e)} opacity={0.5 * (1 - u)} />; })}</g>;
 
@@ -51,18 +51,18 @@ export const Granos: React.FC<{d: number; x0?: number; x1?: number; y0?: number;
 export const Hielo: React.FC<{f: number; xs?: number[]; e?: number}> = ({f, xs = [-300, -190, 150, 290], e = 1}) => <Dib o={5} q={xs.map((x, i) => { const a = (34 + rnd(i) * 26) * e, y = WS + Math.sin(f * 0.12 + i * 2) * 3; return {d: `M${n1(x - a)},${n1(y - 5)} L${n1(x - a * 0.5)},${n1(y - 13)} L${n1(x + a * 0.7)},${n1(y - 11)} L${n1(x + a)},${n1(y - 2)} L${n1(x + a * 0.6)},${n1(y + 8)} L${n1(x - a * 0.7)},${n1(y + 8)} Z`, c: '#EAFBFF'}; })} />;
 export type PropsRio = {f: number; id: string; x?: number; y?: number; e?: number; d?: number; /** detrás del agua; dentro del agua y de la arena; y por delante de todo */ detras?: React.ReactNode; dentro?: React.ReactNode; encima?: React.ReactNode; hielo?: number[] | null; granos?: boolean; agua?: number};
 export const Rio: React.FC<PropsRio> = ({f, id, x = 540, y = 1080, e = 1.72, d = 0, detras, dentro, encima, hielo = [-262, -176, 170, 268], granos = true, agua = 1}) => {
-  const ola = (p: number, a = 5) => Array.from({length: 41}, (_, i) => `${-1000 + i * 50},${n1(WS + Math.sin(i * 1.3 + f * 0.16 + p) * a)}`).join(' L');
+  const ola = (p: number, a = 5) => Array.from({length: 97}, (_, i) => `${-2400 + i * 50},${n1(WS + Math.sin(i * 1.3 + f * 0.16 + p) * a)}`).join(' L');
   const a = tinte('#27409E', '#48B4DC', d), b = tinte('#1A2C78', '#2C86BE', d);
   return (
     <g transform={`translate(${n1(x)} ${n1(y)}) scale(${e})`}>
       <defs><linearGradient id={`${id}-w`} gradientUnits="userSpaceOnUse" x1="0" y1={WS} x2="0" y2="10"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient><linearGradient id={`${id}-s`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="520"><stop offset="0" stopColor={arena(d)} /><stop offset="1" stopColor={arena(d, 2)} /></linearGradient></defs>
       {/* la otra orilla */}
-      <Dib o={6} q={[{d: `M-1000,${WS - 26} Q-600,${WS - 62} -240,${WS - 34} T300,${WS - 40} T1000,${WS - 30} V20 H-1000 Z`, c: d > 0.5 ? arena(d, 1) : '#E9ECFF'}]} />
+      <Dib o={6} q={[{d: `M-2400,${WS - 26} L-1000,${WS - 26} Q-600,${WS - 62} -240,${WS - 34} T300,${WS - 40} T1000,${WS - 30} H2400 V20 H-2400 Z`, c: d > 0.5 ? arena(d, 1) : '#E9ECFF'}]} />
       {detras}
-      <path d={`M${ola(0)} V30 H-1000 Z`} fill={`url(#${id}-w)`} stroke={T} strokeWidth={6} />
-      <Dib o={6} q={[{d: 'M-1000,4 Q-640,-10 -300,4 T260,2 T1000,0 V1400 H-1000 Z', c: `url(#${id}-s)`}]} />{granos && <Granos d={d} />}
+      <path d={`M${ola(0)} V30 H-2400 Z`} fill={`url(#${id}-w)`} stroke={T} strokeWidth={6} />
+      <Dib o={6} q={[{d: 'M-2400,4 H-1000 Q-640,-10 -300,4 T260,2 T1000,0 H2400 V2600 H-2400 Z', c: `url(#${id}-s)`}]} />{granos && <Granos d={d} />}
       {dentro}
-      {agua > 0 && <path d={`M${ola(0)} V-2 H-1000 Z`} fill={a} opacity={0.42 * agua} />}
+      {agua > 0 && <path d={`M${ola(0)} V-2 H-2400 Z`} fill={a} opacity={0.42 * agua} />}
       <path d={`M${ola(0)}`} stroke="#FFFFFF" strokeWidth={5} fill="none" strokeLinecap="round" strokeDasharray="70 26 24 40" strokeDashoffset={n1(-f * 1.6)} opacity={0.95} />
       <g stroke="#BFE3FF" strokeWidth={5} strokeLinecap="round" opacity={0.7}>{Array.from({length: 7}, (_, i) => <path key={i} d={`M${n1(((rnd(i) * 900 - f * 2.4 * (0.7 + rnd(i + 3))) % 900 + 900) % 900 - 450)},${n1(WS + 24 + i * 11)} h${n1(26 + rnd(i + 6) * 34)}`} />)}</g>
       {hielo && <Hielo f={f} xs={hielo} />}{encima}
@@ -74,16 +74,16 @@ export const Rio: React.FC<PropsRio> = ({f, id, x = 540, y = 1080, e = 1.72, d =
 /** capucha del abrigo, con la nieve que se le va posando (0-1) y escarcha en las cejas */
 export const Capucha: React.FC<{c?: string; nieve?: number; escarcha?: boolean}> = ({c = AMA, nieve = 0, escarcha}) => (
   <g><Dib o={7} q={[{d: 'M-60,-40 Q-72,-112 8,-114 Q100,-112 100,-6 Q100,66 44,92 L14,74 Q52,34 46,-14 Q36,-62 -60,-40 Z', c}]} /><path d="M-54,-46 Q34,-66 46,-14 Q52,30 20,70" stroke="#FFF3DC" strokeWidth={15} fill="none" strokeLinecap="round" />
-    {nieve > 0.05 && <Dib o={6} q={[{d: `M-54,-78 Q${n1(-30)},${n1(-112 - nieve * 34)} 14,${n1(-116 - nieve * 34)} Q74,${n1(-112 - nieve * 26)} 94,-54 Q70,-84 40,-88 Q-4,-102 -54,-78 Z`, c: '#FFFFFF'}]} />}
+    {nieve > 0.05 && <Dib o={6} q={[{d: `M-58,-72 Q-58,${n1(-108 - nieve * 14)} -4,${n1(-112 - nieve * 16)} Q82,${n1(-116 - nieve * 14)} 98,-44 Q74,-62 58,-84 Q34,-72 10,-92 Q-18,-72 -58,-72 Z`, c: '#FFFFFF'}]} />}
     {escarcha && <g stroke="#FFFFFF" strokeWidth={7} strokeLinecap="round"><path d="M-54,-30 l12,-5 M-38,-37 l12,0 M-4,-37 l12,0 M12,-34 l12,5" /></g>}</g>
 );
 /** la ropa que le deja ella, echada por los hombros */
 export const Chal: React.FC<{k?: number; nieve?: number}> = ({nieve = 0}) => <g><Dib o={7} q={[{d: 'M-80,2 Q-62,-34 -20,-36 L20,-36 Q62,-34 82,2 Q92,44 84,78 Q58,92 38,74 L0,34 L-36,76 Q-60,92 -84,76 Q-92,40 -80,2 Z', c: ROJA}]} /><path d="M-78,56 Q-58,68 -40,54 M78,56 Q60,68 42,54" stroke="#FFF3DC" strokeWidth={9} fill="none" strokeLinecap="round" />{nieve > 0.1 && <Dib o={5} q={[-1, 1].map((s) => ({d: `M${s * 84},4 Q${s * 66},${n1(-26 - nieve * 22)} ${s * 28},-34 Q${s * 56},-12 ${s * 84},4 Z`, c: '#FFFFFF'}))} />}</g>;
 /** de coordenadas del arroyo a las del cuerpo inclinado */
 export const aCuerpo = (cad: P2, g: number, [x, y]: P2, h = 150): P2 => { const a = (-g * Math.PI) / 180, dx = x - cad[0], dy = y - cad[1]; return [dx * Math.cos(a) - dy * Math.sin(a), h + dx * Math.sin(a) + dy * Math.cos(a)]; };
-export type PropsEl = {f: number; /** grados hacia atrás (derecha) */ g?: number; cad?: P2; pie?: P2; pie2?: P2; gesto?: Gesto; giro?: number; /** en coordenadas del cuerpo */ manos?: [P2, P2]; /** en coordenadas del arroyo (manda sobre `manos`) */ agarra?: [P2 | null, P2 | null]; abiertas?: boolean; nieve?: number; chal?: boolean; frio?: number; q?: Quien; tocado?: React.ReactNode; parte?: 'todo' | 'piernas' | 'cuerpo'; sinBrazo?: 0 | 1; s2?: 1 | -1};
+export type PropsEl = {f: number; /** grados hacia atrás (derecha) */ g?: number; cad?: P2; pie?: P2; pie2?: P2; gesto?: Gesto; giro?: number; /** en coordenadas del cuerpo */ manos?: [P2, P2]; /** en coordenadas del arroyo (manda sobre `manos`) */ agarra?: [P2 | null, P2 | null]; abiertas?: boolean; nieve?: number; chal?: boolean; frio?: number; q?: Quien; tocado?: React.ReactNode; parte?: 'todo' | 'piernas' | 'cuerpo'; sinBrazo?: 0 | 1; s2?: 1 | -1; pecho?: React.ReactNode};
 const Bota: React.FC<{p: P2; g?: number; c?: string}> = ({p, g = 0, c = BOTA}) => <g transform={`translate(${n1(p[0])} ${n1(p[1])}) rotate(${n1(g)})`}><Dib o={7} q={[{d: 'M-24,-40 H26 V16 H-58 Q-62,-8 -26,-12 Z', c}, {d: 'M-60,12 H28 V26 H-60 Z', c: '#F4EBD6'}]} /></g>;
-export const El: React.FC<PropsEl> = ({f, g = 0, cad = CAD, pie = PIE, pie2 = [-122, -18], gesto = {}, giro = 0, manos = [[-92, 78], [88, 84]], agarra, abiertas, nieve = 0, chal, frio = 0, q: Q = EL_Q, tocado, parte = 'todo', sinBrazo, s2 = 1}) => {
+export const El: React.FC<PropsEl> = ({f, g = 0, cad = CAD, pie = PIE, pie2 = [-122, -18], gesto = {}, giro = 0, manos = [[-92, 78], [88, 84]], agarra, abiertas, nieve = 0, chal, frio = 0, q: Q = EL_Q, tocado, parte = 'todo', sinBrazo, s2 = 1, pecho}) => {
   const h = Q.h ?? 150, p: Quien = {...Q, piel: tinte(Q.piel, FRIO, frio)}, k1 = dobla(cad, pie, 130, 132, 1), k2 = dobla(cad, pie2, 118, 118, s2), m = [0, 1].map((i) => { const a = agarra?.[i]; return a ? aCuerpo(cad, g, a, h) : manos[i]; }) as [P2, P2];
   return (
     <g>
@@ -91,7 +91,7 @@ export const El: React.FC<PropsEl> = ({f, g = 0, cad = CAD, pie = PIE, pie2 = [-
         <Dib o={7} q={[{d: lin([cad[0] + 12, cad[1]], k1, [pie[0], pie[1] - 20]), c: tinte(p.pantalon, T, 0.18), w: 50}]} /><Bota p={pie} g={(pie[0] - k1[0]) * -0.3} />
         <Dib o={7} q={[{d: lin([cad[0] - 14, cad[1]], k2, [pie2[0], pie2[1] - 18]), c: p.pantalon, w: 52}]} /><Bota p={pie2} />
       </g>}
-      {parte !== 'piernas' && <g transform={`translate(${n1(cad[0])} ${n1(cad[1])}) rotate(${n1(g)})`}><Medio f={f} q={p} x={0} y={-h} gesto={gesto} giro={giro} manos={m} abiertas={abiertas} sinBrazo={sinBrazo} pecho={chal ? <Chal nieve={nieve} /> : undefined} tocado={tocado ?? <Capucha nieve={nieve} escarcha={frio > 0.3} />} /></g>}
+      {parte !== 'piernas' && <g transform={`translate(${n1(cad[0])} ${n1(cad[1])}) rotate(${n1(g)})`}><Medio f={f} q={p} x={0} y={-h} gesto={gesto} giro={giro} manos={m} abiertas={abiertas} sinBrazo={sinBrazo} pecho={chal ? <Chal nieve={nieve} /> : pecho} tocado={tocado ?? <Capucha nieve={nieve} escarcha={frio > 0.3} />} /></g>}
     </g>
   );
 };

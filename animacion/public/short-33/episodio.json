@@ -1,0 +1,1804 @@
+{
+ "titulo": "Atrapado en arenas movedizas",
+ "voz": "short-33/voz.wav",
+ "nombres": false,
+ "reparto": {
+  "bit": {
+   "x": 200,
+   "aparece": "0"
+  },
+  "chispa": {
+   "x": 330,
+   "aparece": "0"
+  },
+  "topo": {
+   "x": 450,
+   "aparece": "0"
+  }
+ },
+ "golpe_cada_turno": 0,
+ "golpes": [
+  {
+   "t": "6+11",
+   "fuerza": 0.4
+  },
+  {
+   "t": "7+4",
+   "fuerza": 0.4
+  },
+  {
+   "t": "7+53",
+   "fuerza": 0.5
+  },
+  {
+   "t": "13+19",
+   "fuerza": 1.0
+  },
+  {
+   "t": "14+7",
+   "fuerza": 0.8
+  },
+  {
+   "t": "16+54",
+   "fuerza": 0.4
+  },
+  {
+   "t": "20-1",
+   "fuerza": 0.9
+  }
+ ],
+ "noche": [],
+ "cola": 42,
+ "bandas": [],
+ "mundos": [],
+ "acciones": {},
+ "estados": [],
+ "pantallas": [],
+ "vestuario": [],
+ "pintados": [
+  {
+   "t": "0",
+   "plano": "are_f0"
+  },
+  {
+   "t": "2-3",
+   "plano": "are_ojos"
+  },
+  {
+   "t": "2+30",
+   "plano": "are_caeria"
+  },
+  {
+   "t": "3-3",
+   "plano": "are_tira"
+  },
+  {
+   "t": "3+42",
+   "plano": "are_bota"
+  },
+  {
+   "t": "3+64",
+   "plano": "are_mano"
+  },
+  {
+   "t": "4-3",
+   "plano": "are_grita"
+  },
+  {
+   "t": "5-3",
+   "plano": "are_nadie"
+  },
+  {
+   "t": "5+27",
+   "plano": "are_huellas"
+  },
+  {
+   "t": "5+84",
+   "plano": "are_reloj"
+  },
+  {
+   "t": "6-3",
+   "plano": "are_primero"
+  },
+  {
+   "t": "6+47",
+   "plano": "are_fueella"
+  },
+  {
+   "t": "7-3",
+   "plano": "are_agarra"
+  },
+  {
+   "t": "7+25",
+   "plano": "are_saca"
+  },
+  {
+   "t": "7+51",
+   "plano": "are_hunde"
+  },
+  {
+   "t": "8-3",
+   "plano": "are_cavan"
+  },
+  {
+   "t": "8+16",
+   "plano": "are_cierra"
+  },
+  {
+   "t": "9-3",
+   "plano": "are_movil"
+  },
+  {
+   "t": "9+36",
+   "plano": "are_ropa"
+  },
+  {
+   "t": "9+84",
+   "plano": "are_seva"
+  },
+  {
+   "t": "10-3",
+   "plano": "are_ruta"
+  },
+  {
+   "t": "10+41",
+   "plano": "are_pasan"
+  },
+  {
+   "t": "10+78",
+   "plano": "are_vacio"
+  },
+  {
+   "t": "11-3",
+   "plano": "are_vecosas"
+  },
+  {
+   "t": "11+45",
+   "plano": "are_noestan"
+  },
+  {
+   "t": "12-3",
+   "plano": "are_pesan"
+  },
+  {
+   "t": "12+30",
+   "plano": "are_parpados"
+  },
+  {
+   "t": "13-3",
+   "plano": "are_secae"
+  },
+  {
+   "t": "14-3",
+   "plano": "are_palo"
+  },
+  {
+   "t": "14+29",
+   "plano": "are_aguanta"
+  },
+  {
+   "t": "15-3",
+   "plano": "are_luz"
+  },
+  {
+   "t": "15+28",
+   "plano": "are_alguien"
+  },
+  {
+   "t": "16-3",
+   "plano": "are_miran"
+  },
+  {
+   "t": "16+34",
+   "plano": "are_toca"
+  },
+  {
+   "t": "17-3",
+   "plano": "are_esreal"
+  },
+  {
+   "t": "17+31",
+   "plano": "are_consiguio"
+  },
+  {
+   "t": "18-3",
+   "plano": "are_dice"
+  },
+  {
+   "t": "18+37",
+   "plano": "are_muerto"
+  },
+  {
+   "t": "19-3",
+   "plano": "are_tiran"
+  },
+  {
+   "t": "19+43",
+   "plano": "are_horas"
+  },
+  {
+   "t": "20-3",
+   "plano": "are_sale"
+  },
+  {
+   "t": "21-3",
+   "plano": "are_tormenta"
+  },
+  {
+   "t": "21+58",
+   "plano": "are_acampan"
+  },
+  {
+   "t": "22-3",
+   "plano": "are_hueco"
+  },
+  {
+   "t": "22+38",
+   "plano": "are_izan"
+  },
+  {
+   "t": "23-3",
+   "plano": "are_ahora"
+  },
+  {
+   "t": "23+21",
+   "plano": "are_duerme"
+  },
+  {
+   "t": "23>+15",
+   "plano": "are_final"
+  }
+ ],
+ "tomas": [
+  {
+   "t": "0",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "2-3",
+   "tam": "primer",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "2+30",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "3-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "3+42",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "3+64",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "4-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "5-3",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "5+27",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "5+84",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "6-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "travelling",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "6+47",
+   "tam": "primer",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "7-3",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "7+25",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "7+51",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "8-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "8+16",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "9-3",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "9+36",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "9+84",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "10-3",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "10+41",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "10+78",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "11-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "11+45",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "12-3",
+   "tam": "primer",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "12+30",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "13-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "14-3",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "14+29",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "15-3",
+   "tam": "primer",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "15+28",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "16-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "16+34",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "17-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "17+31",
+   "tam": "primer",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "18-3",
+   "tam": "primer",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "18+37",
+   "tam": "primer",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "19-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "19+43",
+   "tam": "detalle",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "20-3",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "21-3",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "21+58",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "22-3",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "grua",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "22+38",
+   "tam": "gran_general",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "23-3",
+   "tam": "medio",
+   "x": 540,
+   "y": 960,
+   "mov": "fija",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "23+21",
+   "tam": "primer",
+   "x": 540,
+   "y": 960,
+   "mov": "dolly_in",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  },
+  {
+   "t": "23>+15",
+   "tam": "general",
+   "x": 540,
+   "y": 960,
+   "mov": "mano",
+   "pos": {
+    "chispa": {
+     "oculto": true
+    },
+    "topo": {
+     "oculto": true
+    },
+    "bit": {
+     "oculto": true
+    }
+   }
+  }
+ ],
+ "subtitulos_sombra": true,
+ "subtitulos_y": 1455,
+ "subtitulos_corte": 38,
+ "elementos": [
+  {
+   "tipo": "cartela",
+   "desde": "5-1",
+   "hasta": "5+64",
+   "texto": "PARQUE DE ZION, 2019",
+   "sub": "Estados Unidos",
+   "y": 170
+  },
+  {
+   "tipo": "siguenos",
+   "desde": "23+10",
+   "texto": "¿Más historias que *YA PASARON*?",
+   "y": 108
+  }
+ ],
+ "sonido": {
+  "bips": [],
+  "musica_vol": 0.6,
+  "archivos": [],
+  "sfx": [
+   {
+    "t": "0+13",
+    "fx": "golpe_seco",
+    "vol": 0.35,
+    "dur": 0.3
+   },
+   {
+    "t": "0+2",
+    "fx": "viento",
+    "vol": 0.3,
+    "dur": 1.0
+   },
+   {
+    "t": "2+0",
+    "fx": "corazon",
+    "vol": 0.3,
+    "dur": 0.5
+   },
+   {
+    "t": "2+18",
+    "fx": "corazon",
+    "vol": 0.3,
+    "dur": 0.5
+   },
+   {
+    "t": "2+38",
+    "fx": "viento",
+    "vol": 0.25,
+    "dur": 0.8
+   },
+   {
+    "t": "2+50",
+    "fx": "chapuzon",
+    "vol": 0.3,
+    "dur": 0.9
+   },
+   {
+    "t": "3+4",
+    "fx": "desague",
+    "vol": 0.22,
+    "dur": 0.9
+   },
+   {
+    "t": "3+22",
+    "fx": "desague",
+    "vol": 0.22,
+    "dur": 0.8
+   },
+   {
+    "t": "3+44",
+    "fx": "crujido",
+    "vol": 0.28,
+    "dur": 0.6
+   },
+   {
+    "t": "3+68",
+    "fx": "desague",
+    "vol": 0.32,
+    "dur": 1.2
+   },
+   {
+    "t": "4+30",
+    "fx": "viento",
+    "vol": 0.2,
+    "dur": 1.0
+   },
+   {
+    "t": "5+0",
+    "fx": "viento",
+    "vol": 0.3,
+    "dur": 1.6
+   },
+   {
+    "t": "5+34",
+    "fx": "viento",
+    "vol": 0.2,
+    "dur": 1.4
+   },
+   {
+    "t": "5+86",
+    "fx": "tic_tac",
+    "vol": 0.4,
+    "dur": 1.2
+   },
+   {
+    "t": "6+0",
+    "fx": "chorreo",
+    "vol": 0.16,
+    "dur": 0.5
+   },
+   {
+    "t": "6+11",
+    "fx": "chapuzon",
+    "vol": 0.55,
+    "dur": 1.0
+   },
+   {
+    "t": "6+24",
+    "fx": "desague",
+    "vol": 0.2,
+    "dur": 0.7
+   },
+   {
+    "t": "7+4",
+    "fx": "golpe_seco",
+    "vol": 0.5,
+    "dur": 0.3
+   },
+   {
+    "t": "7+30",
+    "fx": "chapuzon",
+    "vol": 0.4,
+    "dur": 0.8
+   },
+   {
+    "t": "7+53",
+    "fx": "chapuzon",
+    "vol": 0.6,
+    "dur": 0.9
+   },
+   {
+    "t": "8+0",
+    "fx": "chorreo",
+    "vol": 0.25,
+    "dur": 0.6
+   },
+   {
+    "t": "8+22",
+    "fx": "desague",
+    "vol": 0.35,
+    "dur": 1.1
+   },
+   {
+    "t": "9+0",
+    "fx": "clic_movil",
+    "vol": 0.4,
+    "dur": 0.2
+   },
+   {
+    "t": "9+14",
+    "fx": "monitor_pip",
+    "vol": 0.12,
+    "dur": 0.16
+   },
+   {
+    "t": "9+44",
+    "fx": "tela",
+    "vol": 0.35,
+    "dur": 0.7
+   },
+   {
+    "t": "9+90",
+    "fx": "chorreo",
+    "vol": 0.14,
+    "dur": 1.0
+   },
+   {
+    "t": "10+0",
+    "fx": "papel",
+    "vol": 0.2,
+    "dur": 0.5
+   },
+   {
+    "t": "10+46",
+    "fx": "tic_tac",
+    "vol": 0.3,
+    "dur": 1.1
+   },
+   {
+    "t": "10+84",
+    "fx": "viento",
+    "vol": 0.35,
+    "dur": 1.2
+   },
+   {
+    "t": "11+4",
+    "fx": "campana",
+    "vol": 0.12,
+    "dur": 1.4
+   },
+   {
+    "t": "11+50",
+    "fx": "viento",
+    "vol": 0.35,
+    "dur": 1.1
+   },
+   {
+    "t": "12+0",
+    "fx": "corazon",
+    "vol": 0.35,
+    "dur": 0.5
+   },
+   {
+    "t": "12+24",
+    "fx": "corazon",
+    "vol": 0.3,
+    "dur": 0.5
+   },
+   {
+    "t": "12+50",
+    "fx": "corazon",
+    "vol": 0.22,
+    "dur": 0.5
+   },
+   {
+    "t": "13+19",
+    "fx": "chapuzon",
+    "vol": 0.6,
+    "dur": 1.2
+   },
+   {
+    "t": "13+21",
+    "fx": "hielo",
+    "vol": 0.3,
+    "dur": 0.9
+   },
+   {
+    "t": "14+7",
+    "fx": "golpe_seco",
+    "vol": 0.8,
+    "dur": 0.5
+   },
+   {
+    "t": "14+8",
+    "fx": "crujido",
+    "vol": 0.35,
+    "dur": 0.6
+   },
+   {
+    "t": "14+34",
+    "fx": "crujido",
+    "vol": 0.22,
+    "dur": 0.9
+   },
+   {
+    "t": "14>+3",
+    "fx": "gota",
+    "vol": 0.25,
+    "dur": 0.6
+   },
+   {
+    "t": "15+2",
+    "fx": "corazon",
+    "vol": 0.3,
+    "dur": 0.5
+   },
+   {
+    "t": "15+30",
+    "fx": "chorreo",
+    "vol": 0.14,
+    "dur": 0.6
+   },
+   {
+    "t": "16+2",
+    "fx": "corazon",
+    "vol": 0.3,
+    "dur": 0.5
+   },
+   {
+    "t": "16+54",
+    "fx": "golpe_seco",
+    "vol": 0.5,
+    "dur": 0.35
+   },
+   {
+    "t": "17+1",
+    "fx": "campana",
+    "vol": 0.16,
+    "dur": 1.2
+   },
+   {
+    "t": "17+34",
+    "fx": "monitor_pip",
+    "vol": 0.14,
+    "dur": 0.16
+   },
+   {
+    "t": "17+38",
+    "fx": "monitor_pip",
+    "vol": 0.14,
+    "dur": 0.16
+   },
+   {
+    "t": "17+42",
+    "fx": "monitor_pip",
+    "vol": 0.14,
+    "dur": 0.16
+   },
+   {
+    "t": "18+40",
+    "fx": "corazon",
+    "vol": 0.4,
+    "dur": 0.5
+   },
+   {
+    "t": "18+56",
+    "fx": "corazon",
+    "vol": 0.4,
+    "dur": 0.5
+   },
+   {
+    "t": "19+2",
+    "fx": "crujido",
+    "vol": 0.28,
+    "dur": 0.7
+   },
+   {
+    "t": "19+22",
+    "fx": "crujido",
+    "vol": 0.28,
+    "dur": 0.7
+   },
+   {
+    "t": "19+44",
+    "fx": "tic_tac",
+    "vol": 0.3,
+    "dur": 1.5
+   },
+   {
+    "t": "19+66",
+    "fx": "desague",
+    "vol": 0.25,
+    "dur": 0.8
+   },
+   {
+    "t": "20-1",
+    "fx": "chapuzon",
+    "vol": 0.9,
+    "dur": 1.2
+   },
+   {
+    "t": "20+1",
+    "fx": "desague",
+    "vol": 0.45,
+    "dur": 0.7
+   },
+   {
+    "t": "20+8",
+    "fx": "vitores",
+    "vol": 0.22,
+    "dur": 0.9
+   },
+   {
+    "t": "21+2",
+    "fx": "viento",
+    "vol": 0.5,
+    "dur": 2.0
+   },
+   {
+    "t": "21+34",
+    "fx": "viento",
+    "vol": 0.4,
+    "dur": 1.2
+   },
+   {
+    "t": "21+62",
+    "fx": "tela",
+    "vol": 0.2,
+    "dur": 0.8
+   },
+   {
+    "t": "22+4",
+    "fx": "campana",
+    "vol": 0.14,
+    "dur": 1.4
+   },
+   {
+    "t": "23+0",
+    "fx": "tela",
+    "vol": 0.16,
+    "dur": 0.6
+   },
+   {
+    "t": "23>+16",
+    "fx": "viento",
+    "vol": 0.35,
+    "dur": 0.9
+   }
+  ],
+  "musica": {
+   "estilo": "tension",
+   "secciones": [
+    {
+     "t": "0",
+     "estilo": "tension",
+     "nivel": 0.9
+    },
+    {
+     "t": "2+30",
+     "estilo": "tension",
+     "nivel": 0.75
+    },
+    {
+     "t": "3+42",
+     "estilo": "tension",
+     "nivel": 0.85
+    },
+    {
+     "t": "5-3",
+     "estilo": "misterio",
+     "nivel": 0.4
+    },
+    {
+     "t": "5+84",
+     "estilo": "misterio",
+     "nivel": 0.55
+    },
+    {
+     "t": "6-3",
+     "estilo": "tension",
+     "nivel": 0.45
+    },
+    {
+     "t": "6+12",
+     "estilo": "tension",
+     "nivel": 0.8
+    },
+    {
+     "t": "8-3",
+     "estilo": "tension",
+     "nivel": 0.6
+    },
+    {
+     "t": "9-3",
+     "estilo": "misterio",
+     "nivel": 0.4
+    },
+    {
+     "t": "9+84",
+     "estilo": "misterio",
+     "nivel": 0.5
+    },
+    {
+     "t": "10-3",
+     "estilo": "tension",
+     "nivel": 0.45
+    },
+    {
+     "t": "10+41",
+     "estilo": "tension",
+     "nivel": 0.65
+    },
+    {
+     "t": "10+78",
+     "estilo": "misterio",
+     "nivel": 0.3
+    },
+    {
+     "t": "11-3",
+     "estilo": "misterio",
+     "nivel": 0.5
+    },
+    {
+     "t": "11+45",
+     "estilo": "misterio",
+     "nivel": 0.3
+    },
+    {
+     "t": "12-3",
+     "estilo": "misterio",
+     "nivel": 0.15
+    },
+    {
+     "t": "13-1",
+     "estilo": "tension",
+     "nivel": 0.7
+    },
+    {
+     "t": "13+34",
+     "estilo": "tension",
+     "nivel": 0.95
+    },
+    {
+     "t": "14+29",
+     "estilo": "tension",
+     "nivel": 0.6
+    },
+    {
+     "t": "14>+3",
+     "estilo": "misterio",
+     "nivel": 0.0
+    },
+    {
+     "t": "15-3",
+     "estilo": "misterio",
+     "nivel": 0.25
+    },
+    {
+     "t": "16-3",
+     "estilo": "misterio",
+     "nivel": 0.15
+    },
+    {
+     "t": "16+54",
+     "estilo": "epica",
+     "nivel": 0.5
+    },
+    {
+     "t": "17+31",
+     "estilo": "epica",
+     "nivel": 0.7
+    },
+    {
+     "t": "18-3",
+     "estilo": "misterio",
+     "nivel": 0.3
+    },
+    {
+     "t": "19-3",
+     "estilo": "tension",
+     "nivel": 0.65
+    },
+    {
+     "t": "19+43",
+     "estilo": "tension",
+     "nivel": 0.75
+    },
+    {
+     "t": "20-1",
+     "estilo": "epica",
+     "nivel": 0.95
+    },
+    {
+     "t": "21-3",
+     "estilo": "tension",
+     "nivel": 0.75
+    },
+    {
+     "t": "21+58",
+     "estilo": "misterio",
+     "nivel": 0.35
+    },
+    {
+     "t": "22-3",
+     "estilo": "epica",
+     "nivel": 0.55
+    },
+    {
+     "t": "22+38",
+     "estilo": "epica",
+     "nivel": 0.85
+    },
+    {
+     "t": "23-3",
+     "estilo": "epica",
+     "nivel": 0.45
+    },
+    {
+     "t": "23+21",
+     "estilo": "misterio",
+     "nivel": 0.3
+    },
+    {
+     "t": "23>+15",
+     "estilo": "tension",
+     "nivel": 0.55
+    }
+   ]
+  },
+  "ambientes": [
+   {
+    "t": "0",
+    "lugar": "canon_nieve",
+    "nivel": 0.55
+   },
+   {
+    "t": "3+42",
+    "lugar": "bajo_agua",
+    "nivel": 0.35
+   },
+   {
+    "t": "4-3",
+    "lugar": "canon_nieve",
+    "nivel": 0.5
+   },
+   {
+    "t": "6-3",
+    "lugar": "arroyo",
+    "nivel": 0.4
+   },
+   {
+    "t": "7-3",
+    "lugar": "arroyo",
+    "nivel": 0.4
+   },
+   {
+    "t": "8+16",
+    "lugar": "bajo_agua",
+    "nivel": 0.3
+   },
+   {
+    "t": "9-3",
+    "lugar": "arroyo",
+    "nivel": 0.35
+   },
+   {
+    "t": "10+41",
+    "lugar": "canon_nieve",
+    "nivel": 0.5
+   },
+   {
+    "t": "12-3",
+    "lugar": "canon_nieve",
+    "nivel": 0.25
+   },
+   {
+    "t": "13-3",
+    "lugar": "canon_nieve",
+    "nivel": 0.55
+   },
+   {
+    "t": "14>+3",
+    "lugar": "canon_nieve",
+    "nivel": 0.3
+   },
+   {
+    "t": "16+34",
+    "lugar": "canon_nieve",
+    "nivel": 0.4
+   },
+   {
+    "t": "19+43",
+    "lugar": "bajo_agua",
+    "nivel": 0.25
+   },
+   {
+    "t": "20-3",
+    "lugar": "canon_nieve",
+    "nivel": 0.45
+   },
+   {
+    "t": "21-3",
+    "lugar": "heli_tormenta",
+    "nivel": 0.6
+   },
+   {
+    "t": "21+58",
+    "lugar": "canon_nieve",
+    "nivel": 0.4
+   },
+   {
+    "t": "22-3",
+    "lugar": "canon_nieve",
+    "nivel": 0.2
+   },
+   {
+    "t": "22+20",
+    "lugar": "heli_claro",
+    "nivel": 0.45
+   },
+   {
+    "t": "23-3",
+    "lugar": "heli_claro",
+    "nivel": 0.22
+   },
+   {
+    "t": "23>+15",
+    "lugar": "canon_nieve",
+    "nivel": 0.55
+   }
+  ]
+ }
+}

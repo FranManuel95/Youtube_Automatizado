@@ -518,3 +518,13 @@ El usuario: «no está siguiendo los pasos de los últimos vídeos que nosotros 
 - Sonidos nuevos: `quemador`, `sin_gas`, `papel`, `maquina_coser`, `tela`, `extintor`, `buho` (`sonido_fx.py`); ambientes `bosque_noche`, `globo`, `globo_cae` (`sonido_cine.py`).
 - **Rótulos dibujados y subtítulos:** el subtítulo vive entre y 1.390 y 1.530; ESTE y OESTE cayeron justo ahí. En los planos con palabras, el suelo o el cartel por encima de y 1.330.
 - Un latido encima de un susurro de Topo lo tapa entero (−2,4 dB): los latidos, en el hueco de después.
+
+## 27-dic · Short 33: un solo decorado en corte, de noche y de día
+- **Un decorado con «d» (0 noche, 1 día) vale por dos** (`arenas_set.tsx`: `Canon`, `Rio`, `FondoR`): el recuerdo es el mismo arroyo con la roca naranja y sin nieve, y se entiende al instante que es «antes».
+- **Quien está atrapado se dibuja con cadera y pies por separado** (`El {cad, pie, g}`): la pierna se queda clavada y el cuerpo gira sobre ella. Así se vence, cae, tira y sale con el mismo dibujo.
+- **Ojos que se duermen:** `Cabeza ojos="sueno" cierre={0-1}` (párpado de verdad, que sube y baja). Con «cerrados» parecía contento; a medio cerrar, agotado.
+- **Portada con cara:** la cifra y el sello ocupan de y 330 a 720, así que la cara va de 740 a 1.150. Cabeza al 160 % (`q={{...EL_Q, cab: 1.62, h: 112}}`) y boca en «o»: con la boca hacia abajo parecía enfadado.
+- **Un golpe de sonido justo encima de una palabra corta la tapa** («¡Y se cae!», 5,4 dB). Se retrasó el golpe al final de la palabra: se oye y además hay más suspense.
+- **Ropa clara junto a la piel parece desnudo:** el jersey de ella en color salmón se leía como espalda al aire. Blanco con bufanda roja.
+- Ambientes nuevos: `canon_nieve`, `arroyo`, `heli_tormenta`, `heli_claro` (`sonido_cine.py`).
+- **Disco lleno (ENOSPC) a mitad de sesión:** `.venv-voz/bin/python -m pip cache purge` libera unos 6,5 GB, y se pueden borrar los `bundle_*` viejos de la carpeta temporal. No borrar los modelos de `~/.cache/huggingface`: Whisper vive ahí.

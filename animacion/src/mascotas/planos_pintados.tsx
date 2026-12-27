@@ -12,10 +12,12 @@ import {PLANOS_GORILA} from './gorila_planos';
 import {PLANOS_GRUA} from './grua_planos';
 import {PLANOS_GLOBO} from './globo_planos';
 import {PLANOS_ARENAS_1} from './arenas_planos';
+import {PLANOS_ARENAS_2} from './arenas_planos2';
+import {PLANOS_ARENAS_3} from './arenas_planos3';
 import {PLANOS_SAU} from './sau_planos';
 import {PLANOS_TREN} from './tren_planos';
 
-export const PLANOS: Record<string, React.FC<PropsPlano>> = {...PLANOS_ARENAS_1, ...PLANOS_SAU, ...PLANOS_PILOTO, ...PLANOS_PILOTO_2, ...PLANOS_HIELO, ...PLANOS_HOSPITAL, ...PLANOS_NIAGARA, ...PLANOS_TREN, ...PLANOS_SALTO, ...PLANOS_GORILA, ...PLANOS_GRUA, ...PLANOS_GLOBO};
+export const PLANOS: Record<string, React.FC<PropsPlano>> = {...PLANOS_ARENAS_1, ...PLANOS_ARENAS_2, ...PLANOS_ARENAS_3, ...PLANOS_SAU, ...PLANOS_PILOTO, ...PLANOS_PILOTO_2, ...PLANOS_HIELO, ...PLANOS_HOSPITAL, ...PLANOS_NIAGARA, ...PLANOS_TREN, ...PLANOS_SALTO, ...PLANOS_GORILA, ...PLANOS_GRUA, ...PLANOS_GLOBO};
 
 export const PlanoPintado: React.FC<{plano: string; dur: number; voz?: PropsPlano['voz']}> = ({plano, dur, voz = {}}) => {
   const f = useCurrentFrame();

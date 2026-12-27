@@ -247,6 +247,7 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
 - **27-dic, hecha la 32 (pública): el globo cosido en casa** (Alemania Oriental, 1979; `episodios/short-32-globo/guion.md`), por encargo del usuario: «un vídeo que te cuente más la historia, pero teniendo en cuenta
   los giros de guion, suspense, etc.». Se quedó en 75,7 s porque Bit susurra más despacio: gancho en plena caída, cómo han llegado ahí, vuelta a la caída y final. En reserva: la cuerda del Siula Grande (guion escrito, pero muy contada) y el teleférico de Pakistán
   (2023; casi nadie lo ha contado, pero se parece a la grúa).
+- **27-dic, hecha la 33: atrapado en arenas movedizas** (Zion, 2019; `episodios/short-33-arenas/guion.md`), elegida por el usuario de la lista de abajo. 59,3 s. Lo que prueba: ninguna explicación entre los segundos 3 y 8.
 - **27-dic, propuestas para el 33** (contrastadas solo con extractos del buscador; falta la tabla de `guion.md`):
   1. **Arenas movedizas, Zion (EE. UU., 16-feb-2019), la recomendada.** La pierna hundida hasta la rodilla en mitad de un arroyo helado; su novia sale sola a pedir ayuda, unas 3 h de camino; nieva; se duerme y cae al agua (Fox 13);
      los guardas tiran 2 h; noche allí con 10 cm más de nieve; el helicóptero no puede volar hasta la tarde siguiente. Gancho: «¡No te duermas!». NPS (nota oficial), ABC, Outside (relato suyo). Casi sin contar en español (1.657 y 8.291 vistas).

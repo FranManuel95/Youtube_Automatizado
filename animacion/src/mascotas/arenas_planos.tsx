@@ -17,17 +17,18 @@ const Cabecea: React.FC<{f: number; id: string; despierta?: number; g0?: number}
       <Rio f={f} id={id} dentro={<El f={f} g={g} {...NOCHE} gesto={d > 0.4 ? {ojos: 'susto', boca: 'o', mira: [-4, 3]} : {ojos: 'sueno', cierre: 0.68 + 0.3 * lim(f / 9), boca: 'floja'}} giro={mez(20, -4, d)} manos={d > 0.4 ? [[-128, 26], [122, 30]] : [[-98, 118], [96, 122]]} />} /><Nieve f={f} n={34} r={11} /></g>
   );
 };
-const F0: React.FC<PropsPlano> = ({f}) => <Pintado><Cam x={540} y={960} z={1.02}><Cabecea f={f} id="a0" /></Cam></Pintado>;
-const Final: React.FC<PropsPlano> = ({f}) => <Pintado><Cam x={540} y={960} z={1.02}><Cabecea f={Math.min(f, 0)} id="a0" despierta={999} /></Cam></Pintado>;
+const F0: React.FC<PropsPlano> = ({f}) => <Pintado><Cam x={540} y={960} z={0.98}><Cabecea f={f} id="a0" /></Cam></Pintado>;
+/** los instantes de justo antes del fotograma 0: al repetirse, el vídeo enlaza sin salto */
+const Final: React.FC<PropsPlano> = ({f, dur}) => <Pintado><Cam x={540} y={960} z={0.98}><Cabecea f={f - dur} id="a0" /></Cam></Pintado>;
 
 // ------------------------------------------------------------------ 2 · «Si se duerme… cae al agua helada»
 const Ojos: React.FC<PropsPlano> = ({f, dur}) => { const u = f / dur, c = 0.35 + 0.6 * u - 0.22 * Math.max(0, Math.sin(f * 0.42)) * (1 - u); return (
-  <Pintado><FondoR /><Nieve f={f} n={20} r={12} o={0.7} s={9} /><ElM f={0} x={600} y={1330 + 40 * u} e={3.7} {...NOCHE} giro={-4 + 12 * u} gesto={{ojos: 'sueno', cierre: c, boca: 'floja', mira: [-4, 4]}} manos={[[-90, 150], [90, 150]]} /><Vaho f={f} x={420} y={1190} e={1.8} /><Nieve f={f} n={18} r={20} v={9} s={3} /></Pintado>
+  <Pintado><FondoR /><Nieve f={f} n={20} r={12} o={0.7} s={9} /><ElM f={0} x={600} y={1270 + 46 * u} e={4.3} {...NOCHE} giro={-4 + 12 * u} gesto={{ojos: 'sueno', cierre: c, boca: 'floja', mira: [-4, 4]}} manos={[[-90, 150], [90, 150]]} /><Vaho f={f} x={390} y={1060} e={1.9} /><Nieve f={f} n={18} r={20} v={9} s={3} /></Pintado>
 ); };
 /** lo que va a pasar: su silueta cae hacia atrás, al agua con hielo */
 const Caeria: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 3, 20), g = 6 + 80 * k; return (
   <Pintado><Cam x={620} y={990} z={1.06}><Canon id="a1c" /><Rio f={f} id="a1" x={430} e={1.72} hielo={[-200, 150, 250, 340]} dentro={<g><El f={0} g={6} {...NOCHE} gesto={{ojos: 'sueno', cierre: 0.8, boca: 'floja'}} giro={10} manos={[[-98, 118], [96, 122]]} />
-    <g opacity={0.62}><g transform={`translate(${CAD[0]} ${CAD[1] + 16 * k}) rotate(${n1(g)})`}><Dib o={5} q={[{d: 'M-62,-150 Q0,-180 62,-150 L54,0 H-54 Z', c: '#DDF1FF'}, {d: circ(2, -232, 74), c: '#DDF1FF'}, {d: lin([-60, -130], [-96, -60], [-90, 10]), c: '#DDF1FF', w: 38}, {d: lin([60, -130], [100, -60], [96, 10]), c: '#DDF1FF', w: 38}]} /><path d="M-52,-240 q12,12 24,0 M-8,-240 q12,12 24,0" stroke={T} strokeWidth={7} fill="none" strokeLinecap="round" /></g></g></g>} />
+    <g opacity={0.86}><g transform={`translate(${CAD[0]} ${CAD[1] + 16 * k}) rotate(${n1(g)})`}><Dib o={5} q={[{d: 'M-62,-150 Q0,-180 62,-150 L54,0 H-54 Z', c: '#DDF1FF'}, {d: circ(2, -232, 74), c: '#DDF1FF'}, {d: lin([-60, -130], [-96, -60], [-90, 10]), c: '#DDF1FF', w: 38}, {d: lin([60, -130], [100, -60], [96, 10]), c: '#DDF1FF', w: 38}]} /><path d="M-52,-240 q12,12 24,0 M-8,-240 q12,12 24,0" stroke={T} strokeWidth={7} fill="none" strokeLinecap="round" /></g></g></g>} />
     {f > 8 && <g><path d={`M560,470 A430,430 0 0 1 ${n1(560 + 380 * tramo(f, 8, 20))},${n1(470 + 340 * tramo(f, 8, 20))}`} fill="none" stroke={T} strokeWidth={38} strokeLinecap="round" /><path d={`M560,470 A430,430 0 0 1 ${n1(560 + 380 * tramo(f, 8, 20))},${n1(470 + 340 * tramo(f, 8, 20))}`} fill="none" stroke="#FFFFFF" strokeWidth={20} strokeLinecap="round" />{f > 19 && <Dib o={9} q={[{d: 'M876,784 L1010,790 L934,886 Z', c: '#FFFFFF'}]} />}</g>}<Nieve f={f} n={34} r={10} s={5} /></Cam></Pintado>
 ); };
 
@@ -39,12 +40,12 @@ const Tira: React.FC<PropsPlano> = ({f}) => { const t = Math.max(0, Math.sin(f *
 const BotaD: React.FC<PropsPlano> = ({f}) => { const t = Math.max(0, Math.sin(f * 0.4)), y = -t * 13; return (
   <Pintado><Cam x={540} y={960} z={1}><Rio f={f} id="a3" x={560} y={330} e={5.2} hielo={null} dentro={<g><ellipse cx={0} cy={110} rx={74} ry={96} fill="#5B4A86" opacity={0.55} /><El f={0} parte="piernas" cad={[6, -104 + y]} pie={[PIE[0], PIE[1] + y]} pie2={[-300, -20]} /></g>} encima={<g>
     {Array.from({length: 16}, (_, i) => { const s = i % 2 ? 1 : -1, u = (rnd(i) + f * 0.045) % 1; return <circle key={i} cx={n1(s * mez(96, 44, u) + (rnd(i + 3) - 0.5) * 20)} cy={n1(30 + rnd(i + 8) * 150 + u * 12)} r={n1(4 + rnd(i) * 5)} fill="#C3B0E4" stroke={T} strokeWidth={2.4} opacity={Math.sin(u * Math.PI)} />; })}
-    <g opacity={0.95}>{[-1, 1].map((s) => <g key={s} transform={`translate(${n1(s * (104 - 10 * Math.sin(f * 0.4)))} 96) scale(${s} 1)`}><Dib o={4} q={[{d: 'M-30,0 L0,-24 V-10 H34 V10 H0 V24 Z', c: '#FFFFFF'}]} /></g>)}</g></g>} /></Cam></Pintado>
+    <g opacity={0.95}>{[-1, 1].map((s) => <g key={s} transform={`translate(${n1(s * (84 - 9 * Math.sin(f * 0.4)))} 96) scale(${s} 1)`}><Dib o={4} q={[{d: 'M-30,0 L0,-24 V-10 H34 V10 H0 V24 Z', c: '#FFFFFF'}]} /></g>)}</g></g>} /></Cam></Pintado>
 ); };
 /** apoya la mano en el fondo… y también se hunde */
 const ManoHunde: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 3, 26), y = mez(-20, 150, k), [tx] = tiembla(f, k * 5); return (
   <Pintado><rect width={1080} height={1920} fill="#27409E" /><g stroke="#8FB6FF" strokeWidth={12} strokeLinecap="round" opacity={0.6}>{[170, 360, 540, 720].map((q, i) => <path key={q} d={`M${n1(1100 - ((f * 14 + i * 330) % 1400))},${q} h190`} />)}</g>
-    <g transform={`translate(${n1(tx)} ${n1(y)})`}><Dib o={13} q={[{d: lin([840, -260], [560, 560]), c: AMA, w: 210}, {d: lin([590, 470], [540, 640]), c: tinte(EL_Q.piel, '#A9C4F2', 0.42), w: 150}]} /><path d="M470,470 L690,540" stroke="#FFF3DC" strokeWidth={34} strokeLinecap="round" />
+    <g transform={`translate(${n1(tx)} ${n1(y)})`}><Dib o={13} q={[{d: lin([600, 440], [540, 640]), c: tinte(EL_Q.piel, '#A9C4F2', 0.42), w: 140}, {d: lin([840, -260], [614, 400]), c: AMA, w: 210}]} /><path d="M494,424 L676,486" stroke="#FFF3DC" strokeWidth={38} strokeLinecap="round" />
       <Dib o={13} q={[{d: 'M430,640 Q420,560 540,560 Q660,560 652,660 L640,900 H440 Z', c: tinte(EL_Q.piel, '#A9C4F2', 0.42)}, ...[0, 1, 2, 3].map((i) => ({d: lin([462 + i * 54, 860], [440 + i * 66, 1010 - (i === 0 || i === 3 ? 34 : 0)]), c: tinte(EL_Q.piel, '#A9C4F2', 0.42), w: 48}))]} /></g>
     <Dib o={12} q={[{d: `M-100,930 Q150,${n1(900 - 26 * k)} 330,${n1(930 + 20 * k)} Q540,${n1(1010 + 30 * k)} 740,${n1(930 + 20 * k)} Q920,${n1(900 - 26 * k)} 1180,930 V2000 H-100 Z`, c: '#8F78B8'}]} />
     {[0, 1, 2].map((i) => { const u = (f * 0.035 + i / 3) % 1; return <ellipse key={i} cx={536} cy={n1(985 + 30 * k)} rx={n1(150 + u * 360)} ry={n1(26 + u * 80)} fill="none" stroke="#C3B0E4" strokeWidth={12} opacity={(1 - u) * 0.9} />; })}
@@ -53,7 +54,7 @@ const ManoHunde: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 3, 26), y 
 
 // ------------------------------------------------------------------ 4 · «¡Que lo saque alguien!»
 const Grita: React.FC<PropsPlano> = ({f}) => { const a = Math.sin(f * 0.55); return (
-  <Pintado><Cam x={540} y={960} z={1.03 + f * 0.0012}><Canon id="a4c" x0={170} x1={900} /><Rio f={f} id="a4" x={620} y={1230} e={1.9} dentro={<El f={f} g={-6 + a * 2} {...NOCHE} gesto={{ojos: 'susto', boca: 'grito', mira: [-7, -3]}} giro={-8} manos={[[-104, -62], [88, -150 + a * 26]]} abiertas />} />
+  <Pintado><Cam x={540} y={960} z={1.03 + f * 0.0012}><Canon id="a4c" x0={170} x1={900} /><Rio f={f} id="a4" x={620} y={1230} e={1.9} dentro={<El f={f} g={-6 + a * 2} {...NOCHE} gesto={{ojos: 'susto', boca: 'grito', mira: [-7, -3]}} giro={-8} manos={[[-156, -4 + a * 10], [132, -112 + a * 26]]} abiertas />} />
     {[0, 1, 2].map((i) => { const u = ((f * 0.05 + i / 3) % 1); return <path key={i} d={`M${n1(400 - u * 260)},${n1(560 - 70 - u * 130)} Q${n1(330 - u * 330)},${n1(640)} ${n1(400 - u * 260)},${n1(720 + 70 + u * 130)}`} fill="none" stroke="#FFFFFF" strokeWidth={15} strokeLinecap="round" opacity={Math.sin(u * Math.PI)} />; })}<Nieve f={f} n={36} r={11} s={21} /></Cam></Pintado>
 ); };
 
@@ -70,12 +71,17 @@ const Huellas: React.FC<PropsPlano> = ({f, dur}) => { const N = 11; return (
 ); };
 /** su reloj, con la nieve encima */
 const Reloj: React.FC<PropsPlano> = ({f}) => { const [tx, ty] = tiembla(f, 4), piel = tinte(EL_Q.piel, '#A9C4F2', 0.42); return (
-  <Pintado><FondoR k={2} g={6} /><g transform={`translate(${n1(tx)} ${n1(ty)})`}><Dib o={13} q={[{d: lin([1300, 1080], [900, 990]), c: AMA, w: 400}, {d: lin([860, 980], [300, 860]), c: piel, w: 270}, {d: 'M330,700 Q120,640 60,760 Q-40,800 -20,960 Q20,1060 250,1010 Z', c: piel}]} /><path d="M906,770 L846,1190" stroke="#FFF3DC" strokeWidth={60} strokeLinecap="round" />
+  <Pintado><FondoR k={2} g={6} /><g transform={`translate(${n1(tx)} ${n1(ty)})`}><Dib o={13} q={[{d: lin([900, 980], [300, 860]), c: piel, w: 250}, {d: 'M330,700 Q120,640 60,760 Q-40,800 -20,960 Q20,1060 250,1010 Z', c: piel}, {d: 'M880,780 L1500,900 V1330 L800,1180 Z', c: AMA}]} /><path d="M884,790 L812,1172" stroke="#FFF3DC" strokeWidth={60} strokeLinecap="round" />
     <g transform="translate(520 905) rotate(12)"><Dib o={12} q={[{d: 'M-80,-190 H80 V190 H-80 Z', c: '#3A3468'}, {d: circ(0, 0, 222), c: '#C9D0E6'}]} /><circle r={184} fill="#FFFFFF" stroke={T} strokeWidth={12} />{Array.from({length: 12}, (_, i) => <path key={i} d="M0,-164 V-138" stroke={T} strokeWidth={i % 3 ? 9 : 17} strokeLinecap="round" transform={`rotate(${i * 30})`} />)}
-      <path d={`M0,0 A120,120 0 0 1 0,0`} /><path d="M0,22 V-124" stroke={T} strokeWidth={17} strokeLinecap="round" transform={`rotate(${n1(f * 40)})`} /><path d="M0,18 V-82" stroke={'#E2483D'} strokeWidth={24} strokeLinecap="round" transform={`rotate(${n1(mez(0, 240, tramo(f, 2, 26)))})`} /><circle r={18} fill={T} /></g>
+      <path d="M0,22 V-124" stroke={T} strokeWidth={17} strokeLinecap="round" transform={`rotate(${n1(f * 40)})`} /><path d="M0,18 V-82" stroke={'#E2483D'} strokeWidth={24} strokeLinecap="round" transform={`rotate(${n1(mez(0, 240, tramo(f, 2, 26)))})`} /><circle r={18} fill={T} /></g>
     <Dib o={9} q={[{d: 'M640,770 Q720,730 800,790 Q760,806 640,800 Z', c: '#FFFFFF'}]} /></g><Texto x={540} y={470} t="8 HORAS" size={190} c="#FFFFFF" borde={44} /><Nieve f={f} n={26} r={15} v={8} s={17} /></Pintado>
 ); };
 
+/** portada: la cara medio dormida, grande, y la pierna metida en la arena */
+const Portada: React.FC<PropsPlano> = () => (
+  <Pintado><Canon id="pc" x0={120} x1={960} y1={1420} /><Nieve f={12} n={20} r={12} o={0.85} s={40} /><Rio f={8} id="p" x={540} y={1462} e={1.62} hielo={[-262, 240]} dentro={<El f={0} g={7} q={{...EL_Q, cab: 1.62, h: 112}} pie={[10, 98]} {...NOCHE} frio={0.62} gesto={{ojos: 'sueno', cierre: 0.64, boca: 'o', mira: [-4, 5]}} giro={11} manos={[[-112, 84], [108, 90]]} />} /><Vaho f={14} x={400} y={985} e={1.6} /><Nieve f={30} n={22} r={17} s={5} /></Pintado>
+);
+
 export {Cabecea, tiembla};
-export const PLANOS_ARENAS_1: Record<string, React.FC<PropsPlano>> = {are_f0: F0, are_final: Final, are_ojos: Ojos, are_caeria: Caeria, are_tira: Tira, are_bota: BotaD, are_mano: ManoHunde, are_grita: Grita, are_nadie: Nadie, are_huellas: Huellas, are_reloj: Reloj};
+export const PLANOS_ARENAS_1: Record<string, React.FC<PropsPlano>> = {are_f0: F0, are_final: Final, are_portada: Portada, are_ojos: Ojos, are_caeria: Caeria, are_tira: Tira, are_bota: BotaD, are_mano: ManoHunde, are_grita: Grita, are_nadie: Nadie, are_huellas: Huellas, are_reloj: Reloj};
 export {BOTA, Capucha, Chal, Mano, Salpica, WS};

@@ -11,7 +11,9 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
--3. **Short 33, arenas movedizas en Zion, «¡No te duermas!»** (`episodios/short-33-arenas/`): **guion escrito y verificado; esperando el OK del usuario al guion y a las voces (unos 515 créditos).** 23 frases, unos 52 s; objetivo ≥ 70 % visto.
+-3. **Short 33, arenas movedizas en Zion, «¡No te duermas!»** (`episodios/short-33-arenas/`, `short33_final.mp4`, 59,3 s): **TERMINADO el 27-dic, enseñado al usuario y sin subir: solo se sube si lo pide.**
+   48 planos, 1 de mascotas, 504 créditos. Ficha y títulos en `publicacion.md`; portada `portada_33_arenas_v1.jpg`. Dudosa: la frase 13 («¡Y se cae!»), que la escuche él.
+   Prueba que los segundos 3-8 no expliquen nada y todo empeore: objetivo ≥ 70 % visto.
 -2. **Short 32, el globo cosido en casa: PÚBLICO desde el 27-dic, 21:16 UTC, `pp1fJ7CA_ns`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 75,7 s: primera prueba de
    «historia más larga» (la pidió el usuario). **Medir su curva desde el 29-30 dic** y compararla con el 30: ¿se pierde más gente por durar 20 s más? ¿Aguantan los segundos 10-25, que cuentan el primer intento?
 -1. **Short 31, el hombre atrapado en la grúa sobre el incendio: PÚBLICO desde el 26-dic, 22:23 UTC, `ZLRkKbn8I_U`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto).
@@ -53,6 +55,7 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
+| **33 arenas movedizas (59,3 s)** | **listo, esperando su palabra para subirlo**; portada y ficha hechas |
 | 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |
