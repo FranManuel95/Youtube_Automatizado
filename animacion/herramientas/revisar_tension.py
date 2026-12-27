@@ -1,6 +1,6 @@
 """Revisa cómo se cuenta un guion ANTES de pagar las voces (gratis, un segundo).
 
-Uso: python3 animacion/herramientas/revisar_tension.py episodios/short-XX-slug/frases.json
+Uso: python3 animacion/herramientas/revisar_tension.py episodios/short-XX-slug/frases.json [--max 72]
 Mira lo que se puede medir de `FLUJO.md` §2 «Cómo se cuenta»: si Bit actúa, si hay silencios, si se para a explicar el pasado
 en los primeros 15 s y si las frases se acortan al llegar al clímax. Lo demás (¿qué teme ahora quien mira?) se revisa a mano.
 """
@@ -14,7 +14,7 @@ PASADO = re.compile(r"\b(iba|iban|había|habían|estaba|estaban|esquiaba|quería
 PALABRAS_S = 3.35  # ritmo real de nuestras voces a tempo 1.07
 
 
-def revisar(frases: list[list]) -> list[tuple[bool, str]]:
+def revisar(frases: list[list], maximo: float = 58) -> list[tuple[bool, str]]:
     limpio = [re.sub(r"\[.*?\]\s*", "", t) for _, _, t in frases]
     palabras = [len(t.split()) for t in limpio]
     inicio, t = [], 0.0
@@ -34,12 +34,13 @@ def revisar(frases: list[list]) -> list[tuple[bool, str]]:
         (silencios >= 3, f"Silencios de ≥ 0,5 s: {silencios} (mínimo 3, justo antes de los golpes)"),
         (not pasado, "Sin explicar el pasado antes del s 15" + "".join(f"\n        frase {i}: «{x}»" for i, x in pasado)),
         (corta <= 0.7 * media, f"El clímax se acorta: 3 frases seguidas de {corta:.1f} palabras de media (el guion, {media:.1f})"),
-        (t <= 58, f"Duración estimada: {t:.0f} s"),
+        (t <= maximo, f"Duración estimada: {t:.0f} s (tope {maximo:.0f}; otro tope: --max N)"),
     ]
 
 
 if __name__ == "__main__":
-    res = revisar(json.load(open(sys.argv[1], encoding="utf-8")))
+    tope = float(sys.argv[sys.argv.index("--max") + 1]) if "--max" in sys.argv else 58
+    res = revisar(json.load(open(sys.argv[1], encoding="utf-8")), tope)
     for ok, txt in res:
         print(f"  [{'OK  ' if ok else 'OJO '}] {txt}")
     sys.exit(0 if all(ok for ok, _ in res) else 1)

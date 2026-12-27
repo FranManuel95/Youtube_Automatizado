@@ -23,6 +23,7 @@ Tiempo de trabajo del agente: una sesión. Coste: unos 400 créditos de ElevenLa
 
 ## 1. Elegir la historia
 - Reservas y candidatas: `MEMORIA.md` §6 y §7. Proponer 2-3 al usuario **por el gancho**, no por el tema; no repetir el tema del anterior.
+- ¿Está muy contada? `python animacion/herramientas/demanda_youtube.py "búsqueda|es"`.
 - Prueba: ¿se puede dibujar el peligro en una imagen que se entienda a 100 px? Si no, otra historia.
 
 ## 2. Datos y guion → `episodios/short-XX-slug/guion.md` y `frases.json`
