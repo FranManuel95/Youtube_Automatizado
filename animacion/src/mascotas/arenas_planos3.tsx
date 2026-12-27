@@ -86,7 +86,7 @@ const Horas: React.FC<PropsPlano> = ({f, dur}) => { const dos = f >= 22, k = 0.4
 const Sale: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 1, 7), v = Math.sin(lim((f - 1) / 20) * Math.PI), y = mez(CAD[1], -300, k) - 40 * v, [tx, ty] = f > 1 && f < 11 ? tiembla(f, 9) : [0, 0]; return (
   <Pintado><Cam x={540 - tx} y={940 - ty} z={1.05}><Canon id="f3c" x0={170} x1={910} /><Rio f={f} id="f3" x={540} y={1180} e={1.24} hielo={null}
     dentro={<g>{([[-370, -1, 1], [370, 1, 3], [-256, -1, 0], [256, 1, 2]] as const).map(([x, s, i]) => <Equipo key={i} f={f} x={x + s * 30 * k} y={-4} s={s} i={i} g={mez(6, 22, k)} gesto={{ojos: 'feliz', boca: 'sonrisa'}} manos={[[-110, -90], [100, -110]]} />)}
-      <El f={f} cad={[0, y]} pie={[46, y + 236]} pie2={[-64, y + 226]} g={4} {...NOCHE} nieve={0} gesto={{ojos: 'susto', boca: 'sonrisa'}} giro={-6} manos={[[-128, -104], [128, -108]]} abiertas /></g>}
+      <El f={f} cad={[0, y]} pie={[mez(PIE[0], 46, k), y + 246]} pie2={[mez(-122, -64, k), Math.min(-18, y + 226)]} g={4} {...NOCHE} nieve={0} gesto={{ojos: 'susto', boca: 'sonrisa'}} giro={-6} manos={[[-128, -104], [128, -108]]} abiertas /></g>}
     encima={<g><Salpica f={f - 2} x={0} y={-104} e={1.15} n={17} c="#C3B0E4" /><Salpica f={f - 3} x={0} y={-104} e={0.8} /></g>} /><Nieve f={f} n={34} r={10} /></Cam></Pintado>
 ); };
 
