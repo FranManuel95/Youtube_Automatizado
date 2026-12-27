@@ -60,8 +60,7 @@ Los personajes son dibujos genéricos: no retratan a las personas reales.
 
 ## 4. Lista antes de hacerlo público
 
-- [ ] Escuchar con auriculares la frase 20 («Vivos. Los ocho.», hacia el segundo 54): el comprobador automático no entiende bien «Los ocho». Repetirla costaría unos 13 créditos.
-- [ ] Escuchar también la 16 («Y el gas se gasta»): el comprobador duda con «gas».
+- [ ] Escuchar con auriculares la frase 20 («Vivos. Los ocho.», segundo 54) y la 9 («O huye ya…», segundo 21), muy susurradas. En la mezcla final el comprobador entiende la 20 y duda con la 9. Repetir una cuesta unos 15 créditos.
 - [ ] Revisar que la apertura se entiende sin sonido.
 - [ ] YouTube Studio → «Contenido alterado o sintético»: **Sí** (la subida ya lo envía marcado; comprobarlo).
 - [ ] Elegir título y portada; hacer al menos un cambio propio.

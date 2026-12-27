@@ -87,7 +87,7 @@ const Rozan: React.FC<PropsPlano> = ({f, dur}) => { const g = mez(-128, -56, f /
 const Nube18: React.FC<PropsPlano> = ({f, voz}) => (
   <AbsoluteFill><Pintado><Cielo id="d9" luna={[860, 330]} f={f} /><Haz x={200} y={2300} g={mez(-116, -66, lim(f / 42))} largo={2700} ancho={6} o={0.5} /></Pintado>
     <AbsoluteFill><Mascota ade={12} diseno={DISENOS.topo} id="d9-topo" x={760} y={1390} escala={1.3} acciones={[{f: 0, accion: 'triste', mira: [-0.7, 0.7]}]} {...(voz.topo ?? {})} /></AbsoluteFill>
-    <AbsoluteFill><Mascota ade={4} diseno={DISENOS.chispa} id="d9-chispa" x={335} y={1390} escala={1.2} acciones={[{f: 0, accion: 'sorpresa', mira: [0.6, 0.8]}]} {...(voz.chispa ?? {})} /></AbsoluteFill>
+    <AbsoluteFill><Mascota ade={4} diseno={DISENOS.chispa} id="d9-chispa" x={335} y={1390} escala={1.2} acciones={[{f: 0, accion: 'triste', mira: [0.6, 0.8]}]} {...(voz.chispa ?? {})} /></AbsoluteFill>
     <Pintado><Dib o={11} q={[...[60, 220, 390, 560, 730, 900, 1040].map((x, i) => ({d: circ(x, 1470 + (i % 2) * 34 + Math.sin(f * 0.1 + i) * 5, 140 + (i % 3) * 16), c: '#A9B0F4'})), {d: 'M-60,1490 H1140 V2000 H-60 Z', c: '#A9B0F4'}]} /><path d="M120,1420 q90,-90 190,-16 M470,1390 q100,-96 210,0 M830,1410 q80,-76 170,-6" stroke="#DDE0FF" strokeWidth={20} fill="none" strokeLinecap="round" /></Pintado></AbsoluteFill>
 );
 
@@ -101,7 +101,7 @@ const Cae: React.FC<PropsPlano> = ({f}) => { const k = lim(f / 13), y = mez(420,
   <Pintado><g transform={`translate(${n1(tx)} ${n1(ty)})`}><Cielo id="d11" a="#1A2676" b="#5C6CD0" />{t < 0 && <Caida f={f} xs={[90, 250, 830, 990]} vel={150} />}
     <Globo f={f} id="d11g" fino x={560} y={y} e={0.5} g={-14} floja={1} gente={OCHO('cae', f)} />
     {[60, 250, 430, 610, 800, 1000].map((x, i) => <Pino key={x} x={x} y={1700 + (i % 2) * 50} e={1.12 + (i % 3) * 0.14} c={i % 2 ? '#2A5F96' : '#1F7F8A'} g={t >= 0 && t < 16 ? Math.sin(t * 0.9 + i) * 7 * (1 - t / 16) * (x < 560 ? -1 : 1) : 0} />)}<Suelo y={1740} c="#1F5468" />
-    {t >= 0 && <Dib o={8} q={Array.from({length: 16}, (_, i) => { const a = -Math.PI * rnd(i + 5), w = Math.sqrt(t + 0.5) * (30 + rnd(i + 2) * 74); return {d: circ(560 + Math.cos(a) * w * 1.7, 1600 + Math.sin(a) * w * 1.1, Math.max(0.5, (60 + rnd(i) * 66) * (1 - t / 22))), c: '#C9CCFF'}; })} />}</g></Pintado>
+    {t >= 0 && <Dib o={8} q={Array.from({length: 13}, (_, i) => { const w = Math.sqrt(t + 0.5), d = i - 6; return {d: circ(560 + d * (22 + w * 17), 1690 - (6 - Math.abs(d)) * w * 9 - (i % 2) * 34, Math.max(0.5, (112 - Math.abs(d) * 9 + rnd(i) * 26) * Math.min(1, 0.5 + t * 0.2) * (1 - t / 26))), c: '#C9CCFF'}; })} />}</g></Pintado>
 ); };
 
 // ------------------------------------------------------------------ 20-21 · «Vivos. Los ocho.» · «Pero… ¿dónde?»

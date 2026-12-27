@@ -12,7 +12,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 
 ## Siguiente paso
 -2. **Short 32, el globo cosido en casa** (Alemania Oriental, 1979; `episodios/short-32-globo/`): **HECHO, sin subir: esperando que el usuario lo vea y decida.** `short32_final.mp4` (75,7 s, 52 planos),
-   portada `output/portadas/portada_32_globo_v1.jpg` y ficha `publicacion.md`. Primera prueba de «historia más larga» (la pidió el usuario). Escuchar la frase 20 («Los ocho»): repetirla, unos 13 créditos con su OK.
+   portada `output/portadas/portada_32_globo_v1.jpg` y ficha `publicacion.md`. Primera prueba de «historia más larga» (la pidió el usuario). Que escuche las frases 9 («O huye ya…») y 20 («Los ocho»), muy susurradas.
 -1. **Short 31, el hombre atrapado en la grúa sobre el incendio: PÚBLICO desde el 26-dic, 22:23 UTC, `ZLRkKbn8I_U`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto).
    Segunda prueba de «contar con tensión»: **medir su curva desde el 28-dic**.
 0. **Short 30, el niño que cayó al foso de los gorilas** (`3-zpjZfISqw`, público desde el 25-dic, 21:59 UTC): **2.432 vistas y 20 me gusta en su primer día**, casi lo mismo que el 25, el más visto

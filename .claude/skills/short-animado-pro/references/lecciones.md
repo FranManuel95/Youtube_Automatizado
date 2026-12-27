@@ -516,4 +516,5 @@ El usuario: «no está siguiendo los pasos de los últimos vídeos que nosotros 
 - **De noche, el cielo es azul vivo** (`Cielo`: #2438A6 → #8C9AF2) y solo se oscurece cuando la historia lo pide (la llama se apaga, el bosque). Con todo oscuro no se ve nada en el móvil.
 - **Portada:** dos textos bastan (cifra y sello) si el dibujo lleva la pregunta: suelo partido en ESTE rojo y OESTE verde. Con tres líneas arriba, el globo desaparecía.
 - Sonidos nuevos: `quemador`, `sin_gas`, `papel`, `maquina_coser`, `tela`, `extintor`, `buho` (`sonido_fx.py`); ambientes `bosque_noche`, `globo`, `globo_cae` (`sonido_cine.py`).
+- **Rótulos dibujados y subtítulos:** el subtítulo vive entre y 1.390 y 1.530; ESTE y OESTE cayeron justo ahí. En los planos con palabras, el suelo o el cartel por encima de y 1.330.
 - Un latido encima de un susurro de Topo lo tapa entero (−2,4 dB): los latidos, en el hueco de después.
