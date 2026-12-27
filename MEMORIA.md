@@ -92,6 +92,14 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
      se ve entero tiene más vistas» deja de cumplirse: el 30 gana con el 67 %.
   3. **Aviso:** el 18 (Koepcke, «cayó de un avión») es de los que menos se quedan (39 %). El tema de la caída no basta: manda el arranque.
 
+- **27-dic, análisis de Studio que pegó el usuario, contrastado con la API.** Total: 29.093 vistas, 152 h, 28 suscriptores. «Se quedaron viendo» según Studio (no coincide con la API, que cuenta de otra forma):
+  30 = 73,7 % · 25 = 69,7 % · 26 = 69,0 % · 07 rayo = 62,9 % · 10 Kalachi = 57,8 %. Suscriptores: 30 = 9 · 26 = 7 · 25 = 0.
+  - **Lo que Studio no mira: el 27, el 29 y el 31 llevan la misma receta** (peligro real, título con incógnita, 46-55 s, cierre «síguenos») **y se quedaron en 1.214-1.342.** Ni el tipo de título ni la duración separan a los tres mejores.
+  - **Lo que sí los separa es el % visto:** 25 = 78 · 26 = 76 · 30 = 67-70, frente a 27 = 48 y 29 = 65 (al 27 se quedan tantos como al 30, 58 %, y luego se van). Objetivo: **≥ 70 % visto**. No es una ley: el 05 llegó al 69 % con 1.239.
+  - Parecido entre 25, 26 y 30: alguien **inmóvil** en peligro, con otro ser al lado del que depende, y dura casi todo el vídeo. En el 27 y el 29 es una caída, que pasa y se acaba. Son tres y tres: hipótesis, no prueba (el 31, inmóvil y solo, no despegó en 24 h).
+  - El 97 % de las vistas llega del feed de Shorts. La llamada a seguir que recomienda Studio ya está en todos desde el 24: con ella hay vídeos con 9 y con 0 suscriptores.
+  - El 32 dura 75,7 s: para el 70 % harían falta 53 s de media y el máximo del canal son 42. No juzgarlo solo por el %: mirar también los segundos vistos.
+
 ## 3. Competencia: canales establecidos (17-dic) → [informe](output/canales/informe_competencia_20261217.md)
 - **Canales analizados:** El Calacas (678 k), Empty M (CO, 6,7 vídeos/día), KyzenDatos (PE, nostalgia «¿Te acuerdas cuando…?»), LOKIRO (mascotas fijas), Efecto Infinito (HN, monigotes, 30-45 s), Con Razón, Duda Infinita (MX, «TACOS a los VIKINGOS»).
 - **Lo que se repite:**
@@ -236,9 +244,16 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   3. **Ascensor del Empire State** (Betty Lou Oliver, 1945): choca un avión y luego cae 75 pisos en ascensor. Guinness. Murió gente; por qué sobrevivió no está claro.
 - **25-dic:** hechas la 29 (salto sin paracaídas) y elegida la 30: **el niño que cayó al foso de los gorilas** (Jersey, 1986). Fuentes: Durrell y Jersey Evening Post.
 - **26-dic, hecha la 31: el hombre atrapado en la grúa sobre el incendio** (Atlanta, 1999), elegida por el usuario. En reserva: el niño del balcón de París (2018; menor reconocible) y la tumbona con globos (1982).
-- **27-dic, hecha la 32 (sin subir): el globo cosido en casa** (Alemania Oriental, 1979; `episodios/short-32-globo/guion.md`), por encargo del usuario: «un vídeo que te cuente más la historia, pero teniendo en cuenta
+- **27-dic, hecha la 32 (pública): el globo cosido en casa** (Alemania Oriental, 1979; `episodios/short-32-globo/guion.md`), por encargo del usuario: «un vídeo que te cuente más la historia, pero teniendo en cuenta
   los giros de guion, suspense, etc.». Se quedó en 75,7 s porque Bit susurra más despacio: gancho en plena caída, cómo han llegado ahí, vuelta a la caída y final. En reserva: la cuerda del Siula Grande (guion escrito, pero muy contada) y el teleférico de Pakistán
   (2023; casi nadie lo ha contado, pero se parece a la grúa).
+- **27-dic, propuestas para el 33** (contrastadas solo con extractos del buscador; falta la tabla de `guion.md`):
+  1. **Arenas movedizas, Zion (EE. UU., 16-feb-2019), la recomendada.** La pierna hundida hasta la rodilla en mitad de un arroyo helado; su novia sale sola a pedir ayuda, unas 3 h de camino; nieva; se duerme y cae al agua (Fox 13);
+     los guardas tiran 2 h; noche allí con 10 cm más de nieve; el helicóptero no puede volar hasta la tarde siguiente. Gancho: «¡No te duermas!». NPS (nota oficial), ABC, Outside (relato suyo). Casi sin contar en español (1.657 y 8.291 vistas).
+     No decir que «se lo tragaba»; las horas varían (10-12; él dice 11 en el agua); su nombre no hace falta.
+  2. **El polizón de La Habana a Madrid (Iberia, junio de 1969):** 17 años, escondido en el hueco de las ruedas. Muy de público hispano, pero en diciembre ya hay cuatro iguales con 1.100-3.100 vistas, y sería el tercer avión. Fecha (3 o 4 de junio) y destino del compañero, según la fuente.
+  3. **La bebé del pozo (Midland, Texas, 1987):** 58 h en un tubo de 20 cm; la oyen cantar y el peligro es el silencio. **Ojo: en España recuerda a Julen (2019).** Muy contada.
+  - Descartadas: cocodrilo de Kakadu y la ballena de Cape Cod (muy repetidas en noviembre y diciembre, 958-3.304 vistas casi todas).
 - **Antes de elegir, mirar si está quemada:** `python animacion/herramientas/demanda_youtube.py "búsqueda|es"`. En noviembre y diciembre las historias conocidas salen diez veces en un mes, casi siempre con 1.000-5.000 vistas.
 - **La hora de publicar no parece influir** (19 vídeos, 25-dic): a las 14:30, uno hizo 1.268 y otro 2.466; a la 1:32 de la madrugada, 1.278. Sí conviene no sacar dos a la vez.
 - **Reserva de ingeniería** (menos peligro, gancho más flojo): Citigroup Center, la elevación de Chicago, la Torre de Pisa.

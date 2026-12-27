@@ -11,11 +11,12 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
+-3. **Short 33: el usuario tiene que elegir historia.** Recomendada: arenas movedizas en Zion, «¡No te duermas!» (`MEMORIA.md` §7, con las otras dos). 45-55 s, objetivo ≥ 70 % visto. Aún sin guion ni voces.
 -2. **Short 32, el globo cosido en casa: PÚBLICO desde el 27-dic, 21:16 UTC, `pp1fJ7CA_ns`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 75,7 s: primera prueba de
    «historia más larga» (la pidió el usuario). **Medir su curva desde el 29-30 dic** y compararla con el 30: ¿se pierde más gente por durar 20 s más? ¿Aguantan los segundos 10-25, que cuentan el primer intento?
 -1. **Short 31, el hombre atrapado en la grúa sobre el incendio: PÚBLICO desde el 26-dic, 22:23 UTC, `ZLRkKbn8I_U`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto).
    Segunda prueba de «contar con tensión»: **medir su curva desde el 28-dic**.
-0. **Short 30, el niño y los gorilas** (`3-zpjZfISqw`): **el más visto del canal, 2.925 el 27-dic (21:30 UTC)**. Curva leída (primeras 1.620 vistas): se quedan 57 % (el mejor de los cinco medidos, del 25 al 30), visto 67 %.
+0. **Short 30, el niño y los gorilas** (`3-zpjZfISqw`): **el más visto del canal, 2.925 el 27-dic (21:30 UTC)**. Curva leída (primeras 1.620 vistas): se quedan 57 % (con el 27, 58 %, los mejores), visto 67 % (Studio, 70 %).
    Aguanta del 5 al 10 mejor que el 29 y el 27, pero menos que el 26: ver `MEMORIA.md` §2. Pierde gente en la explicación «Con un gorila hay una regla…» (s 4-7).
 1. **El usuario rechazó el Short 28 (tren) el 24-dic** al verlo («Valiente mierda de video») y pidió otro tema. No dijo qué falló. No subirlo.
    **Short 29, el salto sin paracaídas** (`episodios/short-29-sin-paracaidas/`): el usuario revisó la v1 el 25-dic («le sigue dando mucho protagonismo a los tres
