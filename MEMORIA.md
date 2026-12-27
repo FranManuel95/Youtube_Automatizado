@@ -80,10 +80,16 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
      | 25 piloto | 2.466 | 51 % | 78 % | 128 / 121 / 96 / 74 |
      | 26 hielo | 1.961 | 55 % | 76 % | 114 / 109 / 91 / 76 |
      | 27 Niágara | 1.338 | 56 % | **48 %** | 112 / 104 / **60** / 45 |
+     | 29 paracaídas (27-dic) | 1.210 | 53 % | 65 % | 114 / 103 / 75 / 64 |
+     | 30 gorila (27-dic) | **2.925** | 57 % | 67 % | 116 / 107 / 84 / 71 |
 
      El 27 arranca igual de bien que el 26 y se hunde en una sola frase: de 104 % (s 5) a 71 % (s 8) en «Iba en barca, con su hermana y un amigo de la familia», justo tras
      «¿Y qué hace ahí?». El 26 también cuenta el origen ahí («Esquiaba… y cayó de cabeza en un arroyo helado») y solo pierde unos 14 puntos (s 5-9): su origen **ya es un accidente**.
      Lo que echa a la gente parece ser la frase tranquila, no el origen en sí. Son tres vídeos: pista fuerte, no prueba. El que más se ve entero es el que más vistas tiene.
+     **27-dic, con el 29 y el 30:** puntos perdidos del segundo 5 al 10: 26 = 16 · 30 = 22 · 25 = 25 · 29 = 28 · 27 = 44. El 30 («contar con tensión») aguanta más que el 29 y el 27, y es ya el más visto,
+     pero no supera la retención del 25 ni del 26 (dura algo más, 55 s). **La caída fuerte es siempre la frase 3 o 4, segundos 4-8, cuando se deja de actuar para informar:** en el 29, «Tiene veintiún años. Va solo
+     en la cola…» con el rótulo del lugar y el año; en el 30, «Con un gorila hay una regla: ni moverse… ni gritar». Hipótesis para el próximo: en esos segundos, un peligro nuevo que se ve. Lo de «el que más
+     se ve entero tiene más vistas» deja de cumplirse: el 30 gana con el 67 %.
   3. **Aviso:** el 18 (Koepcke, «cayó de un avión») es de los que menos se quedan (39 %). El tema de la caída no basta: manda el arranque.
 
 ## 3. Competencia: canales establecidos (17-dic) → [informe](output/canales/informe_competencia_20261217.md)

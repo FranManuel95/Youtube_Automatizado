@@ -11,31 +11,31 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
--2. **Short 32, el globo cosido en casa** (Alemania Oriental, 1979; `episodios/short-32-globo/`): **SUBIDO EN PRIVADO el 27-dic, `pp1fJ7CA_ns`** (lo pidió el usuario). Falta que lo publique él en Studio; después, reaplicar la portada y el comentario. `short32_final.mp4` (75,7 s, 52 planos),
-   portada `output/portadas/portada_32_globo_v1.jpg` y ficha `publicacion.md`. Primera prueba de «historia más larga» (la pidió el usuario). Que escuche las frases 9 («O huye ya…») y 20 («Los ocho»), muy susurradas.
+-2. **Short 32, el globo cosido en casa: PÚBLICO desde el 27-dic, 21:16 UTC, `pp1fJ7CA_ns`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 75,7 s: primera prueba de
+   «historia más larga» (la pidió el usuario). **Medir su curva desde el 29-30 dic** y compararla con el 30: ¿se pierde más gente por durar 20 s más? ¿Aguantan los segundos 10-25, que cuentan el primer intento?
 -1. **Short 31, el hombre atrapado en la grúa sobre el incendio: PÚBLICO desde el 26-dic, 22:23 UTC, `ZLRkKbn8I_U`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto).
    Segunda prueba de «contar con tensión»: **medir su curva desde el 28-dic**.
-0. **Short 30, el niño que cayó al foso de los gorilas** (`3-zpjZfISqw`, público desde el 25-dic, 21:59 UTC): **2.432 vistas y 20 me gusta en su primer día**, casi lo mismo que el 25, el más visto
-   (2.466 en cuatro días). Es la primera prueba de «contar con tensión» (`FLUJO.md` §2). Falta su curva (el 26-dic aún sin datos): **medirla desde el 27-28 dic** y compararla con el 25,
-   el 26 y el 27 (`MEMORIA.md` §2); lo que hay que mirar es si aguanta del segundo 5 al 10.
+0. **Short 30, el niño y los gorilas** (`3-zpjZfISqw`): **el más visto del canal, 2.925 el 27-dic (22 UTC)**. Curva leída (primeras 1.620 vistas): se quedan 57 % (el mejor de los seis últimos), visto 67 %.
+   Aguanta del 5 al 10 mejor que el 29 y el 27, pero menos que el 26: ver `MEMORIA.md` §2. Pierde gente en la explicación «Con un gorila hay una regla…» (s 4-7).
 1. **El usuario rechazó el Short 28 (tren) el 24-dic** al verlo («Valiente mierda de video») y pidió otro tema. No dijo qué falló. No subirlo.
    **Short 29, el salto sin paracaídas** (`episodios/short-29-sin-paracaidas/`): el usuario revisó la v1 el 25-dic («le sigue dando mucho protagonismo a los tres
    personajes»). **Hecha la v2 (`short29_final.mp4`, 46 s), sin gastar créditos:** las mascotas pasan de 7 planos a 1 y sus preguntas van en off sobre él.
    **Público desde el 25-dic, 15:34 UTC: `_BUDPvro5fo`** (lo publicó el usuario). Portada v2 reaplicada; el comentario lo puso él (antes de comentar por API, mirar si ya hay uno justo en ese momento).
    Datos contrastados otra vez el 25-dic (`guion.md`); la manga de quien firma el papel pasa a azul de la RAF. La regla nueva está en `FLUJO.md` §0.9 y `auditar_cine.py` la vigila.
-2. **Medir el 29 y el 30** (la API va 2 días por detrás): `yt-auto analytics curva -- ID`. El 26 y el 27 ya están: el 26 se ve al 76 %, casi como el 25 (78 %); el 27, al 48 %,
-   porque se hunde en la frase tranquila que explica el origen. La receta del dibujo no basta: manda no parar a explicar.
-3. **Del usuario:** su revisión del 25, 26, 27, 29, 30 y 31 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en todos pone «Contenido sintético: Sí».
+2. **Medir el 31 (desde el 28-dic) y el 32 (desde el 29-30)**: `yt-auto analytics curva -- ID`. Del 25 al 30 ya están en `MEMORIA.md` §2. Siguiente mejora a probar: **que la frase 3 (s 3-7) sea acción o peligro nuevo,
+   nunca una explicación ni una ficha del personaje**: ahí cae la gente en el 27, el 29 y el 30.
+3. **Del usuario:** su revisión del 25, 26, 27, 29, 30, 31 y 32 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en todos pone «Contenido sintético: Sí».
 
 ## Shorts públicos (del más nuevo al más antiguo)
-| Short | ID | Publicado | Vistas (26-dic, 22:24 UTC, las seis primeras; el resto, 23-25 dic) | Formato |
+| Short | ID | Publicado | Vistas (27-dic, 22 UTC, las siete primeras; el resto, 23-25 dic) | Formato |
 |---|---|---|---:|---|
-| 31 el hombre de la grúa | `ZLRkKbn8I_U` | 26-dic, 22:23 UTC | recién publicado | corte limpio, contado con tensión |
-| 30 el niño y el gorila | `3-zpjZfISqw` | 25-dic, 21:59 UTC | **2.432** en 24 h (20 me gusta) | corte limpio, contado con tensión |
-| 29 el salto sin paracaídas | `_BUDPvro5fo` | 25-dic, 15:34 UTC | 1.208 (12 me gusta) | corte limpio, receta (mascotas en 1 plano) |
+| 32 el globo cosido en casa | `pp1fJ7CA_ns` | 27-dic, 21:16 UTC | recién publicado | corte limpio, tensión, historia larga (75,7 s) |
+| 31 el hombre de la grúa | `ZLRkKbn8I_U` | 26-dic, 22:23 UTC | 1.322 en 24 h (16 me gusta) | corte limpio, contado con tensión |
+| 30 el niño y el gorila | `3-zpjZfISqw` | 25-dic, 21:59 UTC | **2.925** (24 me gusta) | corte limpio, contado con tensión |
+| 29 el salto sin paracaídas | `_BUDPvro5fo` | 25-dic, 15:34 UTC | 1.210 (12 me gusta) | corte limpio, receta (mascotas en 1 plano) |
 | 27 el niño del Niágara | `jOKih6tkgwQ` | 23-dic, 20:05 UTC | 1.340 (15 me gusta) | corte limpio, receta |
-| 26 bajo el hielo | `NWTf-3AiQMg` | 23-dic | 1.967 (27 me gusta) | corte limpio, receta |
-| 25 el piloto fuera del avión | `F-oPRqWnU4o` | 22-dic | **2.466** (6 me gusta) | corte limpio, receta |
+| 26 bajo el hielo | `NWTf-3AiQMg` | 23-dic | 1.970 (27 me gusta) | corte limpio, receta |
+| 25 el piloto fuera del avión | `F-oPRqWnU4o` | 22-dic | 2.467 (6 me gusta) | corte limpio, receta |
 | 24 Alvarenga, náufrago | `BfHBmQVUi8A` | 21-dic | 1.108 (11 me gusta) | historia primero |
 | 19 Apolo 13 y la cinta | `ddVUZ50LdT8` | 21-dic | 1.043 | historia primero |
 | 20 los 33 | `ujsr3DrKxBo` | 20-dic | 1.314 | historia primero |
@@ -52,7 +52,6 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
-| **32 el globo cosido en casa (75,7 s)** | **subido en privado, `pp1fJ7CA_ns`; lo publica el usuario** |
 | 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |
