@@ -4,6 +4,8 @@
 > en PRIVADO y marcado como contenido sintético; tú revisas, eliges título y portada y registras tu revisión (sección 5)
 > antes de hacerlo público.
 
+**Subido en privado el 28-dic-2026, 20:23 UTC: `mkGyLNETbW0`** (https://studio.youtube.com/video/mkGyLNETbW0/edit).
+
 Archivo: `short33_final.mp4` (raíz del repo), 62,7 s. Es la **v3**: la v1 se rechazó el 28-dic por cómo contaba la historia, y la v2 no decía quiénes son ni que es real (`guion_v2.md`).
 - **Formato:** «historia primero», 47 planos dibujados por código en **corte limpio**, sin IA (`animacion/src/mascotas/arenas_set.tsx` y `arenas_planos*.tsx`).
 - **Gancho:** en el fotograma 0 ella tiene la pierna metida en la arena y él le tiende la mano; se oye «¡Dame la mano!». Enseguida, la voz dice que pasó de verdad y quiénes son, con el rótulo «HISTORIA REAL». El último plano son los instantes de antes (bucle).

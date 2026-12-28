@@ -11,7 +11,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
--3. **Short 33 v3, arenas movedizas en Zion: HECHO (`short33_final.mp4`, 62,7 s), sin subir. Esperando que el usuario lo vea y diga si se sube.** La v1 se rechazó («No me gusta nada como se cuenta la historia»); de la v2 dijo «Mejor, pero no dice quiénes son o que es real».
+-3. **Short 33 v3, arenas movedizas en Zion (`short33_final.mp4`, 62,7 s): SUBIDO EN PRIVADO el 28-dic, 20:23 UTC, `mkGyLNETbW0`** (lo pidió el usuario: «Sube»), con portada y marcado como sintético. Cuando diga que es público: comprobarlo, **reaplicar la portada** y mirar si ya hay comentario. La v1 se rechazó («No me gusta nada como se cuenta la historia»); de la v2 dijo «Mejor, pero no dice quiénes son o que es real».
    La v3 lo dice en los primeros 5 s (voz y rótulo «HISTORIA REAL»); ya es norma en `FLUJO.md` §0.5 y §2. 21 voces, 612 créditos. Portada `portada_33_arenas_v2.jpg` y ficha en `publicacion.md`.
 -2. **Short 32, el globo cosido en casa: PÚBLICO desde el 27-dic, 21:16 UTC, `pp1fJ7CA_ns`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 75,7 s: primera prueba de
    «historia más larga» (la pidió el usuario). **Medir su curva desde el 29-30 dic** y compararla con el 30: ¿se pierde más gente por durar 20 s más? ¿Aguantan los segundos 10-25, que cuentan el primer intento?
@@ -54,7 +54,7 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
-| **33 v3 arenas movedizas (62,7 s)** | **listo, esperando su opinión.** Escuchar la frase 3 («Él tira de ella»). La v1, rechazada: está en el historial de git (`6212144`) |
+| **33 v3 arenas movedizas (62,7 s)** | **en YouTube, en privado: `mkGyLNETbW0`.** Lo publica el usuario. La v1, rechazada: está en el historial de git (`6212144`) |
 | 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |
