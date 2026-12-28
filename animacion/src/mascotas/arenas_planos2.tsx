@@ -73,7 +73,7 @@ const Movil: React.FC<PropsPlano> = ({f}) => { const [tx, ty] = tiembla(f, 3), p
 ); };
 const Ropa: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 4, 17); return (
   <Pintado><Cam x={560} y={960} z={1.06}><Canon id="b8c" d={0.72} x0={160} x1={900} sem={3} nieve={0} /><Rio f={f} id="b8" d={0.72} x={700} y={1170} e={1.72} hielo={null}
-    dentro={<g><El f={f} g={2} chal={k > 0.96} gesto={{ojos: 'susto', boca: k > 0.9 ? 'leve' : 'floja', mira: [-6, -1]}} manos={[[-92, 90], [90, 96]]} />
+    dentro={<g><El f={f} g={2} chal={k > 0.96} gesto={{ojos: 'susto', boca: 'floja', mira: [-6, -1]}} manos={[[-92, 90], [90, 96]]} />
       <g transform="translate(-226 0) scale(-1 1)"><El f={f} q={sinAbrigo} tocado={<Gorro c="#FFFFFF" />} cad={[0, -236]} pie={[30, -16]} pie2={[-40, -16]} g={-9 * k} gesto={{ojos: 'firme', boca: 'floja', mira: [-5, 3]}} manos={[[-144 - 10 * k, mez(-70, 132, k)], [-120 - 6 * k, mez(-40, 146, k)]]} pecho={Bufanda} /></g>
       {k <= 0.96 && <g transform={`translate(${n1(mez(-128, 0, k))} ${n1(mez(-430, -254, k) - Math.sin(k * Math.PI) * 130)}) rotate(${n1(-24 * (1 - k))})`}><Dib o={7} q={[{d: 'M-80,2 Q-62,-34 -20,-36 L20,-36 Q62,-34 82,2 Q92,44 84,78 Q58,92 38,74 L0,34 L-36,76 Q-60,92 -84,76 Q-92,40 -80,2 Z', c: ROJA}]} /></g>}</g>} /></Cam></Pintado>
 ); };
@@ -95,9 +95,9 @@ const Ruta: React.FC<PropsPlano> = ({f, dur}) => { const P: P2[] = [[770, 1200],
     <Texto x={540} y={380} t="3 HORAS" size={170} borde={40} /></Pintado>
 ); };
 /** las horas pasan sobre él: se hace de noche y se va cubriendo de nieve */
-const Pasan: React.FC<PropsPlano> = ({f, dur}) => { const u = lim(f / (dur - 6)), n = Math.min(8, 3 + Math.floor(u * 5.6)), malo = n > 3; return (
+export const Pasan: React.FC<PropsPlano & {contador?: boolean}> = ({f, dur, contador = true}) => { const u = lim(f / (dur - 6)), n = Math.min(8, 3 + Math.floor(u * 5.6)), malo = n > 3; return (
   <Pintado><Cam x={540} y={960} z={1.02}><Canon id="c2c" d={0.45 * (1 - u)} nieve={u} sem={6} /><g transform={`rotate(${n1(-50 + 100 * u)} 540 1500)`}><Dib o={8} q={[{d: circ(540, 330, 58), c: '#FFF3C4'}]} /></g><Rio f={f} id="c2" d={0.45 * (1 - u)} hielo={u > 0.5 ? undefined : null} dentro={<El f={f} g={mez(0, 7, u)} chal nieve={u} frio={0.42 * u} gesto={u > 0.5 ? {ojos: 'sueno', cierre: 0.35 + 0.2 * u, boca: 'floja'} : {ojos: 'susto', boca: 'floja', mira: [-7, 0]}} giro={mez(-4, 10, u)} manos={[[-92, 110], [92, 114]]} />} />{u > 0.25 && <Nieve f={f} n={Math.round(56 * u)} r={11} v={11} />}</Cam>
-    <g transform={`translate(540 232) scale(${n1(100 + 12 * Math.max(0, 1 - ((u * 5.6) % 1) * 3))}e-2)`}><Texto x={0} y={0} t={`${n} HORAS`} size={140} c={malo ? '#FF5B4C' : '#FFFFFF'} borde={38} /></g></Pintado>
+    {contador && <g transform={`translate(540 232) scale(${n1(100 + 12 * Math.max(0, 1 - ((u * 5.6) % 1) * 3))}e-2)`}><Texto x={0} y={0} t={`${n} HORAS`} size={140} c={malo ? '#FF5B4C' : '#FFFFFF'} borde={38} /></g>}</Pintado>
 ); };
 /** por encima de su hombro: el cañón, vacío */
 const Vacio: React.FC<PropsPlano> = ({f, dur}) => (
@@ -118,8 +118,10 @@ const Visiones: React.FC<{f: number; id: string; ap: number; v: number; gesto: P
   <g><Canon id={`${id}c`} x0={210} x1={900} sem={6} /><Nieve f={f} n={24} r={8} o={0.8} s={30} /><Rio f={f} id={id} x={760} y={1140} e={1.6} detras={<g opacity={ap}>{[[-452, 0.62, 0], [-330, 0.72, 2], [-206, 0.62, 4]].map(([x, e, s], i) => <Sombra key={i} x={x} y={-116} e={e} f={f} s={s} v={lim(v * 1.35 - i * 0.16)} />)}</g>}
     dentro={<El f={f} g={mez(6, -3, brazo)} {...NOCHE} gesto={gesto} giro={mez(8, -6, brazo)} manos={[[mez(-94, -152, brazo), mez(116, -6, brazo)], [92, 112]]} abiertas={brazo > 0.4} />} /><Nieve f={f} n={34} r={11} /></g>
 );
-const VeCosas: React.FC<PropsPlano> = ({f}) => <Pintado><Cam x={540} y={960} z={1.03}><Visiones f={f} id="c4" ap={tramo(f, 5, 17)} v={0} gesto={f > 13 ? {ojos: 'susto', boca: 'sonrisa', mira: [-7, 0]} : {ojos: 'sueno', cierre: 0.55, boca: 'floja'}} brazo={tramo(f, 18, 28)} /></Cam></Pintado>;
-const NoEstan: React.FC<PropsPlano> = ({f, dur}) => { const v = tramo(f, 3, dur * 0.72); return <Pintado><Cam x={515} y={985} z={1.18}><Visiones f={f + 46} id="c5" ap={1} v={v} gesto={v > 0.55 ? {ojos: 'susto', boca: 'floja', mira: [-7, 2]} : {ojos: 'susto', boca: 'sonrisa', mira: [-7, 0]}} brazo={1 - tramo(f, 16, 30)} /></Cam></Pintado>; };
+/** marco de nube: esto pasó antes, o solo en su cabeza */
+const Nube: React.FC<{f: number}> = ({f}) => <g fill="#FFFFFF">{Array.from({length: 34}, (_, i) => { const [x, y] = i < 10 ? [i * 120, -20] : i < 20 ? [(i - 10) * 120, 1950] : i < 27 ? [-40, (i - 20) * 300 + 80] : [1120, (i - 27) * 300 + 80]; return <circle key={i} cx={x} cy={y} r={n1(118 + rnd(i) * 40 + Math.sin(f * 0.16 + i * 1.7) * 10)} />; })}</g>;
+const VeCosas: React.FC<PropsPlano> = ({f}) => <Pintado><Cam x={540} y={960} z={1.03}><Visiones f={f} id="c4" ap={tramo(f, 5, 17)} v={0} gesto={f > 13 ? {ojos: 'susto', boca: 'sonrisa', mira: [-7, 0]} : {ojos: 'sueno', cierre: 0.55, boca: 'floja'}} brazo={tramo(f, 18, 28)} /></Cam><Nube f={f} /></Pintado>;
+const NoEstan: React.FC<PropsPlano> = ({f, dur}) => { const v = tramo(f, 3, dur * 0.72); return <Pintado><Cam x={515} y={985} z={1.18}><Visiones f={f + 46} id="c5" ap={1} v={v} gesto={v > 0.55 ? {ojos: 'susto', boca: 'floja', mira: [-7, 2]} : {ojos: 'susto', boca: 'sonrisa', mira: [-7, 0]}} brazo={1 - tramo(f, 16, 30)} /></Cam><Nube f={f + 46} /></Pintado>; };
 
 // ------------------------------------------------------------------ 12 · «Se le cierran los ojos…»
 const Pesan: React.FC<PropsPlano> = ({f, dur}) => { const u = f / dur, c = lim(0.42 + 0.62 * u - 0.24 * Math.max(0, Math.sin(f * 0.36)) * (1 - u)); return (

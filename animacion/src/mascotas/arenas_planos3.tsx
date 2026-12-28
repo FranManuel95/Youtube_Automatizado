@@ -11,6 +11,8 @@ import {Cam} from './piloto_planos';
 import {NubeN} from './salto_set';
 import {Mascota, Pintado, PropsPlano, lim, mez, n1, rnd, tinte, tramo} from './pintura';
 
+/** ella, helada tras horas andando */
+export const PIEL_ELLA = tinte('#F6CBA4', '#A9C4F2', 0.34);
 const NARANJA = '#FF8A3D', PIEL_F = tinte(EL_Q.piel, '#A9C4F2', 0.42), AGUA_D = 'M536,1036 Q640,1100 430,1230 T260,2000 H860 Q720,1500 740,1290 T566,1034 Z';
 /** el foco de un frontal: halo y haz */
 const Foco: React.FC<{x: number; y: number; r: number; o?: number}> = ({x, y, r, o = 1}) => <g opacity={o}>{[3.4, 2.1, 1].map((k, i) => <circle key={k} cx={n1(x)} cy={n1(y)} r={n1(r * k)} fill={i === 2 ? '#FFFFFF' : '#FFF6D6'} opacity={[0.2, 0.42, 1][i]} />)}</g>;
@@ -57,14 +59,14 @@ const EsReal: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 0, 9); return
 /** ella, fuera del cañón, con el teléfono por fin con cobertura */
 const Consiguio: React.FC<PropsPlano> = ({f}) => { const n = Math.min(4, 1 + Math.floor(f / 4)); return (
   <Pintado><CieloC id="e6" a="#22318F" b="#A9B4FF" /><Dib o={11} q={[{d: 'M-60,900 L160,620 L330,800 L560,560 L800,820 L960,680 L1140,860 V1500 H-60 Z', c: '#6B51A8'}, {d: 'M-60,1060 Q260,960 560,1020 T1140,1000 V2000 H-60 Z', c: '#E9ECFF'}]} />
-    <g transform={`translate(0 ${n1(-Math.abs(Math.sin(f * 0.3)) * 12)})`}><Medio f={f} q={sinAbrigo} tocado={<Gorro c="#FFFFFF" />} pecho={Bufanda} x={700} y={1230} e={2.7} gesto={{ojos: 'feliz', boca: 'sonrisa'}} giro={-4} manos={[[-150, -10], [92, 118]]} sinBrazo={0} />
-      <Dib o={11} q={[{d: lin([560, 1290], [330, 1330], [330, 1110]), c: '#D5DBEC', w: 112}, {d: lin([330, 1150], [332, 1090]), c: sinAbrigo.piel, w: 96}]} /><g transform="rotate(-6 330 930)"><Dib o={11} q={[{d: 'M200,760 Q200,730 230,730 H430 Q460,730 460,760 V1100 Q460,1130 430,1130 H230 Q200,1130 200,1100 Z', c: '#39415F'}]} /><rect x={224} y={764} width={212} height={332} rx={16} fill="#DDF1FF" stroke={T} strokeWidth={8} />{[0, 1, 2, 3].map((i) => <rect key={i} x={242 + i * 46} y={990 - i * 46} width={34} height={56 + i * 46} rx={6} fill={i < n ? '#25C26E' : '#FFFFFF'} stroke={T} strokeWidth={7} />)}</g>
-      <Dib o={11} q={[0, 1, 2].map((i) => ({d: lin([460, 1000 + i * 48], [412, 1008 + i * 48]), c: sinAbrigo.piel, w: 40}))} /></g><Nieve f={f} n={26} r={12} /></Pintado>
+    <g transform={`translate(0 ${n1(-Math.abs(Math.sin(f * 0.3)) * 12)})`}><Medio f={f} q={{...sinAbrigo, piel: PIEL_ELLA}} tocado={<Gorro c="#FFFFFF" />} pecho={Bufanda} x={700} y={1230} e={2.7} gesto={{ojos: 'susto', boca: f % 11 < 6 ? 'o' : 'floja', mira: [-6, 1]}} giro={-4} manos={[[-150, -10], [92, 118]]} sinBrazo={0} />
+      <Dib o={11} q={[{d: lin([560, 1290], [330, 1330], [330, 1110]), c: '#D5DBEC', w: 112}, {d: lin([330, 1150], [332, 1090]), c: PIEL_ELLA, w: 96}]} /><g transform="rotate(-6 330 930)"><Dib o={11} q={[{d: 'M200,760 Q200,730 230,730 H430 Q460,730 460,760 V1100 Q460,1130 430,1130 H230 Q200,1130 200,1100 Z', c: '#39415F'}]} /><rect x={224} y={764} width={212} height={332} rx={16} fill="#DDF1FF" stroke={T} strokeWidth={8} />{[0, 1, 2, 3].map((i) => <rect key={i} x={242 + i * 46} y={990 - i * 46} width={34} height={56 + i * 46} rx={6} fill={i < n ? '#25C26E' : '#FFFFFF'} stroke={T} strokeWidth={7} />)}</g>
+      <Dib o={11} q={[0, 1, 2].map((i) => ({d: lin([460, 1000 + i * 48], [412, 1008 + i * 48]), c: PIEL_ELLA, w: 40}))} /></g><Nieve f={f} n={26} r={12} /></Pintado>
 ); };
 
 // ------------------------------------------------------------------ 18 · «Un rescatador le dice: deberías estar muerto»
 const Dice: React.FC<PropsPlano> = ({f}) => (
-  <Pintado><FondoR k={0} g={6} /><g transform="translate(0 0)"><Rescate f={f} i={0} x={480} y={1230} e={3.8} flip={-1} gesto={{ojos: 'susto', boca: f > 20 && f % 8 < 4 ? 'o' : 'floja', mira: [-6, 3]}} giro={-4} manos={[[-90, 150], [90, 150]]} /></g><Foco x={647} y={666} r={64} o={0.75} /><Nieve f={f} n={34} r={16} v={8} /></Pintado>
+  <Pintado><FondoR k={0} g={6} /><g transform="translate(0 0)"><Rescate f={f} i={0} x={480} y={1230} e={3.8} flip={-1} gesto={{ojos: 'calma', boca: f > 6 && f % 9 < 4 ? 'o' : 'leve', mira: [-6, 3]}} giro={-4} manos={[[-90, 150], [90, 150]]} /></g><Foco x={647} y={666} r={64} o={0.75} /><Nieve f={f} n={34} r={16} v={8} /></Pintado>
 );
 const Muerto: React.FC<PropsPlano> = ({f, dur}) => { const [tx, ty] = tiembla(f, 4), z = 1 + 0.1 * tramo(f, 0, dur); return (
   <Pintado><FondoR k={2} /><Cam x={560} y={900} z={z}><g transform={`translate(${n1(tx)} ${n1(ty)})`}><ElM f={0} x={630} y={1360} e={4.1} {...NOCHE} frio={0.66} gesto={{ojos: 'susto', boca: 'dientes', mira: [-6, -3]}} manos={[[-90, 150], [90, 150]]} /></g></Cam><Vaho f={f} x={400} y={1130} e={2} cada={16} /><Nieve f={f} n={18} r={20} v={9} s={3} /></Pintado>

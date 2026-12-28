@@ -10,7 +10,7 @@
 **Qué cambia:** orden cronológico desde el fotograma 0 (ella hundiéndose), frases enteras unidas por causa, una sola duda (¿llegó ella?) y un solo final, que da la vuelta al principio:
 él la sacó a ella, y ella lo sacó a él. **Bucle:** la mano que se tiende en el primer fotograma es la misma imagen del último, con los papeles cambiados.
 
-Guion: `frases_v2.json` (20 frases, unos 59 s estimados, 1083 caracteres con etiquetas, unos 541 créditos). La v1 se conserva en `frases.json`.
+Guion: `frases.json` (20 frases, 57,9 s de voz, 542 créditos; aprobado por el usuario el 28-dic: «Sí, genera las voces»). La v1 se conserva en `frases_v1.json`.
 El helicóptero y la noche en el cañón quedan fuera del vídeo: van en el comentario para fijar.
 
 ## Datos nuevos (la red no abre las webs: leído con el buscador, extractos)

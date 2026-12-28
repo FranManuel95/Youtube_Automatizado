@@ -528,3 +528,13 @@ El usuario: «no está siguiendo los pasos de los últimos vídeos que nosotros 
 - **Ropa clara junto a la piel parece desnudo:** el jersey de ella en color salmón se leía como espalda al aire. Blanco con bufanda roja.
 - Ambientes nuevos: `canon_nieve`, `arroyo`, `heli_tormenta`, `heli_claro` (`sonido_cine.py`).
 - **Disco lleno (ENOSPC) a mitad de sesión:** `.venv-voz/bin/python -m pip cache purge` libera unos 6,5 GB, y se pueden borrar los `bundle_*` viejos de la carpeta temporal. No borrar los modelos de `~/.cache/huggingface`: Whisper vive ahí.
+
+## 28-dic · Short 33 v2: rehacer un vídeo rechazado sin tirar el dibujo
+- **Lo que falló en la v1 no era el dibujo, era el orden.** Con planos sueltos pedidos por nombre se cambió el guion entero y se aprovecharon 33 de los 46; nuevos, 13 (`arenas_planos4.tsx`).
+- **El fotograma 0 y el final son el mismo componente** (`Dame {u, s, t, coge}`): `u` acerca a los personajes, `t` los separa del suelo. Con `f - dur` en el último plano, el bucle enlaza sin salto, y la misma
+  composición sirve para «él la sacó» al final.
+- **Dos personas que se tienden la mano:** el hombro queda a unos 130 de la mano para que el brazo se vea estirado, y entre las dos manos, unos 85. Con menos, los brazos salen doblados y las manos se tapan.
+- **Un recuerdo o algo imaginado, dentro de un marco de nube blanca** (`Nube`, en `arenas_planos2.tsx`): se entiende al instante que no está pasando ahora.
+- **La boca «leve» se lee como sonrisa.** En una escena triste, «floja».
+- **Al regenerar las voces de un episodio, vaciar antes `frases_orig/`:** `recortar_silencios.py` parte siempre de esos originales y habría puesto las voces viejas.
+- **Portada:** el giro en dos golpes («LA SACÓ» y el sello «¡Y SE HUNDIÓ ÉL!»). Siete letras caben a 200; con puntos suspensivos había que encoger el texto a 150.

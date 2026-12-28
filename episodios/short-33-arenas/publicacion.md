@@ -1,56 +1,56 @@
-# Paquete de publicación · Short 33 «La sacó de las arenas movedizas… ¡y se hundió ÉL! 🥶😱»
+# Paquete de publicación · Short 33 v2 «La sacó de las arenas movedizas… ¡y se hundió ÉL! 🥶😱»
 
 > Borrador preparado por el agente. **Nada se sube sin tu permiso para este vídeo** (regla 9). Si lo pides, se sube
 > en PRIVADO y marcado como contenido sintético; tú revisas, eliges título y portada y registras tu revisión (sección 5)
 > antes de hacerlo público.
 
-Archivo: `short33_final.mp4` (raíz del repo), 59,3 s.
-- **Formato:** «historia primero», 48 planos dibujados por código en **corte limpio**, sin IA (`animacion/src/mascotas/arenas_set.tsx`, `arenas_planos.tsx`, `arenas_planos2.tsx` y `arenas_planos3.tsx`).
-- **Gancho:** en el fotograma 0 un hombre se duerme de pie en un arroyo helado, con la pierna metida en la arena, y se oye «¡No te duermas!». El final vuelve ahí (bucle).
-- **Lo que prueba este vídeo:** entre los segundos 3 y 8 no se explica nada; todo empeora (la pierna no sale → la mano también se hunde → no hay nadie). Objetivo: ≥ 70 % visto.
-- **Giros:** la sacó a ella y se hundió él (s 15) · ve cosas que no están (s 29) · se duerme y cae (s 34) · ¿es de verdad? (s 39) · el helicóptero no puede llegar (s 51).
-- **Mascotas:** un solo plano (1,2 s); el resto de sus frases van en off.
-- **Voces:** 23 frases, 504 créditos.
+Archivo: `short33_final.mp4` (raíz del repo), 59,3 s. Es la **v2**: la v1 se rechazó el 28-dic por cómo contaba la historia (`guion_v2.md`).
+- **Formato:** «historia primero», 46 planos dibujados por código en **corte limpio**, sin IA (`animacion/src/mascotas/arenas_set.tsx` y `arenas_planos*.tsx`).
+- **Gancho:** en el fotograma 0 ella tiene la pierna metida en la arena y él le tiende la mano; se oye «¡Dame la mano!». El último plano son los instantes de antes (bucle).
+- **Lo que prueba este vídeo:** contada en orden, con frases enteras, una sola duda (¿llegó ella?) y un solo final. Comparar su curva con la del 30, el 31 y el 32.
+- **Giros:** la saca y se hunde él (s 6) · le pide que lo deje allí (s 13) · han pasado ocho horas y no vuelve nadie (s 24) · se duerme y cae (s 30) · ¿es real? (s 40) · ella lo sacó a él (s 56).
+- **Mascotas:** un solo plano (1,4 s); el resto de sus frases van en off.
+- **Voces:** 20 frases, 542 créditos (la v1 costó 504).
 
 ## 1. Títulos para el A/B
 
-La fila 1 es la que lee la subida. Todos los datos están en la tabla de verificación de `guion.md`.
+La fila 1 es la que lee la subida. Todos los datos están en las tablas de `guion.md` y `guion_v2.md`.
 
 | # | Estilo | Título | Car. | Por qué |
 |---|---|---|---|---|
-| 1 | Paradoja | La sacó de las arenas movedizas… ¡y se hundió ÉL! 🥶😱 | 55 | Cuenta el primer giro y deja abierta la pregunta: ¿salió? |
-| 2 | Lo que está en juego | Si se duerme, cae al agua helada… y lleva OCHO horas atrapado 🥶 | 65 | Es lo mismo que dicen la portada y el primer segundo |
-| 3 | Pregunta abierta | 8 horas atrapado en arenas movedizas… ¿ese que viene es de verdad? 😳 | 70 | La duda del segundo 39, sin contar el final |
+| 1 | Paradoja | La sacó de las arenas movedizas… ¡y se hundió ÉL! 🥶😱 | 52 | Cuenta el primer giro y deja abierta la pregunta: ¿salió? |
+| 2 | Lo que está en juego | Le pidió que lo dejara allí, atrapado en arenas movedizas 🥶 | 59 | La decisión más dura; no cuenta cómo acaba |
+| 3 | Pregunta abierta | Se fue a por ayuda… y pasaron OCHO horas. ¿Llegó? 😳 | 51 | La duda que sostiene el vídeo |
 
 **A/B recomendado:** 1 · 2.
 
 ## 2. Portada
 
-`output/portadas/portada_33_arenas_v1.jpg` (generador `portada.py`, plano `are_portada`). Subir con
-`--portada output/portadas/portada_33_arenas_v1.jpg` y **reaplicarla al hacerlo público**.
+`output/portadas/portada_33_arenas_v2.jpg` (generador `portada.py`, plano `are_portada2`). Subir con
+`--portada output/portadas/portada_33_arenas_v2.jpg` y **reaplicarla al hacerlo público**.
 
-- Texto: «8 HORAS» y sello rojo «¡NO TE DUERMAS!». Debajo, su cara helada con los ojos a medio cerrar y la pierna metida en la arena.
-- Zona segura (regla 11): cifra en y 424 y sello centrado en 628. Mirada a tamaño de cuadrícula: el texto entra entero y se ven la cara y la pierna.
+- Texto: «LA SACÓ» y sello rojo «¡Y SE HUNDIÓ ÉL!». Debajo, él gritando con la pierna tragada por la arena y la mano de ella llegando.
+- Zona segura (regla 11): texto grande en y 424 y sello centrado en 628. Mirada a tamaño de cuadrícula: el texto entra entero y se ven la cara, la mano y la pierna.
 
 ## 3. Descripción
 
 ```
-Lleva ocho horas atrapado en arenas movedizas, de noche y nevando. Y si se duerme, cae al agua helada. 🥶😱
+La sacó a ella de las arenas movedizas… y se hundió él. Y entonces le pidió lo más difícil: que lo dejara allí. 🥶😱
 
-Parque de Zion, Estados Unidos, febrero de 2019. Una pareja cruza un arroyo. Ella se hunde, él la saca… y es su pierna la que se queda atrapada. Cavan, pero la arena vuelve a cerrarse al instante. No hay cobertura. Ella le deja ropa de abrigo y se va sola a por ayuda, unas tres horas a pie.
+Parque de Zion, Estados Unidos, febrero de 2019. Una pareja cruza un arroyo y ella se hunde. Él consigue sacarla, pero es su pierna la que se queda atrapada. Cavan, y la arena vuelve a cerrarse al instante. No hay cobertura. Ella le deja ropa de abrigo y se va sola: unas tres horas a pie.
 
-Pasaron ocho. Empezó a ver cosas que no estaban, se quedó dormido y cayó hacia atrás. Clavó un palo y aguantó. Entonces vio una luz, y esta vez sí era de verdad.
+Pasaron ocho. Se hizo de noche y nevó. Él vio cosas que no eran reales, se quedó dormido y cayó al agua. Clavó un palo y aguantó. Entonces vio venir a alguien, y esta vez era de verdad: ella había llegado.
 
-Cuatro rescatadores tardaron dos horas en sacarle la pierna, y la nieve obligó a pasar la noche allí mismo. Al día siguiente se abrió un hueco en las nubes y lo subieron en helicóptero. Se recuperó.
+Cuatro rescatadores tardaron dos horas en sacarle la pierna. La nieve los obligó a pasar la noche allí mismo, y al día siguiente lo subieron en helicóptero. Él se recuperó.
 
-¿Tú habrías aguantado despierto? 👇
+¿Tú lo habrías dejado allí para ir a por ayuda? 👇
 
 📚 Fuentes principales
 - National Park Service (Zion): nota oficial del rescate
 - Policía de Utah (DPS), que hizo el rescate en helicóptero
-- Sus entrevistas en ABC, NBC y CBS
-- Fox 13 (Utah), Deseret News y Associated Press
-- Reader's Digest: su relato en primera persona
+- Las entrevistas de los dos en ABC, NBC y CBS
+- Fox 13 (Utah), KSL, Deseret News y Associated Press
+- Reader's Digest: el relato de él en primera persona
 
 🎙️ Voces sintéticas (ElevenLabs) · animación por código (Remotion) · música y efectos sintetizados por código.
 Los personajes son dibujos genéricos: no retratan a las personas reales.
@@ -60,20 +60,20 @@ Los personajes son dibujos genéricos: no retratan a las personas reales.
 
 ## 4. Lista antes de hacerlo público
 
-- [ ] Escuchar con auriculares la frase 13 («¡Y se cae!», segundo 34): empieza con un susto y el comprobador duda con ella. Repetirla cuesta unos 9 créditos.
+- [ ] Escuchar con auriculares la frase 2 («arenas movedizas», segundo 2): el comprobador entiende «moverizas». Repetirla cuesta unos 35 créditos.
 - [ ] Revisar que la apertura se entiende sin sonido.
 - [ ] YouTube Studio → «Contenido alterado o sintético»: **Sí** (la subida ya lo envía marcado; comprobarlo).
 - [ ] Elegir título y portada; hacer al menos un cambio propio.
 - [ ] Registrar tu revisión (sección 5).
 - [ ] Ya público: reaplicar la portada, poner el comentario del canal y fijarlo en Studio.
-  - **Comentario propuesto:** Ocho horas de pie, helado y sin poder dormirse 🥶 ¿Tú habrías aguantado? 👇
-  - Alternativa: Ella anduvo sola para salvarlo, en pleno invierno 👏 ¿A quién llamarías tú primero? 👇
+  - **Comentario propuesto:** Y aún faltaba una noche: la tormenta no dejó volar al helicóptero y tuvieron que dormir en el cañón, bajo la nieve 🥶 ¿Tú lo habrías dejado allí para ir a por ayuda? 👇
+  - Alternativa: Él la sacó a ella, y ella anduvo sola hasta pedir ayuda 👏 ¿A quién llamarías tú primero? 👇
 
 ## 5. Registro de revisión humana (CLAUDE.md, regla 1) — lo completas tú
 
 ```bash
 yt-auto publish review short-33-arenas --stage script --minutes <N> --notes "Aprobé guion y verificación"
-yt-auto publish review short-33-arenas --stage audio --minutes <N> --notes "Escuché las 23 frases"
+yt-auto publish review short-33-arenas --stage audio --minutes <N> --notes "Escuché las 20 frases"
 yt-auto publish review short-33-arenas --stage editing --minutes <N> --notes "Revisé el montaje: <qué cambié>"
 yt-auto publish review short-33-arenas --stage publishing --minutes <N> --notes "Título <x>, portada <y>, casilla IA"
 ```

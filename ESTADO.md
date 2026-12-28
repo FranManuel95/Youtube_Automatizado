@@ -11,12 +11,12 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
--3. **Short 33, arenas movedizas en Zion: la v1 (`short33_final.mp4`) NO SE SUBE.** El usuario, el 28-dic: «No me gusta nada como se cuenta la historia». **Guion v2 escrito** (`episodios/short-33-arenas/guion_v2.md`
-   y `frases_v2.json`): en orden, frases enteras, una sola duda y un solo final. **Esperando su OK al guion y a las voces (unos 541 créditos).** Después: voces, planos nuevos (ella hundiéndose, ella con hipotermia, las dos manos) y montaje.
+-3. **Short 33 v2, arenas movedizas en Zion: HECHO (`short33_final.mp4`, 59,3 s), sin subir. Esperando que el usuario lo vea y diga si se sube.** La v1 se rechazó el 28-dic («No me gusta nada como se cuenta la historia»).
+   La v2 va en orden, con frases enteras, una sola duda y un solo final (`episodios/short-33-arenas/guion_v2.md`; 20 voces, 542 créditos). Portada `portada_33_arenas_v2.jpg` y ficha en `publicacion.md`. Si gusta, regla a `FLUJO.md` §2.
 -2. **Short 32, el globo cosido en casa: PÚBLICO desde el 27-dic, 21:16 UTC, `pp1fJ7CA_ns`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 75,7 s: primera prueba de
    «historia más larga» (la pidió el usuario). **Medir su curva desde el 29-30 dic** y compararla con el 30: ¿se pierde más gente por durar 20 s más? ¿Aguantan los segundos 10-25, que cuentan el primer intento?
 -1. **Short 31, el hombre atrapado en la grúa sobre el incendio: PÚBLICO desde el 26-dic, 22:23 UTC, `ZLRkKbn8I_U`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto).
-   Segunda prueba de «contar con tensión»: **medir su curva desde el 28-dic**.
+   Segunda prueba de «contar con tensión»: **medir su curva** (el 28-dic a las 19:45 UTC Analytics aún no la daba).
 0. **Short 30, el niño y los gorilas** (`3-zpjZfISqw`): **el más visto del canal, 2.925 el 27-dic (21:30 UTC)**. Curva leída (primeras 1.620 vistas): se quedan 57 % (con el 27, 58 %, los mejores), visto 67 % (Studio, 70 %).
    Aguanta del 5 al 10 mejor que el 29 y el 27, pero menos que el 26: ver `MEMORIA.md` §2. Pierde gente en la explicación «Con un gorila hay una regla…» (s 4-7).
 1. **El usuario rechazó el Short 28 (tren) el 24-dic** al verlo («Valiente mierda de video») y pidió otro tema. No dijo qué falló. No subirlo.
@@ -31,9 +31,9 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 ## Shorts públicos (del más nuevo al más antiguo)
 | Short | ID | Publicado | Vistas (27-dic, 21:30 UTC, las siete primeras; el resto, 23-25 dic) | Formato |
 |---|---|---|---:|---|
-| 32 el globo cosido en casa | `pp1fJ7CA_ns` | 27-dic, 21:16 UTC | recién publicado | corte limpio, tensión, historia larga (75,7 s) |
+| 32 el globo cosido en casa | `pp1fJ7CA_ns` | 27-dic, 21:16 UTC | 1.299 en 22 h (13 me gusta; 28-dic, 19:45 UTC) | corte limpio, tensión, historia larga (75,7 s) |
 | 31 el hombre de la grúa | `ZLRkKbn8I_U` | 26-dic, 22:23 UTC | 1.322 en 24 h (16 me gusta) | corte limpio, contado con tensión |
-| 30 el niño y el gorila | `3-zpjZfISqw` | 25-dic, 21:59 UTC | **2.925** (24 me gusta) | corte limpio, contado con tensión |
+| 30 el niño y el gorila | `3-zpjZfISqw` | 25-dic, 21:59 UTC | **3.213** (26 me gusta; 28-dic) | corte limpio, contado con tensión |
 | 29 el salto sin paracaídas | `_BUDPvro5fo` | 25-dic, 15:34 UTC | 1.210 (12 me gusta) | corte limpio, receta (mascotas en 1 plano) |
 | 27 el niño del Niágara | `jOKih6tkgwQ` | 23-dic, 20:05 UTC | 1.340 (15 me gusta) | corte limpio, receta |
 | 26 bajo el hielo | `NWTf-3AiQMg` | 23-dic | 1.970 (27 me gusta) | corte limpio, receta |
@@ -54,7 +54,7 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
-| **33 arenas movedizas (59,3 s)** | **v1 RECHAZADA por cómo se cuenta (28-dic): no subir.** Guion v2 pendiente de su OK |
+| **33 v2 arenas movedizas (59,3 s)** | **listo, esperando su opinión.** Escuchar la frase 2 («arenas movedizas»). La v1, rechazada: está en el historial de git (`6212144`) |
 | 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |
