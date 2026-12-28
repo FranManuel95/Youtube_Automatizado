@@ -125,6 +125,7 @@ ffmpeg -i $S/v1.mp4 -vf "fps=1.2,scale=216:-1,tile=11x6:padding=4" -frames:v 1 $
 1. `git add -f` del mp4, la portada y `public/short-XX/` + commit + push. Actualizar `ESTADO.md`.
 2. Enseñar el mp4 y la portada en el chat (SendUserFile) con: qué escuchar, qué dudas hay y cuánto costó. **Esperar «súbelo»** para ese vídeo.
 3. `yt-auto publish upload shortXX_final.mp4 --episodio short-XX-slug --portada output/portadas/portada_XX_tema_v1.jpg` (sube en **privado** y marcado como sintético).
+   La marca de sintético se envía, pero la API no la devuelve en ningún vídeo (comprobado el 28-dic en cinco): que el usuario mire en Studio que pone «Sí».
    Autorizar YouTube en una sesión nueva: `CONTINUAR_EN_OTRA_CUENTA.md`.
 4. Lo publica **el usuario** en Studio, pone y fija el comentario. Nunca programar subidas.
 5. Cuando diga «ya está»: `yt-auto publish portada ID` (¿es público de verdad? puede que Studio no guardara) y `yt-auto publish portada ID IMAGEN`
