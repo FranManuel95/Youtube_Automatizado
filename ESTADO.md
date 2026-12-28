@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión; que no pase de 100 líneas)
 
-Actualizado: 27-dic-2026 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (parte de `main`, que llega hasta el Short 29 **v1**; la v2 y la guía
+Actualizado: 28-dic-2026 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (parte de `main`, que llega hasta el Short 29 **v1**; la v2 y la guía
 corregida están solo en la rama hasta que el usuario pida pasarlas a `main`). Se trabaja en una rama, no en `main`.
 
 **Canal:** «Bip, Ya Pasó» (`UCL5598Kg1yVfNBPoufQJrPQ`), Shorts animados por código de historias reales. Sin cara ni voz del usuario.
@@ -11,9 +11,8 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
--3. **Short 33, arenas movedizas en Zion, «¡No te duermas!»** (`episodios/short-33-arenas/`, `short33_final.mp4`, 59,3 s): **TERMINADO el 27-dic, enseñado al usuario y sin subir: solo se sube si lo pide.**
-   48 planos, 1 de mascotas, 504 créditos. Ficha y títulos en `publicacion.md`; portada `portada_33_arenas_v1.jpg`. Dudosa: la frase 13 («¡Y se cae!»), que la escuche él.
-   Prueba que los segundos 3-8 no expliquen nada y todo empeore: objetivo ≥ 70 % visto.
+-3. **Short 33, arenas movedizas en Zion: la v1 (`short33_final.mp4`) NO SE SUBE.** El usuario, el 28-dic: «No me gusta nada como se cuenta la historia». **Guion v2 escrito** (`episodios/short-33-arenas/guion_v2.md`
+   y `frases_v2.json`): en orden, frases enteras, una sola duda y un solo final. **Esperando su OK al guion y a las voces (unos 541 créditos).** Después: voces, planos nuevos (ella hundiéndose, ella con hipotermia, las dos manos) y montaje.
 -2. **Short 32, el globo cosido en casa: PÚBLICO desde el 27-dic, 21:16 UTC, `pp1fJ7CA_ns`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 75,7 s: primera prueba de
    «historia más larga» (la pidió el usuario). **Medir su curva desde el 29-30 dic** y compararla con el 30: ¿se pierde más gente por durar 20 s más? ¿Aguantan los segundos 10-25, que cuentan el primer intento?
 -1. **Short 31, el hombre atrapado en la grúa sobre el incendio: PÚBLICO desde el 26-dic, 22:23 UTC, `ZLRkKbn8I_U`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto).
@@ -55,7 +54,7 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
-| **33 arenas movedizas (59,3 s)** | **listo, esperando su palabra para subirlo**; portada y ficha hechas |
+| **33 arenas movedizas (59,3 s)** | **v1 RECHAZADA por cómo se cuenta (28-dic): no subir.** Guion v2 pendiente de su OK |
 | 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |
