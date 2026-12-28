@@ -11,8 +11,8 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
--3. **Short 33 v3, arenas movedizas en Zion (`short33_final.mp4`, 62,7 s): SUBIDO EN PRIVADO el 28-dic, 20:23 UTC, `mkGyLNETbW0`** (lo pidió el usuario: «Sube»), con portada y marcado como sintético. Cuando diga que es público: comprobarlo, **reaplicar la portada** y mirar si ya hay comentario. La v1 se rechazó («No me gusta nada como se cuenta la historia»); de la v2 dijo «Mejor, pero no dice quiénes son o que es real».
-   La v3 lo dice en los primeros 5 s (voz y rótulo «HISTORIA REAL»); ya es norma en `FLUJO.md` §0.5 y §2. 21 voces, 612 créditos. Portada `portada_33_arenas_v2.jpg` y ficha en `publicacion.md`.
+-3. **Short 33 v3, arenas movedizas en Zion: PÚBLICO desde el 28-dic, 21:18 UTC, `mkGyLNETbW0`** (lo publicó el usuario; portada reaplicada; sin comentario a las 21:18, lo pone él). 62,7 s.
+   Primera prueba de «contar en orden, frases enteras, un solo final» y de decir en 5 s que es real y quiénes son (`FLUJO.md` §0.5 y §2). **Medir su curva desde el 30-31 dic**: ¿aguantan los segundos 1-9 con la presentación?
 -2. **Short 32, el globo cosido en casa: PÚBLICO desde el 27-dic, 21:16 UTC, `pp1fJ7CA_ns`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 75,7 s: primera prueba de
    «historia más larga» (la pidió el usuario). **Medir su curva desde el 29-30 dic** y compararla con el 30: ¿se pierde más gente por durar 20 s más? ¿Aguantan los segundos 10-25, que cuentan el primer intento?
 -1. **Short 31, el hombre atrapado en la grúa sobre el incendio: PÚBLICO desde el 26-dic, 22:23 UTC, `ZLRkKbn8I_U`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto).
@@ -24,13 +24,14 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
    personajes»). **Hecha la v2 (`short29_final.mp4`, 46 s), sin gastar créditos:** las mascotas pasan de 7 planos a 1 y sus preguntas van en off sobre él.
    **Público desde el 25-dic, 15:34 UTC: `_BUDPvro5fo`** (lo publicó el usuario). Portada v2 reaplicada; el comentario lo puso él (antes de comentar por API, mirar si ya hay uno justo en ese momento).
    Datos contrastados otra vez el 25-dic (`guion.md`); la manga de quien firma el papel pasa a azul de la RAF. La regla nueva está en `FLUJO.md` §0.9 y `auditar_cine.py` la vigila.
-2. **Medir el 31 (desde el 28-dic) y el 32 (desde el 29-30)**: `yt-auto analytics curva -- ID`. Del 25 al 30 ya están en `MEMORIA.md` §2. Siguiente mejora a probar: **que la frase 3 (s 3-7) sea acción o peligro nuevo,
+2. **Medir el 31 (desde el 28-dic), el 32 (desde el 29-30) y el 33 (desde el 30-31)**: `yt-auto analytics curva -- ID`. Del 25 al 30 ya están en `MEMORIA.md` §2. Siguiente mejora a probar: **que la frase 3 (s 3-7) sea acción o peligro nuevo,
    nunca una explicación ni una ficha del personaje**: ahí cae la gente en el 27, el 29 y el 30.
-3. **Del usuario:** su revisión del 25, 26, 27, 29, 30, 31 y 32 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en todos pone «Contenido sintético: Sí».
+3. **Del usuario:** su revisión del 25, 26, 27, 29, 30, 31, 32 y 33 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en todos pone «Contenido sintético: Sí».
 
 ## Shorts públicos (del más nuevo al más antiguo)
 | Short | ID | Publicado | Vistas (27-dic, 21:30 UTC, las siete primeras; el resto, 23-25 dic) | Formato |
 |---|---|---|---:|---|
+| 33 arenas movedizas | `mkGyLNETbW0` | 28-dic, 21:18 UTC | recién publicado | corte limpio, en orden y presentando a la gente (62,7 s) |
 | 32 el globo cosido en casa | `pp1fJ7CA_ns` | 27-dic, 21:16 UTC | 1.299 en 22 h (13 me gusta; 28-dic, 19:45 UTC) | corte limpio, tensión, historia larga (75,7 s) |
 | 31 el hombre de la grúa | `ZLRkKbn8I_U` | 26-dic, 22:23 UTC | 1.322 en 24 h (16 me gusta) | corte limpio, contado con tensión |
 | 30 el niño y el gorila | `3-zpjZfISqw` | 25-dic, 21:59 UTC | **3.213** (26 me gusta; 28-dic) | corte limpio, contado con tensión |
@@ -54,7 +55,6 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
-| **33 v3 arenas movedizas (62,7 s)** | **en YouTube, en privado: `mkGyLNETbW0`.** Lo publica el usuario. La v1, rechazada: está en el historial de git (`6212144`) |
 | 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |
