@@ -37,7 +37,7 @@ const Agarra: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 0, 7), [tx, t
 ); };
 const Saca: React.FC<PropsPlano> = ({f}) => { const k = 1 - tramo(f, 3, 12), v = Math.max(0, Math.sin(lim((f - 5) / 15) * Math.PI)) * 74; return (
   <Pintado><Cam x={540} y={960} z={1.05}><Canon id="b3c" d={1} x0={200} x1={880} sem={3} /><Rio f={f} id="b3" d={1} x={540} y={1150} e={1.36} hielo={null}
-    dentro={<g><EnRio f={f} ella x={-130 - tramo(f, 5, 20) * 54} k={k} sube={v} g={-4} gesto={{ojos: 'susto', boca: 'o'}} manos={[[-130, -60], [104, 24]]} abiertas /><EnRio f={f} x={128} g={14 * (1 - k)} gesto={{ojos: 'fuerza', boca: 'dientes'}} manos={[[-150, 40], [-122, 74]]} /></g>} encima={<Salpica f={f - 5} x={-140} y={-112} e={0.72} c={arena(1)} />} /></Cam></Pintado>
+    dentro={<g><EnRio f={f} ella x={-130 - tramo(f, 5, 20) * 54} k={k} sube={v} g={-4} gesto={{ojos: 'susto', boca: 'o'}} manos={[[-130, -60], [104, 24]]} abiertas /><EnRio f={f} x={128} g={mez(14 * (1 - k), 0, tramo(f, 22, 32))} gesto={f > 24 ? {ojos: 'calma', boca: f > 29 ? 'sonrisa' : 'o'} : {ojos: 'fuerza', boca: 'dientes'}} manos={[[-150, mez(40, 90, tramo(f, 22, 32))], [mez(-122, 84, tramo(f, 22, 32)), mez(74, 100, tramo(f, 22, 32))]]} /></g>} encima={<Salpica f={f - 5} x={-140} y={-112} e={0.72} c={arena(1)} />} /></Cam></Pintado>
 ); };
 const Hunde: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 1, 11); return (
   <Pintado><Cam x={560} y={1010} z={1.16}><Canon id="b4c" d={1} x0={200} x1={880} sem={3} /><Rio f={f} id="b4" d={1} x={540} y={1150} e={1.36} hielo={null}

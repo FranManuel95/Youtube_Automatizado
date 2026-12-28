@@ -538,3 +538,6 @@ El usuario: «no está siguiendo los pasos de los últimos vídeos que nosotros 
 - **La boca «leve» se lee como sonrisa.** En una escena triste, «floja».
 - **Al regenerar las voces de un episodio, vaciar antes `frases_orig/`:** `recortar_silencios.py` parte siempre de esos originales y habría puesto las voces viejas.
 - **Portada:** el giro en dos golpes («LA SACÓ» y el sello «¡Y SE HUNDIÓ ÉL!»). Siete letras caben a 200; con puntos suspensivos había que encoger el texto a 150.
+- **Meter una frase en medio de un episodio hecho:** mover `NN.mp3` en `frases/` y en `frases_orig/`, sumar uno a todas las marcas de `generar_episodio.py` desde ahí (con una expresión regular) y `bajar_voces.py --desde N`.
+- **Presentar a la gente con un objeto:** dos mochilas en la orilla dicen «excursión» sin una palabra. En un plano abierto, el agua a la misma altura que en los demás: al pecho parecía que se ahogaban.
+- **Un gesto de esfuerzo no puede durar más que el esfuerzo:** al alargar el plano, a los 0,7 s de sacarla él pasa a sonreír (y el giro duele más).

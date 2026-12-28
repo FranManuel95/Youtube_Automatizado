@@ -10,7 +10,11 @@
 **Qué cambia:** orden cronológico desde el fotograma 0 (ella hundiéndose), frases enteras unidas por causa, una sola duda (¿llegó ella?) y un solo final, que da la vuelta al principio:
 él la sacó a ella, y ella lo sacó a él. **Bucle:** la mano que se tiende en el primer fotograma es la misma imagen del último, con los papeles cambiados.
 
-Guion: `frases.json` (20 frases, 57,9 s de voz, 542 créditos; aprobado por el usuario el 28-dic: «Sí, genera las voces»). La v1 se conserva en `frases_v1.json`.
+**v3 (28-dic):** al ver la v2, el usuario dijo «Mejor, pero no dice quiénes son o que es una historia real». La frase 2 («Su novia se hunde…») se cambia por dos: «Esto pasó de verdad: una pareja va de excursión y ella se
+hunde en arenas movedizas.» y «Él tira de ella y consigue sacarla.» (69,5 créditos, aprobados: «Me vale»). Rótulo «HISTORIA REAL · Parque de Zion, EE. UU., 2019» desde el segundo 1. Sin nombres: son particulares.
+«De excursión»: iban por la ruta The Subway (nota del parque) y ella cuenta que él le dijo «hike back». Las mochilas de la orilla son ilustrativas.
+
+Guion: `frases.json` (21 frases, 61,3 s de voz, 612 créditos en total; la v2 la aprobó el usuario el 28-dic: «Sí, genera las voces»). La v1 se conserva en `frases_v1.json`.
 El helicóptero y la noche en el cañón quedan fuera del vídeo: van en el comentario para fijar.
 
 ## Datos nuevos (la red no abre las webs: leído con el buscador, extractos)

@@ -45,6 +45,27 @@ const BotaElla: React.FC<PropsPlano> = ({f, dur}) => { const y = -46 + 50 * tram
     {[-1, 1].map((s) => <g key={s} transform={`translate(${n1(s * (90 - 12 * Math.sin(f * 0.4)))} 84) scale(${s} 1)`}><Dib o={4} q={[{d: 'M-32,0 L0,-26 V-11 H36 V11 H0 V26 Z', c: '#FFFFFF'}]} /></g>)}</g>} /></Cam></Pintado>
 ); };
 
+// ------------------------------------------------------------------ 2 · «una pareja va de excursión»
+const Macuto: React.FC<{x: number; y: number; e?: number; g?: number; c: string; c2: string}> = ({x, y, e = 1, g = 0, c, c2}) => (
+  <g transform={`translate(${x} ${y}) rotate(${g}) scale(${e})`}><Dib o={9} q={[{d: 'M-92,-40 Q-128,-30 -120,40 Q-112,84 -84,84 Z M92,-40 Q128,-30 120,40 Q112,84 84,84 Z', c: c2}, {d: 'M-96,96 Q-112,-60 -84,-128 Q0,-168 84,-128 Q112,-60 96,96 Q0,116 -96,96 Z', c}, {d: 'M-90,-82 Q-92,-150 0,-156 Q92,-150 90,-82 Q0,-52 -90,-82 Z', c: c2}, {d: 'M-62,-8 Q0,8 62,-8 L56,72 Q0,86 -56,72 Z', c: c2}, {d: lin([-92, -178], [92, -178]), c: '#F4EBD8', w: 62}]} />
+    <path d="M-44,-206 V-150 M44,-206 V-150 M-34,-66 V-26 M34,-66 V-26" stroke={T} strokeWidth={11} strokeLinecap="round" /></g>
+);
+/** plano abierto: el cañón entero, los dos juntos en el arroyo y sus mochilas en la orilla */
+const Pareja: React.FC<PropsPlano> = ({f, dur}) => { const u = f / dur, h = Math.sin(f * 0.8) * 5; return (
+  <Pintado><Cam x={540} y={1000} z={1 + 0.05 * u}><Canon id="v9c" d={1} x0={250} x1={830} v={80} y1={1000} sem={3} />
+    <Dib o={11} q={[{d: 'M-300,930 Q200,902 540,912 T1400,924 V1300 H-300 Z', c: arena(1, 1)}, {d: 'M-300,968 Q200,946 540,956 T1400,962 V1400 H-300 Z', c: '#48B4DC'}]} />
+    <ElM f={f} piernas x={mez(770, 706, tramo(f, 0, 14))} y={748 - Math.abs(Math.sin(f * 0.45)) * 8 * (1 - tramo(f, 12, 16))} e={1.24} g={-9} gesto={{ojos: 'susto', boca: 'grito', mira: [-8, 5]}} giro={-3} manos={[[-142, 58 + h * 0.5], [92, 74]]} abiertas />
+    <EllaM f={f} x={338} y={832} e={1.24} g={-8} gesto={{ojos: 'susto', boca: 'grito', mira: [8, -5]}} giro={-5} flip={1} manos={[[-128, -34 + h], [134, 4 - h]]} abiertas />
+    <Dib o={0} q={[{d: 'M-300,1010 Q200,1002 540,1008 T1400,1006 V1400 H-300 Z', c: '#3FA6D4'}]} />
+    {[0, 1].map((i) => { const v = (f * 0.045 + i / 2) % 1; return <g key={i} fill="none" stroke="#FFFFFF" strokeWidth={8} opacity={1 - v}><ellipse cx={344} cy={1012} rx={n1(104 + v * 100)} ry={n1(12 + v * 12)} /><ellipse cx={726} cy={1012} rx={n1(100 + v * 60)} ry={n1(10 + v * 8)} /></g>; })}
+    <path d="M60,1062 H190 M470,1086 H600 M820,1058 H950 M250,1120 H330 M700,1126 H800" stroke="#CDEFFF" strokeWidth={11} strokeLinecap="round" strokeDasharray="70 40" strokeDashoffset={-f * 4} />
+    <Dib o={12} q={[{d: 'M-300,1180 Q100,1140 420,1168 T980,1150 T1400,1172 V2300 H-300 Z', c: arena(1)}]} />
+    {Array.from({length: 34}, (_, i) => <circle key={i} cx={n1(rnd(i) * 1080)} cy={n1(1220 + rnd(i + 40) * 660)} r={n1(5 + rnd(i + 9) * 6)} fill={arena(1, i % 3 ? 2 : 1)} />)}
+    <path d="M806,1322 L930,986" stroke={T} strokeWidth={30} strokeLinecap="round" /><path d="M806,1322 L930,986" stroke="#D9DEEC" strokeWidth={14} strokeLinecap="round" /><path d="M922,1010 L936,970" stroke={T} strokeWidth={44} strokeLinecap="round" />
+    <ellipse cx={800} cy={1340} rx={150} ry={20} fill={arena(1, 2)} /><ellipse cx={250} cy={1352} rx={150} ry={20} fill={arena(1, 2)} />
+    <Macuto x={790} y={1246} e={0.98} g={5} c="#2FA36B" c2="#25845A" /><Macuto x={254} y={1262} e={0.92} g={-6} c="#7B57C8" c2="#6242A6" /></Cam></Pintado>
+); };
+
 // ------------------------------------------------------------------ 3 · «Pero al sacarla… se hunde él»
 /** los dos de pie, a salvo: el respiro dura un segundo */
 const Alivio: React.FC<PropsPlano> = ({f}) => (
@@ -121,4 +142,4 @@ const Portada2: React.FC<PropsPlano> = () => (
     <g transform="translate(-66 16)"><Dib o={13} q={[{d: lin([-60, 760], [150, 900]), c: '#F0B48C', w: 104}, {d: 'M120,836 Q220,850 262,930 Q268,1010 200,1012 Q130,1000 96,940 Z', c: '#F0B48C'}, ...[0, 1, 2].map((i) => ({d: lin([238 - i * 34, 930 + i * 26], [318 - i * 40, 972 + i * 40]), c: '#F0B48C', w: 42})), {d: lin([214, 872], [286, 868]), c: '#F0B48C', w: 42}, {d: lin([-240, 640], [40, 826]), c: ROJA, w: 190}]} /><path d="M-10,900 L88,748" stroke="#FFF3DC" strokeWidth={34} strokeLinecap="round" /></g></Pintado>
 );
 
-export const PLANOS_ARENAS_4: Record<string, React.FC<PropsPlano>> = {are_dame: F0, are_antes: Antes, are_lasaca: LaSaca, are_botaella: BotaElla, are_alivio: Alivio, are_cede: Cede, are_pide: Pide, are_lodeja: LoDeja, are_anochece: Anochece, are_llego: Llego, are_hipotermia: Hipotermia, are_camina: Camina, are_rojo: Rojo, are_portada2: Portada2};
+export const PLANOS_ARENAS_4: Record<string, React.FC<PropsPlano>> = {are_dame: F0, are_antes: Antes, are_lasaca: LaSaca, are_botaella: BotaElla, are_pareja: Pareja, are_alivio: Alivio, are_cede: Cede, are_pide: Pide, are_lodeja: LoDeja, are_anochece: Anochece, are_llego: Llego, are_hipotermia: Hipotermia, are_camina: Camina, are_rojo: Rojo, are_portada2: Portada2};

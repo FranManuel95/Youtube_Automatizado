@@ -1,6 +1,7 @@
 [
  [0.0, "chispa", "[shouting] ¡Dame la mano!"],
- [0.1, "bit", "[nervous] Su novia se hunde en arenas movedizas, y él consigue sacarla."],
+ [0.1, "bit", "[serious] Esto pasó de verdad: una pareja va de excursión y ella se hunde en arenas movedizas."],
+ [0.12, "bit", "[nervous] Él tira de ella y consigue sacarla."],
  [0.2, "bit", "[serious] Pero al sacarla… se hunde él."],
  [0.15, "bit", "[nervous] Cavan, pero la arena vuelve a llenar el agujero."],
  [0.15, "bit", "[serious] No hay cobertura, y para pedir ayuda hay que andar tres horas."],

@@ -11,7 +11,11 @@ Tiempo de trabajo del agente: una sesión. Coste: unos 400 créditos de ElevenLa
 2. **Frase 1:** una exclamación, orden o pregunta de **≤ 1,5 s** («¡No lo sueltes!», «¡Se va a caer!»). Corte de plano justo al acabar.
 3. **Una cifra o un reloj** antes del segundo 4 (22 minutos, 80 minutos, 50 metros).
 4. **Una duda que no se resuelve hasta el segundo 35 o más** («¿lo sueltan?», «¿se salva?»).
-5. **El lugar y el año, después** (segundo 5 o más) y en un rótulo, no en la voz: ahí es donde se va la gente.
+5. **Antes del segundo 5 se sabe quiénes son y que es real, sin parar la acción** (el usuario, 28-dic, con la 33: «no dice quiénes son o que es una historia real»).
+   - Quiénes: en la frase 2, por su situación, no por su nombre («una pareja va de excursión y ella se hunde…»). Nunca «su novia» o «él» sin haberlos presentado, y nunca una ficha
+     («Iba en barca, con su hermana…»): el verbo principal es lo que les está pasando.
+   - Que es real: en la voz («Esto pasó de verdad:») y en el rótulo «HISTORIA REAL» + lugar y año, al acabar la frase 1. El lugar y el año no se dicen en la voz: ahí se va la gente.
+   - En el dibujo: un plano abierto con todos ellos y un objeto que diga qué hacían (dos mochilas en la orilla).
 6. Uno o dos **giros finales** y el último plano **vuelve al fotograma 0** (bucle).
 7. **45-55 s**, 25-35 planos, ninguno de más de 3 s. (Si el usuario pide «más historia», hasta 75 s y unos 50 planos: Short 32, en prueba.)
 8. Cierre sin voz: rótulo `¿Más historias que *YA PASARON*?` + SÍGUENOS (tabla por tipo de vídeo en `MEMORIA.md` §6).
@@ -43,6 +47,9 @@ Tiempo de trabajo del agente: una sesión. Coste: unos 400 créditos de ElevenLa
   5. **Al llegar al clímax, el tiempo se frena:** frases de 2-4 palabras, un silencio de 0,5-0,8 s antes del golpe, la música callada.
   6. **Bit actúa:** al menos la mitad de sus frases con etiqueta (`[whispers]` `[softly]` `[serious]` `[nervous]`). Del 25 al 29, 51 frases suyas y ninguna la llevaba.
   7. **La última imagen cambia el sentido de la primera frase.** El bucle no solo encaja: se entiende otra cosa al oírla de nuevo.
+
+  8. **En orden y con frases enteras** (28-dic, el usuario sobre la 33 v1: «No me gusta nada como se cuenta la historia»; de la v2, en orden: «Mejor»). Sin saltos en el tiempo, sin telegramas de 2-3 palabras seguidos,
+     una sola duda grande y **un solo final**. Lo que sobre (una segunda noche, el helicóptero), al comentario fijado.
 
   En `guion.md`, tabla «mapa de tensión»: qué teme quien mira en cada frase. Si en dos seguidas teme lo mismo o nada, sobra una. Comprobar antes de pagar voces:
   `python3 animacion/herramientas/revisar_tension.py episodios/short-XX-slug/frases.json`
