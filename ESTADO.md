@@ -16,7 +16,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 -2. **Short 32, el globo cosido en casa: PÚBLICO desde el 27-dic, 21:16 UTC, `pp1fJ7CA_ns`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 75,7 s: primera prueba de
    «historia más larga» (la pidió el usuario). **Medir su curva desde el 29-30 dic** y compararla con el 30: ¿se pierde más gente por durar 20 s más? ¿Aguantan los segundos 10-25, que cuentan el primer intento?
 -1. **Short 31, el hombre atrapado en la grúa sobre el incendio: PÚBLICO desde el 26-dic, 22:23 UTC, `ZLRkKbn8I_U`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto).
-   Segunda prueba de «contar con tensión»: **medir su curva** (el 28-dic a las 19:45 UTC Analytics aún no la daba).
+   Curva leída el 28-dic (1.310 vistas): se quedan 50 %, visto 60 %; pierde 29 puntos del s 5 al 10 sin explicar nada. No dice quién es él y va a trozos: ver `MEMORIA.md` §2.
 0. **Short 30, el niño y los gorilas** (`3-zpjZfISqw`): **el más visto del canal, 2.925 el 27-dic (21:30 UTC)**. Curva leída (primeras 1.620 vistas): se quedan 57 % (con el 27, 58 %, los mejores), visto 67 % (Studio, 70 %).
    Aguanta del 5 al 10 mejor que el 29 y el 27, pero menos que el 26: ver `MEMORIA.md` §2. Pierde gente en la explicación «Con un gorila hay una regla…» (s 4-7).
 1. **El usuario rechazó el Short 28 (tren) el 24-dic** al verlo («Valiente mierda de video») y pidió otro tema. No dijo qué falló. No subirlo.
@@ -24,8 +24,8 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
    personajes»). **Hecha la v2 (`short29_final.mp4`, 46 s), sin gastar créditos:** las mascotas pasan de 7 planos a 1 y sus preguntas van en off sobre él.
    **Público desde el 25-dic, 15:34 UTC: `_BUDPvro5fo`** (lo publicó el usuario). Portada v2 reaplicada; el comentario lo puso él (antes de comentar por API, mirar si ya hay uno justo en ese momento).
    Datos contrastados otra vez el 25-dic (`guion.md`); la manga de quien firma el papel pasa a azul de la RAF. La regla nueva está en `FLUJO.md` §0.9 y `auditar_cine.py` la vigila.
-2. **Medir el 31 (desde el 28-dic), el 32 (desde el 29-30) y el 33 (desde el 30-31)**: `yt-auto analytics curva -- ID`. Del 25 al 30 ya están en `MEMORIA.md` §2. Siguiente mejora a probar: **que la frase 3 (s 3-7) sea acción o peligro nuevo,
-   nunca una explicación ni una ficha del personaje**: ahí cae la gente en el 27, el 29 y el 30.
+2. **Medir el 32 (desde el 29-30) y el 33 (desde el 30-31)**: `yt-auto analytics curva -- ID`. Del 25 al 31 ya están en `MEMORIA.md` §2. Lo que se prueba ahora (33): **presentar a la gente en la frase 2,
+   dentro de la acción, y frases enteras**. El peligro nuevo en los segundos 3-7, sin saber quién es, no bastó en el 31.
 3. **Del usuario:** su revisión del 25, 26, 27, 29, 30, 31, 32 y 33 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en todos pone «Contenido sintético: Sí».
 
 ## Shorts públicos (del más nuevo al más antiguo)

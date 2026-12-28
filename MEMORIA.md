@@ -82,6 +82,7 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
      | 27 Niágara | 1.338 | 56 % | **48 %** | 112 / 104 / **60** / 45 |
      | 29 paracaídas (27-dic) | 1.210 | 53 % | 65 % | 114 / 103 / 75 / 64 |
      | 30 gorila (27-dic) | **2.925** | 57 % | 67 % | 116 / 107 / 84 / 71 |
+     | 31 grúa (28-dic) | 1.310 | 50 % | 60 % | 112 / 105 / 76 / 58 |
 
      El 27 arranca igual de bien que el 26 y se hunde en una sola frase: de 104 % (s 5) a 71 % (s 8) en «Iba en barca, con su hermana y un amigo de la familia», justo tras
      «¿Y qué hace ahí?». El 26 también cuenta el origen ahí («Esquiaba… y cayó de cabeza en un arroyo helado») y solo pierde unos 14 puntos (s 5-9): su origen **ya es un accidente**.
@@ -90,6 +91,9 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
      pero no supera la retención del 25 ni del 26 (dura algo más, 55 s). **La caída fuerte es siempre la frase 3 o 4, segundos 4-8, cuando se deja de actuar para informar:** en el 29, «Tiene veintiún años. Va solo
      en la cola…» con el rótulo del lugar y el año; en el 30, «Con un gorila hay una regla: ni moverse… ni gritar». Hipótesis para el próximo: en esos segundos, un peligro nuevo que se ve. Lo de «el que más
      se ve entero tiene más vistas» deja de cumplirse: el 30 gana con el 67 %.
+     **28-dic, con el 31:** pierde 29 puntos del segundo 5 al 10, tantos como el 29, **y ahí no se explica nada: todo es peligro** («Si el acero cede… se cae con él» · «Aguanta…» · «La cabina quema»).
+     Así que la hipótesis «peligro nuevo en los segundos 3-8 y no se van» **no se cumple** en su primera prueba. Lo que el 31 tiene distinto: nunca dice quién es él («No puede») y va en trozos de 2-5 palabras. Encaja con
+     lo que dijo el usuario de la 33 (no se sabe quiénes son, se cuenta a trozos), pero es una pista, no una prueba. **El 33 v3 cambia justo eso:** comparar sus segundos 5-10 con estos.
   3. **Aviso:** el 18 (Koepcke, «cayó de un avión») es de los que menos se quedan (39 %). El tema de la caída no basta: manda el arranque.
 
 - **27-dic, análisis de Studio que pegó el usuario, contrastado con la API.** Total: 29.093 vistas, 152 h, 28 suscriptores. «Se quedaron viendo» según Studio (no coincide con la API, que cuenta de otra forma):
