@@ -552,3 +552,12 @@ El usuario: «no está siguiendo los pasos de los últimos vídeos que nosotros 
 - **Rugidos y voz:** el rugido cae en la misma zona que la voz. A más de 0,25 de volumen debajo de una frase la tapa; el golpe fuerte va en el hueco de antes. Sonidos nuevos en `sonido_fx.py`: `rugido_osa`, `zancadas`, `pasos`, `rama`; ambientes `bosque_dia` y `bosque_quieto`.
 - **Plano con cifra y subtítulo:** la cifra arriba (y 330) y el personaje por encima de y 1.390; si no, el subtítulo le cae en el cuerpo.
 
+## 29-dic · Short 35: alguien que cuelga de una mano durante todo el vídeo
+- **Colgar es calcular desde la mano, no desde el cuerpo:** `Turista` recibe el punto de la barra (`m`) y el ángulo del cuerpo; el resto sale de ahí. La mano no se separa nunca de la barra aunque se balancee, y eso es lo que hace creíble el peligro.
+- **Dos posturas y no diez:** «una mano en la barra y otra en el pecho del piloto» y «más abajo, agarrado a la pierna». Cambiar de postura en la frase 11 dice «va perdiendo» sin explicarlo.
+- **El objeto que falta, siempre a la vista y de un solo color:** el gancho amarillo suelto sale en casi todos los planos del vuelo. Al final se cierra en la anilla y el último plano es el del fotograma 0 con la cinta tensa.
+- **Una mano gigante como cuenta atrás:** `ManoBarra` abre los dedos de uno en uno (`abre` de 0 a 4). Vale para cualquier historia de aguantar.
+- **Mirar abajo:** plano vertical con sus botas y el valle (`Planta`). Es el único plano que enseña la altura y basta con uno.
+- **La vuelta con otra persona se dibuja con otra persona:** si las fuentes dicen que fue con otro piloto, otro color de ropa y de casco.
+- **Un «clic» encima de una palabra la tapa:** el golpe metálico va en la pausa de antes (0,2 s) y la cola, al acabar la frase. De −0,1 dB a 13 dB de margen.
+- **Portada:** «¡SIN ATAR!» son diez caracteres y caben a 157. Para ir a 220, siete letras como mucho.

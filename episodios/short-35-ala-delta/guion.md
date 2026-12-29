@@ -1,6 +1,6 @@
 # Short 35 · «¡No te sueltes!» — el ala delta sin enganchar (Interlaken, Suiza, octubre de 2018)
 
-**De dónde sale:** ideas de YouTube Studio que pegó el usuario el 29-dic (línea 1, «situaciones límite… cotidianas que se vuelven extremas en segundos», sin animales). **Estado: guion propuesto; falta el OK del usuario para las voces.**
+**De dónde sale:** ideas de YouTube Studio que pegó el usuario el 29-dic (línea 1, «situaciones límite… cotidianas que se vuelven extremas en segundos», sin animales). **Estado: guion y voces aprobados por el usuario el 29-dic («Si»); voces generadas (unos 521 créditos) y vídeo montado, pendiente de su revisión.**
 Por qué esta: el peligro se entiende sin sonido en el fotograma 0 (un hombre colgado de una mano sobre un valle), dura toda la historia y no hay preparativos, que es donde se vació el 32.
 
 - **La bomba (s 1-5):** nadie lo ha enganchado; si abre la mano, cae. Estalla en la frase 16 (la barra se le escapa… al tocar el prado).
@@ -42,7 +42,7 @@ La red de este entorno no abre las webs: leído con el buscador (extractos), no 
 | Volvió a volar en Interlaken antes de un año, con el arnés enganchado | CNN Travel; Fox 13 | VERIFICADO |
 | El piloto: multa de 800 francos y dos meses sin licencia; después, 1.000 más | swissinfo (2019) | VERIFICADO → fuera del vídeo |
 
-**No decir:** nombres · «cuatro minutos» · qué bíceps · que casi lo mata a propósito o que el piloto «pasó» de él: hizo todo lo que pudo, según el propio turista · que volvió con el mismo piloto (no consta) · la altura exacta (1.200 m es la del despegue según varios medios, no la que tenían debajo).
+**No decir:** nombres · «cuatro minutos» · qué bíceps · que casi lo mata a propósito o que el piloto «pasó» de él: hizo todo lo que pudo, según el propio turista · que volvió con el mismo piloto (fue con otra empresa y otro piloto: KVIA, 2019; por eso en el dibujo final el piloto va de verde y con casco naranja) · la altura exacta (1.200 m es la del despegue según varios medios, no la que tenían debajo).
 
 ## Demanda (YouTube, 29-dic)
 El vídeo original, 12,5 millones de vistas; una copia, 9 millones. En inglés, un Short del 18-dic lleva 172.928 y otro del 27-dic, 10.899. **En español, un solo Short claro (mar-2025, 28.696) y un vídeo de 2018 (222.147).**
