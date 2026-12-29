@@ -264,6 +264,10 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   2. **Barco hundido «cuatro días»: ya es nuestro Short 23** (Okene, 1.314 vistas), y fueron unas 60 horas, no cuatro días. No repetir.
   3. **Vesna Vulović (10.000 m sin paracaídas):** muy quemada (varios Shorts en diciembre, uno el mismo 29) y sería la tercera caída, tras el 18 y el 29, de los menos vistos. Murieron 27 personas. No.
   4. **Epidemia de baile (Estrasburgo, 1518):** cuatro Shorts entre octubre y diciembre, casi todos con 700-6.500 vistas; murió gente (cuánta, no está claro) y no hay una persona en peligro que seguir. En reserva.
+- **29-dic, segunda lista de Studio (sin animales), contrastada:** los nueve ejemplos existen y con esas vistas (API), pero siete son de canales con 36.500-711.000 suscriptores y otro de 5,1 millones. El único pequeño: «¿Y si caes a las vías del metro?» (706.159 vistas, 2.410 suscriptores, 58 s).
+  1. **Ala delta sin enganchar (Interlaken, 2018): la recomendada para el 35.** Guion en `episodios/short-35-ala-delta/guion.md`. El vídeo original, 12,5 millones; en español, un solo Short claro (28.696).
+  2. **El hombre que se tiró a las vías del metro (Nueva York, 2007):** en reserva. En español, tres o cuatro Shorts con 300-2.600 vistas. Lleva un tren, y el 28 se rechazó.
+  3. **El astronauta que casi se ahoga (2013):** quemada, más de diez Shorts en español entre noviembre y diciembre, casi todos por debajo de 4.300. **Leónov (1965):** igual.
 - **27-dic, propuestas para el 33** (contrastadas solo con extractos del buscador; falta la tabla de `guion.md`):
   1. **Arenas movedizas, Zion (EE. UU., 16-feb-2019), la recomendada.** La pierna hundida hasta la rodilla en mitad de un arroyo helado; su novia sale sola a pedir ayuda, unas 3 h de camino; nieva; se duerme y cae al agua (Fox 13);
      los guardas tiran 2 h; noche allí con 10 cm más de nieve; el helicóptero no puede volar hasta la tarde siguiente. Gancho: «¡No te duermas!». NPS (nota oficial), ABC, Outside (relato suyo). Casi sin contar en español (1.657 y 8.291 vistas).

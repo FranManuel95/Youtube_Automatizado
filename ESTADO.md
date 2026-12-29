@@ -11,6 +11,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
+-5. **Short 35, el ala delta sin enganchar (Interlaken, 2018): guion propuesto el 29-dic, SIN voces.** `episodios/short-35-ala-delta/`. Falta el OK del usuario al guion y al coste de ElevenLabs (~500 créditos).
 -4. **Short 34, la osa que volvió (Montana, 2016): PÚBLICO desde el 29-dic, 21:35 UTC, `rcHuqVw9lP0`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 56,8 s. Prueba el peligro inmóvil contado en orden y en menos de 60 s.
    **Medir su curva desde el 31-dic o el 1-ene** y compararla con la del 30 y la del 26, los que mejor aguantan.
 -3. **Short 33 v3, arenas movedizas en Zion: PÚBLICO desde el 28-dic, 21:18 UTC, `mkGyLNETbW0`** (lo publicó el usuario; portada reaplicada; sin comentario a las 21:18, lo pone él). 62,7 s.

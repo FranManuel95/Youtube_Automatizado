@@ -1,0 +1,22 @@
+[
+  [0.0, "chispa", "[shouting] ¡No te sueltes!"],
+  [0.1, "bit", "[serious] Esto pasó de verdad: un turista vuela por primera vez en ala delta…"],
+  [0.1, "bit", "[nervous] y al piloto se le ha olvidado engancharlo."],
+  [0.2, "bit", "[serious] Lo descubren los dos al despegar, cuando ya no hay suelo debajo."],
+  [0.15, "bit", "[nervous] Se cuelga de la barra con una mano. Con la otra, agarra al piloto."],
+  [0.15, "bit", "[serious] El piloto lo sujeta del arnés, y vuela con una sola mano."],
+  [0.2, "topo", "[whispers] Que aterricen ya…"],
+  [0.15, "bit", "[nervous] Lo intenta. Pero el viento los empuja hacia arriba."],
+  [0.4, "bit", "[whispers] Cada vez más alto."],
+  [0.2, "bit", "[softly] Él mira abajo una sola vez, y piensa: hasta aquí he llegado."],
+  [0.3, "bit", "[nervous] Se resbala. Ya solo alcanza la pierna del piloto."],
+  [0.2, "bit", "[whispers] Y en la barra, los dedos se le van abriendo."],
+  [0.2, "chispa", "[gasps] ¡Esa mano no!"],
+  [0.4, "bit", "[whispers] Por fin, un prado. Pero bajan a unos setenta por hora."],
+  [0.5, "bit", "[whispers] Calcula que le quedan cinco segundos."],
+  [0.6, "bit", "[nervous] Toca la hierba… y la barra se le escapa."],
+  [0.8, "bit", "[softly] Está vivo. Ha aguantado dos minutos y catorce segundos."],
+  [0.2, "bit", "Con la muñeca rota y un bíceps desgarrado."],
+  [0.3, "bit", "Y antes de un año, volvió al mismo sitio a volar."],
+  [0.4, "bit", "[softly] Esta vez, enganchado."]
+]
