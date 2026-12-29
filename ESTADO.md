@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión; que no pase de 100 líneas)
 
-Actualizado: 28-dic-2026 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (parte de `main`, que llega hasta el Short 29 **v1**; la v2 y la guía
+Actualizado: 29-dic-2026 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (parte de `main`, que llega hasta el Short 29 **v1**; la v2 y la guía
 corregida están solo en la rama hasta que el usuario pida pasarlas a `main`). Se trabaja en una rama, no en `main`.
 
 **Canal:** «Bip, Ya Pasó» (`UCL5598Kg1yVfNBPoufQJrPQ`), Shorts animados por código de historias reales. Sin cara ni voz del usuario.
@@ -11,6 +11,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
+-4. **Short 34, la osa que volvió (Montana, 2016): guion escrito, pendiente del OK del usuario** (≈ 540 créditos de voces, sin gastar). `episodios/short-34-osa/guion.md` y `frases.json` (20 frases, ~56 s).
 -3. **Short 33 v3, arenas movedizas en Zion: PÚBLICO desde el 28-dic, 21:18 UTC, `mkGyLNETbW0`** (lo publicó el usuario; portada reaplicada; sin comentario a las 21:18, lo pone él). 62,7 s.
    Primera prueba de «contar en orden, frases enteras, un solo final» y de decir en 5 s que es real y quiénes son (`FLUJO.md` §0.5 y §2). **Medir su curva desde el 30-31 dic**: ¿aguantan los segundos 1-9 con la presentación?
 -2. **Short 32, el globo cosido en casa: PÚBLICO desde el 27-dic, 21:16 UTC, `pp1fJ7CA_ns`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 75,7 s: primera prueba de
@@ -31,7 +32,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 ## Shorts públicos (del más nuevo al más antiguo)
 | Short | ID | Publicado | Vistas (27-dic, 21:30 UTC, las siete primeras; el resto, 23-25 dic) | Formato |
 |---|---|---|---:|---|
-| 33 arenas movedizas | `mkGyLNETbW0` | 28-dic, 21:18 UTC | recién publicado | corte limpio, en orden y presentando a la gente (62,7 s) |
+| 33 arenas movedizas | `mkGyLNETbW0` | 28-dic, 21:18 UTC | 1.307 en 22 h (11 me gusta) | corte limpio, en orden y presentando a la gente (62,7 s) |
 | 32 el globo cosido en casa | `pp1fJ7CA_ns` | 27-dic, 21:16 UTC | 1.299 en 22 h (13 me gusta; 28-dic, 19:45 UTC) | corte limpio, tensión, historia larga (75,7 s) |
 | 31 el hombre de la grúa | `ZLRkKbn8I_U` | 26-dic, 22:23 UTC | 1.322 en 24 h (16 me gusta) | corte limpio, contado con tensión |
 | 30 el niño y el gorila | `3-zpjZfISqw` | 25-dic, 21:59 UTC | **3.213** (26 me gusta; 28-dic) | corte limpio, contado con tensión |

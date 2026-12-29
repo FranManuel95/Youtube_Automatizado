@@ -255,6 +255,11 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
 - **28-dic, el usuario sobre la 33 v1: «No me gusta nada como se cuenta la historia».** Hipótesis (él no concretó): narración a trozos de 2-3 palabras, saltos en el tiempo, datos repetidos y tres finales. La v2 lo cuenta en orden, con frases enteras, una sola duda (¿llegó ella?) y un solo final (`episodios/short-33-arenas/guion_v2.md`). El usuario aprobó el guion («Sí, genera las voces»).
   **Al ver la v2: «Mejor, pero no dice quiénes son o que es una historia real».** Aprobó («Me vale») dos frases nuevas al principio, el rótulo «HISTORIA REAL» y que sea norma: `FLUJO.md` §0.5. Hecho en la v3 (62,7 s).
   Contar en orden, con frases enteras, una sola duda y un solo final le parece mejor: ya está en `FLUJO.md` §2.
+- **29-dic, cuatro ideas de Studio que pegó el usuario, contrastadas** (búsquedas de YouTube del 29-dic):
+  1. **La osa que atacó dos veces (Montana, 2016): la recomendada para el 34.** Guion en `episodios/short-34-osa/`, pendiente de OK. En inglés, dos Shorts con unas 430.000-440.000 vistas; en español casi sin contar en Shorts (los que se reconocen: 69-2.388).
+  2. **Barco hundido «cuatro días»: ya es nuestro Short 23** (Okene, 1.314 vistas), y fueron unas 60 horas, no cuatro días. No repetir.
+  3. **Vesna Vulović (10.000 m sin paracaídas):** muy quemada (varios Shorts en diciembre, uno el mismo 29) y sería la tercera caída, tras el 18 y el 29, de los menos vistos. Murieron 27 personas. No.
+  4. **Epidemia de baile (Estrasburgo, 1518):** cuatro Shorts entre octubre y diciembre, casi todos con 700-6.500 vistas; murió gente (cuánta, no está claro) y no hay una persona en peligro que seguir. En reserva.
 - **27-dic, propuestas para el 33** (contrastadas solo con extractos del buscador; falta la tabla de `guion.md`):
   1. **Arenas movedizas, Zion (EE. UU., 16-feb-2019), la recomendada.** La pierna hundida hasta la rodilla en mitad de un arroyo helado; su novia sale sola a pedir ayuda, unas 3 h de camino; nieva; se duerme y cae al agua (Fox 13);
      los guardas tiran 2 h; noche allí con 10 cm más de nieve; el helicóptero no puede volar hasta la tarde siguiente. Gancho: «¡No te duermas!». NPS (nota oficial), ABC, Outside (relato suyo). Casi sin contar en español (1.657 y 8.291 vistas).

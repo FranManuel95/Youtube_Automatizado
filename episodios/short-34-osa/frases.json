@@ -1,0 +1,22 @@
+[
+  [0.0, "chispa", "[whispers] ¡No hagas ruido!"],
+  [0.1, "bit", "[serious] Esto pasó de verdad: un hombre va solo por el monte y una osa con crías se le echa encima."],
+  [0.15, "bit", "[nervous] El espray para osos no la ha frenado."],
+  [0.15, "bit", "[whispers] Se tumba boca abajo y se tapa la nuca."],
+  [0.15, "bit", "[serious] La osa le muerde los brazos… hasta que, de pronto, se va."],
+  [0.3, "topo", "[whispers] Que no vuelva…"],
+  [0.2, "bit", "[softly] Se levanta. El coche está a casi cinco kilómetros."],
+  [0.15, "bit", "[nervous] Baja deprisa, pero a los pocos minutos algo sale justo detrás de él."],
+  [0.5, "bit", "[whispers] Es la misma osa."],
+  [0.1, "chispa", "[gasps] ¡Otra vez no!"],
+  [0.15, "bit", "[serious] Se tira al suelo, y ella le muerde el brazo hasta el hueso."],
+  [0.2, "bit", "[whispers] Algo cruje… y a él se le escapa un gemido."],
+  [0.2, "bit", "[nervous] Y al oírlo, la osa muerde todavía más."],
+  [0.3, "bit", "[whispers] Así que aguanta quieto, sin un solo ruido."],
+  [0.5, "bit", "[whispers] La osa para. Pero no se va."],
+  [0.2, "bit", "[whispers] Se queda de pie encima de él."],
+  [0.5, "bit", "[whispers] Diez segundos… veinte… treinta…"],
+  [0.8, "bit", "[softly] Y entonces, se va."],
+  [0.3, "bit", "Llega andando al coche y conduce él solo hasta el hospital."],
+  [0.4, "bit", "[softly] El sheriff cree que lo salvó hacerse el muerto… sin hacer ni un ruido."]
+]
