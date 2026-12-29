@@ -83,6 +83,7 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
      | 29 paracaídas (27-dic) | 1.210 | 53 % | 65 % | 114 / 103 / 75 / 64 |
      | 30 gorila (27-dic) | **2.925** | 57 % | 67 % | 116 / 107 / 84 / 71 |
      | 31 grúa (28-dic) | 1.310 | 50 % | 60 % | 112 / 105 / 76 / 58 |
+     | 32 globo (29-dic, 75,7 s) | 1.294 | 50 % | 60 % (45 s) | 114 / 112 / 91 / 73 |
 
      El 27 arranca igual de bien que el 26 y se hunde en una sola frase: de 104 % (s 5) a 71 % (s 8) en «Iba en barca, con su hermana y un amigo de la familia», justo tras
      «¿Y qué hace ahí?». El 26 también cuenta el origen ahí («Esquiaba… y cayó de cabeza en un arroyo helado») y solo pierde unos 14 puntos (s 5-9): su origen **ya es un accidente**.
@@ -94,6 +95,9 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
      **28-dic, con el 31:** pierde 29 puntos del segundo 5 al 10, tantos como el 29, **y ahí no se explica nada: todo es peligro** («Si el acero cede… se cae con él» · «Aguanta…» · «La cabina quema»).
      Así que la hipótesis «peligro nuevo en los segundos 3-8 y no se van» **no se cumple** en su primera prueba. Lo que el 31 tiene distinto: nunca dice quién es él («No puede») y va en trozos de 2-5 palabras. Encaja con
      lo que dijo el usuario de la 33 (no se sabe quiénes son, se cuenta a trozos), pero es una pista, no una prueba. **El 33 v3 cambia justo eso:** comparar sus segundos 5-10 con estos.
+     **29-dic, con el 32 (el largo, 75,7 s):** del segundo 5 al 10 pierde ~20 puntos, **como el 30 y menos que el 27, el 29 y el 31** (28-44). Ahí dice quiénes son («Dos familias») y qué se juegan («van a la cárcel»), sin explicaciones.
+     Donde se vacía es **del 20 al 30: de 74 a 56** (en el 25, el 26, el 30 y el 31 pierden entre 5 y 9 puntos en ese tramo): son los preparativos («Necesita otro globo», «Compran tela a trocitos»), con el peligro parado. Se ven 45 s de media, lo más alto del canal
+     (30 y 26, 39 s), pero solo se queda el 50 % y las vistas no suben. Por ahora: **menos de 60 s, y nada de preparativos sin alguien en peligro dentro del mismo plano.** Es un solo vídeo con unas 1.300 vistas: confirmar con el 33 (62,7 s) y el 34 (56,8 s).
   3. **Aviso:** el 18 (Koepcke, «cayó de un avión») es de los que menos se quedan (39 %). El tema de la caída no basta: manda el arranque.
 
 - **27-dic, análisis de Studio que pegó el usuario, contrastado con la API.** Total: 29.093 vistas, 152 h, 28 suscriptores. «Se quedaron viendo» según Studio (no coincide con la API, que cuenta de otra forma):
@@ -256,7 +260,7 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   **Al ver la v2: «Mejor, pero no dice quiénes son o que es una historia real».** Aprobó («Me vale») dos frases nuevas al principio, el rótulo «HISTORIA REAL» y que sea norma: `FLUJO.md` §0.5. Hecho en la v3 (62,7 s).
   Contar en orden, con frases enteras, una sola duda y un solo final le parece mejor: ya está en `FLUJO.md` §2.
 - **29-dic, cuatro ideas de Studio que pegó el usuario, contrastadas** (búsquedas de YouTube del 29-dic):
-  1. **La osa que atacó dos veces (Montana, 2016): la recomendada para el 34.** **ELEGIDA («Vamos», 29-dic) y hecha: Short 34**, subida en privado el 29-dic (`episodios/short-34-osa/`). En inglés, dos Shorts con unas 430.000-440.000 vistas; en español casi sin contar en Shorts (los que se reconocen: 69-2.388).
+  1. **La osa que atacó dos veces (Montana, 2016): la recomendada para el 34.** **ELEGIDA («Vamos», 29-dic) y hecha: Short 34**, pública desde el 29-dic (`episodios/short-34-osa/`). En inglés, dos Shorts con unas 430.000-440.000 vistas; en español casi sin contar en Shorts (los que se reconocen: 69-2.388).
   2. **Barco hundido «cuatro días»: ya es nuestro Short 23** (Okene, 1.314 vistas), y fueron unas 60 horas, no cuatro días. No repetir.
   3. **Vesna Vulović (10.000 m sin paracaídas):** muy quemada (varios Shorts en diciembre, uno el mismo 29) y sería la tercera caída, tras el 18 y el 29, de los menos vistos. Murieron 27 personas. No.
   4. **Epidemia de baile (Estrasburgo, 1518):** cuatro Shorts entre octubre y diciembre, casi todos con 700-6.500 vistas; murió gente (cuánta, no está claro) y no hay una persona en peligro que seguir. En reserva.

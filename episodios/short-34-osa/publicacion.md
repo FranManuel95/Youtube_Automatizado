@@ -4,7 +4,7 @@
 > en PRIVADO y marcado como contenido sintético; tú revisas, eliges título y portada y registras tu revisión (sección 5)
 > antes de hacerlo público.
 
-**Subido en privado el 29-dic-2026 (lo pidió el usuario): `rcHuqVw9lP0`** (https://studio.youtube.com/video/rcHuqVw9lP0/edit). Portada puesta; reaplicarla al hacerlo público.
+**Público desde el 29-dic-2026, 21:35 UTC (lo publicó el usuario; portada reaplicada y comentario suyo puesto): `rcHuqVw9lP0`** (https://studio.youtube.com/video/rcHuqVw9lP0/edit).
 
 Archivo: `short34_final.mp4` (raíz del repo), 56,8 s.
 - **Formato:** «historia primero», 40 planos dibujados por código en **corte limpio**, sin IA (`animacion/src/mascotas/osa_set.tsx` y `osa_planos*.tsx`).
