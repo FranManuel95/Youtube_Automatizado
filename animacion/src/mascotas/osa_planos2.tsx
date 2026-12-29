@@ -18,7 +18,7 @@ const Tira: React.FC<PropsPlano> = ({f}) => { const k = lim(f / 8), c = k * k; r
     <Sombra x={mez(1300, 860, tramo(f, 0, 24))} rx={420} /><Osa f={f} x={mez(1130, 760, tramo(f, 0, 24))} anda={f / 13} e={1.26} mancha cab={[-226, mez(-420, -380, tramo(f, 8, 24)), -14]} abre={24} parte="cuerpo" />
     {f < 8 ? <Hombre f={f} roto x={mez(400, 300, c)} y={mez(860, 1190, c)} e={1.42} g={mez(-12, -80, c)} piernas quietas gesto={{ojos: 'cerrados', boca: 'grito'}} manos={[[-110, -90], [-20, -110]]} /> : <Tumbado f={f} x={400} e={1.42} roto nuca={rebote(f, 9, 17)} gesto={{ojos: 'fuerza', boca: 'dientes'}} />}
     <Osa f={f} x={mez(1130, 760, tramo(f, 0, 24))} anda={f / 13} e={1.26} mancha cab={[-226, mez(-420, -380, tramo(f, 8, 24)), -14]} abre={24} parte="cabeza" />
-    <Polvo x={330} y={1320} f={f - 8} e={1.6} n={9} c="#C9BC9E" /></Bosque></Cam></Pintado>
+    <Polvo x={250} y={1345} f={f - 8} e={1} n={7} c="#C9BC9E" /></Bosque></Cam></Pintado>
 ); };
 /** muy de cerca: las mandíbulas se cierran sobre la manga */
 const Hueso: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 2, 9), [tx, ty] = temblor(f - 8, 26), s = f > 9 ? tira(f, 9) : 0, B: P2 = [330 + s, 1010]; return (
@@ -78,10 +78,10 @@ const DePie: React.FC<PropsPlano> = ({f}) => (
 const Seg: React.FC<{f: number; n: number; x?: number}> = ({f, n, x = 540}) => <Texto x={x} y={330} t={`${n} s`} size={mez(80, 190, rebote(f, 2, 10))} c="#FFD23C" borde={36} />;
 const Diez: React.FC<PropsPlano> = ({f}) => <Pintado><Cam x={236} y={1196} z={2.5}><Encima f={f} id="pc" dx={330} osa={{abre: 0, cab: [-240, -500, -14]}} el={{gesto: {ojos: 'sueno', cierre: f < 20 ? 0.35 : 1, boca: 'floja', mira: [7, -5]}, tiembla: 0.4}} /></Cam><Seg f={f} n={10} /></Pintado>;
 /** la baba cae a un palmo de su cara */
-const Veinte: React.FC<PropsPlano> = ({f}) => { const c = tramo(f, 3, 13), g = Math.max(0, f - 13); return (
-  <Pintado><FondoO /><CabezaO x={900} y={560} g={-16} e={2.9} mancha abre={7} mira={[-6, 9]} cuello={[1500, 260]} />
-    <Dib o={8} q={[{d: `M${316},${mez(700, 780, c) - 40} Q${300 - 16 * c},${n1(mez(720, 850, c) + g * g * 2.2)} ${318},${n1(mez(730, 880, c) + g * g * 2.2)} Q${338 + 14 * c},${n1(mez(720, 850, c) + g * g * 2.2)} ${326},${mez(700, 780, c) - 40} Z`, c: '#CFEBFF'}]} />
-    <rect x={-100} y={1560} width={1280} height={500} fill="#D3C4A2" /><path d="M-100,1560 H1200" stroke={T} strokeWidth={9} /><g transform="translate(560 1640) scale(1.5)"><Tumbado f={f} x={0} y={0} e={1.5} roto gesto={{ojos: 'cerrados', boca: 'floja'}} /></g><Seg f={f} n={20} x={330} /></Pintado>
+const Veinte: React.FC<PropsPlano> = ({f}) => { const c = tramo(f, 2, 12), g = Math.max(0, f - 13), x = 288, y0 = 800 + g * g * 2.6, y1 = mez(812, 890, c) + g * g * 2.6; return (
+  <Pintado><FondoO /><CabezaO x={790} y={480} g={-16} e={2.9} mancha abre={7} mira={[-6, 9]} cuello={[1400, 180]} />
+    <Dib o={8} q={[{d: `M${x},${n1(y0)} Q${n1(x - 7 - 17 * c)},${n1(y1 - 18)} ${x},${n1(y1)} Q${n1(x + 7 + 17 * c)},${n1(y1 - 18)} ${x},${n1(y0)} Z`, c: '#CFEBFF'}]} />
+    <rect x={-100} y={1270} width={1280} height={800} fill="#D3C4A2" /><path d="M-100,1270 H1200" stroke={T} strokeWidth={9} /><g transform="translate(560 1350) scale(1.4)"><Tumbado f={f} x={0} y={0} e={1.5} roto gesto={{ojos: 'cerrados', boca: 'floja'}} /></g><Seg f={f} n={20} x={270} /></Pintado>
 ); };
 /** lo que ve él: ella, desde abajo */
 const Treinta: React.FC<PropsPlano> = ({f}) => (

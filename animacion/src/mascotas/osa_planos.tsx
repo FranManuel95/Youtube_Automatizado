@@ -74,7 +74,7 @@ const Tumba: React.FC<PropsPlano> = ({f}) => { const k = lim(f / 9), cae = k * k
     <Sombra x={400} rx={320 * k} />
     {f < 9 ? <Hombre f={f} x={mez(420, 280, cae)} y={mez(880, 1190, cae)} e={1.42} g={mez(-10, -78, cae)} piernas quietas gesto={{ojos: 'susto', boca: 'grito', mira: [6, 0]}} manos={[[-110, -90], [-20, -110]]} />
       : <Tumbado f={f} x={400} e={TE} nuca={0} gesto={{ojos: 'fuerza', boca: 'dientes'}} />}
-    <Polvo x={330} y={1320} f={f - 9} e={1.6} n={9} /></Bosque></Cam></Pintado>
+    <Polvo x={250} y={1345} f={f - 9} e={1} n={7} /></Bosque></Cam></Pintado>
 ); };
 const Nuca: React.FC<PropsPlano> = ({f}) => { const k = rebote(f, 2, 12), v = tramo(f, 10, 30); return (
   <Pintado><Cam x={250} y={1150} z={2.1 + f * 0.003}><Encima f={f} id="o7" d={0} dx={mez(760, 150, v)} osa={{cab: [-236, mez(-420, -370, v), -18], abre: 14, pies: [[-60, 26], [60, -30], [470, 10], [560, -14]]}} el={{roto: false, nuca: k, gesto: {ojos: f < 14 ? 'fuerza' : 'susto', boca: f < 14 ? 'dientes' : 'floja', mira: [6, -6]}, tiembla: 1}} /></Cam></Pintado>
@@ -124,7 +124,8 @@ const Baja: React.FC<PropsPlano> = ({f}) => <Pintado><Cam x={480} y={1010} z={1.
 const Botas: React.FC<PropsPlano> = ({f}) => <Pintado><Cam x={480} y={1236} z={2.15}><Paseo f={f + 8} id="oe" v={24} e={1.36} d={0.6} roto inc={-0.4} detras={<Mata x={900 - f * 2} y={1270} e={1.3} c={pinoC(0.6)} mueve={f > 14 ? Math.sin(f * 1.6) * 10 : 0} />} /></Cam></Pintado>;
 const Detras: React.FC<PropsPlano> = ({f}) => { const s = rebote(f, 14, 34), ve = f > 44; return (
   <Pintado><Cam x={560} y={930} z={1.02 + f * 0.0012}><Bosque f={f} id="of" d={1} hueco={[520, 1300]} matas={false}>
-    <g style={{filter: 'brightness(0.34) saturate(0.7)'}}><OsaFrente f={f} x={800} y={mez(1640, 1290, s)} e={1.02} boca={0} animo="duro" cy={Math.sin(f * 0.16) * 6} /></g>
+    <clipPath id="of-mata"><rect x={300} y={-200} width={1200} height={1480} /></clipPath>
+    <g clipPath="url(#of-mata)"><g style={{filter: 'brightness(0.34) saturate(0.7)'}}><OsaFrente f={f} x={800} y={mez(1640, 1290, s)} e={1.02} boca={0} animo="duro" cy={Math.sin(f * 0.16) * 6} /></g></g>
     {s > 0.5 && [-66, 66].map((k) => <circle key={k} cx={800 + k * 1.14} cy={mez(1640, 1290, s) + (-420 - 46 * 1.12 + Math.sin(f * 0.16) * 6) * 1.02 + 5} r={15} fill="#FFE75A" />)}
     {[610, 830, 1050].map((x, i) => <Mata key={x} x={x} y={1290 + (i % 2) * 22} e={1.5} c={pinoC(1, i === 1 ? 1 : 0)} mueve={f > 6 ? Math.sin(f * 1.5 + i) * 12 * (1 - tramo(f, 34, 46)) : 0} />)}
     <Hombre f={f} roto x={268} y={930 + (ve ? 0 : -Math.abs(Math.sin(f * 0.32)) * 16)} e={1.62} piernas quietas gesto={ve ? {ojos: 'susto', boca: 'o', mira: [9, 0]} : {ojos: 'calma', boca: 'floja', mira: [-7, 0], suda: true}} giro={ve ? 5 : -3} manos={ve ? [[-96, 40], [92, 44]] : [[-104, 70 + Math.sin(f * 0.32) * 26], [96, 74 - Math.sin(f * 0.32) * 26]]} /></Bosque></Cam></Pintado>

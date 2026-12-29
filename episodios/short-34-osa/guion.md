@@ -1,6 +1,6 @@
 # Short 34 · «¡No hagas ruido!» — la osa que volvió (Montana, EE. UU., 1-oct-2016)
 
-**De dónde sale:** ideas de YouTube Studio que pegó el usuario el 29-dic («El hombre que sobrevivió al ataque de un oso dos veces»). **Estado: guion pendiente de su OK. Voces sin generar (≈ 540 créditos).**
+**De dónde sale:** ideas de YouTube Studio que pegó el usuario el 29-dic («El hombre que sobrevivió al ataque de un oso dos veces»). **Estado: guion y voces aprobados por el usuario el 29-dic («Vamos»); 20 voces generadas, unos 506 créditos. Vídeo montado, pendiente de que lo vea.**
 Por qué esta: alguien **inmóvil** con otro ser al lado del que depende, y dura casi todo el vídeo, como en el 25, el 26 y el 30, los tres más vistos.
 
 - **La bomba (s 1):** si hace ruido, la osa muerde. Estalla en la frase 12 (se le escapa un gemido).

@@ -541,3 +541,14 @@ El usuario: «no está siguiendo los pasos de los últimos vídeos que nosotros 
 - **Meter una frase en medio de un episodio hecho:** mover `NN.mp3` en `frases/` y en `frases_orig/`, sumar uno a todas las marcas de `generar_episodio.py` desde ahí (con una expresión regular) y `bajar_voces.py --desde N`.
 - **Presentar a la gente con un objeto:** dos mochilas en la orilla dicen «excursión» sin una palabra. En un plano abierto, el agua a la misma altura que en los demás: al pecho parecía que se ahogaban.
 - **Un gesto de esfuerzo no puede durar más que el esfuerzo:** al alargar el plano, a los 0,7 s de sacarla él pasa a sonreír (y el giro duele más).
+
+## 29-dic · Short 34: un animal grande encima de una persona, sin sangre
+- **Un decorado con un mando, no dos decorados:** `Bosque` recibe `d` de 0 a 1 (claro y luminoso → cerrado y oscuro). El primer ataque va a 0 y el segundo a 1, y se sabe en cuál estamos sin decirlo.
+- **Una marca para reconocer a alguien:** el espray le deja el hocico naranja. Cuando sale de los arbustos, «es la misma osa» ya se ve antes de oírlo. Vale para cualquier historia en la que alguien vuelve.
+- **Encima en tres capas:** cuerpo de la osa, persona, y cabeza con la pata de delante por encima (`parte: 'cuerpo' | 'cabeza'`). Para el mordisco, el brazo acaba en un punto calculado de la boca (`enBoca`) y sigue a la cabeza cuando sacude.
+- **Dolor sin heridas:** manga rota, tierra en la cara, dientes apretados y el «¡CRAC!» en letras sobre negro. No hace falta más.
+- **El silencio también se dibuja:** ondas amarillas que salen de su boca y llegan a la oreja de ella. Se entiende que lo ha oído sin sonido.
+- **Lo que sube desde detrás de una mata hay que recortarlo a la altura del suelo** (`clipPath`): si no, las patas asoman por debajo antes de tiempo. Solo se vio en la hoja del vídeo entero, no en las fotos sueltas.
+- **Rugidos y voz:** el rugido cae en la misma zona que la voz. A más de 0,25 de volumen debajo de una frase la tapa; el golpe fuerte va en el hueco de antes. Sonidos nuevos en `sonido_fx.py`: `rugido_osa`, `zancadas`, `pasos`, `rama`; ambientes `bosque_dia` y `bosque_quieto`.
+- **Plano con cifra y subtítulo:** la cifra arriba (y 330) y el personaje por encima de y 1.390; si no, el subtítulo le cae en el cuerpo.
+

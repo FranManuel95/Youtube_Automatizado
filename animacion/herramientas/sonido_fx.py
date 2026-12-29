@@ -487,10 +487,60 @@ def buho(dur: float = 1.1) -> np.ndarray:
     return 0.6 * uh(0.0, 0.2) + 0.75 * uh(0.36, 0.6)
 
 
+def rugido_osa(dur: float = 1.2) -> np.ndarray:
+    """¡GRRROAR!: rugido de oso. Voz ronca de 60-130 Hz que se abre y se cierra, con mucho aire de garganta (Short 34)."""
+    t, n = _t(dur), seg(dur)
+    u = np.clip(t / dur, 0, 1)
+    ph = 2 * np.pi * np.cumsum(78 + 58 * np.sin(np.pi * u ** 0.7) + 10 * _lento(n, 24, 5)) / SR
+    voz = sum(np.sin(k * ph) / k ** 0.6 for k in range(1, 14)) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 34 * t + 3 * _lento(n, 9, 6))))
+    abre = np.clip(np.sin(np.pi * u) * 1.5, 0, 1)
+    x = filtro(voz, "bandpass", [80, 620], 2) + abre * (0.75 * filtro(voz, "bandpass", [620, 1500], 2) + 1.3 * filtro(ruido(n), "bandpass", [300, 2400], 2))
+    return _pico(np.tanh(1.8 * _pico(x)) * np.clip(t / 0.07, 0, 1) * np.clip((dur - t) / 0.35, 0, 1))
+
+
+def zancadas(dur: float = 0.9) -> np.ndarray:
+    """Un animal de 200 kilos al galope: golpes graves en tierra, de dos en dos, cada vez más fuertes."""
+    x = np.zeros(seg(dur))
+    a = 0.0
+    while a < dur - 0.16:
+        for d, v in ((0.0, 1.0), (0.085, 0.72)):
+            g = _t(0.15)
+            w = (np.sin(2 * np.pi * (58 * g + 1.6 * (1 - np.exp(-g / 0.02)))) * np.exp(-g / 0.05) + 0.35 * filtro(ruido(len(g)), "lowpass", 700, 2) * np.exp(-g / 0.03)) * v * (0.45 + 0.55 * a / dur)
+            i = int((a + d) * SR)
+            w = w[:max(0, len(x) - i)]
+            x[i:i + len(w)] += w
+        a += 0.27
+    return _pico(x)
+
+
+def pasos(dur: float = 1.0) -> np.ndarray:
+    """Pasos en un sendero de tierra y hojas, a paso rápido (uno cada 0,38 s)."""
+    x = np.zeros(seg(dur))
+    a, k = 0.02, 0
+    while a < dur - 0.12:
+        g = _t(0.12)
+        w = filtro(ruido(len(g)), "bandpass", [500, 4200], 2) * np.exp(-g / 0.03) * np.clip(g / 0.006, 0, 1) + 0.8 * np.sin(2 * np.pi * 92 * g) * np.exp(-g / 0.025)
+        i = int(a * SR)
+        w = w[:len(x) - i] * (1.0 if k % 2 else 0.8)
+        x[i:i + len(w)] += w
+        a, k = a + 0.38, k + 1
+    return _pico(x)
+
+
+def rama(dur: float = 0.35) -> np.ndarray:
+    """¡Crac!: algo seco que se parte. Dos chasquidos muy cortos y un poco de cuerpo."""
+    t, n = _t(dur), seg(dur)
+    x = np.zeros(n)
+    for a, v in ((0.0, 1.0), (0.045, 0.7), (0.11, 0.3)):
+        u = t - a
+        x += np.where(u > 0, v * np.exp(-np.clip(u, 0, None) / 0.011) * filtro(ruido(n), "bandpass", [900, 7000], 2) * 2.2 + v * np.sin(2 * np.pi * 210 * u) * np.exp(-np.clip(u, 0, None) / 0.022), 0)
+    return _pico(np.tanh(1.7 * x))
+
+
 FX = {f.__name__: f for f in (meteoro, estallido_lejano, onda_expansiva, cristales, viento, alarma_coche, pitido_oidos, latido, tic_tac, pupitres,
                               vitores, campana, golpe_seco, gota, burbujas, riada, chorreo, desague, crujido, obra, motor, bocinas, clic_movil, gentio, trueno,
                               campana_hundida, hielo, chapuzon, monitor_plano, monitor_pip, corazon, bocina_tren, frenazo, enganche, disparo, bufido, grunido,
-                              llamarada, chamusca, mosqueton, acero, quemador, sin_gas, papel, maquina_coser, tela, extintor, buho)}
+                              llamarada, chamusca, mosqueton, acero, quemador, sin_gas, papel, maquina_coser, tela, extintor, buho, rugido_osa, zancadas, pasos, rama)}
 
 
 def hacer(x: dict) -> np.ndarray:

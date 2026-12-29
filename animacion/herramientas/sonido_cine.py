@@ -281,6 +281,8 @@ def ambiente(lugar: str, dur: float) -> np.ndarray:
         "incendio_heli": lambda: 0.45 * _incendio(n) + 0.8 * _helicoptero(n),
         "campo_heli": lambda: 0.55 * _helicoptero(n) + 0.4 * _pajaros(n),
         "cabina_grua": lambda: 0.35 * _incendio(n) + 2.0 * _sala(n) + 0.3 * _viento(n),
+        "bosque_dia": lambda: 0.8 * _pajaros(n) + 0.35 * _viento(n),  # Short 34: el sendero, por la mañana
+        "bosque_quieto": lambda: 0.4 * _viento(n),  # Short 34: cuando está la osa no canta ni un pájaro
         "bosque_noche": lambda: 0.5 * _insectos(n) + 0.45 * _viento(n),  # Short 32: el claro del bosque y la carretera
         "globo": lambda: 0.9 * _viento(n) + 0.22 * _incendio(n),  # Short 32: arriba, con el quemador encendido
         "globo_cae": lambda: _viento(n),  # Short 32: sin llama, solo aire
