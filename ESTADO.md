@@ -11,8 +11,8 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
--4. **Short 34, la osa que volvió (Montana, 2016): HECHO, `short34_final.mp4` (56,8 s), pendiente de que lo vea el usuario.** Voces aprobadas y generadas (~506 créditos; no repetir). Ficha, títulos y comentario
-   en `episodios/short-34-osa/publicacion.md`; portada `output/portadas/portada_34_osa_v1.jpg` («¡VOLVIÓ!»). **No subirlo hasta que lo pida.** Que escuche la frase 2 («una osa con crías se le echa encima»). Prueba el peligro inmóvil contado en orden y en menos de 60 s.
+-4. **Short 34, la osa que volvió (Montana, 2016): SUBIDO EN PRIVADO el 29-dic, `rcHuqVw9lP0`** (lo pidió el usuario: «Súbelo»), con portada «¡VOLVIÓ!» y marcado como sintético. **Falta que lo publique él.** Después: reaplicar la portada
+   (`yt-auto publish portada -- rcHuqVw9lP0 output/portadas/portada_34_osa_v1.jpg`) y el comentario, que lo pone él (propuesto en `episodios/short-34-osa/publicacion.md`). Prueba el peligro inmóvil contado en orden y en menos de 60 s (56,8 s).
 -3. **Short 33 v3, arenas movedizas en Zion: PÚBLICO desde el 28-dic, 21:18 UTC, `mkGyLNETbW0`** (lo publicó el usuario; portada reaplicada; sin comentario a las 21:18, lo pone él). 62,7 s.
    Primera prueba de «contar en orden, frases enteras, un solo final» y de decir en 5 s que es real y quiénes son (`FLUJO.md` §0.5 y §2). **Medir su curva desde el 30-31 dic**: ¿aguantan los segundos 1-9 con la presentación?
 -2. **Short 32, el globo cosido en casa: PÚBLICO desde el 27-dic, 21:16 UTC, `pp1fJ7CA_ns`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 75,7 s: primera prueba de
@@ -57,7 +57,6 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
-| 34 la osa que volvió (56,8 s) | listo, esperando su visto bueno |
 | 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |

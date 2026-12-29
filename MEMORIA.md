@@ -256,7 +256,7 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   **Al ver la v2: «Mejor, pero no dice quiénes son o que es una historia real».** Aprobó («Me vale») dos frases nuevas al principio, el rótulo «HISTORIA REAL» y que sea norma: `FLUJO.md` §0.5. Hecho en la v3 (62,7 s).
   Contar en orden, con frases enteras, una sola duda y un solo final le parece mejor: ya está en `FLUJO.md` §2.
 - **29-dic, cuatro ideas de Studio que pegó el usuario, contrastadas** (búsquedas de YouTube del 29-dic):
-  1. **La osa que atacó dos veces (Montana, 2016): la recomendada para el 34.** **ELEGIDA («Vamos», 29-dic) y hecha: Short 34**, sin subir (`episodios/short-34-osa/`). En inglés, dos Shorts con unas 430.000-440.000 vistas; en español casi sin contar en Shorts (los que se reconocen: 69-2.388).
+  1. **La osa que atacó dos veces (Montana, 2016): la recomendada para el 34.** **ELEGIDA («Vamos», 29-dic) y hecha: Short 34**, subida en privado el 29-dic (`episodios/short-34-osa/`). En inglés, dos Shorts con unas 430.000-440.000 vistas; en español casi sin contar en Shorts (los que se reconocen: 69-2.388).
   2. **Barco hundido «cuatro días»: ya es nuestro Short 23** (Okene, 1.314 vistas), y fueron unas 60 horas, no cuatro días. No repetir.
   3. **Vesna Vulović (10.000 m sin paracaídas):** muy quemada (varios Shorts en diciembre, uno el mismo 29) y sería la tercera caída, tras el 18 y el 29, de los menos vistos. Murieron 27 personas. No.
   4. **Epidemia de baile (Estrasburgo, 1518):** cuatro Shorts entre octubre y diciembre, casi todos con 700-6.500 vistas; murió gente (cuánta, no está claro) y no hay una persona en peligro que seguir. En reserva.

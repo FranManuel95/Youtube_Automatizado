@@ -4,6 +4,8 @@
 > en PRIVADO y marcado como contenido sintético; tú revisas, eliges título y portada y registras tu revisión (sección 5)
 > antes de hacerlo público.
 
+**Subido en privado el 29-dic-2026 (lo pidió el usuario): `rcHuqVw9lP0`** (https://studio.youtube.com/video/rcHuqVw9lP0/edit). Portada puesta; reaplicarla al hacerlo público.
+
 Archivo: `short34_final.mp4` (raíz del repo), 56,8 s.
 - **Formato:** «historia primero», 40 planos dibujados por código en **corte limpio**, sin IA (`animacion/src/mascotas/osa_set.tsx` y `osa_planos*.tsx`).
 - **Gancho:** en el fotograma 0 la osa está encima de él con la boca abierta; se oye «¡No hagas ruido!». En la frase 2, que pasó de verdad y quién es él, con el rótulo «HISTORIA REAL». El último plano son los segundos de antes (bucle).
