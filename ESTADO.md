@@ -15,7 +15,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
    **Medir su curva desde el 31-dic o el 1-ene** y compararla con la del 30 y la del 26, los que mejor aguantan.
 -3. **Short 33 v3, arenas movedizas en Zion: PÚBLICO desde el 28-dic, 21:18 UTC, `mkGyLNETbW0`** (lo publicó el usuario; portada reaplicada; sin comentario a las 21:18, lo pone él). 62,7 s.
    Primera prueba de «contar en orden, frases enteras, un solo final» y de decir en 5 s que es real y quiénes son (`FLUJO.md` §0.5 y §2). **Medir su curva desde el 30-31 dic**: ¿aguantan los segundos 1-9 con la presentación?
--2. **Short 32, el globo cosido en casa: PÚBLICO desde el 27-dic, 21:16 UTC, `pp1fJ7CA_ns`.** 75,7 s. **Curva leída el 29-dic** (1.294 vistas): se quedan 50 %, visto 60 % (45 s, lo más alto del canal). Aguanta bien del 5 al 10; se vacía
+-2. **Short 32, el globo cosido en casa: PÚBLICO desde el 27-dic, 21:16 UTC, `pp1fJ7CA_ns`.** 75,7 s. **Curva leída el 29-dic** (1.294 vistas): se quedan 50 %, visto 60 % (45 s, lo más alto del 25 al 32). Aguanta bien del 5 al 10; se vacía
    del 20 al 30, en los preparativos del segundo globo. Conclusión en `MEMORIA.md` §2: menos de 60 s y nada de preparativos sin peligro.
 -1. **Short 31, el hombre atrapado en la grúa sobre el incendio: PÚBLICO desde el 26-dic, 22:23 UTC, `ZLRkKbn8I_U`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto).
    Curva leída el 28-dic (1.310 vistas): se quedan 50 %, visto 60 %; pierde 29 puntos del s 5 al 10 sin explicar nada. No dice quién es él y va a trozos: ver `MEMORIA.md` §2.

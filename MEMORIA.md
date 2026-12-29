@@ -96,7 +96,7 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
      Así que la hipótesis «peligro nuevo en los segundos 3-8 y no se van» **no se cumple** en su primera prueba. Lo que el 31 tiene distinto: nunca dice quién es él («No puede») y va en trozos de 2-5 palabras. Encaja con
      lo que dijo el usuario de la 33 (no se sabe quiénes son, se cuenta a trozos), pero es una pista, no una prueba. **El 33 v3 cambia justo eso:** comparar sus segundos 5-10 con estos.
      **29-dic, con el 32 (el largo, 75,7 s):** del segundo 5 al 10 pierde ~20 puntos, **como el 30 y menos que el 27, el 29 y el 31** (28-44). Ahí dice quiénes son («Dos familias») y qué se juegan («van a la cárcel»), sin explicaciones.
-     Donde se vacía es **del 20 al 30: de 74 a 56** (en el 25, el 26, el 30 y el 31 pierden entre 5 y 9 puntos en ese tramo): son los preparativos («Necesita otro globo», «Compran tela a trocitos»), con el peligro parado. Se ven 45 s de media, lo más alto del canal
+     Donde se vacía es **del 20 al 30: de 74 a 56** (en el 25, el 26, el 30 y el 31 pierden entre 5 y 9 puntos en ese tramo): son los preparativos («Necesita otro globo», «Compran tela a trocitos»), con el peligro parado. Se ven 45 s de media, lo más alto del 25 al 32
      (30 y 26, 39 s), pero solo se queda el 50 % y las vistas no suben. Por ahora: **menos de 60 s, y nada de preparativos sin alguien en peligro dentro del mismo plano.** Es un solo vídeo con unas 1.300 vistas: confirmar con el 33 (62,7 s) y el 34 (56,8 s).
   3. **Aviso:** el 18 (Koepcke, «cayó de un avión») es de los que menos se quedan (39 %). El tema de la caída no basta: manda el arranque.
 
