@@ -4,6 +4,8 @@
 > en PRIVADO y marcado como contenido sintético; tú revisas, eliges título y portada y registras tu revisión (sección 5)
 > antes de hacerlo público.
 
+**Subido en PRIVADO el 30-dic-2026 (lo pidió el usuario): `usEbVugye1I`** (https://studio.youtube.com/video/usEbVugye1I/edit), con el título 1 y su portada.
+
 Archivo: `short35_final.mp4` (raíz del repo), 57,2 s.
 - **Formato:** «historia primero», 37 planos dibujados por código en **corte limpio**, sin IA (`animacion/src/mascotas/ala_set.tsx` y `ala_planos*.tsx`).
 - **Gancho:** en el fotograma 0 él cuelga de una mano bajo el ala y se oye «¡No te sueltes!». En la frase 2, que pasó de verdad y quién es, con el rótulo «HISTORIA REAL». El último plano es el mismo encuadre, ya enganchado (bucle).

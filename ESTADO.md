@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión; que no pase de 100 líneas)
 
-Actualizado: 29-dic-2026 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (parte de `main`, que llega hasta el Short 29 **v1**; la v2 y la guía
+Actualizado: 30-dic-2026 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (parte de `main`, que llega hasta el Short 29 **v1**; la v2 y la guía
 corregida están solo en la rama hasta que el usuario pida pasarlas a `main`). Se trabaja en una rama, no en `main`.
 
 **Canal:** «Bip, Ya Pasó» (`UCL5598Kg1yVfNBPoufQJrPQ`), Shorts animados por código de historias reales. Sin cara ni voz del usuario.
@@ -11,8 +11,8 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
--5. **Short 35, el ala delta sin enganchar (Interlaken, 2018): TERMINADO el 29-dic, pendiente de que el usuario lo vea.** `short35_final.mp4`, 57,2 s, 37 planos; voces hechas (unos 521 créditos). Portada y ficha en
-   `episodios/short-35-ala-delta/`. **No subir hasta que lo pida para este vídeo.** Escuchar las frases 3, 13 y 15. Prueba una sola pregunta (¿aguanta la mano?) desde el segundo 1 hasta el 43.
+-5. **Short 35, el ala delta sin enganchar (Interlaken, 2018): SUBIDO EN PRIVADO el 30-dic (lo pidió el usuario): `usEbVugye1I`**, con portada y título 1. 57,2 s. Lo publica el usuario. **Al hacerlo público:** reaplicar la portada
+   (`yt-auto publish portada -- usEbVugye1I output/portadas/portada_35_ala_delta_v1.jpg`) y poner el comentario de `publicacion.md` si no hay ya uno. Prueba una sola pregunta (¿aguanta la mano?) del segundo 1 al 43. Medir su curva 2 días después.
 -4. **Short 34, la osa que volvió (Montana, 2016): PÚBLICO desde el 29-dic, 21:35 UTC, `rcHuqVw9lP0`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 56,8 s. Prueba el peligro inmóvil contado en orden y en menos de 60 s.
    **Medir su curva desde el 31-dic o el 1-ene** y compararla con la del 30 y la del 26, los que mejor aguantan.
 -3. **Short 33 v3, arenas movedizas en Zion: PÚBLICO desde el 28-dic, 21:18 UTC, `mkGyLNETbW0`** (lo publicó el usuario; portada reaplicada; sin comentario a las 21:18, lo pone él). 62,7 s.
@@ -35,7 +35,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 ## Shorts públicos (del más nuevo al más antiguo)
 | Short | ID | Publicado | Vistas (29-dic, 21:36 UTC, del 25 al 34; el resto, 23-25 dic) | Formato |
 |---|---|---|---:|---|
-| 34 la osa que volvió | `rcHuqVw9lP0` | 29-dic, 21:35 UTC | recién publicado | corte limpio, en orden, peligro inmóvil (56,8 s) |
+| 34 la osa que volvió | `rcHuqVw9lP0` | 29-dic, 21:35 UTC | 1.212 el 30-dic (14 me gusta) | corte limpio, en orden, peligro inmóvil (56,8 s) |
 | 33 arenas movedizas | `mkGyLNETbW0` | 28-dic, 21:18 UTC | 1.308 en 24 h (11 me gusta) | corte limpio, en orden y presentando a la gente (62,7 s) |
 | 32 el globo cosido en casa | `pp1fJ7CA_ns` | 27-dic, 21:16 UTC | 1.334 (13 me gusta) | corte limpio, tensión, historia larga (75,7 s) |
 | 31 el hombre de la grúa | `ZLRkKbn8I_U` | 26-dic, 22:23 UTC | 1.336 (16 me gusta) | corte limpio, contado con tensión |
