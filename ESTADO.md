@@ -11,8 +11,8 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
--5. **Short 35, el ala delta sin enganchar (Interlaken, 2018): SUBIDO EN PRIVADO el 30-dic (lo pidió el usuario): `usEbVugye1I`**, con portada y título 1. 57,2 s. Lo publica el usuario. **Al hacerlo público:** reaplicar la portada
-   (`yt-auto publish portada -- usEbVugye1I output/portadas/portada_35_ala_delta_v1.jpg`) y poner el comentario de `publicacion.md` si no hay ya uno. Prueba una sola pregunta (¿aguanta la mano?) del segundo 1 al 43. Medir su curva 2 días después.
+-5. **Short 35, el ala delta sin enganchar (Interlaken, 2018): PÚBLICO desde el 30-dic, 19:13 UTC, `usEbVugye1I`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 57,2 s.
+   Prueba una sola pregunta (¿aguanta la mano?) del segundo 1 al 43. **Medir su curva desde el 1-2 ene** y compararla con la del 30, el 26 y el 34.
 -4. **Short 34, la osa que volvió (Montana, 2016): PÚBLICO desde el 29-dic, 21:35 UTC, `rcHuqVw9lP0`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 56,8 s. Prueba el peligro inmóvil contado en orden y en menos de 60 s.
    **Medir su curva desde el 31-dic o el 1-ene** y compararla con la del 30 y la del 26, los que mejor aguantan.
 -3. **Short 33 v3, arenas movedizas en Zion: PÚBLICO desde el 28-dic, 21:18 UTC, `mkGyLNETbW0`** (lo publicó el usuario; portada reaplicada; sin comentario a las 21:18, lo pone él). 62,7 s.
@@ -28,13 +28,14 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
    personajes»). **Hecha la v2 (`short29_final.mp4`, 46 s), sin gastar créditos:** las mascotas pasan de 7 planos a 1 y sus preguntas van en off sobre él.
    **Público desde el 25-dic, 15:34 UTC: `_BUDPvro5fo`** (lo publicó el usuario). Portada v2 reaplicada; el comentario lo puso él (antes de comentar por API, mirar si ya hay uno justo en ese momento).
    Datos contrastados otra vez el 25-dic (`guion.md`); la manga de quien firma el papel pasa a azul de la RAF. La regla nueva está en `FLUJO.md` §0.9 y `auditar_cine.py` la vigila.
-2. **Medir el 33 (desde el 30-31; el 29-dic aún sin datos) y el 34 (desde el 31)**: `yt-auto analytics curva -- ID`. Del 25 al 32 ya están en `MEMORIA.md` §2. Lo que se prueba ahora (33): **presentar a la gente en la frase 2,
+2. **Medir el 33 (desde el 30-31; el 30-dic, 19:15 UTC, aún sin datos) y el 34 (desde el 31)**: `yt-auto analytics curva -- ID`. Del 25 al 32 ya están en `MEMORIA.md` §2. Lo que se prueba ahora (33): **presentar a la gente en la frase 2,
    dentro de la acción, y frases enteras**. El peligro nuevo en los segundos 3-7, sin saber quién es, no bastó en el 31.
-3. **Del usuario:** su revisión del 25, 26, 27, 29, 30, 31, 32, 33 y 34 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en todos pone «Contenido sintético: Sí».
+3. **Del usuario:** su revisión del 25, 26, 27, 29, 30, 31, 32, 33, 34 y 35 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en todos pone «Contenido sintético: Sí».
 
 ## Shorts públicos (del más nuevo al más antiguo)
 | Short | ID | Publicado | Vistas (29-dic, 21:36 UTC, del 25 al 34; el resto, 23-25 dic) | Formato |
 |---|---|---|---:|---|
+| 35 el ala delta sin enganchar | `usEbVugye1I` | 30-dic, 19:13 UTC | recién publicado | corte limpio, en orden, una sola pregunta (57,2 s) |
 | 34 la osa que volvió | `rcHuqVw9lP0` | 29-dic, 21:35 UTC | 1.212 el 30-dic (14 me gusta) | corte limpio, en orden, peligro inmóvil (56,8 s) |
 | 33 arenas movedizas | `mkGyLNETbW0` | 28-dic, 21:18 UTC | 1.308 en 24 h (11 me gusta) | corte limpio, en orden y presentando a la gente (62,7 s) |
 | 32 el globo cosido en casa | `pp1fJ7CA_ns` | 27-dic, 21:16 UTC | 1.334 (13 me gusta) | corte limpio, tensión, historia larga (75,7 s) |
