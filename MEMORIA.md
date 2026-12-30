@@ -121,7 +121,7 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   5. **Duración:** en español, 60-100 s pasa de 5.000 bastante más que 45-60 s (21-25 % contra 7 %), y dentro del mismo canal gana en 10 de 15. En supervivencia no ayuda. Se contradice con nuestro 32 (un solo vídeo): no forzar los < 60 s si la historia da para más.
   6. **Nadie reacciona:** 24 comentarios, todos nuestros; 1 compartido en 32.188 vistas; 0,97 % de «me gusta» (la mediana de esos canales es 1,6 %). Nuestras historias asombran, pero no dan nada que opinar ni a quién mandárselo.
   7. **Público:** México 26 %, EE. UU. 14 %, Argentina 11 %, España 10 %; 25-44 años; **30 % en televisión**. El 97 %, del feed de Shorts. La descripción del canal aún habla de portales y de Chispa, Topo y Bit: anticuada.
-  - **Propuesta (30-dic, sin aprobar):** 6 Shorts con el mismo dibujo y el mismo gancho de peligro, pero con ese protagonista: hace algo que parece una locura, se ríen o no le creen, y tenía razón. Título con fórmula fija. Mirar si alguno pasa de 5.000 y si los
+  - **En marcha (el usuario aprobó el primero el 30-dic: Short 36, Fudai):** 6 Shorts con el mismo dibujo y el mismo gancho de peligro, pero con ese protagonista: hace algo que parece una locura, se ríen o no le creen, y tenía razón. Título con fórmula fija. Mirar si alguno pasa de 5.000 y si los
     «me gusta» suben del 2 %. Seis no son una prueba: aun acertando, hay un tercio de posibilidades de que ninguno rompa.
   - **Límites:** tipo de historia decidido por palabras o por búsqueda, 4 historias contra 4, vistas acumuladas hasta el 30-dic. Es una pista buena, no una ley.
 
@@ -254,6 +254,8 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
 - **21-dic, guiones al formato nuevo:** 09, 11, 12, 13, 14, 15 y 16 reescritos en «historia primero», con gancho de ≤ 3 s y cierre «síguenos».
   Resumen para leerlos seguidos: `episodios/GUIONES_NUEVO_FORMATO.md`. Los antiguos quedan como `*_v2`. Con voces: 13 y 14; faltan las de los otros cinco
   (≈ 2.960 créditos los siete) y la imagen de todos menos el 13.
+- **30-dic, narrador nuevo.** El usuario: «¿Y si cambiamos las voces por probar?». Entre Bit, David y Mem eligió **David, «que hable normal, es decir que no baje la voz ni nada de suspenses»**. Vale para el Short 36; Chispa y Topo siguen con su voz. Propuesta
+  del agente, sin confirmar: mantener a David en los seis de la prueba, para que solo cambie la historia. En el 36 cambian a la vez narrador y tipo de historia: su resultado no dirá cuál de los dos ha sido.
 
 ## 7. Próximas historias → [ideas verificadas](output/canales/ideas_ingenio_supervivencia_20261217.md)
 - **Hechas todas las de la lista:** 17 Indiana Bell · 18 Koepcke · 19 Apolo 13 · 20 los 33 · 22 Rjukan · 23 Okene · 24 Alvarenga · 25 piloto · 26 bajo el hielo · 27 Niágara.

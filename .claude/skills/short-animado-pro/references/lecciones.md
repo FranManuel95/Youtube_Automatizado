@@ -561,3 +561,15 @@ El usuario: «no está siguiendo los pasos de los últimos vídeos que nosotros 
 - **La vuelta con otra persona se dibuja con otra persona:** si las fuentes dicen que fue con otro piloto, otro color de ropa y de casco.
 - **Un «clic» encima de una palabra la tapa:** el golpe metálico va en la pausa de antes (0,2 s) y la cola, al acabar la frase. De −0,1 dB a 13 dB de margen.
 - **Portada:** «¡SIN ATAR!» son diez caracteres y caben a 157. Para ir a 220, siete letras como mucho.
+
+## 30-dic · Short 36: un muro contra el mar (y narrador nuevo)
+- **Nunca entregar un vídeo unido con `concat -c copy`:** la comparación de tres voces solo sonaba con la primera («¿Y las otras? Solo está Bit»). Una sola codificación y `+faststart`.
+- **La ola de frente parece un tejado; la de lado, una ola.** `OlaLado` se curva sobre el personaje y sirve de amenaza; `OlaFrente`, solo para verla venir por encima de algo (muro, pinar).
+- **Dos vistas bastan para todo el valle:** `Frente` (desde el pueblo hacia el mar, con el muro en medio) y `Corte` (de perfil, a escala: 30 px = 1 m). La segunda es la única que explica «más alta que el muro» y «se para antes de la casa».
+- **El paso del tiempo, con el mismo encuadre:** 1987, él en el banco; 1997, el banco vacío con su bastón. Cuenta la muerte sin decirla con dibujo.
+- **La amenaza en los segundos sin peligro:** sombra de ola en el cielo (`sombra`) y raya de 1896 sobre las casas en los planos de las frases 5 a 11.
+- **Un plano dentro de otro:** `Pintado` crea su propia capa; no se puede meter dentro de un `<g>` (no se ve y no avisa). Para fundir dos planos, dos capas hermanas con `AbsoluteFill` y opacidad.
+- **Letreros con y subtítulo:** el subtítulo ocupa de y 1.400 a 1.510. Un cartel en el pecho del personaje, a 1.640.
+- **Quien corre necesita más de 11 px por fotograma** si la cámara también se mueve; a 8 parece que trota en el sitio.
+- **Espuma en fila = collar de perlas:** radios de 24 a 60, cada 45 px y con desorden vertical.
+- Sonidos nuevos en `sonido_fx.py`: `temblor` (tierra con loza) y `sirena` (aviso municipal, lejos).

@@ -33,8 +33,8 @@ const NADA = <g />;
 /** él, diminuto, en lo alto de la cuesta con el farol */
 const Mirador: React.FC<{f: number; x: number; y: number; e: number; id: string}> = ({f, x, y, e, id}) => <g><Luz id={`${id}-mi`} x={x + 60 * e} y={y - 260 * e} r={320 * e} o={0.7} /><g transform={`translate(${x} ${y}) scale(${e})`}><Persona f={f} x={0} y={0} flip={-1} ropa={R_JOV} inc={0.05} gesto={{ojos: 'susto', boca: 'grito'}} manos={[[120, -250], [-60, -190]]} tocado={NADA} /><Farol x={122} y={-240} g={Math.sin(f * 0.3) * 8} e={0.9} /></g></g>;
 const Arrasa: React.FC<PropsPlano> = ({f}) => (
-  <Pintado><Cam x={mez(250, 215, lim(f / 60))} y={905} z={0.9 + f * 0.0012}><Corte f={f} id="f1" modo="noche" muro={false} luces ola={{x: mez(760, 380, lim(f / 62)), h: 590}} mar={700} casas={[[330, '#5A7F7A'], [90, '#55648F'], [-150, '#6B6F9A'], [-390, '#5A7F7A'], [-630, '#55648F']]}
-    detras={<Mirador f={f} x={-90} y={1012} e={0.42} id="f1" />} /></Cam></Pintado>
+  <Pintado><Cam x={mez(210, 170, lim(f / 60))} y={1010} z={1.22 + f * 0.0012}><Corte f={f} id="f1" modo="noche" muro={false} luces ola={{x: mez(590, 300, lim(f / 62)), h: 640}} mar={700} casas={[[330, '#5A7F7A'], [90, '#55648F'], [-150, '#6B6F9A'], [-390, '#5A7F7A'], [-630, '#55648F']]}
+    detras={<Mirador f={f} x={-110} y={1012} e={0.42} id="f1" />} /></Cam></Pintado>
 );
 const Rompe: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 2, 50), ox = mez(420, -160, k); return (
   <Pintado><Cam x={mez(60, 0, k)} y={1050} z={1.28} r={Math.sin(f * 1.1) * (f > 8 ? 0.7 : 0)}><Corte f={f} id="f2" modo="noche" muro={false} casas={[]} mar={700} encima={<g>
@@ -87,7 +87,7 @@ export const Despacho: React.FC<{f: number; id: string}> = ({f, id}) => (
 );
 const Alcalde: React.FC<PropsPlano> = ({f}) => (
   <Pintado><Cam x={540} y={960} z={1.06 - f * 0.0008}><Despacho f={f} id="f6" /><Primer f={f * 0.5} q={ALCALDE} pecho={<Corbata />} gesto={{ojos: 'firme', boca: 'floja', mira: [-5, 1]}} />
-    <g transform={`translate(540 ${n1(mez(1700, 1400, rebote(f, 14, 26)))})`}><Tablon x={0} y={0} w={560} h={150} t="ALCALDE" s={104} c="#FFE9A8" /></g></Cam></Pintado>
+    <g transform={`translate(540 ${n1(mez(1950, 1640, rebote(f, 14, 26)))})`}><Tablon x={0} y={0} w={560} h={150} t="ALCALDE" s={104} c="#FFE9A8" /></g></Cam></Pintado>
 );
 const OlaIcono: React.FC<{x: number; y: number; t: string; k?: number; x2?: number}> = ({x, y, t, k = 1, x2 = 0}) => (
   <g transform={`translate(${x} ${y}) scale(${n1(k * 1000)}e-3)`}><Dib o={8} q={[{d: 'M-130,-120 H130 V130 H-130 Z', c: '#fff'}]} /><path d="M-104,92 Q-100,-70 20,-74 Q104,-72 96,2 Q80,-34 36,-26 Q4,-16 22,30 Q38,70 104,74 V104 H-104 Z" transform="scale(-1 1)" fill="#3D8FCB" stroke={T} strokeWidth={8} strokeLinejoin="round" /><Texto x={0} y={214} t={t} size={78} c="#fff" borde={16} />{x2 > 0 && [T, RJ].map((c, i) => <path key={c} d={`M-120,-110 L${n1(mez(-120, 120, lim(x2 * 2)))},${n1(mez(-110, 118, lim(x2 * 2)))} ${x2 > 0.5 ? `M120,-110 L${n1(mez(120, -120, lim(x2 * 2 - 1)))},${n1(mez(-110, 118, lim(x2 * 2 - 1)))}` : ''}`} stroke={c} strokeWidth={i ? 30 : 48} strokeLinecap="round" />)}</g>
@@ -97,7 +97,7 @@ const TresNo: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 26, 34); retu
     <Texto x={540} y={236} t="LO QUE PASÓ DOS VECES" size={66} c="#FFF3DC" borde={0} /><Texto x={540} y={318} t="NO DEBE PASAR TRES" size={78} c={AMAR} borde={0} />
     <OlaIcono x={205} y={500} t="1896" /><OlaIcono x={540} y={500} t="1933" /><OlaIcono x={875} y={500} t="¿?" k={rebote(f, 14, 23)} x2={k} />
     <Medio f={f * 0.5} x={mez(470, 440, k)} y={1190} e={2.5} q={ALCALDE} flip={-1} pecho={<Corbata />} gesto={{ojos: 'firme', boca: f > 26 ? 'dientes' : 'floja', mira: [-5, -3]}} manos={[[-78, 130], [120, 150]]} sinBrazo={0} />
-    <g><Dib o={8} q={[{d: lin([600, 1240], [mez(700, 740, k), mez(1180, 1090, k)], [mez(640, 800, k), mez(1120, 900, k)]), c: RJ, w: 104}]} /><g transform={`translate(${n1(mez(640, 806, k))} ${n1(mez(1110, 872, k))}) scale(2.4)`}><Abierta x={0} y={0} g={-84} piel={ALCALDE.piel} /></g></g><Golpe x={875} y={500} f={f - 34} r={130} n={9} /></Cam></Pintado>
+    <g><Dib o={8} q={[{d: lin([600, 1240], [mez(740, 740, k), mez(1330, 1090, k)], [mez(800, 800, k), mez(1400, 900, k)]), c: RJ, w: 104}]} /><g transform={`translate(${n1(mez(812, 806, k))} ${n1(mez(1430, 872, k))}) scale(2.4)`}><Abierta x={0} y={0} g={-84} piel={ALCALDE.piel} /></g></g><Golpe x={875} y={500} f={f - 34} r={130} n={9} /></Cam></Pintado>
 ); };
 
 // ------------------------------------------------------------------ 6 · «Pide una compuerta de quince metros y medio que cierre el valle»
@@ -142,7 +142,7 @@ const NoCede: React.FC<PropsPlano> = ({f}) => (
     {[[-10, 1600, -5, '#3F8F7C'], [1090, 1600, 5, '#7A62B8']].map(([x, y, g, c], i) => <g key={i} transform={`translate(${x} ${n1((y as number) + Math.sin(f * 0.5 + i * 2) * 20)}) rotate(${g})`}><Dib o={10} q={[{d: 'M0,-40 V-520', c: MADERA, w: 30}, {d: 'M-150,-900 H150 V-560 H-150 Z', c: '#F3EFE4'}]} /><g transform="translate(0 -30) scale(3)"><Mano x={0} y={0} g={-90} piel="#EDBE92" /></g><Dib o={10} q={[{d: 'M0,30 V600', c: c as string, w: 130}]} /></g>)}</Cam></Pintado>
 );
 const Marca: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 0, 34), r = tramo(f, 24, 38), t = rebote(f, 30, 40); return (
-  <Pintado><Cam x={250} y={900} z={0.94 + f * 0.0012}><Corte f={f} id="m1" modo="dia" muro={false} mar={700} casas={[[330, '#5A7F7A'], [90, '#55648F'], [-150, '#6B6F9A'], [-390, '#5A7F7A']]} regla={r} encima={<g><OlaLado f={f} id="m1o" x={mez(760, -260, k)} y={SU + 4} h={452} modo="dia" o={0.62} />
+  <Pintado><Cam x={176} y={1000} z={1.2 + f * 0.0012}><Corte f={f} id="m1" modo="dia" muro={false} mar={700} casas={[[330, '#5A7F7A'], [90, '#55648F'], [-150, '#6B6F9A'], [-390, '#5A7F7A']]} regla={r} encima={<g><OlaLado f={f} id="m1o" x={mez(760, -260, k)} y={SU + 4} h={452} modo="dia" o={0.62} />
     <Dib o={9} q={[{d: `M-236,${SU} V${TOPE - 60}`, c: '#fff', w: 34}]} /><g stroke={T} strokeWidth={9}>{Array.from({length: 17}, (_, i) => <path key={i} d={`M-250,${SU - i * 30} h${i % 5 ? 14 : 28}`} />)}</g>
     <g transform={`translate(250 ${TOPE - 90}) scale(${n1(t * 1000)}e-3)`}><Tablon x={0} y={0} w={620} h={150} t="1896 · 15 m" s={96} c="#FFE9A8" /></g></g>} /></Cam></Pintado>
 ); };

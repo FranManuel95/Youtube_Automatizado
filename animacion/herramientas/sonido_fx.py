@@ -537,10 +537,33 @@ def rama(dur: float = 0.35) -> np.ndarray:
     return _pico(np.tanh(1.7 * x))
 
 
+def temblor(dur: float = 1.6) -> np.ndarray:
+    """La tierra que tiembla: retumbo muy grave con vaivén y loza que tintinea (Short 36)."""
+    n, t, r = seg(dur), _t(dur), np.random.default_rng(91)
+    x = filtro(ruido(n, "marron"), "lowpass", 90, 2)
+    x = 0.8 * x / (np.max(np.abs(x)) + 1e-9) * (0.7 + 0.3 * np.sin(2 * np.pi * 7 * t))
+    for k in range(int(dur * 11)):
+        a = int(r.uniform(0.05, 0.95) * n)
+        m = min(seg(0.09), n - a)
+        x[a : a + m] += 0.1 * r.uniform(0.4, 1) * np.sin(2 * np.pi * r.uniform(2100, 3900) * t[:m]) * np.exp(-t[:m] / 0.018)
+    return x * np.minimum(1, np.minimum(t / 0.08, (dur - t) / 0.35))
+
+
+def sirena(dur: float = 2.6) -> np.ndarray:
+    """Sirena municipal de aviso, lejos: sube, se sostiene y cae, con el eco del valle (Short 36)."""
+    n, t = seg(dur), _t(dur)
+    fr = 260 + 230 * np.minimum(1, np.minimum(t / 0.8, (dur - t) / 0.8))
+    f = 2 * np.pi * np.cumsum(fr) / SR
+    x = np.sin(f) + 0.35 * np.sin(2 * f) + 0.18 * np.sin(3 * f)
+    d = seg(0.21)
+    x[d:] = x[d:] + 0.35 * x[:-d].copy() if d < n else x[d:]
+    return 0.35 * filtro(x, "lowpass", 1500, 2) * np.minimum(1, np.minimum(t / 0.15, (dur - t) / 0.4))
+
+
 FX = {f.__name__: f for f in (meteoro, estallido_lejano, onda_expansiva, cristales, viento, alarma_coche, pitido_oidos, latido, tic_tac, pupitres,
                               vitores, campana, golpe_seco, gota, burbujas, riada, chorreo, desague, crujido, obra, motor, bocinas, clic_movil, gentio, trueno,
                               campana_hundida, hielo, chapuzon, monitor_plano, monitor_pip, corazon, bocina_tren, frenazo, enganche, disparo, bufido, grunido,
-                              llamarada, chamusca, mosqueton, acero, quemador, sin_gas, papel, maquina_coser, tela, extintor, buho, rugido_osa, zancadas, pasos, rama)}
+                              llamarada, chamusca, mosqueton, acero, quemador, sin_gas, papel, maquina_coser, tela, extintor, buho, rugido_osa, zancadas, pasos, rama, temblor, sirena)}
 
 
 def hacer(x: dict) -> np.ndarray:

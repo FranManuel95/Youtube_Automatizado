@@ -46,6 +46,7 @@ Tiempo de trabajo del agente: una sesión. Coste: unos 400 créditos de ElevenLa
   4. **Frases unidas por «pero» o «hasta que», nunca por «y luego».** Cada alivio trae algo peor.
   5. **Al llegar al clímax, el tiempo se frena:** frases de 2-4 palabras, un silencio de 0,5-0,8 s antes del golpe, la música callada.
   6. **Bit actúa:** al menos la mitad de sus frases con etiqueta (`[whispers]` `[softly]` `[serious]` `[nervous]`). Del 25 al 29, 51 frases suyas y ninguna la llevaba.
+     **Con David de narrador (Short 36) esto no vale:** el usuario lo quiere hablando normal, sin susurros, sin bajar la voz y sin pausas de suspense. `revisar_tension.py` dará «OJO» en «Bit actúa» y en «Silencios»: es lo esperado.
   7. **La última imagen cambia el sentido de la primera frase.** El bucle no solo encaja: se entiende otra cosa al oírla de nuevo.
 
   8. **En orden y con frases enteras** (28-dic, el usuario sobre la 33 v1: «No me gusta nada como se cuenta la historia»; de la v2, en orden: «Mejor»). Sin saltos en el tiempo, sin telegramas de 2-3 palabras seguidos,
@@ -58,7 +59,7 @@ Tiempo de trabajo del agente: una sesión. Coste: unos 400 créditos de ElevenLa
 ## 3. Voces (ElevenLabs, conector de claude.ai)
 1. `account_get_usage` (créditos que quedan) → `creative_create_flow` {name}.
 2. Una llamada por frase, todas en paralelo: `creative_generate_speech` {flow_id, model_id: `eleven_v3`, generations_count: 1, voice_id, prompt}.
-   `voice_id` en `animacion/public/personajes/voces_mascotas.json`. **Nunca repetir una llamada para reintentar: cobra otra vez.** Apuntar cada `session_id`.
+   `voice_id` en `animacion/public/personajes/voces_mascotas.json` (`narrador` = David, desde el 36; en `frases.json` va con la clave `bit`). Con David, mejor en 4 párrafos seguidos, sin etiquetas ni «…», y partir por la pausa más silenciosa entre frases: el tono sale igual en todo el vídeo. **Nunca repetir una llamada para reintentar: cobra otra vez.** Apuntar cada `session_id`.
 3. `creative_get_flow_run_status` {flow_id, session_ids (de 10 en 10)} hasta `all_completed`.
 4. Bajar, escuchar y montar:
 

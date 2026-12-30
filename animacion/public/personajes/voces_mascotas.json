@@ -13,5 +13,10 @@
     "voice_id": "UHXz0uB51wGSSDX9prQb",
     "descripcion": "Voz cómica de robot pequeño, aguda y metálica, entonación algo robótica pero simpática y nerviosa, habla con precisión exagerada, acento de España.",
     "aviso": "'Bip' puede sonar a 'vip'; probar 'Biip' o 'Bip-bip' en guiones."
+  },
+  "narrador": {
+    "voice_id": "qRUgOhnxGASxirG4fKjv",
+    "descripcion": "David C, voz de la biblioteca de ElevenLabs, español neutro, de relatos. Narra desde el Short 36 en lugar de Bit.",
+    "aviso": "El usuario lo quiere hablando normal: sin susurros, sin bajar la voz y sin pausas de suspense. En frases.json va con la clave «bit»."
   }
 }

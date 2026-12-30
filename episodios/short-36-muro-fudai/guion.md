@@ -1,7 +1,7 @@
 # Short 36 · «¡Que viene el mar!» — la compuerta de Fudai (Iwate, Japón, 1933-2011)
 
 **De dónde sale:** análisis del 30-dic (`MEMORIA.md` §2). Es el primero de la prueba «hizo algo que parecía una locura, no le creyeron y tenía razón». El usuario dijo «Si» a preparar el guion el 30-dic.
-**Estado: guion escrito; voces y vídeo pendientes de su OK (unos 594 créditos).**
+**Estado: hecho el 30-dic** (voces de David, 522 créditos, y vídeo: `short36_final.mp4`, 59,9 s). Son 21 frases, en `frases.json`; planos y tiempos, en `planificacion.md`. **Narrador: David con voz normal**, decisión del usuario: «David pero q hable normal, es decir q no baje la voz ni nada de suspenses». Sin etiquetas ni puntos suspensivos.
 
 - **La bomba (s 1-15):** el mar ya ha venido dos veces; quien mira sabe que volverá. Estalla en la frase 18.
 - **La duda única:** ¿servirá ese muro? No se contesta hasta la frase 20.
@@ -78,4 +78,4 @@ Antes de generar las 18 frases, probar la voz elegida con la 2 y la 16 (unos 73 
 |---|---|---|---|---|
 | 1 David | 3,7 s | 3,4 s | 144-149 Hz | sin pausas internas; Whisper (medium) oye el texto exacto en la 2 |
 | 2 Mem | 4,3 s | 2,9 s | 115-128 Hz | la 2 trae pausas de 1,0 y 0,6 s (se recortan gratis); dos modelos oyen «madru**gr**ada»: si se elige, puede haber que repetirla (42) |
-Duraciones ya sin pausas largas y a 1,08, como en el vídeo. Falta que el usuario elija de oído. Quedan 522 créditos por generar con la que gane (20 frases).
+Duraciones ya sin pausas largas y a 1,08, como en el vídeo. El usuario eligió David. La frase 2 se generó de nuevo dentro de su párrafo, para que toda la narración tenga el mismo tono.

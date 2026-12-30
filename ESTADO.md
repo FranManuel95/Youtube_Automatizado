@@ -12,8 +12,8 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 
 ## Siguiente paso
 -6. **30-dic, el usuario pidió analizar por qué el canal no despega. Hecho: `MEMORIA.md` §2, «30-dic».** Resumen: ~1.300 vistas es lo normal en un canal nuevo (mediana de 58 canales: 1.324); solo ~1 de cada 7 vídeos pasa de 5.000 y nosotros llevamos
-   0 de 24. **Aprobado empezar por Fudai (30-dic, «Si»): guion en `episodios/short-36-muro-fudai/`, probado otro narrador con 2 frases (David y Mem, 144 créditos; tabla en su `guion.md`); falta que el usuario elija David, Mem o Bit y dé el OK del resto (~522 créditos, 594 con Bit; quedan 19.963) y vídeo.** La prueba: 6 Shorts de «hizo algo que parecía una locura, no le creyeron y tenía razón», con el mismo dibujo y gancho de peligro. Primero, el muro de Fudai (Japón, 2011); después, la niña que reconoció el tsunami
-   (Tilly Smith) y el bombero que encendió otro fuego (Mann Gulch, 1949; murieron 13). Los otros dos, sin `fact-check-datos`. `FLUJO.md` no cambia hasta ver resultados.
+   0 de 24. **Hecho el primero de la prueba, Short 36 (Fudai): `short36_final.mp4`, 59,9 s, portada y ficha en `episodios/short-36-muro-fudai/`. SIN SUBIR: el usuario tiene que verlo y pedirlo.** Narra **David con voz normal** (decisión suya; 522 créditos; quedan unos 19.440). La prueba: 6 Shorts de «hizo algo que parecía una locura, no le creyeron y tenía razón», con el mismo dibujo y gancho de peligro. Primero, el muro de Fudai (Japón, 2011); después, la niña que reconoció el tsunami
+   (Tilly Smith) y el bombero que encendió otro fuego (Mann Gulch, 1949; murieron 13). Los otros dos, sin `fact-check-datos`. La forma de contar de `FLUJO.md` no cambia hasta ver resultados; lo de David, en sus §2 y §3.
 -5. **Short 35, el ala delta sin enganchar (Interlaken, 2018): PÚBLICO desde el 30-dic, 19:13 UTC, `usEbVugye1I`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 57,2 s.
    Prueba una sola pregunta (¿aguanta la mano?) del segundo 1 al 43. **Medir su curva desde el 1-2 ene** y compararla con la del 30, el 26 y el 34.
 -4. **Short 34, la osa que volvió (Montana, 2016): PÚBLICO desde el 29-dic, 21:35 UTC, `rcHuqVw9lP0`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 56,8 s. Prueba el peligro inmóvil contado en orden y en menos de 60 s.
@@ -64,6 +64,7 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
+| **36 el muro de Fudai (59,9 s)** | **listo desde el 30-dic, esperando su «súbelo».** Escuchar las frases 2 y 15 |
 | 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |

@@ -30,7 +30,7 @@ const Tiembla: React.FC<PropsPlano> = ({f}) => { const k = f < 3 ? 0 : 1, a = Ma
     <g transform="translate(70 1590) scale(.66)">{[[-70, '#7A62B8', 0], [70, '#E3A23C', 5]].map((v) => v as [number, string, number]).map(([x, c, q]) => <Persona key={x} f={f + q} x={x} y={0} flip={x < 0 ? -1 : 1} ropa={{abrigo: c, pantalon: '#4B5570', gorro: '#fff', piel: '#EDBE92', pelo: x < 0 ? '#5B4A5E' : '#221C2B'}} inc={-0.5} gesto={{ojos: 'susto', boca: 'grito', mira: [0, -6]}} manos={[[x - 60, -330], [x + 60, -330]]} />)}</g></Cam></Pintado>
 ); };
 const Bajan: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 2, 26), [tx, ty] = temblor(f - 25, 14); return (
-  <Pintado><Cam x={540 + tx} y={890 + ty} z={1.62 - f * 0.002}><Frente f={f} id="d3" modo="gris" muro={{puertas: k}} casas={4} encima={<g>{[176, 540, 904].map((x, i) => { const on = Math.floor(f / 5 + i) % 2; return <g key={x}><circle cx={x} cy={662} r={on ? 40 : 0} fill={AMAR} opacity={0.5} /><circle cx={x} cy={664} r={15} fill={on ? AMAR : '#A8842A'} stroke={T} strokeWidth={6} /></g>; })}</g>} />
+  <Pintado><Cam x={540 + tx} y={890 + ty} z={1.62 - f * 0.002}><Frente f={f} id="d3" modo="gris" muro={{puertas: k}} casas={4} encima={<g>{[290, 540, 790].map((x, i) => { const on = Math.floor(f / 5 + i) % 2; return <g key={x}><circle cx={x} cy={662} r={on ? 40 : 0} fill={AMAR} opacity={0.5} /><circle cx={x} cy={664} r={15} fill={on ? AMAR : '#A8842A'} stroke={T} strokeWidth={6} /></g>; })}</g>} />
     <Gotas x={540} y={1006} f={f - 25} n={12} v={0.7} /></Cam></Pintado>
 ); };
 /** la puerta de la carretera, de cerca. `k` = 0 arriba, 1 cerrada; detrás, la carretera, el pinar y el mar. `raya` = lo que ya asoma de la ola en el horizonte */
@@ -112,8 +112,8 @@ export const Coche: React.FC<{f: number; x: number; y: number; e?: number; caras
 const AlCoche: React.FC<PropsPlano> = ({f}) => (
   <Pintado><Cam x={mez(560, 500, lim(f / 50))} y={960} z={1.06 + f * 0.001} r={Math.sin(f * 0.6) * 0.5}><Frente f={f} id="g1" modo="gris" rio={false} casas={0} muro={{puertas: 1, lateral: 1, e: 1.5, y: 1060}} ola={mez(560, 360, lim(f / 46))} olaE={1.2} />
     <path d="M-600,1300 Q540,1250 1800,1300 V3000 H-600 Z" fill="#8E97AE" stroke={T} strokeWidth={9} /><Coche f={f} x={150} y={1500} e={1.35} />
-    <Persona f={f} x={960 - f * 8.4} y={1470} ropa={R_B2} anda={f / 10} inc={-0.5} gesto={{ojos: 'susto', boca: 'grito', mira: [-6, 0]}} tocado={<CascoB />} manos={[[860 - f * 8.4, 1180], [1040 - f * 8.4, 1230]]} />
-    <Persona f={f} x={740 - f * 7.6} y={1540} ropa={R_B} anda={f / 10 + 0.4} inc={-0.5} gesto={{ojos: 'susto', boca: 'grito', mira: [-6, 0]}} tocado={<CascoB />} manos={[[630 - f * 7.6, 1230], [820 - f * 7.6, 1300]]} /></Cam><Nieve f={f} n={16} /></Pintado>
+    <Persona f={f} x={1080 - f * 12.5} y={1470} ropa={R_B2} anda={f / 7.5} inc={-0.5} gesto={{ojos: 'susto', boca: 'grito', mira: [-6, 0]}} tocado={<CascoB />} manos={[[980 - f * 12.5, 1180], [1160 - f * 12.5, 1230]]} />
+    <Persona f={f} x={850 - f * 11.5} y={1540} ropa={R_B} anda={f / 7.5 + 0.4} inc={-0.5} gesto={{ojos: 'susto', boca: 'grito', mira: [-6, 0]}} tocado={<CascoB />} manos={[[740 - f * 11.5, 1230], [930 - f * 11.5, 1300]]} /></Cam><Nieve f={f} n={16} /></Pintado>
 );
 
 // ------------------------------------------------------------------ 18 · «Escapan por segundos. Pero la ola es más alta que el muro»
@@ -186,5 +186,11 @@ const Bucle: React.FC<PropsPlano> = ({f, dur, voz}) => { const n = tramo(f, dur 
     {n > 0 && <AbsoluteFill style={{opacity: n}}><F0 f={0} dur={40} voz={voz} /></AbsoluteFill>}</>
 ); };
 
+/** portada: él, tranquilo, delante de su muro; por encima se curva la ola. Arriba queda sitio para el texto */
+const Portada: React.FC<PropsPlano> = ({f}) => (
+  <Pintado><Cam x={540} y={585} z={1.22}><Frente f={f} id="po" modo="noche" luces nubes={false} muro={{puertas: 1, lateral: 1}} casas={6} detras={<OlaLado f={f} id="pw" x={240} y={1130} h={700} modo="noche" />} />
+    <Medio f={2} x={530} y={1120} e={1.62} q={ALCALDE} piernas quietas pecho={<Corbata />} gesto={{ojos: 'calma', boca: 'leve', mira: [4, -7]}} manos={[[-92, 128], [126, -66]]} abiertas /></Cam></Pintado>
+);
+
 export const PLANOS_FUDAI_2: Record<string, React.FC<PropsPlano>> = {fu_fecha: Fecha, fu_tiembla: Tiembla, fu_bajan: Bajan, fu_atasca: Atasca, fu_hueco: Hueco, fu_suben: Suben, fu_amano: AMano, fu_encamino: EnCamino, fu_cierra: Cierra, fu_crac: Crac, fu_arboles: Arboles,
-  fu_alcoche: AlCoche, fu_escapan: Escapan, fu_masalta: MasAlta, fu_encima: Encima, fu_separa: SePara, fu_falta: Falta, fu_vecino: Vecino, fu_despide: Despide, fu_entienden: Entienden, fu_bucle: Bucle};
+  fu_alcoche: AlCoche, fu_escapan: Escapan, fu_masalta: MasAlta, fu_encima: Encima, fu_separa: SePara, fu_falta: Falta, fu_vecino: Vecino, fu_despide: Despide, fu_entienden: Entienden, fu_bucle: Bucle, fu_portada: Portada};
