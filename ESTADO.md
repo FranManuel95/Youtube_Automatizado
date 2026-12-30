@@ -12,7 +12,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 
 ## Siguiente paso
 -6. **30-dic, el usuario pidió analizar por qué el canal no despega. Hecho: `MEMORIA.md` §2, «30-dic».** Resumen: ~1.300 vistas es lo normal en un canal nuevo (mediana de 58 canales: 1.324); solo ~1 de cada 7 vídeos pasa de 5.000 y nosotros llevamos
-   0 de 24. **Aprobado empezar por Fudai (30-dic, «Si»): guion en `episodios/short-36-muro-fudai/`, falta el OK para voces (~595 créditos; quedan 20.107) y vídeo.** La prueba: 6 Shorts de «hizo algo que parecía una locura, no le creyeron y tenía razón», con el mismo dibujo y gancho de peligro. Primero, el muro de Fudai (Japón, 2011); después, la niña que reconoció el tsunami
+   0 de 24. **Aprobado empezar por Fudai (30-dic, «Si»): guion en `episodios/short-36-muro-fudai/`, el usuario quiere probar otro narrador (candidatos en su `guion.md`); falta que elija voz y dé el OK (~595 créditos; quedan 20.107) y vídeo.** La prueba: 6 Shorts de «hizo algo que parecía una locura, no le creyeron y tenía razón», con el mismo dibujo y gancho de peligro. Primero, el muro de Fudai (Japón, 2011); después, la niña que reconoció el tsunami
    (Tilly Smith) y el bombero que encendió otro fuego (Mann Gulch, 1949; murieron 13). Los otros dos, sin `fact-check-datos`. `FLUJO.md` no cambia hasta ver resultados.
 -5. **Short 35, el ala delta sin enganchar (Interlaken, 2018): PÚBLICO desde el 30-dic, 19:13 UTC, `usEbVugye1I`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 57,2 s.
    Prueba una sola pregunta (¿aguanta la mano?) del segundo 1 al 43. **Medir su curva desde el 1-2 ene** y compararla con la del 30, el 26 y el 34.

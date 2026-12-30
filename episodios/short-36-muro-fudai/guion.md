@@ -60,3 +60,15 @@ Fórmula fija de la serie: «HIZO algo raro… y tenía razón». **«Pidió un 
 
 ## Demanda (YouTube, 30-dic)
 En español, desde el 15-sep, 5 de 13 Shorts de canales pequeños pasan de 5.000 vistas (69.535 el mejor). En inglés, 9,9 y 7,5 millones. Muy contada: lo nuestro son los bomberos y el orden; de los títulos vistos, ninguno menciona la puerta atascada.
+
+## Prueba de narrador (30-dic, idea del usuario: «¿Y si cambiamos las voces por probar?»)
+Bit se diseñó como «voz cómica de robot, aguda y metálica, acento de España», y narra historias de vida o muerte a un público que es de España solo en un 10 % (México, 26 %). Cambiar **solo el narrador**; Chispa y Topo siguen igual.
+Muestras gratuitas enviadas al usuario (tono y velocidad medidos en la muestra; Claude no oye):
+| Voz | `voice_id` | Tono | Palabras/s |
+|---|---|---|---|
+| Bit, ahora | `UHXz0uB51wGSSDX9prQb` | 214 Hz | 3,1 |
+| 1 David C, español neutro, de relatos | `qRUgOhnxGASxirG4fKjv` | 164 Hz | 3,5 |
+| 2 Mem, México, suspense | `8i7N5S2zKx4WFzUTUiCY` | 111 Hz | 2,5 |
+| 3 Hugo M, México, muy grave | `HIkzxzvsigFIynXHHKhU` | 87 Hz | 1,7 (lento: el guion se iría de largo) |
+| 4 Mateo Aragón, México, joven | `vPrtQbTwtAoP87VnQmID` | 136 Hz | 2,7 |
+Antes de generar las 18 frases, probar la voz elegida con la 2 y la 16 (unos 73 créditos por voz; las de la ganadora se aprovechan). Son voces de biblioteca: otros canales pueden usarlas, y alguna puede tener tarifa propia (mirarlo en la prueba).
