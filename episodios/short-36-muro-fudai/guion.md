@@ -72,3 +72,10 @@ Muestras gratuitas enviadas al usuario (tono y velocidad medidos en la muestra; 
 | 3 Hugo M, México, muy grave | `HIkzxzvsigFIynXHHKhU` | 87 Hz | 1,7 (lento: el guion se iría de largo) |
 | 4 Mateo Aragón, México, joven | `vPrtQbTwtAoP87VnQmID` | 136 Hz | 2,7 |
 Antes de generar las 18 frases, probar la voz elegida con la 2 y la 16 (unos 73 créditos por voz; las de la ganadora se aprovechan). Son voces de biblioteca: otros canales pueden usarlas, y alguna puede tener tarifa propia (mirarlo en la prueba).
+
+**Prueba hecha el 30-dic (OK del usuario: «Vale»): 144 créditos**, sin tarifa propia en ninguna (0,5 por carácter, como Bit). Audios en `animacion/public/short-36/prueba_narrador/`.
+| Voz | Frase 2 | Frase 16 | Tono | Observaciones |
+|---|---|---|---|---|
+| 1 David | 3,7 s | 3,4 s | 144-149 Hz | sin pausas internas; Whisper (medium) oye el texto exacto en la 2 |
+| 2 Mem | 4,3 s | 2,9 s | 115-128 Hz | la 2 trae pausas de 1,0 y 0,6 s (se recortan gratis); dos modelos oyen «madru**gr**ada»: si se elige, puede haber que repetirla (42) |
+Duraciones ya sin pausas largas y a 1,08, como en el vídeo. Falta que el usuario elija de oído. Quedan 522 créditos por generar con la que gane (20 frases).
