@@ -10,6 +10,7 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
 - **Qué no:** estudio de color, portales, gags de las mascotas, lugar y año al empezar, repetir el tema del anterior.
 - **Qué falta saber:** si la receta funciona siempre o fue el piloto (medir 25, 26 y 27 desde el 25-26 dic), y cómo ganar «me gusta» y suscriptores: 17 suscriptores
   con 20.323 vistas.
+- **30-dic, por qué no despega:** ~1.300 vistas es la mediana de los canales nuevos, no un castigo; pulir la retención no ha traído vistas; la mejor pista es cambiar de «le pasa algo» a «hace algo que parece una locura y tenía razón» (§2, 30-dic).
 - Cómo se hace, paso a paso: `FLUJO.md`. **Ojo al leer lo que sigue: está en orden cronológico y lo último manda.**
 
 ## 1. Preferencias del usuario (fijas)
@@ -107,6 +108,22 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   - Parecido entre 25, 26 y 30: alguien **inmóvil** en peligro, con otro ser al lado del que depende, y dura casi todo el vídeo. En el 27 y el 29 es una caída, que pasa y se acaba. Son tres y tres: hipótesis, no prueba (el 31, inmóvil y solo, no despegó en 24 h).
   - El 97 % de las vistas llega del feed de Shorts. La llamada a seguir que recomienda Studio ya está en todos desde el 24: con ella hay vídeos con 9 y con 0 suscriptores.
   - El 32 dura 75,7 s: para el 70 % harían falta 53 s de media y el máximo del canal son 42. No juzgarlo solo por el %: mirar también los segundos vistos.
+- **30-dic, «¿por qué no despegamos?» (API; 58 canales nuevos SIN elegir a los que triunfan, `animacion/herramientas/radar_temas.py`).**
+  Nosotros: 14 días, 24 Shorts, 33.441 vistas, 34 suscriptores.
+  1. **Las ~1.300 vistas son lo normal, no un castigo.** Mediana de esos 58 canales (creados desde octubre): 1.324; la nuestra, 1.318. Es la prueba que YouTube hace a casi todos. Solo el 14-16 % de los vídeos pasa de 5.000,
+     y 10 de los 31 canales con 20 vídeos o más tampoco lo han logrado. Nosotros, 0 de 24 (25, 26 y 30 son los únicos que se movieron).
+  2. **La retención no explica nuestras vistas** (22 vídeos, correlación ~0,1 a los 1, 5 y 10 s y en la media). El formato nuevo sí retiene mejor al principio (retención relativa a 5 s: 0,35 → 0,44; 0,5 es lo normal en YouTube
+     para esa duración), pero eso no ha traído vistas. Seguir puliendo planos y segundos no es lo que falta.
+  3. **Tipo de historia, la mejor pista.** «Le PASA algo terrible y sobrevive» está muy repetido (Koepcke, Okene, Titanic, las dos bombas). «HACE algo que parece una locura, no le creen y tenía razón» rompe más.
+     Comparación justa, la misma búsqueda con canales de < 10.000 suscriptores (15-sep a 29-dic): Koepcke, piloto, Okene y Alvarenga, 17 de 185 pasan de 5.000 (**9 %**); Fudai 5 de 13, Tilly Smith 11 de 47, el bombero que encendió otro
+     fuego 3 de 30 y Marshall 5 de 48: 24 de 138 (**17 %**), con los dos mayores éxitos (2,3 M y 1,3 M). **La mediana es la misma (1.250 y 1.300): cambia la probabilidad, no el suelo.** Por palabras del título salía 3 % contra 28 %, pero ahí se mezclan canales distintos: no citarlo.
+  4. **Un mismo canal que lo cambió: Lube** (creado el 28-nov). 31 vídeos casi todos entre 1.400 y 3.000 («¿Por qué este agricultor…?»); al pasar a «Hizo X absurdo… y su vecino se burló», 27.800, 2,9 M, 2,1 M y 4,9 M. Los demás tardaron 12-20 vídeos en su primer éxito.
+  5. **Duración:** en español, 60-100 s pasa de 5.000 bastante más que 45-60 s (21-25 % contra 7 %), y dentro del mismo canal gana en 10 de 15. En supervivencia no ayuda. Se contradice con nuestro 32 (un solo vídeo): no forzar los < 60 s si la historia da para más.
+  6. **Nadie reacciona:** 24 comentarios, todos nuestros; 1 compartido en 32.188 vistas; 0,97 % de «me gusta» (la mediana de esos canales es 1,6 %). Nuestras historias asombran, pero no dan nada que opinar ni a quién mandárselo.
+  7. **Público:** México 26 %, EE. UU. 14 %, Argentina 11 %, España 10 %; 25-44 años; **30 % en televisión**. El 97 %, del feed de Shorts. La descripción del canal aún habla de portales y de Chispa, Topo y Bit: anticuada.
+  - **Propuesta (30-dic, sin aprobar):** 6 Shorts con el mismo dibujo y el mismo gancho de peligro, pero con ese protagonista: hace algo que parece una locura, se ríen o no le creen, y tenía razón. Título con fórmula fija. Mirar si alguno pasa de 5.000 y si los
+    «me gusta» suben del 2 %. Seis no son una prueba: aun acertando, hay un tercio de posibilidades de que ninguno rompa.
+  - **Límites:** tipo de historia decidido por palabras o por búsqueda, 4 historias contra 4, vistas acumuladas hasta el 30-dic. Es una pista buena, no una ley.
 
 ## 3. Competencia: canales establecidos (17-dic) → [informe](output/canales/informe_competencia_20261217.md)
 - **Canales analizados:** El Calacas (678 k), Empty M (CO, 6,7 vídeos/día), KyzenDatos (PE, nostalgia «¿Te acuerdas cuando…?»), LOKIRO (mascotas fijas), Efecto Infinito (HN, monigotes, 30-45 s), Con Razón, Duda Infinita (MX, «TACOS a los VIKINGOS»).

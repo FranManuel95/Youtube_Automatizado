@@ -11,6 +11,9 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
+-6. **30-dic, el usuario pidió analizar por qué el canal no despega. Hecho: `MEMORIA.md` §2, «30-dic».** Resumen: ~1.300 vistas es lo normal en un canal nuevo (mediana de 58 canales: 1.324); solo ~1 de cada 7 vídeos pasa de 5.000 y nosotros llevamos
+   0 de 24. **Propuesta, pendiente de su OK:** 6 Shorts de «hizo algo que parecía una locura, no le creyeron y tenía razón», con el mismo dibujo y gancho de peligro. Primero, el muro de Fudai (Japón, 2011); después, la niña que reconoció el tsunami
+   (Tilly Smith) y el bombero que encendió otro fuego (Mann Gulch, 1949; murieron 13). Datos vistos solo en extractos: falta `fact-check-datos`. Hasta que diga que sí, `FLUJO.md` no cambia.
 -5. **Short 35, el ala delta sin enganchar (Interlaken, 2018): PÚBLICO desde el 30-dic, 19:13 UTC, `usEbVugye1I`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 57,2 s.
    Prueba una sola pregunta (¿aguanta la mano?) del segundo 1 al 43. **Medir su curva desde el 1-2 ene** y compararla con la del 30, el 26 y el 34.
 -4. **Short 34, la osa que volvió (Montana, 2016): PÚBLICO desde el 29-dic, 21:35 UTC, `rcHuqVw9lP0`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 56,8 s. Prueba el peligro inmóvil contado en orden y en menos de 60 s.
@@ -69,6 +72,7 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 
 ## Pendientes pequeños
 - Short 10 (cartel «¿Y TÚ, QUÉ HABRÍAS HECHO?»): comparar sus «me gusta» y comentarios por vista con el resto.
+- La descripción del canal aún habla de portales y de las mascotas: proponer texto nuevo y cambiarla solo si el usuario lo pide.
 - Portadas del 07 y el 10: el texto toca el borde en la cuadrícula. Rehacer solo si el usuario quiere.
 - Cierre «síguenos» (desde el 24): medir suscriptores por 1.000 vistas.
 - 12: verificar «−12 °C en Getafe» (AEMET) antes de usarlo. 16: ¿multa «a la NASA» o «a EE. UU.»?
