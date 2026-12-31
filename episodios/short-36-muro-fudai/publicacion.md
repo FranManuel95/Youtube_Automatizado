@@ -4,6 +4,8 @@
 > en PRIVADO y marcado como contenido sintético; tú revisas, eliges título y portada y registras tu revisión (sección 5)
 > antes de hacerlo público.
 
+**Subido en PRIVADO el 31-dic-2026, 10:36 UTC, con el OK del usuario: `52jTBsQxrUQ`** (https://studio.youtube.com/video/52jTBsQxrUQ/edit), con el título 1 y la portada v1. Falta que lo publique el usuario.
+
 Archivo: `short36_final.mp4` (raíz del repo), 59,9 s.
 - **Formato:** «historia primero», 39 planos dibujados por código en **corte limpio**, sin IA (`animacion/src/mascotas/fudai_set.tsx` y `fudai_planos*.tsx`).
 - **Gancho:** en el fotograma 0, un joven de rojo corre hacia nosotros con un farol y la ola se curva sobre él: «¡Que viene el mar!». En la frase 2, que pasó de verdad, con el rótulo «HISTORIA REAL · Fudai, Japón, 1933». El último plano es el mismo encuadre, ya viejo y con el muro detrás; vuelve la noche y la ola (bucle).
