@@ -12,14 +12,14 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 
 ## Siguiente paso
 -6. **30-dic, el usuario pidió analizar por qué el canal no despega. Hecho: `MEMORIA.md` §2, «30-dic».** Resumen: ~1.300 vistas es lo normal en un canal nuevo (mediana de 58 canales: 1.324); solo ~1 de cada 7 vídeos pasa de 5.000 y nosotros llevamos
-   0 de 24. **Hecho el primero de la prueba, Short 36 (Fudai): `short36_final.mp4`, 59,9 s, portada y ficha en `episodios/short-36-muro-fudai/`. SUBIDO EN PRIVADO el 31-dic, 10:36 UTC, con su OK: `52jTBsQxrUQ`. Lo publica él; después, reaplicar la portada** (`yt-auto publish portada -- 52jTBsQxrUQ output/portadas/portada_36_fudai_v1.jpg`) **y mirar si ya hay comentario.** Narra **David con voz normal** (decisión suya; 522 créditos; quedan unos 19.440). La prueba: 6 Shorts de «hizo algo que parecía una locura, no le creyeron y tenía razón», con el mismo dibujo y gancho de peligro. Primero, el muro de Fudai (Japón, 2011); después, la niña que reconoció el tsunami
+   0 de 24. **Hecho el primero de la prueba, Short 36 (Fudai): `short36_final.mp4`, 59,9 s, portada y ficha en `episodios/short-36-muro-fudai/`. PÚBLICO desde el 31-dic, 14:46 UTC, `52jTBsQxrUQ`** (lo publicó el usuario; portada reaplicada y comentario puesto). **Medir su curva desde el 2-3 ene.** Narra **David con voz normal** (decisión suya; 522 créditos; quedan unos 19.440). La prueba: 6 Shorts de «hizo algo que parecía una locura, no le creyeron y tenía razón», con el mismo dibujo y gancho de peligro. Primero, el muro de Fudai (Japón, 2011); después, la niña que reconoció el tsunami
    (Tilly Smith) y el bombero que encendió otro fuego (Mann Gulch, 1949; murieron 13). Los otros dos, sin `fact-check-datos`. La forma de contar de `FLUJO.md` no cambia hasta ver resultados; lo de David, en sus §2 y §3.
 -5. **Short 35, el ala delta sin enganchar (Interlaken, 2018): PÚBLICO desde el 30-dic, 19:13 UTC, `usEbVugye1I`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 57,2 s.
    Prueba una sola pregunta (¿aguanta la mano?) del segundo 1 al 43. **Medir su curva desde el 1-2 ene** y compararla con la del 30, el 26 y el 34.
 -4. **Short 34, la osa que volvió (Montana, 2016): PÚBLICO desde el 29-dic, 21:35 UTC, `rcHuqVw9lP0`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto). 56,8 s. Prueba el peligro inmóvil contado en orden y en menos de 60 s.
    **Medir su curva desde el 31-dic o el 1-ene** y compararla con la del 30 y la del 26, los que mejor aguantan.
 -3. **Short 33 v3, arenas movedizas en Zion: PÚBLICO desde el 28-dic, 21:18 UTC, `mkGyLNETbW0`** (lo publicó el usuario; portada reaplicada; sin comentario a las 21:18, lo pone él). 62,7 s.
-   Primera prueba de «contar en orden, frases enteras, un solo final» y de decir en 5 s que es real y quiénes son (`FLUJO.md` §0.5 y §2). **Medir su curva desde el 30-31 dic**: ¿aguantan los segundos 1-9 con la presentación?
+   Primera prueba de «contar en orden, frases enteras, un solo final» y de decir en 5 s que es real y quiénes son (`FLUJO.md` §0.5 y §2). **Curva leída el 31-dic** (1.308 vistas): se quedan 48 %, visto 62 %. Pierde 17 puntos en «Él tira de ella y consigue sacarla» (s 5-7); después, el tramo final más plano de todos. Ver `MEMORIA.md` §2.
 -2. **Short 32, el globo cosido en casa: PÚBLICO desde el 27-dic, 21:16 UTC, `pp1fJ7CA_ns`.** 75,7 s. **Curva leída el 29-dic** (1.294 vistas): se quedan 50 %, visto 60 % (45 s, lo más alto del 25 al 32). Aguanta bien del 5 al 10; se vacía
    del 20 al 30, en los preparativos del segundo globo. Conclusión en `MEMORIA.md` §2: menos de 60 s y nada de preparativos sin peligro.
 -1. **Short 31, el hombre atrapado en la grúa sobre el incendio: PÚBLICO desde el 26-dic, 22:23 UTC, `ZLRkKbn8I_U`** (lo publicó el usuario; portada reaplicada y comentario suyo puesto).
@@ -31,15 +31,15 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
    personajes»). **Hecha la v2 (`short29_final.mp4`, 46 s), sin gastar créditos:** las mascotas pasan de 7 planos a 1 y sus preguntas van en off sobre él.
    **Público desde el 25-dic, 15:34 UTC: `_BUDPvro5fo`** (lo publicó el usuario). Portada v2 reaplicada; el comentario lo puso él (antes de comentar por API, mirar si ya hay uno justo en ese momento).
    Datos contrastados otra vez el 25-dic (`guion.md`); la manga de quien firma el papel pasa a azul de la RAF. La regla nueva está en `FLUJO.md` §0.9 y `auditar_cine.py` la vigila.
-2. **Medir el 33 (desde el 30-31; el 30-dic, 19:15 UTC, aún sin datos) y el 34 (desde el 31)**: `yt-auto analytics curva -- ID`. Del 25 al 32 ya están en `MEMORIA.md` §2. Lo que se prueba ahora (33): **presentar a la gente en la frase 2,
-   dentro de la acción, y frases enteras**. El peligro nuevo en los segundos 3-7, sin saber quién es, no bastó en el 31.
+2. **Medir el 34 y el 35 (el 31-dic, 14:47 UTC, aún sin datos: probar el 1-2 ene) y el 36 (desde el 2-3)**: `yt-auto analytics curva -- ID`. Del 25 al 33 ya están en `MEMORIA.md` §2. El CSV que guarda va en % del vídeo, no en segundos.
 3. **Del usuario:** su revisión del 25, 26, 27, 29, 30, 31, 32, 33, 34, 35 y 36 (qué miró y minutos; sin eso no se registra), y confirmar en Studio que en todos pone «Contenido sintético: Sí».
 
 ## Shorts públicos (del más nuevo al más antiguo)
 | Short | ID | Publicado | Vistas (29-dic, 21:36 UTC, del 25 al 34; el resto, 23-25 dic) | Formato |
 |---|---|---|---:|---|
-| 35 el ala delta sin enganchar | `usEbVugye1I` | 30-dic, 19:13 UTC | recién publicado | corte limpio, en orden, una sola pregunta (57,2 s) |
-| 34 la osa que volvió | `rcHuqVw9lP0` | 29-dic, 21:35 UTC | 1.212 el 30-dic (14 me gusta) | corte limpio, en orden, peligro inmóvil (56,8 s) |
+| 36 el muro de Fudai | `52jTBsQxrUQ` | 31-dic, 14:46 UTC | recién publicado | corte limpio, «parecía un derroche y tenía razón», narra David (59,9 s) |
+| 35 el ala delta sin enganchar | `usEbVugye1I` | 30-dic, 19:13 UTC | 1.297 en 19 h (6 me gusta) | corte limpio, en orden, una sola pregunta (57,2 s) |
+| 34 la osa que volvió | `rcHuqVw9lP0` | 29-dic, 21:35 UTC | 1.224 el 31-dic (14 me gusta) | corte limpio, en orden, peligro inmóvil (56,8 s) |
 | 33 arenas movedizas | `mkGyLNETbW0` | 28-dic, 21:18 UTC | 1.308 en 24 h (11 me gusta) | corte limpio, en orden y presentando a la gente (62,7 s) |
 | 32 el globo cosido en casa | `pp1fJ7CA_ns` | 27-dic, 21:16 UTC | 1.334 (13 me gusta) | corte limpio, tensión, historia larga (75,7 s) |
 | 31 el hombre de la grúa | `ZLRkKbn8I_U` | 26-dic, 22:23 UTC | 1.336 (16 me gusta) | corte limpio, contado con tensión |
@@ -64,7 +64,6 @@ Todos con su portada reaplicada. Límite de YouTube: unas 3 subidas al día (`up
 ## Terminados y sin subir (mp4 en la raíz; solo se suben si el usuario lo pide)
 | Short | Estado |
 |---|---|
-| **36 el muro de Fudai (59,9 s)** | **en privado desde el 31-dic: `52jTBsQxrUQ`. Falta que el usuario lo publique.** Escuchar las frases 2 y 15 |
 | 28 el tren sin maquinista (49,7 s) | **RECHAZADO por el usuario (24-dic): no subir** |
 | 13 Cheliábinsk en 3D (59 s) | listo; prueba de estilo suelta. Escuchar las frases 15 y 16 |
 | 14 Sau en 2D pintado (54 s) | listo; el usuario prefirió historias con más gancho. Escuchar la frase 4 |

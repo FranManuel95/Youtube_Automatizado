@@ -85,6 +85,7 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
      | 30 gorila (27-dic) | **2.925** | 57 % | 67 % | 116 / 107 / 84 / 71 |
      | 31 grúa (28-dic) | 1.310 | 50 % | 60 % | 112 / 105 / 76 / 58 |
      | 32 globo (29-dic, 75,7 s) | 1.294 | 50 % | 60 % (45 s) | 114 / 112 / 91 / 73 |
+     | 33 arenas (31-dic, 62,7 s) | 1.308 | 48 % | 62 % (39 s) | 116 / 107 / 82 / 61 |
 
      El 27 arranca igual de bien que el 26 y se hunde en una sola frase: de 104 % (s 5) a 71 % (s 8) en «Iba en barca, con su hermana y un amigo de la familia», justo tras
      «¿Y qué hace ahí?». El 26 también cuenta el origen ahí («Esquiaba… y cayó de cabeza en un arroyo helado») y solo pierde unos 14 puntos (s 5-9): su origen **ya es un accidente**.
@@ -99,6 +100,9 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
      **29-dic, con el 32 (el largo, 75,7 s):** del segundo 5 al 10 pierde ~20 puntos, **como el 30 y menos que el 27, el 29 y el 31** (28-44). Ahí dice quiénes son («Dos familias») y qué se juegan («van a la cárcel»), sin explicaciones.
      Donde se vacía es **del 20 al 30: de 74 a 56** (en el 25, el 26, el 30 y el 31 pierden entre 5 y 9 puntos en ese tramo): son los preparativos («Necesita otro globo», «Compran tela a trocitos»), con el peligro parado. Se ven 45 s de media, lo más alto del 25 al 32
      (30 y 26, 39 s), pero solo se queda el 50 % y las vistas no suben. Por ahora: **menos de 60 s, y nada de preparativos sin alguien en peligro dentro del mismo plano.** Es un solo vídeo con unas 1.300 vistas: confirmar con el 33 (62,7 s) y el 34 (56,8 s).
+     **31-dic, con el 33 v3 (presenta a la gente en la frase 2, frases enteras, en orden):** del segundo 5 al 10 pierde 25 puntos (31 = 29, 30 = 20, 26 = 15): **presentarlos no arregla esa caída.** 17 de esos puntos se van del 5 al 7, justo en
+     «Él tira de ella y consigue sacarla»: el peligro del gancho parece resuelto antes de que se hunda él. Hipótesis: **no cerrar el primer peligro en el segundo 7; que el giro llegue en la misma frase** («la saca… y se hunde él»).
+     A favor de contar en orden: del 25 al 50 solo pierde 7 puntos, el tramo más plano de todos (27 = 11, 31 = 13, 32 = 18, 30 = 19, 26 = 23). Es un solo vídeo.
   3. **Aviso:** el 18 (Koepcke, «cayó de un avión») es de los que menos se quedan (39 %). El tema de la caída no basta: manda el arranque.
 
 - **27-dic, análisis de Studio que pegó el usuario, contrastado con la API.** Total: 29.093 vistas, 152 h, 28 suscriptores. «Se quedaron viendo» según Studio (no coincide con la API, que cuenta de otra forma):
