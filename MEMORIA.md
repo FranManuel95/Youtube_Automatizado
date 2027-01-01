@@ -298,6 +298,8 @@ Cada informe tiene su detalle en el enlace. Al aprender algo nuevo, añádelo aq
   2. **El polizón de La Habana a Madrid (Iberia, junio de 1969):** 17 años, escondido en el hueco de las ruedas. Muy de público hispano, pero en diciembre ya hay cuatro iguales con 1.100-3.100 vistas, y sería el tercer avión. Fecha (3 o 4 de junio) y destino del compañero, según la fuente.
   3. **La bebé del pozo (Midland, Texas, 1987):** 58 h en un tubo de 20 cm; la oyen cantar y el peligro es el silencio. **Ojo: en España recuerda a Julen (2019).** Muy contada.
   - Descartadas: cocodrilo de Kakadu y la ballena de Cape Cod (muy repetidas en noviembre y diciembre, 958-3.304 vistas casi todas).
+- **1-ene-2027, el usuario: «Prepárame uno de curiosidad».** Comparadas 20 (`comparar_temas.py`): mediana ~1.030-1.990 en casi todas y >5.000 entre el 0 y el 18 %, diferencias que caben en el azar. Elegida **la lotería entera (Virginia, 1992), Short 37**
+  (`episodios/short-37-loteria-entera/guion.md`). En reserva: clip rojo por una casa, el avión de Pepsi, Dagen H (Suecia cambia de carril), el billete de avión ilimitado y el oso Wojtek (muy caliente a finales de diciembre, pero otro oso).
 - **Antes de elegir, mirar si está quemada:** `python animacion/herramientas/demanda_youtube.py "búsqueda|es"`. En noviembre y diciembre las historias conocidas salen diez veces en un mes, casi siempre con 1.000-5.000 vistas.
 - **La hora de publicar no parece influir** (19 vídeos, 25-dic): a las 14:30, uno hizo 1.268 y otro 2.466; a la 1:32 de la madrugada, 1.278. Sí conviene no sacar dos a la vez.
 - **Reserva de ingeniería** (menos peligro, gancho más flojo): Citigroup Center, la elevación de Chicago, la Torre de Pisa.

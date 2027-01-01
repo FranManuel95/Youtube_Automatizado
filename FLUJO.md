@@ -28,6 +28,8 @@ Tiempo de trabajo del agente: una sesión. Coste: unos 400 créditos de ElevenLa
 ## 1. Elegir la historia
 - Reservas y candidatas: `MEMORIA.md` §6 y §7. Proponer 2-3 al usuario **por el gancho**, no por el tema; no repetir el tema del anterior.
 - ¿Está muy contada? `python animacion/herramientas/demanda_youtube.py "búsqueda|es"`.
+- ¿Cuál de varias? `python animacion/herramientas/comparar_temas.py --desde AAAA-MM-DD "búsqueda|palabra1,palabra2" …` (solo canales pequeños; ~102 unidades por tema; diferencias de menos de 10-15 puntos son azar).
+- **Si pide una curiosidad:** en el fotograma 0, lo imposible en vez del peligro; una pregunta que quien mira ya se ha hecho; un reloj o una bomba igual que en las historias. Cierre: `¿Más curiosidades que *YA PASARON*?` Modelo: el 37.
 - Prueba: ¿se puede dibujar el peligro en una imagen que se entienda a 100 px? Si no, otra historia.
 
 ## 2. Datos y guion → `episodios/short-XX-slug/guion.md` y `frases.json`

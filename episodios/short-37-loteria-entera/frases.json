@@ -1,0 +1,20 @@
+[
+ [0, "topo", "[shouting] ¡Los quiero todos!"],
+ [0.12, "bit", "Esto pasó de verdad: un grupo intenta comprar todos los números de la lotería."],
+ [0.1, "chispa", "¿Todos? ¿Y cuántos son?"],
+ [0.1, "bit", "Siete millones, a dólar cada uno. Y el premio es de veintisiete."],
+ [0.08, "topo", "[excited] ¡Entonces ganan seguro!"],
+ [0.1, "bit", "Solo si los tienen todos. Si les falta uno y sale ese, lo pierden casi todo."],
+ [0.18, "bit", "Y hay que sacarlos en tres días, antes del sorteo del sábado."],
+ [0.16, "bit", "Reparten los números en decenas de supermercados, y las máquinas no paran."],
+ [0.16, "bit", "Pero cada una saca cuarenta y cinco mil al día, y no dan abasto."],
+ [0.18, "bit", "Llega el sábado, se acaba el tiempo, y les falta más de un millón."],
+ [0.08, "chispa", "[nervous] ¿Y si sale uno de esos?"],
+ [0.25, "bit", "Sale el número premiado, y lo tienen."],
+ [0.06, "topo", "[excited] ¡Son ricos!"],
+ [0.1, "bit", "Todavía no: la lotería dice que ese boleto quizá no vale."],
+ [0.16, "bit", "Creen que no lo pagaron en la tienda, como mandan las normas."],
+ [0.18, "bit", "Tardan más de tres semanas en decidirlo, y al final les pagan."],
+ [0.18, "bit", "Pero el grupo son dos mil quinientos: a cada uno le tocan cuatrocientos dólares al año."],
+ [0.22, "bit", "Y la lotería ya ha puesto un límite, para que nadie vuelva a entrar diciendo:"]
+]
