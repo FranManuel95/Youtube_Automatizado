@@ -56,7 +56,7 @@ Tiempo de trabajo del agente: una sesión. Coste: unos 400 créditos de ElevenLa
 
   En `guion.md`, tabla «mapa de tensión»: qué teme quien mira en cada frase. Si en dos seguidas teme lo mismo o nada, sobra una. Comprobar antes de pagar voces:
   `python3 animacion/herramientas/revisar_tension.py episodios/short-XX-slug/frases.json`
-- **Puerta:** enseñar el guion y el coste (≈ 0,5 créditos por carácter) y esperar el OK, salvo que haya pedido «el flujo completo» para esa historia.
+- **Puerta:** enseñar el guion y el coste (**1 crédito por carácter** desde el 1-ene-2027, antes 0,5; cuenta también las etiquetas; confírmalo gratis con `estimate_only: true` antes de dar la cifra) y esperar el OK, salvo que haya pedido «el flujo completo» para esa historia.
 
 ## 3. Voces (ElevenLabs, conector de claude.ai)
 1. `account_get_usage` (créditos que quedan) → `creative_create_flow` {name}.
