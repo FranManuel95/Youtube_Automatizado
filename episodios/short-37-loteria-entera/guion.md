@@ -1,7 +1,7 @@
 # Short 37 · «¡Los quiero todos!» — el grupo que quiso comprar la lotería entera (Virginia, EE. UU., 1992)
 
 **De dónde sale:** el usuario, 1-ene-2027: «Preparame uno de curiosidad». Se compararon 20 curiosidades con datos (abajo) y se eligió esta.
-**Estado: guion escrito, sin voces ni dibujo. Falta su OK (unos 500 créditos).** Frases, en `frases.json`. Narra David, con voz normal.
+**Estado (2-ene-2027): voces (1.013 créditos, con su OK), dibujo y montaje hechos. Falta que lo vea y decida si se sube.** Frases, en `frases.json`. Narra David, con voz normal.
 
 - **La curiosidad:** la pregunta que todo el mundo se ha hecho. ¿Y si compras TODOS los números?
 - **La duda única:** ¿les sale bien? Se abre en la frase 2 y no se cierra hasta la 17, y entonces resulta que no era para tanto.
@@ -51,6 +51,7 @@ literales que conserva el buscador, no leyendo la página entera. Las fechas son
 | La cadena no pudo imprimir todo lo pagado (unos 2 millones); se quedaron sin tiempo | Roanoke Times, 20-feb: «apparently ran out of time» | VERIFICADO |
 | Compraron «al menos 5,6 millones» (otras notas dicen 5 y 5,5) | Roanoke Times, 15-mar | VERIFICADO → «más de un millón» que falta vale con las tres |
 | El boleto ganador era suyo, vendido en Chesapeake | Roanoke Times, 25-feb y 10-mar | VERIFICADO |
+| Combinación ganadora: 8, 11, 13, 15, 19 y 20 (sale en las bolas y en el boleto) | Nota de AP en el Roanoke Times, feb-1992 (extracto del buscador, 2-ene-2027) | VERIFICADO |
 | La lotería dudó: se habría pagado en las oficinas de la cadena y no en la tienda | Roanoke Times, 3, 10 y 11-mar. Al final no lo discutió: era difícil de probar | VERIFICADO como sospecha → «creen que» |
 | Deciden pagar: lo cuenta el 10-mar, 24 días después | Roanoke Times, 10-mar; en 1997 el Virginian-Pilot dice que siguen cobrando cada año | VERIFICADO → «más de tres semanas» |
 | 1.026.000 $ al año tras impuestos, 20 años, entre 2.500 inversores: «unos 400 dólares al año» cada uno | Roanoke Times, 11-mar, citando al director de la lotería. La cuenta da 410 | VERIFICADO |

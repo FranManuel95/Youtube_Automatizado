@@ -290,6 +290,7 @@ def ambiente(lugar: str, dur: float) -> np.ndarray:
         "arroyo": lambda: _rio(n) + 0.3 * _pajaros(n),  # Short 33: el recuerdo, de día
         "heli_tormenta": lambda: 0.75 * _helicoptero(n) + 0.8 * _viento(n),  # Short 33: no puede llegar
         "heli_claro": lambda: 0.8 * _helicoptero(n) + 0.15 * _viento(n),
+        "supermercado": lambda: 2.5 * _sala(n) + 0.4 * _gente(n),  # Short 37: rumor de clientes y neveras
         "mar_tormenta": lambda: _olas(n) + _lluvia(n, 1.0) + 0.6 * _viento(n),  # Short 24: la tormenta en alta mar
     }
     x = capas.get(lugar, capas["estudio"])()
