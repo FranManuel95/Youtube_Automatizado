@@ -40,7 +40,7 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 ## Shorts públicos (del más nuevo al más antiguo)
 | Short | ID | Publicado | Vistas (29-dic, 21:36 UTC, del 25 al 34; el resto, 23-25 dic) | Formato |
 |---|---|---|---:|---|
-| 36 el muro de Fudai | `52jTBsQxrUQ` | 31-dic, 14:46 UTC | 1.372 en 20 h (19 me gusta) | corte limpio, «parecía un derroche y tenía razón», narra David (59,9 s) |
+| 36 el muro de Fudai | `52jTBsQxrUQ` | 31-dic, 14:46 UTC | 1.372 en 44 h (19 me gusta) | corte limpio, «parecía un derroche y tenía razón», narra David (59,9 s) |
 | 35 el ala delta sin enganchar | `usEbVugye1I` | 30-dic, 19:13 UTC | 1.324 el 2-ene (6 me gusta) | corte limpio, en orden, una sola pregunta (57,2 s) |
 | 34 la osa que volvió | `rcHuqVw9lP0` | 29-dic, 21:35 UTC | 1.224 el 2-ene (14 me gusta; 83 % visto, el más alto) | corte limpio, en orden, peligro inmóvil (56,8 s) |
 | 33 arenas movedizas | `mkGyLNETbW0` | 28-dic, 21:18 UTC | 1.308 en 24 h (11 me gusta) | corte limpio, en orden y presentando a la gente (62,7 s) |
