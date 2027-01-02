@@ -4,6 +4,8 @@
 > en PRIVADO y marcado como contenido sintético; tú revisas, eliges título y portada y registras tu revisión (sección 5)
 > antes de hacerlo público.
 
+**Subido en PRIVADO el 2-ene-2027, 11:06 UTC, con el OK del usuario: `ns--ptO3vLw`** (https://studio.youtube.com/video/ns--ptO3vLw/edit), con el título 1 y la portada v1.
+
 Archivo: `short37_final.mp4` (raíz del repo), 56,9 s.
 - **Formato:** curiosidad en «historia primero», 34 planos dibujados por código en **corte limpio**, sin IA (`animacion/src/mascotas/loteria_set.tsx` y `loteria_planos*.tsx`).
 - **Gancho:** en el fotograma 0, una ola de boletos se curva sobre la caja de un supermercado y alguien de morado, con una maleta de billetes, grita «¡Los quiero todos!». En la frase 2, que pasó de verdad, con el rótulo «HISTORIA REAL · Virginia, EE. UU., 1992». El último plano es el mismo encuadre: vuelve a entrar y se levanta la ola (bucle).
