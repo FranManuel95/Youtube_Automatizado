@@ -1,6 +1,6 @@
 # ESTADO — léeme primero (actualizar al final de cada sesión; que no pase de 100 líneas)
 
-Actualizado: 1-ene-2027 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (parte de `main`, que llega hasta el Short 29 **v1**; la v2 y la guía
+Actualizado: 2-ene-2027 · Rama de trabajo: `claude/setup-dev-environment-Qa16G` (parte de `main`, que llega hasta el Short 29 **v1**; la v2 y la guía
 corregida están solo en la rama hasta que el usuario pida pasarlas a `main`). Se trabaja en una rama, no en `main`.
 
 **Canal:** «Bip, Ya Pasó» (`UCL5598Kg1yVfNBPoufQJrPQ`), Shorts animados por código de historias reales. Sin cara ni voz del usuario.
@@ -11,8 +11,9 @@ En una cuenta o máquina nueva, antes: `CONTINUAR_EN_OTRA_CUENTA.md`. Lo antiguo
 (y siempre en privado, marcado como sintético) · nunca programar subidas · no tocar `main` sin que lo pida · gráficos sin IA · datos verificados.
 
 ## Siguiente paso
--7. **Short 37, curiosidad pedida por el usuario el 1-ene: «¿Y si compras TODOS los números de la lotería?»** (Virginia, 1992). Guion verificado en `episodios/short-37-loteria-entera/`, 18 frases, ~57 s, narra David.
-   **Voces hechas y montadas (2-ene, 56,1 s; 1.013 créditos con su OK, `animacion/public/short-37/`). No hay que generar nada más.** Ahora: dibujar (`loteria_set.tsx`), montar y enseñar. Buena fecha: antes de la Lotería del Niño (6-ene). No cuenta para la prueba de «parecía una locura»; Tilly Smith y Mann Gulch siguen pendientes.
+-7. **Short 37, curiosidad: «¿Y si compras TODOS los números de la lotería?»** (Virginia, 1992). **HECHO el 2-ene: `short37_final.mp4`, 56,9 s, 34 planos; portada y ficha en `episodios/short-37-loteria-entera/`.** Sin subir: espera el «súbelo» del usuario.
+   Voces: 1.013 créditos (quedan unos 18.430). Por escuchar: la frase 13, ¿«ricos» o «ricas»? (repetirla, ~21 créditos). Buena fecha: antes de la Lotería del Niño (6-ene). No cuenta para la prueba de «parecía una locura»; Tilly Smith y Mann Gulch siguen pendientes.
+   **El permiso de YouTube caducó (2-ene, `invalid_grant`): antes de subir o leer curvas, `yt-auto publish autorizar` y que el usuario abra el enlace.** Pendientes de leer: curvas del 34, el 35 y el 36.
 -6. **30-dic, el usuario pidió analizar por qué el canal no despega. Hecho: `MEMORIA.md` §2, «30-dic».** Resumen: ~1.300 vistas es lo normal en un canal nuevo (mediana de 58 canales: 1.324); solo ~1 de cada 7 vídeos pasa de 5.000 y nosotros llevamos
    0 de 24. **Hecho el primero de la prueba, Short 36 (Fudai): `short36_final.mp4`, 59,9 s, portada y ficha en `episodios/short-36-muro-fudai/`. PÚBLICO desde el 31-dic, 14:46 UTC, `52jTBsQxrUQ`** (lo publicó el usuario; portada reaplicada y comentario puesto). **Medir su curva desde el 2-3 ene.** Narra **David con voz normal** (decisión suya; 522 créditos; quedan unos 19.440). La prueba: 6 Shorts de «hizo algo que parecía una locura, no le creyeron y tenía razón», con el mismo dibujo y gancho de peligro. Primero, el muro de Fudai (Japón, 2011); después, la niña que reconoció el tsunami
    (Tilly Smith) y el bombero que encendió otro fuego (Mann Gulch, 1949; murieron 13). Los otros dos, sin `fact-check-datos`. La forma de contar de `FLUJO.md` no cambia hasta ver resultados; lo de David, en sus §2 y §3.

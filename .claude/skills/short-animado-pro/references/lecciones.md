@@ -573,3 +573,15 @@ El usuario: «no está siguiendo los pasos de los últimos vídeos que nosotros 
 - **Quien corre necesita más de 11 px por fotograma** si la cámara también se mueve; a 8 parece que trota en el sitio.
 - **Espuma en fila = collar de perlas:** radios de 24 a 60, cada 45 px y con desorden vertical.
 - Sonidos nuevos en `sonido_fx.py`: `temblor` (tierra con loza) y `sirena` (aviso municipal, lejos).
+
+## 2-ene · Short 37: una curiosidad de números, en corte limpio
+- **Cada idea, un color y siempre el mismo:** morado quien compra, amarillo los boletos, rojo las máquinas, **negro el número que falta**, verde el dinero. La barra, el hueco del muro y la montaña negra se entienden sin rótulo.
+- **Una cifra enorme se enseña alejándose, no escribiéndola:** de un boleto a miles (`lo_uno`) y de una cara a 2.500 personas dibujadas de verdad (`MULTITUD`, 50 × 50 en tres trazos). De lejos es solo textura: lo que impresiona es el trayecto.
+- **«Falta uno» = un muro de números con un hueco.** El mismo muro sirve para tres momentos: completo, con un hueco y con un agujero enorme.
+- **La ola vale para cualquier cosa:** `Relleno` llena un polígono de piezas (boletos o billetes) y `OlaBol` le da la forma de la ola de Fudai. Sirve para la amenaza, la montaña y la portada.
+- **Manos a la cabeza, una vez o dos por vídeo:** salían en cuatro planos casi seguidos. Alternativas usadas: correr con el brazo estirado, hundirse con los brazos fuera, señalar.
+- **Persona (`hielo_set`) y `flip`:** las manos van en coordenadas de pantalla, no del cuerpo. Con `flip={-1}` hay que cambiarles el signo de la x o cruzan la cara.
+- **Un estado dibujado solo parece una isla:** el mapa necesita la tierra de los vecinos, apagada, y el mar en su sitio.
+- **Texto grande:** 7-9 cifras, tamaño 156-172; «¿TRAMPA?», 172. Con la cámara acercándose, lo que cabe justo en el primer fotograma se sale en el último: mirar siempre el último.
+- **Precio de las voces:** se dijo ~500 créditos y eran 1.013, porque ElevenLabs dobló el precio. `estimate_only` antes de dar una cifra, siempre.
+- `maquina_coser` sirve de impresora de boletos. Ambiente nuevo: `supermercado`.

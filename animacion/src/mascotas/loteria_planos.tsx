@@ -1,6 +1,6 @@
 // Short 37: planos de las frases 1 a 7 (la idea, las cuentas y el plazo). Piezas y decorados, en `loteria_set.tsx`.
 import React from 'react';
-import {AMAR, BOL, Barra, Billete, Bola, BoletoG, Bombo, CAJERA, COMPRA, Delantal, Dias, Entra, Lluvia, MH, MOR, MW, Maleta, Maquina, Mini, Mostrador, Muro, NEG, OlaBol, ROJO, Relleno, Reloj, SOCIA, SOCIO, Super, Traje, VD, monte} from './loteria_set';
+import {AMAR, BOL, Barra, Franja, Billete, Bola, BoletoG, Bombo, CAJERA, COMPRA, Delantal, Dias, Entra, Lluvia, MH, MOR, MW, Maleta, Maquina, Mini, Mostrador, Muro, NEG, OlaBol, ROJO, Relleno, Reloj, SOCIA, SOCIO, Super, Traje, VD, monte} from './loteria_set';
 import {Persona, Ropa} from './hielo_set';
 import {Bicho} from './hielo_planos';
 import {Medio} from './niagara_set';
@@ -40,19 +40,19 @@ const SuperAbierto: React.FC<PropsPlano> = ({f}) => { const a = f / 22, x = mez(
   </Super></Cam></Pintado>
 ); };
 /** el rollo con TODAS las combinaciones, que no se acaba */
-const Rollo: React.FC<PropsPlano> = ({f}) => { const d = f * 9 + Math.pow(Math.max(0, f - 14), 1.9) * 2.4, paso = 150, n0 = Math.floor(d / paso), cs = (k: number) => { const q = [1, 2, 3, 4, 5, 6]; let r = k; const t: number[] = [...q]; t[5] = 6 + (r % 39); r = Math.floor(r / 39); t[4] = 5 + Math.min(r, 20); if (t[5] <= t[4]) t[5] = t[4] + 1; return t; }; return (
+const Rollo: React.FC<PropsPlano> = ({f}) => { const d = f * 9 + Math.pow(Math.max(0, f - 14), 1.9) * 2.4, paso = 150, n0 = Math.floor(d / paso), cs = (k: number) => { let a = 5, r = k; while (r >= 44 - a) { r -= 44 - a; a++; } return [1, 2, 3, 4, a, a + 1 + r]; }; return (
   <Pintado><Cam x={540} y={960} z={1.02 + f * 0.001} r={-2}><rect x={-400} y={-400} width={1900} height={2800} fill="#2C8F90" /><g stroke={tinte('#2C8F90', T, 0.2)} strokeWidth={14}>{Array.from({length: 9}, (_, i) => <path key={i} d={`M-400,${-100 + i * 270} H1500`} />)}</g>
     <Dib o={12} q={[{d: 'M96,-300 H984 V2300 H96 Z', c: '#FFFDF2'}]} /><path d="M140,-300 V2300 M940,-300 V2300" stroke={ROJO} strokeWidth={7} strokeDasharray="6 24" />
     {Array.from({length: 15}, (_, i) => { const k = n0 + i - 1, y = -60 + i * paso - (d % paso); return <g key={k}>{cs(Math.max(0, k)).map((v, m) => <g key={m}><circle cx={212 + m * 131} cy={n1(y)} r={54} fill={m === 5 ? AMAR : '#fff'} stroke={T} strokeWidth={8} /><Texto x={212 + m * 131} y={y + 22} t={String(v)} size={64} c={T} borde={0} /></g>)}</g>; })}
     {/* la mano que va tachando */}
-    <g transform={`translate(${n1(890 + Math.sin(f * 0.9) * 36)} ${n1(1180 + Math.cos(f * 0.7) * 24)}) rotate(-24)`}><Dib o={9} q={[{d: 'M0,0 L-16,40 H16 Z', c: '#F6CBA4'}, {d: 'M-16,40 H16 V250 H-16 Z', c: AMAR}]} /><Dib o={10} q={[{d: 'M70,230 L330,1100', c: MOR, w: 150}]} /><g transform="translate(18 200) scale(2.5)"><Mano x={0} y={0} g={-112} piel={COMPRA.piel} /></g></g></Cam></Pintado>
+    <g transform={`translate(${n1(890 + Math.sin(f * 0.9) * 36)} ${n1(1180 + Math.cos(f * 0.7) * 24)}) rotate(-24)`}><Dib o={9} q={[{d: 'M0,0 L-16,40 H16 Z', c: '#F6CBA4'}, {d: 'M-16,40 H16 V250 H-16 Z', c: AMAR}]} /><Dib o={10} q={[{d: 'M70,230 L330,1100', c: MOR, w: 150}]} /><g transform="translate(18 200) scale(2.5)"><Mano x={0} y={0} g={-112} piel={COMPRA.piel} /></g></g></Cam><Franja o={0.5} /></Pintado>
 ); };
 
 // ------------------------------------------------------------------ 3 · «¿Todos? ¿Y cuántos son?»
 const Uno: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 9, 40), z = Math.exp(mez(Math.log(7.2), 0, k)), e = mez(1.14, 0.3, k), P: [number, number][] = [[-120, -120], [1200, -120], [1200, 2040], [-120, 2040]]; return (
   <Pintado><rect x={-20} y={-20} width={1120} height={1960} fill="#9FD3D8" /><g transform={`translate(540 860) scale(${n1(z * 1000)}e-3) translate(-540 -860)`} opacity={lim(k * 7)}><Relleno P={P} f={f} paso={74} e={1.16} s={5} borde={0} baila={k < 1 ? 0 : 5} /></g>
     <g transform={`rotate(${n1(Math.sin(f * 0.2) * 3)} 540 860)`}><BoletoG x={540} y={860} e={e} brilla={k > 0.5 ? 0.9 : 0} /></g>
-    {k < 0.5 && <g transform={`translate(${n1(mez(540, 1000, k * 2))} ${n1(1180 + k * 1400)}) scale(3.1)`}><Dib o={7} q={[{d: 'M20,20 L120,330', c: MOR, w: 74}]} /><Mano x={0} y={0} g={-104} piel={COMPRA.piel} /></g>}</Pintado>
+    {k < 0.5 && <g transform={`translate(${n1(mez(540, 1000, k * 2))} ${n1(1180 + k * 1400)}) scale(3.1)`}><Dib o={7} q={[{d: 'M20,20 L120,330', c: MOR, w: 74}]} /><Mano x={0} y={0} g={-104} piel={COMPRA.piel} /></g>}<Franja /></Pintado>
 ); };
 
 // ------------------------------------------------------------------ 4 · «Siete millones, a dólar cada uno. Y el premio es de veintisiete»
@@ -62,7 +62,7 @@ const Cuestan: React.FC<PropsPlano> = ({f}) => { const k = Math.pow(lim(f / 20),
     <Relleno P={monte(540, 1700, 900, 1010, 0.35 + 0.65 * k, 3)} f={0} paso={72} e={1.14} s={2} />
     <Medio f={f} x={250} y={1210} e={1.5} flip={-1} q={COMPRA} piernas quietas pecho={<Traje />} gesto={{ojos: 'susto', boca: 'sonrisa', mira: [-5, -6]}} manos={[[-112, -84], [96, 110]]} abiertas />
     <g transform={`translate(540 400) scale(${n1((1 + (f >= 20 && f < 26 ? 0.06 : 0)) * 1000)}e-3)`}><Texto x={0} y={0} t={punto(c)} size={172} c={AMAR} borde={30} /><Texto x={0} y={110} t="NÚMEROS DISTINTOS" size={80} c="#fff" borde={19} /></g>
-    {d > 0 && <g transform={`translate(706 890) rotate(6) scale(${n1(d * 1000)}e-3)`}><Dib o={11} q={[{d: 'M-264,-132 H264 V132 H-264 Z', c: '#FFFDF2'}]} /><Mini x={-182} y={0} e={1.7} g={-6} /><Texto x={-84} y={30} t="=" size={96} c={T} borde={0} /><Billete x={92} y={0} e={1.75} t="1 $" /></g>}<Golpe x={706} y={890} f={f - 34} r={250} n={10} /></Cam></Pintado>
+    {d > 0 && <g transform={`translate(706 890) rotate(6) scale(${n1(d * 1000)}e-3)`}><Dib o={11} q={[{d: 'M-264,-132 H264 V132 H-264 Z', c: '#FFFDF2'}]} /><Mini x={-182} y={0} e={1.7} g={-6} /><Texto x={-84} y={30} t="=" size={96} c={T} borde={0} /><Billete x={92} y={0} e={1.75} t="1 $" /></g>}<Golpe x={706} y={890} f={f - 34} r={250} n={10} /></Cam><Franja /></Pintado>
 ); };
 /** la balanza: 7 contra 27 */
 const Balanza: React.FC<PropsPlano> = ({f}) => { const b = mez(-3, 15, rebote(f, 18, 34)), a = (b * Math.PI) / 180, L = 292, cx = 540, cy = 720, iz = [cx - L * Math.cos(a), cy - L * Math.sin(a)], de = [cx + L * Math.cos(a), cy + L * Math.sin(a)], t = rebote(f, 14, 23), plato = (x: number, y: number, q: React.ReactNode) => <g><path d={`M${n1(x)},${n1(y)} L${n1(x - 160)},${n1(y + 300)} M${n1(x)},${n1(y)} L${n1(x + 160)},${n1(y + 300)}`} stroke={T} strokeWidth={9} />{q}<Dib o={9} q={[{d: `M${n1(x - 190)},${n1(y + 296)} H${n1(x + 190)} Q${n1(x + 150)},${n1(y + 366)} ${n1(x)},${n1(y + 366)} Q${n1(x - 150)},${n1(y + 366)} ${n1(x - 190)},${n1(y + 296)} Z`, c: '#C9D2E6'}]} /></g>; return (
@@ -72,19 +72,19 @@ const Balanza: React.FC<PropsPlano> = ({f}) => { const b = mez(-3, 15, rebote(f,
     {plato(de[0], de[1], <g><Relleno P={monte(de[0], de[1] + 300, 170, 330, 1, 7)} paso={58} e={0.72} s={9} borde={9} dinero c="#3E9E62" /></g>)}
     <g transform={`translate(${n1(iz[0] + 22)} ${n1(iz[1] + 480)})`}><Texto x={0} y={0} t="7" size={200} c="#fff" borde={30} /><Texto x={0} y={74} t="MILLONES" size={66} c="#fff" borde={17} /></g>
     {t > 0 && <g transform={`translate(${n1(de[0] - 22)} ${n1(de[1] + 486)}) scale(${n1(t * 1000)}e-3)`}><Texto x={0} y={0} t="27" size={250} c={AMAR} borde={34} /><Texto x={0} y={78} t="MILLONES" size={76} c={AMAR} borde={19} /></g>}
-    <Texto x={270} y={430} t="COMPRARLOS" size={62} c="#fff" borde={18} /><Texto x={814} y={430} t="EL PREMIO" size={70} c={AMAR} borde={18} /></Cam></Pintado>
+    <Texto x={284} y={430} t="COMPRARLOS" size={56} c="#fff" borde={18} /><Texto x={814} y={430} t="EL PREMIO" size={70} c={AMAR} borde={18} /></Cam></Pintado>
 ); };
 
 // ------------------------------------------------------------------ 5 · «¡Entonces ganan seguro!» — el único plano de Topo y Chispa
 const Seguro: React.FC<PropsPlano> = ({f, voz}) => { const cam = {x: 540, y: 960, z: 1.02 + f * 0.0012}; return (
-  <><Pintado><Cam {...cam}><Super f={f} id="l5" suelo={1400} estantes={[[-330, 560], [290, 500], [850, 560]]} /><Lluvia f={f * 1.6} n={18} dinero e={1.3} s={3} /><Relleno P={monte(540, 2100, 1060, 900, 1, 5)} dinero paso={92} e={1.24} c="#3E9E62" s={4} /></Cam></Pintado>
+  <><Pintado><Cam {...cam}><Super f={f} id="l5" suelo={1400} estantes={[[-330, 560], [290, 500], [850, 560]]} /><Lluvia f={f * 1.6} n={18} dinero e={1.3} s={3} /><Relleno P={monte(540, 2100, 1060, 900, 1, 5)} dinero paso={92} e={1.24} c="#3E9E62" s={4} /></Cam><Franja o={0.4} /></Pintado>
     <Bicho q="chispa" id="lch" cam={cam} en={[815, 1420]} e={0.66} acciones={[{f: 0, accion: 'piensa', mira: [-0.9, -0.2]}]} voz={voz} /><Bicho q="topo" id="lto" cam={cam} en={[400, 1380]} e={0.98} acciones={[{f: 0, accion: 'salta', mira: [0.2, -0.6]}]} voz={voz} /></>
 ); };
 
 // ------------------------------------------------------------------ 6 · «Solo si los tienen todos. Si les falta uno y sale ese, lo pierden casi todo»
 const MuroLleno: React.FC<PropsPlano> = ({f}) => (
   <Pintado><Cam x={540} y={960} z={1.14 - tramo(f, 0, 40) * 0.1}><Muro estado={(i, j) => rebote(f, (16 - j) * 1.5 + rnd(i * 5 + j) * 9 - 8, (16 - j) * 1.5 + rnd(i * 5 + j) * 9 - 2)} />
-    <rect x={-300} y={1480} width={1700} height={900} fill="#2C8F90" stroke={T} strokeWidth={10} /><Medio f={f} x={540} y={1180} e={1.9} q={COMPRA} piernas quietas pecho={<Traje />} gesto={{ojos: f > 30 ? 'feliz' : 'susto', boca: 'sonrisa', mira: [0, -7]}} manos={[[-130, -96], [130, -100]]} abiertas /></Cam></Pintado>
+    <rect x={-300} y={1480} width={1700} height={900} fill="#2C8F90" stroke={T} strokeWidth={10} /><Medio f={f} x={540} y={1180} e={1.9} q={COMPRA} piernas quietas pecho={<Traje />} gesto={{ojos: f > 30 ? 'feliz' : 'susto', boca: 'sonrisa', mira: [0, -7]}} manos={[[-130, -96], [130, -100]]} abiertas /></Cam><Franja /></Pintado>
 );
 /** casilla del número que falta */
 const HI = 3, HJ = 6, HX = -180 + (HI + 0.5) * MW, HY = -90 + (HJ + 0.5) * MH;
@@ -93,7 +93,7 @@ const UnoFalta: React.FC<PropsPlano> = ({f}) => { const k = tramo(f, 0, 14), s =
     {g >= 0 && g < 26 && <g transform={`translate(${n1(HX + g * 3)} ${n1(HY + g * g * 1.1)}) rotate(${n1(g * 7)})`}><rect x={-MW / 2 + 6} y={-MH / 2 + 6} width={MW - 12} height={MH - 12} rx={8} fill={BOL} stroke={T} strokeWidth={6} /></g>}
     <rect x={HX - MW / 2} y={HY - MH / 2} width={MW} height={MH} fill={NEG} stroke={v ? ROJO : T} strokeWidth={v ? 11 + Math.sin(f * 0.9) * 4 : 6} />{!v && f > 12 && <Texto x={HX} y={HY + 32} t="?" size={92} c="#fff" borde={0} />}
     {v && <g fontFamily="Arial, sans-serif" fontWeight={900} fontSize={42} textAnchor="middle" fill={ROJO}>{[4, 12, 21, 28, 33, 41].map((n, m) => <text key={m} x={HX - 54 + (m % 3) * 54} y={HY - 8 + Math.floor(m / 3) * 50} opacity={lim((s - m * 1.5) / 3)}>{n}</text>)}</g>}
-    {v && <g transform={`translate(${HX} ${HY - 150}) scale(${n1(rebote(f, 25, 34) * 1000)}e-3)`}><Texto x={0} y={0} t="¿Y SI SALE ESTE?" size={39} c={AMAR} borde={12} /></g>}</Cam></Pintado>
+    {v && <g transform={`translate(${HX} ${HY - 150}) scale(${n1(rebote(f, 25, 34) * 1000)}e-3)`}><Texto x={0} y={0} t="¿Y SI SALE ESTE?" size={39} c={AMAR} borde={12} /></g>}</Cam><Franja /></Pintado>
 ); };
 /** el dinero se va por el agujero negro */
 const Pierden: React.FC<PropsPlano> = ({f}) => (

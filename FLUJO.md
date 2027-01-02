@@ -68,6 +68,7 @@ Tiempo de trabajo del agente: una sesión. Coste: unos 400 créditos de ElevenLa
 ```bash
 python3 animacion/herramientas/bajar_voces.py short-XX ID1 ID2 …          # frases/NN.mp3, en orden. Si el estado del flujo salió a un archivo por largo: --transcripcion ARCHIVO
 .venv-voz/bin/python animacion/herramientas/oir_frases.py short-XX        # Whisper contra el guion; mirar las «REVISAR» (con susurros, MODELO=medium delante: el pequeño se equivoca mucho)
+python3 animacion/herramientas/partir_parrafos.py short-XX "A=2,4,6,7@4.33,8.45,13.62"   # si David va en párrafos: un mp3 por frase, cortando en lo más silencioso (A = archivo en parrafos/, @ = segundos aproximados)
 python3 animacion/herramientas/recortar_silencios.py short-XX --mas 09:0.28   # quita pausas internas (gratis; guarda originales). Susurros: --umbral -34
 .venv-voz/bin/python animacion/herramientas/armar_dialogo.py short-XX --tempo 1.08   # voz.wav, linea_tiempo, visemas, envolventes
 python3 animacion/herramientas/tiempos.py short-XX                        # fotogramas de cada frase y palabra
